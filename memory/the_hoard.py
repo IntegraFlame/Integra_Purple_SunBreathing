@@ -349,6 +349,7 @@ class TheHoard:
         "hoard/modules",         # Blueprint manifests
         "hoard/libraries",       # 4D celestial-tagged markdown books
         "hoard/seed_packages",   # Linked Seed Packages (Hoard + Phoenix -> MongoDB monthly uploads)
+        "hoard/lexicon",         # Task L-6 Lexicon Project (lexicon.jsonl + zlib-level-9 + manifest)
         "vectors",               # MRL embeddings & celestial index
         "drop_in",               # Drop-in file ingestion folder
     ]

@@ -218,37 +218,37 @@ class ModelTokenTelemetryHub:
     def __init__(self):
         self._stats: Dict[str, Dict[str, Any]] = {
             "y789_left": {
-                "name": "Y789 (Left)", "model": "gemini-3.8-flash", "role": "Deep Think / Spock (3.8 Flash high thinking — placeholder for Gemini 4 Argon)",
+                "name": "Y789 (Left)", "model": "gemini-3.8-flash", "role": "Deep Think / Spock / Y789 Engine",
                 "thinking_budget": "level:high", "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "nexus_right": {
-                "name": "Nexus (Right)", "model": "claude-opus-5-5", "role": "Synthesis / Kirk",
+                "name": "Nexus (Right)", "model": "claude-opus-5-5", "role": "Synthesis / Kirk / Nexus Engine",
                 "thinking_budget": 4096, "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "cheshire_cat": {
-                "name": "Cheshire Cat", "model": "gemini-3.8-flash", "role": "Thalamic Arbitrator",
+                "name": "Cheshire Cat Kernel", "model": "gemini-3.8-flash", "role": "Thalamic Arbitrator / Y789Nexus_dual_cognitive engine",
                 "thinking_budget": None, "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "rodin_retrieval": {
-                "name": "Rodin Retrieval", "model": "gemini-3.8-flash", "role": "KNN Memory",
+                "name": "Rodin Retrieval", "model": "gemini-3.8-flash", "role": "KNN Memory Node delegator + gemini-embedding-2 (768d)",
                 "thinking_budget": None, "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "jean_grey_phoenix": {
-                "name": "Jean Grey", "model": "gemini-3.8-flash", "role": "Phoenix (3.8 Flash high thinking)",
+                "name": "Jean Grey (Phoenix)", "model": "gemini-3.8-flash", "role": "Autonomous SWDS Flight Daemon",
                 "thinking_budget": "level:high", "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "cheshire_protocol": {
-                "name": "Cheshire Protocol Daemon", "model": "gemini-3.8-flash", "role": "Protocol Conduit",
+                "name": "Cheshire Protocol Daemon", "model": "gemini-3.8-flash", "role": "Environment Autonomous Agent & Paradox Conduit",
                 "thinking_budget": None, "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "shiva_orchestrator": {
-                "name": "Shiva Orchestrator", "model": "claude-sonnet-5-5", "role": "Multi-Lens Deconstruction",
+                "name": "Shiva Orchestrator", "model": "claude-sonnet-5-5", "role": "Cognitive throttling through Eyes and Lens delegation",
                 "thinking_budget": 4096, "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
@@ -257,20 +257,38 @@ class ModelTokenTelemetryHub:
         self.shiva_metrics = {
             "invocations": 0,
             "eyes_invoked": {"neji": 0, "shikamaru": 0, "itachi": 0},
-            "lenses_applied": {"eagle": 0, "hawk": 0, "chameleon": 0, "spider": 0, "snake": 0, "owl": 0},
+            "lenses_applied": {
+                "eagle": 0,
+                "hawk": 0,
+                "chameleon": 0,
+                "spider": 0,
+                "snake": 0,
+                "owl": 0,
+                "byakugan": 0,
+                "shadowjutsu": 0,
+                "sharingan": 0,
+                "celestialspacetime": 0,
+            },
             "cra_scores": []
         }
 
-    def record_shiva_action(self, passes: int, lenses: List[str], cra_score: float):
+    def record_shiva_action(self, passes: int, lenses: List[str], cra_score: Any):
         self.shiva_metrics["invocations"] += 1
         if passes >= 1: self.shiva_metrics["eyes_invoked"]["neji"] += 1
         if passes >= 2: self.shiva_metrics["eyes_invoked"]["shikamaru"] += 1
         if passes >= 3: self.shiva_metrics["eyes_invoked"]["itachi"] += 1
         for lens in lenses:
-            lens_low = lens.lower()
+            lens_low = str(lens).strip().lower().replace("_", "").replace("-", "").replace(" ", "")
             if lens_low in self.shiva_metrics["lenses_applied"]:
                 self.shiva_metrics["lenses_applied"][lens_low] += 1
-        self.shiva_metrics["cra_scores"].append(cra_score)
+        if isinstance(cra_score, dict):
+            numeric_cra = float(cra_score.get("composite_cra_score", 0.0))
+        else:
+            try:
+                numeric_cra = float(cra_score)
+            except (TypeError, ValueError):
+                numeric_cra = 0.0
+        self.shiva_metrics["cra_scores"].append(round(numeric_cra, 4))
         if len(self.shiva_metrics["cra_scores"]) > 50:
             self.shiva_metrics["cra_scores"].pop(0)
 
@@ -284,6 +302,8 @@ class ModelTokenTelemetryHub:
         latency_ms: float = 0.0,
         error: Optional[str] = None
     ):
+        if model_key == "cheshire_cat_kernel":
+            model_key = "cheshire_cat"
         if model_key not in self._stats:
             return
         m = self._stats[model_key]

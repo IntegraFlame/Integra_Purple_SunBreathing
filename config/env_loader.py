@@ -187,6 +187,9 @@ def verify_env() -> Dict[str, bool]:
         "FIRECRAWL_API_KEY",
         "CHROMA_API_KEY",
         "Git_personal_access",
+        "IBKR_FLEX_TOKEN",
+        "IBKR_FLEX_QUERY_ID",
+        "IBKR_ACCOUNT_ID",
     ]
     return {k: (bool(os.environ.get(k)) and "YOUR_" not in os.environ.get(k, "")) for k in critical_keys}
 

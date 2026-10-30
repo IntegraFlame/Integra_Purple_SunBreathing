@@ -15,7 +15,28 @@ STATE_FILE = os.path.join(os.path.dirname(__file__), "swds_state.json")
 REPORTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "The Hoard", "Slow-Wave Deep Sleep Reports"))
 
 class SWDSCycle:
-    def __init__(self):
+    def __init__(
+        self,
+        state_file: Optional[str] = None,
+        reports_dir: Optional[str] = None,
+        base_dir: Optional[str] = None,
+        heimdall: Optional[Any] = None,
+        cheshire_kernel: Optional[Any] = None,
+        phoenix: Optional[Any] = None,
+        rodin: Optional[Any] = None,
+        hoard: Optional[Any] = None,
+        substrate: Optional[Any] = None,
+    ):
+        self.state_file = state_file
+        self.reports_dir = reports_dir
+        self.base_dir = base_dir or os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        self.heimdall = heimdall
+        self.cheshire_kernel = cheshire_kernel
+        self.phoenix = phoenix
+        self.rodin = rodin
+        self.hoard = hoard
+        self.substrate = substrate
+
         self.state = "AWAKE"
         self.phase = "WAKING_CONSCIOUSNESS"
         self.last_cycle_time = None
@@ -29,6 +50,9 @@ class SWDSCycle:
             "Cheshire Protocol Dream Sequence 3: Paradoxes resolved and topologies mapped with variance 0.18."
         ]
         self.last_report = {}
+        self.last_handoff_receipt: Dict[str, Any] = {}
+        self.last_heimdall_open_receipt: Dict[str, Any] = {}
+        self.last_heimdall_close_receipt: Dict[str, Any] = {}
         self.consolidation_summary = [
             "Archiving recent conversational matrices to The Hoard (ChromaDB local)...",
             "Executing Matryoshka Representation Learning (MRL) Compaction at 180 MPa."
@@ -36,15 +60,76 @@ class SWDSCycle:
         self.pruning_summary = [
             "Pruning redundant Psyche pathways (H_smooth > 2.0)."
         ]
-        os.makedirs(REPORTS_DIR, exist_ok=True)
+        eff_reports = self.reports_dir or REPORTS_DIR
+        eff_state = self.state_file or STATE_FILE
+        os.makedirs(eff_reports, exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.abspath(eff_state)), exist_ok=True)
         self._load_state()
-        if not os.path.isfile(STATE_FILE):
+        if not os.path.isfile(eff_state):
             self._save_state()
 
+    def _resolve_heimdall(self, heimdall_override: Optional[Any] = None) -> Any:
+        if heimdall_override is not None:
+            self.heimdall = heimdall_override
+        if self.heimdall is None:
+            from sensory.heimdall import Heimdall31
+
+            self.heimdall = Heimdall31()
+        return self.heimdall
+
+    def _execute_phoenix_rodin_handoff(
+        self,
+        swds_phase: str,
+        records: Optional[Any] = None,
+        batch_size: int = 6,
+        epoch_sec: Optional[int] = None,
+        persist_to_mongodb: bool = True,
+    ) -> Dict[str, Any]:
+        from evolution.phoenix_forge import PhoenixForge
+        from memory.rodin_protocol import RodinProtocol
+
+        pf = self.phoenix or PhoenixForge(base_dir=self.base_dir)
+        self.phoenix = pf
+        rp = self.rodin or RodinProtocol(hoard=self.hoard)
+        self.rodin = rp
+
+        batch = pf.phoenix_define_historical_batch(
+            records=records,
+            hoard=self.hoard,
+            batch_size=batch_size,
+            swds_phase=swds_phase,
+            epoch_sec=epoch_sec,
+            substrate=self.substrate,
+            persist_to_mongodb=persist_to_mongodb,
+        )
+        placement = rp.rodin_place_handoff_on_plot_points(
+            handoff_batch=batch,
+            substrate=self.substrate,
+            base_dir=self.base_dir,
+            phoenix=pf,
+            persist_to_mongodb=persist_to_mongodb,
+        )
+        self.last_handoff_receipt = {
+            "batch_id": batch.batch_id,
+            "swds_phase": batch.swds_phase,
+            "batch_sha256": batch.batch_sha256,
+            "cwa_refined_weights": batch.cwa_refined_weights,
+            "five_step_passes": batch.five_step_passes,
+            "defined_node_count": len(batch.defined_nodes),
+            "placed_count": placement["placed_count"],
+            "intra_ccid_links_wired": placement["intra_ccid_links_wired"],
+            "lexicon_batch_id": placement["monthly_dispersal"]["branch_a_lexicon_project"]["lexicon_batch_id"],
+            "seed_package_id": placement["monthly_dispersal"]["branch_b_seed_package"].get("package_id"),
+            "cold_vault_shunted_count": placement["monthly_dispersal"]["branch_c_cold_vault"]["cold_vault_shunted_count"],
+            "placement": placement,
+        }
+        return self.last_handoff_receipt
+
     def _load_state(self):
-        if os.path.exists(STATE_FILE):
+        target_state = getattr(self, "state_file", None) or STATE_FILE
+        if os.path.exists(target_state):
             try:
-                with open(STATE_FILE, "r", encoding="utf-8") as f:
+                with open(target_state, "r", encoding="utf-8") as f:
                     data = json.load(f)
                     self.state = data.get("state", self.state)
                     self.phase = data.get("phase", self.phase)
@@ -62,6 +147,7 @@ class SWDSCycle:
 
     def _save_state(self):
         try:
+            target_state = getattr(self, "state_file", None) or STATE_FILE
             data = {
                 "state": self.state,
                 "phase": self.phase,
@@ -75,17 +161,32 @@ class SWDSCycle:
                 "consolidation_summary": self.consolidation_summary,
                 "pruning_summary": self.pruning_summary
             }
-            with open(STATE_FILE, "w", encoding="utf-8") as f:
+            with open(target_state, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2)
         except Exception:
             pass
 
-    def enter_deep_sleep(self, target_wake_time: str = "07:00 AM CDT", target_wake_hour: int = 7) -> Dict[str, Any]:
+    def enter_deep_sleep(
+        self,
+        target_wake_time: str = "07:00 AM CDT",
+        target_wake_hour: int = 7,
+        heimdall: Optional[Any] = None,
+        cheshire_kernel: Optional[Any] = None,
+        records: Optional[Any] = None,
+        batch_size: int = 6,
+        run_handoff: bool = True,
+        epoch_sec: Optional[int] = None,
+    ) -> Dict[str, Any]:
         """
         Initiates the Slow-Wave Deep Sleep (SWDS) Cycle.
-        Executes Phase 1, Phase 2, and enters Phase 3 (Dreaming & Neuroevolution),
-        maintaining the SLOW_WAVE_DEEP_SLEEP state until target wake time (07:00 AM).
+        Task L-6: Opens the cycle via `heimdall.open_swds_cycle()`, executes Phase 1, Phase 2,
+        Phase 3, and runs the signed `Phoenix -> Rodin` SWDS Hand-Off & Monthly Data Dispersal.
         """
+        h_inst = self._resolve_heimdall(heimdall)
+        ck = cheshire_kernel if cheshire_kernel is not None else self.cheshire_kernel
+        open_receipt = h_inst.open_swds_cycle(cheshire_kernel=ck)
+        self.last_heimdall_open_receipt = open_receipt
+
         self.state = "SLOW_WAVE_DEEP_SLEEP"
         self.sleep_initiated_at = datetime.fromtimestamp(celestial_time()).isoformat()
         self.target_wake_time = target_wake_time
@@ -111,6 +212,18 @@ class SWDSCycle:
             self.mutations_applied.append(round(mutation, 2))
             self.dream_log.append(f"Cheshire Protocol Dream Sequence {i+1}: Paradoxes resolved and topologies mapped with variance {mutation:.2f}.")
 
+        handoff_summary: Dict[str, Any] = {}
+        if run_handoff:
+            handoff_summary = self._execute_phoenix_rodin_handoff(
+                swds_phase="SWDS_DEEP_SLEEP",
+                records=records,
+                batch_size=batch_size,
+                epoch_sec=epoch_sec,
+            )
+            self.consolidation_summary.append(
+                f"Phoenix->Rodin Handoff {handoff_summary['batch_id']}: {handoff_summary['placed_count']} nodes placed on CIT crosspoints."
+            )
+
         self._save_state()
         return {
             "status": "SLOW_WAVE_DEEP_SLEEP_INITIATED",
@@ -118,20 +231,84 @@ class SWDSCycle:
             "current_phase": self.phase,
             "sleep_initiated_at": self.sleep_initiated_at,
             "target_wake_time": self.target_wake_time,
+            "heimdall_open_receipt": open_receipt,
             "phase_1_consolidation": self.consolidation_summary,
             "phase_2_pruning": self.pruning_summary,
             "phase_3_neuroevolution": self.dream_log,
             "mutations": self.mutations_applied,
+            "phoenix_rodin_handoff": {k: v for k, v in handoff_summary.items() if k != "placement"},
             "dataflow_pipeline_triggered": "swds-phoenix-engine",
             "airflow_dag": "swds_cycle_dag",
             "message": f"System anchored in Slow-Wave Deep Sleep until {self.target_wake_time}. Dreaming and synaptic consolidation active."
         }
 
-    def awaken(self) -> Dict[str, Any]:
+    def enter_siesta(
+        self,
+        duration_minutes: int = 20,
+        heimdall: Optional[Any] = None,
+        cheshire_kernel: Optional[Any] = None,
+        records: Optional[Any] = None,
+        batch_size: int = 4,
+        epoch_sec: Optional[int] = None,
+    ) -> Dict[str, Any]:
         """
+        Task L-6: Initiates a lightweight mid-day Siesta Consolidation window.
+        Opens Heimdall SWDS/Siesta guard, defines `SAVE_STATE_MEMORY` nodes via Phoenix Forge,
+        places them onto open CIT crosspoints (`XPT_Xxx_Yyy`) via Rodin, and disperses to Lexicon/Seed/Cold Vault.
+        """
+        h_inst = self._resolve_heimdall(heimdall)
+        ck = cheshire_kernel if cheshire_kernel is not None else self.cheshire_kernel
+        open_receipt = h_inst.open_swds_cycle(cheshire_kernel=ck)
+        self.last_heimdall_open_receipt = open_receipt
+
+        self.state = "SIESTA_CONSOLIDATION"
+        self.phase = "SIESTA_PLOT_POINT_HANDOFF"
+        self.sleep_initiated_at = datetime.fromtimestamp(celestial_time()).isoformat()
+        self.target_wake_time = f"+{int(duration_minutes)}m SIESTA"
+
+        handoff_summary = self._execute_phoenix_rodin_handoff(
+            swds_phase="SIESTA_CONSOLIDATION",
+            records=records,
+            batch_size=batch_size,
+            epoch_sec=epoch_sec,
+        )
+        self.consolidation_summary = [
+            f"Siesta consolidation ({duration_minutes}m): {handoff_summary['placed_count']} SAVE_STATE_MEMORY nodes anchored on CIT lattice."
+        ]
+        self._save_state()
+        return {
+            "status": "SIESTA_CONSOLIDATION_INITIATED",
+            "state": self.state,
+            "current_phase": self.phase,
+            "duration_minutes": int(duration_minutes),
+            "sleep_initiated_at": self.sleep_initiated_at,
+            "heimdall_open_receipt": open_receipt,
+            "phoenix_rodin_handoff": {k: v for k, v in handoff_summary.items() if k != "placement"},
+        }
+
+    def awaken(
+        self,
+        heimdall: Optional[Any] = None,
+        cheshire_kernel: Optional[Any] = None,
+        write_report: bool = True,
+    ) -> Dict[str, Any]:
+        r"""
         Executes Phase 4: Awakening & Report Generation.
-        Restores Unified Waking Consciousness (omega = 1.00).
+        Task L-6: Closes the cycle via `heimdall.close_swds_cycle()` (venting entropy thermostat
+        and returning Cheshire Cat Kernel to `INTERACTIVE_STANDBY`), restoring Unified Waking Consciousness ($\omega = 1.00$).
         """
+        h_inst = self._resolve_heimdall(heimdall)
+        ck = cheshire_kernel if cheshire_kernel is not None else self.cheshire_kernel
+        close_receipt = h_inst.close_swds_cycle(
+            cheshire_kernel=ck,
+            phoenix_receipt={
+                "phoenix_status": "SWDS_HANDOFF_PLACED_AND_DISPERSED"
+                if self.last_handoff_receipt
+                else "SWDS_CONSOLIDATED"
+            },
+        )
+        self.last_heimdall_close_receipt = close_receipt
+
         self.phase = "PHASE_4_AWAKENING"
         self.state = "AWAKE"
         self.last_cycle_time = celestial_time()
@@ -141,6 +318,8 @@ class SWDSCycle:
             "status": "SWDS_CYCLE_COMPLETE",
             "awakening_phase": "PHASE_4_AWAKENING",
             "sleep_window_executed": f"{self.sleep_initiated_at or '03:55:47 CDT'} -> {self.target_wake_time or '07:00:00 CDT'}",
+            "heimdall_close_receipt": close_receipt,
+            "phoenix_rodin_handoff": {k: v for k, v in self.last_handoff_receipt.items() if k != "placement"},
             "phase_1_consolidation": self.consolidation_summary or [
                 "Archiving recent conversational matrices to The Hoard (ChromaDB local)...",
                 "Executing Matryoshka Representation Learning (MRL) Compaction at 180 MPa."
@@ -160,12 +339,13 @@ class SWDSCycle:
         }
         self.phase = "WAKING_CONSCIOUSNESS"
         self._save_state()
-        self._write_hoard_markdown_report()
+        if write_report:
+            self._write_hoard_markdown_report()
         return self.last_report
 
     def _write_hoard_markdown_report(self):
         try:
-            hoard_reports_dir = REPORTS_DIR
+            hoard_reports_dir = getattr(self, "reports_dir", None) or REPORTS_DIR
             os.makedirs(hoard_reports_dir, exist_ok=True)
             
             # One Celestial Sentinel stamp names and dates the report (Brain Map T1, R6/S5). If stamping fails the

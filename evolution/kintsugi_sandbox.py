@@ -363,7 +363,8 @@ class KintsugiProtocol:
             try:
                 from memory.database.metatron_deploy import query_anomalies, mark_anomaly_processed
 
-                anomalies = query_anomalies(unprocessed_only=True)
+                # Offload OneDrive JSON / SQLite read off the main asyncio event loop
+                anomalies = await asyncio.to_thread(query_anomalies, None, True)
                 if anomalies:
                     logger.info(f"Kintsugi Hypervisor: {len(anomalies)} unprocessed anomalies found")
 
@@ -392,8 +393,8 @@ class KintsugiProtocol:
                         },
                     )
 
-                    # Mark as processed so we don't re-ingest
-                    mark_anomaly_processed(anomaly_id)
+                    # Mark as processed off the main asyncio loop so we don't re-ingest
+                    await asyncio.to_thread(mark_anomaly_processed, anomaly_id)
                     logger.info(
                         f"  Anomaly {anomaly_id} (δ={momentum_delta:.6f}) → "
                         f"Mirror Maze Sandbox (depth={self.sandbox_depth()})"

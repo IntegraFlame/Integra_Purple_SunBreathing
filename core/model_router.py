@@ -487,6 +487,7 @@ class ModelRouter:
         """Full router status including all component states."""
         return {
             "router_status": "ACTIVE",
+            "power_state": self._global_power.name,
             "global_power_state": self._global_power.name,
             "phoenix_force_active": self._phoenix_force_active,
             "phoenix_force_authorized_by": self._phoenix_force_authorized_by,

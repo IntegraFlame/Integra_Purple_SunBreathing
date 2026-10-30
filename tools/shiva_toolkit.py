@@ -32,12 +32,16 @@ class ShivaLenses:
         "chameleon": {"w_y": 0.5, "c_c": 0.4, "role": "Granular Semantic Deconstruction"},
         "spider": {"w_y": 0.5, "c_c": 0.4, "role": "Static Graph & Relational Node Weaving"},
         "snake": {"w_y": 0.7, "c_c": 0.6, "role": "Dynamic Temporal Process & Flow Tracking"},
-        "owl": {"w_y": 0.8, "c_c": 0.7, "role": "Deep Pattern Recognition & Architectural Transcendence"}
+        "owl": {"w_y": 0.8, "c_c": 0.7, "role": "Deep Pattern Recognition & Architectural Transcendence"},
+        "byakugan": {"w_y": 0.6, "c_c": 0.5, "role": "360-Degree Tenketsu Mapping & Gentle Fist Precision"},
+        "shadowjutsu": {"w_y": 0.6, "c_c": 0.5, "role": "Topological Constraint Binding & Checkmate Enforcement"},
+        "sharingan": {"w_y": 0.5, "c_c": 0.4, "role": "Kinetic In-Flight Surveillance & Drift Detection"},
+        "celestialspacetime": {"w_y": 0.4, "c_c": 0.2, "role": "Keplerian Spacetime Coordinate Injection"},
     }
 
     @classmethod
     def get_lens(cls, name: str) -> Dict[str, Any]:
-        lens_key = name.lower().strip()
+        lens_key = name.lower().strip().replace("_", "").replace("-", "").replace(" ", "")
         return cls.METRICS.get(lens_key, {"w_y": 0.5, "c_c": 0.5, "role": "Standard Lens"})
 
 class ShivaActionToolkit:
@@ -63,7 +67,14 @@ class ShivaActionToolkit:
             "green_ranger": {"w_y": 0.85, "c_c": 1.00},
             "mad_hatter": {"w_y": 0.75, "c_c": 0.80},
             "daily_planet": {"w_y": 0.70, "c_c": 0.60},
-            "rebuttal_protocol": {"w_y": 0.80, "c_c": 0.70}
+            "rebuttal_protocol": {"w_y": 0.80, "c_c": 0.70},
+            "sovereign_dst_matrix": {"w_y": 0.95, "c_c": 0.70},
+            "purple_thinking": {"w_y": 0.90, "c_c": 0.65},
+            "parallel_thinking": {"w_y": 0.88, "c_c": 0.68},
+            "higher_order_cognition": {"w_y": 0.92, "c_c": 0.72},
+            "tetris_thinking": {"w_y": 0.85, "c_c": 0.55},
+            "twelfth_step_orthogonal": {"w_y": 0.92, "c_c": 0.70},
+            "thirteenth_step_closure": {"w_y": 0.96, "c_c": 0.60},
         }
         entry = catalog.get(tool_or_persona.lower(), {"w_y": 0.5, "c_c": 0.5})
         score = round(entry["w_y"] / max(0.001, entry["c_c"]), 4)
@@ -78,35 +89,44 @@ class ShivaActionToolkit:
     def execute_analytical_pass(
         self,
         target_payload: Any,
-        lenses: List[str],
+        lenses: Optional[List[str]] = None,
         passes: int = 3,
-        persona: Optional[str] = None
+        persona: Optional[str] = None,
+        eam_active: bool = False,
+        eam_profile: str = "standard",
     ) -> Dict[str, Any]:
         """
         Executes a targeted Shiva Action pass.
-        Delegates to the real 3-Eye ShivaActionSuite for actual analysis,
+        Delegates to the real 3-Eye ShivaActionSuite for actual analysis
+        (supporting both explicit lens lists and EAM autonomous per-eye lens assignment),
         then wraps the result with CRA scoring and lens metadata.
         """
-        active_lenses_data = {l: ShivaLenses.get_lens(l) for l in lenses}
-
-        # Calculate aggregated CRA yield
-        total_wy = sum(v["w_y"] for v in active_lenses_data.values())
-        total_cc = sum(v["c_c"] for v in active_lenses_data.values())
-        cra_score = round(total_wy / max(0.001, total_cc), 4)
-
-        # Delegate to the canonical 3-Eye ShivaActionSuite
-        payload_str = str(target_payload) if not isinstance(target_payload, str) else target_payload
         suite_result = self.suite.execute_suite(
-            target_payload=payload_str,
-            passes=passes
+            target_payload=target_payload,
+            passes=passes,
+            lens_names=lenses,
+            eam_active=eam_active,
+            eam_profile=eam_profile,
         )
 
-        from core.api_clients import TOKEN_TELEMETRY
-        TOKEN_TELEMETRY.record_shiva_action(passes=passes, lenses=lenses, cra_score=cra_score)
+        resolved_lenses = lenses if lenses is not None else suite_result.get("lenses_active", [])
+        active_lenses_data = {l: ShivaLenses.get_lens(l) for l in resolved_lenses}
+
+        # Calculate aggregated CRA yield across active lenses (fallback to suite composite CRA)
+        if active_lenses_data:
+            total_wy = sum(v["w_y"] for v in active_lenses_data.values())
+            total_cc = sum(v["c_c"] for v in active_lenses_data.values())
+            cra_score = round(total_wy / max(0.001, total_cc), 4)
+        else:
+            cra_score = float(
+                (suite_result.get("composite_cra") or {}).get("composite_cra_score", 1.0)
+            )
 
         result = {
             "timestamp": time.time(),
             "passes_requested": passes,
+            "eam_active": eam_active,
+            "eam_profile": eam_profile,
             "active_lenses": active_lenses_data,
             "persona": persona or "STANDARD_INTEGRA",
             "cra_simplex_score": cra_score,
@@ -115,6 +135,28 @@ class ShivaActionToolkit:
         }
         self.execution_history.append(result)
         return result
+
+    def execute_sovereign_dst_pass(
+        self,
+        target_payload: Any,
+        passes: int = 3,
+        eam_adaptive: bool = True,
+    ) -> Dict[str, Any]:
+        """
+        Executes the Sovereign Deep Systems Thinking Dual-Lens Matrix:
+          - Neji Eye (Snake + Eagle)
+          - Shikamaru Eye (Chameleon + Hawk) -> DualCognitive <-> Flame Kernel Bridge
+          - Itachi Eye (Spider + Owl) -> Rodin + Heimdall 3.1 + Celestial Time Bridge
+        with EAM CRA-Simplex (W_y / C_c >= 1.0) adaptive optimization.
+        """
+        return self.execute_analytical_pass(
+            target_payload=target_payload,
+            lenses=None,
+            passes=passes,
+            persona="SOVEREIGN_DEEP_SYSTEMS_MATRIX",
+            eam_active=eam_adaptive,
+            eam_profile="sovereign_dst_matrix",
+        )
 
     def execute_daily_planet(
         self,

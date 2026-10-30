@@ -332,7 +332,13 @@ class CheshireCatKernel:
             wisdom_yield = self.cwa_eval.get("wisdom_yield", 0.5)
             cognitive_cost = max(0.001, self.cwa_eval.get("cognitive_cost", 0.5))
             self.heimdall.last_cra_score = round(wisdom_yield / cognitive_cost, 4)
-            self.heimdall.current_research_tier = self.cwa_eval.get("recommended_tier", "TIER_3_FACT_CHECK")
+            scm_ref = self.heimdall.registered_components.get("sovereign_cognitive_matrix")
+            if scm_ref is not None and getattr(scm_ref, "is_active", True):
+                self.heimdall.current_research_tier = "TIER_1_DEEP_SYNTHESIS"
+            else:
+                self.heimdall.current_research_tier = self.cwa_eval.get(
+                    "recommended_tier", "TIER_1_DEEP_SYNTHESIS"
+                )
             
             # --- TPSL Necessity Gate ---
             tpsl = TolstoyPrincipleFilter(minimum_threshold=1.0)

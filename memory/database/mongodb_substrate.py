@@ -20,6 +20,8 @@ Purpose:
 """
 
 import base64
+import copy
+import threading
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -29,7 +31,7 @@ from pathlib import Path
 import shutil
 import sqlite3
 import time
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 import uuid
 import zlib
 
@@ -43,6 +45,7 @@ _COLLECTIONS_DIR = _PLACEHOLDER_ROOT / "collections"
 _MONTHLY_UPLOADS_DIR = _PLACEHOLDER_ROOT / "monthly_uploads"
 _QUARTERLY_SAVE_STATES_DIR = _PROJECT_ROOT / "local_dbs" / "mongodb_quarterly_save_states"
 _SEED_PACKAGES_DIR = _PROJECT_ROOT / "kernel_memory" / "hoard" / "seed_packages"
+_LEXICON_DIR = _PROJECT_ROOT / "kernel_memory" / "hoard" / "lexicon"
 _ROOT_HOARD_SAVE_STATES_DIR = _REPO_ROOT / "The Hoard"
 _MANIFEST_PATH = _PLACEHOLDER_ROOT / "file_points_manifest.json"
 
@@ -62,6 +65,7 @@ CANONICAL_COLLECTIONS = (
     "sqlite_migrated_records",
     "cit_crosspoints",
     "plot_points_state",
+    "lexicon_batches",
 )
 
 SQLITE_TABLE_TO_COLLECTION_MAP: Dict[str, str] = {
@@ -74,6 +78,7 @@ SQLITE_TABLE_TO_COLLECTION_MAP: Dict[str, str] = {
     "swds_handoff_batches": "swds_handoff_batches",
     "cit_crosspoints": "cit_crosspoints",
     "plot_points_state": "plot_points_state",
+    "lexicon_batches": "lexicon_batches",
 }
 
 
@@ -154,6 +159,44 @@ def _get_temporal_cadence_keys() -> Dict[str, Any]:
     }
 
 
+def ensure_lexicon_file_points(lexicon_dir: Optional[Path] = None) -> Dict[str, str]:
+    """
+    Task L-6 (`Lexicon Project` Branch A): Ensures `kernel_memory/hoard/lexicon/`
+    (`lexicon.jsonl`, `lexicon.jsonl.zlib`, `lexicon_manifest.json`) exists without
+    overwriting existing Lexicon entries.
+    """
+    target_dir = Path(lexicon_dir) if lexicon_dir is not None else _LEXICON_DIR
+    target_dir.mkdir(parents=True, exist_ok=True)
+    jsonl_path = target_dir / "lexicon.jsonl"
+    zlib_path = target_dir / "lexicon.jsonl.zlib"
+    manifest_path = target_dir / "lexicon_manifest.json"
+
+    if not jsonl_path.exists():
+        jsonl_path.write_text("", encoding="utf-8")
+    if not zlib_path.exists():
+        zlib_path.write_bytes(zlib.compress(jsonl_path.read_bytes(), 9))
+    if not manifest_path.exists():
+        _write_json_atomic(
+            manifest_path,
+            {
+                "schema": "integra_lexicon_project/v1",
+                "status": "ACTIVE_READY",
+                "lexicon_jsonl": str(jsonl_path),
+                "lexicon_zlib": str(zlib_path),
+                "total_entries": 0,
+                "total_batches": 0,
+                "compression_level": 9,
+                "updated_at": time.time(),
+            },
+        )
+    return {
+        "lexicon_dir": str(target_dir),
+        "lexicon_jsonl": str(jsonl_path),
+        "lexicon_zlib": str(zlib_path),
+        "lexicon_manifest": str(manifest_path),
+    }
+
+
 def get_mongodb_placeholder_root() -> Path:
     """Returns the persistent folder root for MongoDB placeholder storage."""
     _PLACEHOLDER_ROOT.mkdir(parents=True, exist_ok=True)
@@ -161,6 +204,7 @@ def get_mongodb_placeholder_root() -> Path:
     _MONTHLY_UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
     _QUARTERLY_SAVE_STATES_DIR.mkdir(parents=True, exist_ok=True)
     _SEED_PACKAGES_DIR.mkdir(parents=True, exist_ok=True)
+    ensure_lexicon_file_points()
     return _PLACEHOLDER_ROOT
 
 
@@ -232,19 +276,55 @@ class MongoCollectionPlaceholder:
     def __init__(self, name: str, collections_dir: Optional[Path] = None):
         self.name = name
         self.file_point: Path = get_mongodb_file_point(name, collections_dir=collections_dir)
+        self._lock = threading.RLock()
+        self._cached_mtime_ns: Optional[int] = None
+        self._cached_size: Optional[int] = None
+        self._cached_docs: Optional[List[Dict[str, Any]]] = None
+
+    def _read_cached_ref(self) -> List[Dict[str, Any]]:
+        """
+        Returns the in-memory cached document list when `(st_mtime_ns, st_size)` matches disk,
+        eliminating redundant OneDrive JSON file parses on status polling.
+        """
+        with self._lock:
+            if not self.file_point.exists():
+                self._cached_mtime_ns = None
+                self._cached_size = None
+                self._cached_docs = []
+                return self._cached_docs
+            try:
+                st = self.file_point.stat()
+                if (
+                    self._cached_docs is not None
+                    and self._cached_mtime_ns == st.st_mtime_ns
+                    and self._cached_size == st.st_size
+                ):
+                    return self._cached_docs
+                with open(self.file_point, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                docs = data if isinstance(data, list) else []
+                self._cached_mtime_ns = st.st_mtime_ns
+                self._cached_size = st.st_size
+                self._cached_docs = docs
+                return docs
+            except Exception:
+                return self._cached_docs if self._cached_docs is not None else []
 
     def _load_docs(self) -> List[Dict[str, Any]]:
-        if not self.file_point.exists():
-            return []
-        try:
-            with open(self.file_point, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            return data if isinstance(data, list) else []
-        except Exception:
-            return []
+        return copy.deepcopy(self._read_cached_ref())
 
     def _save_docs(self, docs: List[Dict[str, Any]]) -> None:
-        _write_json_atomic(self.file_point, docs)
+        with self._lock:
+            _write_json_atomic(self.file_point, docs)
+            try:
+                st = self.file_point.stat()
+                self._cached_mtime_ns = st.st_mtime_ns
+                self._cached_size = st.st_size
+                self._cached_docs = copy.deepcopy(docs)
+            except Exception:
+                self._cached_mtime_ns = None
+                self._cached_size = None
+                self._cached_docs = None
 
     @staticmethod
     def _matches(doc: Dict[str, Any], query: Optional[Dict[str, Any]]) -> bool:
@@ -334,7 +414,9 @@ class MongoCollectionPlaceholder:
         }
 
     def count_documents(self, query: Optional[Dict[str, Any]] = None) -> int:
-        return len(self.find(query=query))
+        if not query:
+            return len(self._read_cached_ref())
+        return sum(1 for d in self._read_cached_ref() if self._matches(d, query))
 
 
 class MongoDBPersistentSubstrate:
@@ -675,14 +757,19 @@ class MongoDBPersistentSubstrate:
             "collections_snapshot": collections_snapshot,
         }
 
-        _QUARTERLY_SAVE_STATES_DIR.mkdir(parents=True, exist_ok=True)
-        quarterly_file = _QUARTERLY_SAVE_STATES_DIR / f"{save_state_id}.json"
-        latest_file = _QUARTERLY_SAVE_STATES_DIR / "latest_quarterly_save_state.json"
+        q_dir = (
+            self.placeholder_root / "quarterly_save_states"
+            if self._is_custom_root
+            else _QUARTERLY_SAVE_STATES_DIR
+        )
+        q_dir.mkdir(parents=True, exist_ok=True)
+        quarterly_file = q_dir / f"{save_state_id}.json"
+        latest_file = q_dir / "latest_quarterly_save_state.json"
         _write_json_atomic(quarterly_file, quarterly_payload)
         _write_json_atomic(latest_file, {k: v for k, v in quarterly_payload.items() if k != "collections_snapshot"})
 
         root_hoard_mirror_path: Optional[str] = None
-        if mirror_to_root_hoard and _ROOT_HOARD_SAVE_STATES_DIR.exists():
+        if mirror_to_root_hoard and not self._is_custom_root and _ROOT_HOARD_SAVE_STATES_DIR.exists():
             mirror_file = _ROOT_HOARD_SAVE_STATES_DIR / f"CCID_{epoch_int}_{save_state_id}.json"
             # Do not overwrite an existing CCID file if already written; write or update deterministically
             stable_mirror = _ROOT_HOARD_SAVE_STATES_DIR / f"CCID_QUARTERLY_{save_state_id}.json"
@@ -733,7 +820,12 @@ class MongoDBPersistentSubstrate:
         cadence = _get_temporal_cadence_keys()
         resolved_quarter = cadence["civil_quarter_key"]
         save_state_id = f"MONGODB_QUARTERLY_SAVE_STATE_{resolved_quarter}"
-        quarterly_file = _QUARTERLY_SAVE_STATES_DIR / f"{save_state_id}.json"
+        q_dir = (
+            self.placeholder_root / "quarterly_save_states"
+            if self._is_custom_root
+            else _QUARTERLY_SAVE_STATES_DIR
+        )
+        quarterly_file = q_dir / f"{save_state_id}.json"
 
         current_total = sum(
             self.get_collection(c).count_documents()
@@ -753,12 +845,33 @@ class MongoDBPersistentSubstrate:
         return created
 
     def get_status(self) -> Dict[str, Any]:
+        now_mono = time.monotonic()
+        cached_dirs: Optional[Tuple[float, List[str], List[str], List[str]]] = getattr(
+            self, "_status_dirs_cache", None
+        )
+        if cached_dirs is not None and (now_mono - cached_dirs[0]) < 2.0:
+            quarterly_files, monthly_files, seed_files = cached_dirs[1], cached_dirs[2], cached_dirs[3]
+        else:
+            quarterly_files = (
+                sorted(p.name for p in _QUARTERLY_SAVE_STATES_DIR.glob("MONGODB_QUARTERLY_SAVE_STATE_*.json"))
+                if _QUARTERLY_SAVE_STATES_DIR.exists()
+                else []
+            )
+            monthly_files = (
+                sorted(p.name for p in _MONTHLY_UPLOADS_DIR.glob("MONTHLY_UPLOAD_*.json"))
+                if _MONTHLY_UPLOADS_DIR.exists()
+                else []
+            )
+            seed_files = (
+                sorted(p.name for p in _SEED_PACKAGES_DIR.glob("*.json"))
+                if _SEED_PACKAGES_DIR.exists()
+                else []
+            )
+            self._status_dirs_cache = (now_mono, quarterly_files, monthly_files, seed_files)
+
         probe = verify_mongodb_true()
         file_points = {name: str(col.file_point) for name, col in self.collections.items()}
         counts = {name: col.count_documents() for name, col in self.collections.items()}
-        quarterly_files = sorted(p.name for p in _QUARTERLY_SAVE_STATES_DIR.glob("MONGODB_QUARTERLY_SAVE_STATE_*.json"))
-        monthly_files = sorted(p.name for p in _MONTHLY_UPLOADS_DIR.glob("MONTHLY_UPLOAD_*.json"))
-        seed_files = sorted(p.name for p in _SEED_PACKAGES_DIR.glob("*.json"))
         return {
             "database_engine": "MONGODB_PERSISTENT_PLACEHOLDER",
             "database_name": self.db_name,
@@ -784,10 +897,27 @@ class SeedPackageManager:
       3. MongoDB Monthly Uploads (`local_dbs/mongodb_placeholder/monthly_uploads/` + `monthly_seed_uploads` collection)
     """
 
-    def __init__(self, substrate: MongoDBPersistentSubstrate):
+    def __init__(
+        self,
+        substrate: MongoDBPersistentSubstrate,
+        seed_packages_dir: Optional[Path] = None,
+        monthly_uploads_dir: Optional[Path] = None,
+    ):
         self.substrate = substrate
-        self.seed_packages_dir = _SEED_PACKAGES_DIR
-        self.monthly_uploads_dir = _MONTHLY_UPLOADS_DIR
+        if seed_packages_dir is not None:
+            self.seed_packages_dir = Path(seed_packages_dir)
+        elif getattr(substrate, "_is_custom_root", False):
+            self.seed_packages_dir = substrate.placeholder_root / "seed_packages"
+        else:
+            self.seed_packages_dir = _SEED_PACKAGES_DIR
+
+        if monthly_uploads_dir is not None:
+            self.monthly_uploads_dir = Path(monthly_uploads_dir)
+        elif getattr(substrate, "_is_custom_root", False):
+            self.monthly_uploads_dir = substrate.placeholder_root / "monthly_uploads"
+        else:
+            self.monthly_uploads_dir = _MONTHLY_UPLOADS_DIR
+
         self.seed_packages_dir.mkdir(parents=True, exist_ok=True)
         self.monthly_uploads_dir.mkdir(parents=True, exist_ok=True)
 
@@ -953,6 +1083,53 @@ class SeedPackageManager:
             "quarterly_save_state_path": quarterly_state["local_storage_path"],
         }
 
+    def get_status_readonly(
+        self,
+        month_key: Optional[str] = None,
+        hoard_instance: Any = None,
+        phoenix_instance: Any = None,
+    ) -> Dict[str, Any]:
+        """Fast read-only Seed Package status without rewriting monthly/quarterly files on GET."""
+        cadence = _get_temporal_cadence_keys()
+        resolved_month = month_key or cadence["civil_month_key"]
+        package_id = f"SEED_PKG_{resolved_month}"
+        upload_id = f"MONTHLY_UPLOAD_{resolved_month}"
+        pkg_file = self.seed_packages_dir / f"{package_id}.json"
+        if not pkg_file.exists():
+            pkg_file = self.seed_packages_dir / "latest_seed_package.json"
+        if not pkg_file.exists():
+            return self.build_and_sync_monthly_seed_package(
+                month_key=month_key,
+                hoard_instance=hoard_instance,
+                phoenix_instance=phoenix_instance,
+            )
+        pkg_doc = self._read_json_safe(pkg_file)
+        monthly_upload_file = self.monthly_uploads_dir / f"{upload_id}.json"
+        if not monthly_upload_file.exists():
+            monthly_upload_file = self.monthly_uploads_dir / "latest_monthly_upload.json"
+        q_latest = (
+            (self.substrate.placeholder_root / "quarterly_save_states" / "latest_quarterly_save_state.json")
+            if getattr(self.substrate, "_is_custom_root", False)
+            else (_QUARTERLY_SAVE_STATES_DIR / "latest_quarterly_save_state.json")
+        )
+        q_doc = self._read_json_safe(q_latest)
+        probe = verify_mongodb_true()
+        return {
+            "status": "SEED_PACKAGE_LINKED_AND_MONTHLY_SYNCED",
+            "read_only": True,
+            "package_id": pkg_doc.get("package_id", package_id),
+            "upload_id": upload_id,
+            "seed_package_sha256": pkg_doc.get("seed_package_sha256", ""),
+            "seed_package_file": str(pkg_file),
+            "monthly_upload_file": str(monthly_upload_file),
+            "hoard_link": pkg_doc.get("hoard_link", {}),
+            "phoenix_link": pkg_doc.get("phoenix_link", {}),
+            "mongodb_sync_status": "MONGODB_LIVE_SYNCED" if probe["mongodb_true"] else "PERSISTENT_PLACEHOLDER_ACTIVE",
+            "mongodb_true": probe["mongodb_true"],
+            "quarterly_save_state_id": q_doc.get("save_state_id", f"MONGODB_QUARTERLY_SAVE_STATE_{cadence['civil_quarter_key']}"),
+            "quarterly_save_state_path": str(q_latest),
+        }
+
 
 MONGODB_SUBSTRATE = MongoDBPersistentSubstrate()
 SEED_PACKAGE_MANAGER = SeedPackageManager(MONGODB_SUBSTRATE)
@@ -1003,6 +1180,9 @@ def verify_all_file_points() -> Dict[str, Any]:
         "static_dashboard_html": _PROJECT_ROOT / "static" / "dashboard.html",
         "static_celestial_clock_html": _PROJECT_ROOT / "static" / "celestial_clock_live.html",
         "static_braille_matrix_html": _PROJECT_ROOT / "static" / "braille_neural_matrix_live.html",
+        "hoard_lexicon_jsonl": _PROJECT_ROOT / "kernel_memory" / "hoard" / "lexicon" / "lexicon.jsonl",
+        "hoard_lexicon_zlib": _PROJECT_ROOT / "kernel_memory" / "hoard" / "lexicon" / "lexicon.jsonl.zlib",
+        "hoard_lexicon_manifest": _PROJECT_ROOT / "kernel_memory" / "hoard" / "lexicon" / "lexicon_manifest.json",
         "genesis_kernel_log": repo_root / "The Hoard" / "genesis_kernel.log",
     }
     for col_name in CANONICAL_COLLECTIONS:
@@ -1016,12 +1196,19 @@ def verify_all_file_points() -> Dict[str, Any]:
         "hoard_libraries": _PROJECT_ROOT / "kernel_memory" / "hoard" / "libraries",
         "hoard_cold_vault_z1": _PROJECT_ROOT / "kernel_memory" / "hoard" / "cold_vault_z1",
         "hoard_seed_packages": _PROJECT_ROOT / "kernel_memory" / "hoard" / "seed_packages",
+        "hoard_lexicon": _PROJECT_ROOT / "kernel_memory" / "hoard" / "lexicon",
         "mongodb_collections_dir": _COLLECTIONS_DIR,
         "mongodb_monthly_uploads_dir": _PROJECT_ROOT / "local_dbs" / "mongodb_placeholder" / "monthly_uploads",
         "mongodb_quarterly_save_states_dir": _PROJECT_ROOT / "local_dbs" / "mongodb_quarterly_save_states",
     }
 
     points_report: Dict[str, Any] = {}
+    if not _MANIFEST_PATH.exists():
+        try:
+            _MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
+            _write_json_atomic(_MANIFEST_PATH, {})
+        except Exception:
+            pass
     broken_points: List[str] = []
     for name, fpath in canonical_points.items():
         parent_ok = fpath.parent.is_dir()
@@ -1115,6 +1302,29 @@ def ensure_live_environment_and_sync(
         starfire_report = {"status": "STARFIRE_CHECK_ERROR", "error": str(exc)}
 
     # 3. Build and sync monthly Seed Package (which also refreshes the quarterly MongoDB save state)
+    ensure_lexicon_file_points()
+    MONGODB_SUBSTRATE.initialize_file_points()
+    try:
+        from memory.database import metatron_deploy
+        metatron_deploy.get_connection()
+    except Exception:
+        pass
+    swds_db_path = _PROJECT_ROOT / "local_dbs" / "swds_history.db"
+    if not swds_db_path.exists():
+        import sqlite3 as _sqlite3
+        swds_db_path.parent.mkdir(parents=True, exist_ok=True)
+        with _sqlite3.connect(str(swds_db_path)) as _swds_conn:
+            _swds_conn.execute(
+                "CREATE TABLE IF NOT EXISTS swds_cycles (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at REAL)"
+            )
+    celestial_ckpt_path = _PROJECT_ROOT / "local_dbs" / "celestial" / "checkpoint.json"
+    if not celestial_ckpt_path.exists():
+        try:
+            from temporal.celestial_sentinel import CELESTIAL_SENTINEL
+            CELESTIAL_SENTINEL.write_checkpoint()
+        except Exception:
+            celestial_ckpt_path.parent.mkdir(parents=True, exist_ok=True)
+            _write_json_atomic(celestial_ckpt_path, {"status": "BOOTSTRAPPED"})
     sync_report = SEED_PACKAGE_MANAGER.build_and_sync_monthly_seed_package(
         hoard_instance=hoard_instance,
         phoenix_instance=phoenix_instance,

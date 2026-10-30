@@ -165,6 +165,19 @@ stores:
     writer: "SeedPackageManager (memory/database/mongodb_substrate.py), TheHoard.link_and_sync_seed_package, PhoenixForge.link_and_sync_seed_package"
     note: "Links Celestial Seed + Sovereign Payload to The Hoard and Phoenix Forge and syncs to MongoDB monthly uploads."
 
+  - id: lexicon_project
+    tier: L
+    base: homebase
+    path: kernel_memory/hoard/lexicon
+    status: live
+    visibility: public-repo
+    git: tracked
+    source_of_truth: true
+    onedrive: true
+    holds: [lexicon_batch]
+    writer: "MonthlyDataDispersalEngine & RodinProtocol.rodin_place_handoff_on_plot_points (memory/rodin_protocol.py)"
+    note: "Task L-6 Lexicon Project (lexicon.jsonl + zlib-level-9 lexicon.jsonl.zlib + lexicon_manifest.json) for Y789 T7 embeddings and Nexus T8 themes."
+
   - id: vectors_dir
     tier: H
     base: homebase
@@ -212,8 +225,8 @@ stores:
     git: ignored
     source_of_truth: true
     onedrive: true
-    holds: [seed_package, monthly_seed_upload, hlc_boot_journal, sqlite_placeholder_migration, cit_crosspoint, plot_point_state]
-    writer: "MongoDBPersistentSubstrate, SeedPackageManager, IntegraBootGeolocationEngine, PhoenixCelestialGridEngine & NeuralGridThroughputEngine"
+    holds: [seed_package, monthly_seed_upload, hlc_boot_journal, sqlite_placeholder_migration, cit_crosspoint, plot_point_state, swds_handoff_batch, lexicon_batch]
+    writer: "MongoDBPersistentSubstrate, SeedPackageManager, IntegraBootGeolocationEngine, PhoenixCelestialGridEngine, NeuralGridThroughputEngine, PhoenixForge & MonthlyDataDispersalEngine"
     note: "Persistent MongoDB collection file points and monthly seed package uploads until live MongoDB is TRUE."
 
   - id: mongodb_quarterly_save_states
@@ -372,6 +385,15 @@ kinds:
     primary: mongodb_placeholder
     description: "Task 7 Predefined Plot-Point Throughput Calculus state (Designation Action J, Potentials Phi_tax/Phi_sem/Phi_rel, Upsilon & RRF) persisted in local_dbs/mongodb_placeholder/collections/plot_points_state.json."
     embed: false
+  swds_handoff_batch:
+    primary: mongodb_placeholder
+    description: "Task L-6 signed Phoenix -> Rodin SWDS & Siesta handoff batches (SHA-256 + 2-Man HMAC) persisted in local_dbs/mongodb_placeholder/collections/swds_handoff_batches.json."
+    embed: false
+  lexicon_batch:
+    primary: lexicon_project
+    also: [mongodb_placeholder]
+    description: "Task L-6 Monthly Data Dispersal Branch A Lexicon Project entries (lexicon.jsonl + zlib-level-9 lexicon.jsonl.zlib + lexicon_batches.json) feeding Y789 T7 embeddings and Nexus T8 themes."
+    embed: true
   quarterly_save_state:
     primary: mongodb_quarterly_save_states
     description: "Quarterly full-collection MongoDB save state persisted to local storage every quarter (90 sacred days)."

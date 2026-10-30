@@ -537,13 +537,31 @@ class LensLibrary:
             "CelestialSpacetime": CelestialSpacetimeLens(),
         }
     
+    def _resolve_name(self, name: str) -> Optional[str]:
+        """Resolve exact, case-insensitive, or snake_case lens name to canonical key."""
+        if not isinstance(name, str):
+            return None
+        if name in self.lenses:
+            return name
+        norm = name.strip().lower().replace("_", "").replace("-", "").replace(" ", "")
+        for key in self.lenses:
+            if key.lower() == norm:
+                return key
+        return None
+
     def get_lens(self, name: str) -> Optional[AnalyticalLens]:
-        """Retrieve a single lens by name."""
-        return self.lenses.get(name)
+        """Retrieve a single lens by name (supports exact or case-insensitive lookup)."""
+        canonical = self._resolve_name(name)
+        return self.lenses.get(canonical) if canonical else None
     
     def get_lenses(self, names: List[str]) -> List[AnalyticalLens]:
         """Retrieve multiple lenses by name. Silently skips unknown names."""
-        return [self.lenses[n] for n in names if n in self.lenses]
+        resolved: List[AnalyticalLens] = []
+        for n in names:
+            canonical = self._resolve_name(n)
+            if canonical is not None:
+                resolved.append(self.lenses[canonical])
+        return resolved
     
     def list_available(self) -> List[str]:
         """List all registered lens names."""

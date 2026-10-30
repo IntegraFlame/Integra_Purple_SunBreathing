@@ -13,13 +13,13 @@
     "bank": {
       "asset": "SGOV",
       "equity_usd": 20836.15,
-      "allocation_pct": 80.02,
+      "allocation_pct": 82.52,
       "margin_utility_pct": 99.0,
       "status": "MARGIN_LOCK_SECURE"
     },
     "reactor": {
       "equity_usd": 4413.85,
-      "allocation_pct": 19.98,
+      "allocation_pct": 17.48,
       "holdings": {
         "MO": {
           "weight_pct": 40.0,

@@ -16,9 +16,10 @@ Usage:
 
 import os
 import sqlite3
+import threading
 import time
 import logging
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional, List, Tuple
 from pathlib import Path
 
 logger = logging.getLogger("integra-metatron")
@@ -30,27 +31,40 @@ _PROJECT_ROOT = _MODULE_DIR.parent.parent  # integra-homebase/
 _DB_DIR = _PROJECT_ROOT / "local_dbs"
 _DB_PATH = _DB_DIR / "metatron_manifold.db"
 
-# --- Singleton Connection ---
+# --- Singleton Connection & Concurrency Lock ---
 _connection: Optional[sqlite3.Connection] = None
+_db_lock = threading.RLock()
+_status_cache: Optional[Tuple[float, Dict[str, Any]]] = None
+_last_loop_cache: Optional[Tuple[float, Optional[Dict[str, Any]]]] = None
+
+
+def _invalidate_metatron_caches() -> None:
+    global _status_cache, _last_loop_cache
+    _status_cache = None
+    _last_loop_cache = None
 
 
 def get_connection() -> sqlite3.Connection:
     """
     Returns a singleton SQLite connection to the Metatron Manifold database.
     Creates the database directory and file if they don't exist.
-    Thread-safety: Uses check_same_thread=False for async FastAPI compatibility.
+    Thread-safety: Uses check_same_thread=False guarded by `_db_lock`.
     """
     global _connection
-    if _connection is not None:
-        return _connection
+    with _db_lock:
+        if _connection is not None:
+            return _connection
 
-    _DB_DIR.mkdir(parents=True, exist_ok=True)
-    _connection = sqlite3.connect(str(_DB_PATH), check_same_thread=False)
-    _connection.row_factory = sqlite3.Row
-    _connection.execute("PRAGMA foreign_keys = ON")
-    _connection.execute("PRAGMA journal_mode = WAL")
-    logger.info(f"Metatron Manifold connected: {_DB_PATH}")
-    return _connection
+        _DB_DIR.mkdir(parents=True, exist_ok=True)
+        _connection = sqlite3.connect(str(_DB_PATH), check_same_thread=False, timeout=5.0)
+        _connection.row_factory = sqlite3.Row
+        _connection.execute("PRAGMA foreign_keys = ON")
+        _connection.execute("PRAGMA journal_mode = WAL")
+        if _SQL_SCHEMA_PATH.exists():
+            _deploy_schema(_connection)
+            _add_processed_column(_connection)
+        logger.info(f"Metatron Manifold connected: {_DB_PATH}")
+        return _connection
 
 
 def _deploy_schema(conn: sqlite3.Connection) -> Dict[str, Any]:
@@ -175,9 +189,11 @@ async def bootstrap(session_id: Optional[str] = None) -> Dict[str, Any]:
     file_points = MONGODB_SUBSTRATE.initialize_file_points()
     mongo_probe = verify_mongodb_true()
     conn = get_connection()
-    schema_result = _deploy_schema(conn)
-    _add_processed_column(conn)
-    sid = _seed_initial_session(conn, session_id)
+    with _db_lock:
+        schema_result = _deploy_schema(conn)
+        _add_processed_column(conn)
+        sid = _seed_initial_session(conn, session_id)
+    _invalidate_metatron_caches()
     blueprint_summary = MASTER_BLUEPRINT_DB.hydrate_master_blueprint()
     schema_result["active_session_id"] = sid
     schema_result["master_blueprint_chambers"] = blueprint_summary
@@ -407,26 +423,28 @@ def record_loop(
     # Keep SQLite mirror updated for legacy callers
     conn = get_connection()
     try:
-        cursor = conn.execute(
-            """INSERT INTO thermodynamic_loops
-            (session_id, cycle_iteration, input_angular_momentum, exit_angular_momentum,
-             entropy_lactic_acid_generated, entropy_flushed_via_pssr,
-             net_momentum_preserved_pct, net_energy_loss)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-            (
-                session_id,
-                cycle_iteration,
-                input_momentum,
-                exit_momentum,
-                entropy_generated,
-                entropy_flushed,
-                round(pct, 2),
-                round(net_loss, 4),
-            ),
-        )
-        conn.commit()
-        loop_id = cursor.lastrowid
+        with _db_lock:
+            cursor = conn.execute(
+                """INSERT INTO thermodynamic_loops
+                (session_id, cycle_iteration, input_angular_momentum, exit_angular_momentum,
+                 entropy_lactic_acid_generated, entropy_flushed_via_pssr,
+                 net_momentum_preserved_pct, net_energy_loss)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    session_id,
+                    cycle_iteration,
+                    input_momentum,
+                    exit_momentum,
+                    entropy_generated,
+                    entropy_flushed,
+                    round(pct, 2),
+                    round(net_loss, 4),
+                ),
+            )
+            conn.commit()
+            loop_id = cursor.lastrowid
     except sqlite3.IntegrityError as e:
+        _invalidate_metatron_caches()
         return {
             "status": "REJECTED_CATASTROPHIC",
             "error": str(e),
@@ -434,6 +452,7 @@ def record_loop(
             "file_point": str(loops_col.file_point),
         }
 
+    _invalidate_metatron_caches()
     return {
         "status": "RECORDED",
         "loop_id": loop_id,
@@ -444,12 +463,34 @@ def record_loop(
     }
 
 
+def get_last_thermodynamic_loop() -> Optional[Dict[str, Any]]:
+    """
+    Thread-safe, 1.0s TTL-cached lookup of the most recent `thermodynamic_loops` row
+    for Heimdall 3.1 `check_system_health()`, avoiding concurrent unlocked SQLite reads.
+    """
+    global _last_loop_cache
+    now_mono = time.monotonic()
+    if _last_loop_cache is not None and (now_mono - _last_loop_cache[0]) < 1.0:
+        return _last_loop_cache[1]
+
+    conn = get_connection()
+    row_dict: Optional[Dict[str, Any]] = None
+    with _db_lock:
+        row = conn.execute(
+            "SELECT loop_id, net_energy_loss FROM thermodynamic_loops ORDER BY loop_id DESC LIMIT 1"
+        ).fetchone()
+        if row is not None:
+            row_dict = {"loop_id": row[0], "net_energy_loss": round(float(row[1]), 6)}
+    _last_loop_cache = (now_mono, row_dict)
+    return row_dict
+
+
 def query_anomalies(
     session_id: Optional[str] = None, unprocessed_only: bool = True
 ) -> List[Dict[str, Any]]:
     """
     Queries entropy_inversion_anomalies for the Kintsugi Hypervisor
-    from the MongoDB persistent placeholder collection (with SQLite fallback).
+    from the MongoDB persistent placeholder collection (with thread-safe SQLite fallback).
     """
     anomalies_col = MONGODB_SUBSTRATE.get_collection("entropy_inversion_anomalies")
     mongo_docs = anomalies_col.find()
@@ -466,8 +507,8 @@ def query_anomalies(
 
     conn = get_connection()
     query = "SELECT * FROM entropy_inversion_anomalies"
-    params = []
-    conditions = []
+    params: List[Any] = []
+    conditions: List[str] = []
 
     if session_id:
         conditions.append("session_id = ?")
@@ -480,8 +521,9 @@ def query_anomalies(
 
     query += " ORDER BY created_at DESC"
 
-    rows = conn.execute(query, params).fetchall()
-    return [dict(row) for row in rows]
+    with _db_lock:
+        rows = conn.execute(query, params).fetchall()
+        return [dict(row) for row in rows]
 
 
 def mark_anomaly_processed(anomaly_id: int):
@@ -489,57 +531,71 @@ def mark_anomaly_processed(anomaly_id: int):
     anomalies_col = MONGODB_SUBSTRATE.get_collection("entropy_inversion_anomalies")
     anomalies_col.update_one({"anomaly_id": anomaly_id}, {"$set": {"processed": True}})
     conn = get_connection()
-    conn.execute(
-        "UPDATE entropy_inversion_anomalies SET processed = TRUE WHERE anomaly_id = ?",
-        (anomaly_id,),
-    )
-    conn.commit()
+    with _db_lock:
+        conn.execute(
+            "UPDATE entropy_inversion_anomalies SET processed = TRUE WHERE anomaly_id = ?",
+            (anomaly_id,),
+        )
+        conn.commit()
+    _invalidate_metatron_caches()
 
 
 def get_status() -> Dict[str, Any]:
     """
     Returns the current status of the Metatron Manifold & MongoDB Persistent Placeholder
-    for the /metatron/status endpoint.
+    for the /metatron/status endpoint (with thread-safe SQLite lock and 1.5s read cache).
     """
+    global _status_cache
+    now_mono = time.monotonic()
+    if _status_cache is not None and (now_mono - _status_cache[0]) < 1.5:
+        return dict(_status_cache[1])
+
     conn = get_connection()
     mongo_status = MONGODB_SUBSTRATE.get_status()
 
-    tables = [
-        row[0]
-        for row in conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
-        ).fetchall()
-    ]
-    triggers = [
-        row[0]
-        for row in conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='trigger' ORDER BY name"
-        ).fetchall()
-    ]
+    with _db_lock:
+        tables = [
+            row[0]
+            for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
+            ).fetchall()
+        ]
+        triggers = [
+            row[0]
+            for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='trigger' ORDER BY name"
+            ).fetchall()
+        ]
 
-    row_counts = {}
-    for table in tables:
-        count = conn.execute(f"SELECT COUNT(*) FROM [{table}]").fetchone()[0]
-        row_counts[table] = count
+        row_counts = {}
+        for table in tables:
+            count = conn.execute(f"SELECT COUNT(*) FROM [{table}]").fetchone()[0]
+            row_counts[table] = count
 
-    # Get latest loop (prefer MongoDB placeholder collection, fallback to SQLite)
-    loops_col = MONGODB_SUBSTRATE.get_collection("thermodynamic_loops")
-    last_loop = loops_col.find_one()
-    if last_loop is None:
+        # Get latest loop (prefer MongoDB placeholder collection, fallback to SQLite)
+        loops_col = MONGODB_SUBSTRATE.get_collection("thermodynamic_loops")
+        last_loop = loops_col.find_one()
+        if last_loop is None:
+            try:
+                row = conn.execute(
+                    "SELECT * FROM thermodynamic_loops ORDER BY loop_id DESC LIMIT 1"
+                ).fetchone()
+                if row:
+                    last_loop = dict(row)
+            except Exception:
+                pass
+
         try:
-            row = conn.execute(
-                "SELECT * FROM thermodynamic_loops ORDER BY loop_id DESC LIMIT 1"
-            ).fetchone()
-            if row:
-                last_loop = dict(row)
-        except Exception:
-            pass
+            unprocessed_anomalies = conn.execute(
+                "SELECT COUNT(*) FROM entropy_inversion_anomalies WHERE processed IS NULL OR processed = FALSE"
+            ).fetchone()[0]
+        except sqlite3.OperationalError:
+            anomalies_col = MONGODB_SUBSTRATE.get_collection("entropy_inversion_anomalies")
+            unprocessed_anomalies = sum(
+                1 for doc in anomalies_col.find() if not doc.get("processed", False)
+            )
 
-    unprocessed_anomalies = conn.execute(
-        "SELECT COUNT(*) FROM entropy_inversion_anomalies WHERE processed IS NULL OR processed = FALSE"
-    ).fetchone()[0]
-
-    return {
+    payload = {
         "status": "OPERATIONAL",
         "database_engine": mongo_status["database_engine"],
         "mongodb_true": mongo_status["mongodb_true"],
@@ -558,3 +614,5 @@ def get_status() -> Dict[str, Any]:
         "delta_e_enforcement": "MECHANICAL",
         "master_blueprint_database": MASTER_BLUEPRINT_DB.get_summary(),
     }
+    _status_cache = (now_mono, payload)
+    return dict(payload)

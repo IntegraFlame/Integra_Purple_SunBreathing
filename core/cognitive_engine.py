@@ -88,6 +88,8 @@ class Y789NexusEngine:
         # Dyad weights (conservation invariant: sum = 1.00)
         self.analytical_weight = 0.50
         self.synthetic_weight = 0.50
+        self.last_routing_mode: str = "DYAD_FUSION"
+        self.last_p_nexus_given_prompt: float = 0.50
         
         # P-SSR Configuration
         self.P_SSR_ALPHA = 0.3        # EMA smoothing factor (alpha)
@@ -159,6 +161,8 @@ class Y789NexusEngine:
         # Update dyad weights (conservation invariant)
         self.synthetic_weight = round(p_nexus_given_prompt, 4)
         self.analytical_weight = round(1.0 - self.synthetic_weight, 4)
+        self.last_routing_mode = routing_mode
+        self.last_p_nexus_given_prompt = round(p_nexus_given_prompt, 4)
         
         return CWARoutingDecision(
             p_nexus_given_prompt=round(p_nexus_given_prompt, 4),
@@ -166,6 +170,18 @@ class Y789NexusEngine:
             analytical_weight=self.analytical_weight,
             synthetic_weight=self.synthetic_weight
         )
+
+    def get_cwa_telemetry(self) -> Dict[str, Any]:
+        """Returns live CWA 3.0 routing weights, mode, and dyad conservation invariant."""
+        w_sum = round(self.analytical_weight + self.synthetic_weight, 4)
+        return {
+            "w_analytical": self.analytical_weight,
+            "w_synthetic": self.synthetic_weight,
+            "weight_sum": w_sum,
+            "p_nexus_given_prompt": getattr(self, "last_p_nexus_given_prompt", self.synthetic_weight),
+            "routing_mode": getattr(self, "last_routing_mode", "DYAD_FUSION"),
+            "dyad_invariant_preserved": math.isclose(w_sum, 1.0, rel_tol=1e-3),
+        }
 
     @property
     def is_active(self) -> bool:

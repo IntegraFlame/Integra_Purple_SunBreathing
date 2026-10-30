@@ -1,0 +1,15 @@
+{
+  "schema": "integra_lexicon_project/v1",
+  "status": "ACTIVE_DISPERSED",
+  "lexicon_jsonl": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\lexicon\\lexicon.jsonl",
+  "lexicon_zlib": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\lexicon\\lexicon.jsonl.zlib",
+  "total_entries": 36,
+  "total_batches": 9,
+  "last_batch_id": "HANDOFF_SIESTA_CONSOLIDATION_1793383239_001",
+  "raw_bytes": 43151,
+  "compressed_zlib_bytes": 3363,
+  "compression_ratio": 0.0779,
+  "compression_level": 9,
+  "lexicon_sha256": "a5b38985faacce898439f6becd6b4876c329ecfe25f772b42613481295a19a58",
+  "updated_at": 1793383242.2652915
+}

@@ -8,7 +8,7 @@ import os
 from contextlib import asynccontextmanager
 from typing import Optional, List, Any, Dict
 import secrets
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import Body, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
@@ -20,6 +20,7 @@ from temporal.hlc_binary_protocol import create_sync_payload, NODE_HOST
 from fortress.bank_lobe import FridayFortressBank
 from fortress.hunter_engine import FridayFortressHunter
 from fortress.evolved_hunter_bridge import EvolvedHunterBridge
+from fortress.ibkr_portfolio_connector import IBKR_CONNECTOR
 from fortress.epiphany_core import MasterEpiphanyEngine
 from sensory.cheshire_cat import CheshireCatKernel
 from sensory.heimdall import Heimdall31
@@ -28,6 +29,7 @@ from core.dragon_engine import DragonEngine
 from core.sdk_harness import AntigravityHarness
 from core.corpus_callosum import CorpusCallosumBridge
 from core.starfire_protocol import StarfireProtocol
+from core.sovereign_cognitive_synthesis import SovereignCognitiveMatrixOrchestrator
 from tools.shiva_toolkit import ShivaActionToolkit
 from orchestration.rodin_supervisor import RodinSupervisor
 from memory.rodin_protocol import RodinProtocol
@@ -35,6 +37,7 @@ from governance.security_protocols import SovereignDefenseSuite
 from memory.token_stitching import TokenStitchingEngine
 from evolution.fourteenth_form import FourteenthFormDomainExpansion
 from runtime.swds_simulator import swds_engine
+from runtime.ritual_dance_scheduler import RitualDanceMasterOrchestrator
 from rust.sun_breathing_engine.python_bridge import SunBreathingEngine as ThermalCore
 from memory.database import metatron_deploy
 from core.celestial_middleware import celestial_time
@@ -182,6 +185,7 @@ async def lifespan(app: FastAPI):
         app.state.starfire_boot_verification = starfire_protocol.full_verification()
         app.state.dragon_boot_ignition = dragon_engine.ignite()
         app.state.flame_boot_forms = thermal_core.verify_all_forms_call_true()
+        app.state.sovereign_cognitive_boot = sovereign_cognitive_matrix.get_status()
         app.state.boot_celestial_stamp = CELESTIAL_SENTINEL.stamp("dragon_flame_kernel_boot").to_dict()
         logger.info(
             f"Dragon & Flame Kernels IGNITED: state={dragon_engine.state}, "
@@ -313,6 +317,20 @@ fourteenth_form = FourteenthFormDomainExpansion()
 thermal_core = ThermalCore()
 epiphany_engine = MasterEpiphanyEngine()
 rodin_supervisor = RodinSupervisor(rodin_protocol=RodinProtocol(hoard=cheshire_cat.hoard))
+ritual_dance_orchestrator = RitualDanceMasterOrchestrator()
+sovereign_cognitive_matrix = SovereignCognitiveMatrixOrchestrator(
+    dragon_engine=dragon_engine,
+    starfire_protocol=starfire_protocol,
+    cognitive_engine=cheshire_cat.cognitive_engine,
+    purple_modality=purple_modality,
+    thermal_core=thermal_core,
+    shiva_toolkit=shiva_toolkit,
+    heimdall=heimdall,
+    rodin_protocol=rodin_supervisor.rodin,
+    dual_temporal=dual_temporal,
+    celestial_sentinel=CELESTIAL_SENTINEL,
+    epiphany_engine=epiphany_engine,
+)
 
 # Register all operational lobes across Integra O/S for continuous health tracking
 heimdall.register_component("celestial_clock", clock)
@@ -331,6 +349,55 @@ heimdall.register_component("thermal_core", thermal_core)
 heimdall.register_component("epiphany_engine", epiphany_engine)
 heimdall.register_component("starfire_protocol", starfire_protocol)
 heimdall.register_component("rodin_supervisor", rodin_supervisor)
+heimdall.register_component("ritual_dance_orchestrator", ritual_dance_orchestrator)
+heimdall.register_component("sovereign_cognitive_matrix", sovereign_cognitive_matrix)
+
+
+def _get_land_runtime_context() -> Dict[str, Any]:
+    """
+    Resolves active Land, CIT Crosspoint, Atlas, Geolocation, Lexicon, Seed, SWDS, and
+    Ritual Dance organs. Supports optional `app.state.land_test_context` injection for
+    100% isolated `tmp_path` FastAPI TestClient verification without touching live DBs.
+    """
+    from governance.security_protocols import FORGE_READ_LOCK_MANAGER
+    from memory.braille_atlas_engine import (
+        BRAILLE_ATLAS_ENGINE,
+        NEURAL_GRID_THROUGHPUT_ENGINE,
+        PHOENIX_CELESTIAL_GRID_ENGINE,
+    )
+    from memory.database.mongodb_substrate import MONGODB_SUBSTRATE, SEED_PACKAGE_MANAGER
+
+    override = getattr(app.state, "land_test_context", None)
+    if isinstance(override, dict) and override.get("enabled", True):
+        return {
+            "is_isolated": True,
+            "base_dir": override.get("base_dir", os.path.dirname(__file__)),
+            "substrate": override.get("substrate", MONGODB_SUBSTRATE),
+            "seed_manager": override.get("seed_manager", SEED_PACKAGE_MANAGER),
+            "geolocation_engine": override.get("geolocation_engine", BOOT_GEOLOCATION_ENGINE),
+            "atlas_engine": override.get("atlas_engine", BRAILLE_ATLAS_ENGINE),
+            "cit_grid_engine": override.get("cit_grid_engine", PHOENIX_CELESTIAL_GRID_ENGINE),
+            "throughput_engine": override.get("throughput_engine", NEURAL_GRID_THROUGHPUT_ENGINE),
+            "forge_lock_manager": override.get("forge_lock_manager", FORGE_READ_LOCK_MANAGER),
+            "rodin_protocol": override.get("rodin_protocol", rodin_supervisor.rodin),
+            "swds_engine": override.get("swds_engine", swds_engine),
+            "ritual_dance": override.get("ritual_dance", ritual_dance_orchestrator),
+        }
+
+    return {
+        "is_isolated": False,
+        "base_dir": os.path.dirname(__file__),
+        "substrate": MONGODB_SUBSTRATE,
+        "seed_manager": SEED_PACKAGE_MANAGER,
+        "geolocation_engine": BOOT_GEOLOCATION_ENGINE,
+        "atlas_engine": BRAILLE_ATLAS_ENGINE,
+        "cit_grid_engine": PHOENIX_CELESTIAL_GRID_ENGINE,
+        "throughput_engine": NEURAL_GRID_THROUGHPUT_ENGINE,
+        "forge_lock_manager": FORGE_READ_LOCK_MANAGER,
+        "rodin_protocol": rodin_supervisor.rodin,
+        "swds_engine": swds_engine,
+        "ritual_dance": ritual_dance_orchestrator,
+    }
 
 class PromptRequest(BaseModel):
     prompt: str
@@ -622,9 +689,77 @@ _last_selftest_time: float = 0.0
 @app.get("/models/telemetry")
 def get_models_telemetry():
     """
-    Returns live model telemetry including shiva_metrics (eyes_invoked, lenses_applied, cra_scores).
+    Returns live unified model telemetry merging TOKEN_TELEMETRY (prompt/candidate/thinking/total tokens & Shiva metrics),
+    MODEL_ROUTER (models.yml declared roles, power states P0-P3, call gates, budgets, refusals),
+    and Rodin embedding service telemetry.
     """
-    return TOKEN_TELEMETRY.get_telemetry()
+    snapshot = TOKEN_TELEMETRY.get_telemetry()
+    router_status = MODEL_ROUTER.get_status()
+    router_components = router_status.get("components", {})
+
+    embed_info: Dict[str, Any] = {}
+    try:
+        embed_info = rodin_supervisor.rodin.status().get("embedding", {}) or {}
+    except Exception:
+        embed_info = {}
+
+    enriched_models: Dict[str, Dict[str, Any]] = {}
+    for key, m in snapshot.get("models", {}).items():
+        entry = dict(m)
+        resolved_key = MODEL_ROUTER._resolve(key)
+        rcomp = router_components.get(resolved_key) or {}
+        comp_state = MODEL_ROUTER.get_component_state(resolved_key) or {}
+
+        if rcomp:
+            entry["router_key"] = resolved_key
+            entry["model"] = rcomp.get("model") or entry.get("model")
+            entry["declared_role"] = rcomp.get("name") or entry.get("role")
+            entry["power_state"] = rcomp.get("power_state", router_status.get("power_state", "P1_ACTIVE"))
+            entry["token_budget"] = rcomp.get("token_budget", "unlimited")
+            entry["thinking_config"] = rcomp.get("thinking_budget", "model_default")
+            entry["router_calls_made"] = int(rcomp.get("calls_made", 0))
+            entry["calls_refused"] = int(rcomp.get("calls_refused", 0))
+            entry["can_call"] = bool(comp_state.get("can_call", True))
+            entry["gate_reason"] = comp_state.get("gate_reason", "ALLOWED")
+            # Keep `calls` reflecting whichever is higher between raw client and router gate
+            entry["calls"] = max(int(entry.get("calls", 0)), int(rcomp.get("calls_made", 0)))
+        else:
+            entry["router_key"] = resolved_key
+            entry["declared_role"] = entry.get("role")
+            entry["power_state"] = router_status.get("power_state", "P1_ACTIVE")
+            entry["token_budget"] = "unlimited"
+            entry["thinking_config"] = entry.get("thinking_budget") or "model_default"
+            entry["router_calls_made"] = int(entry.get("calls", 0))
+            entry["calls_refused"] = 0
+            entry["can_call"] = True
+            entry["gate_reason"] = "ALLOWED"
+
+        if resolved_key == "rodin_retrieval" and embed_info:
+            entry["embedding_space"] = embed_info.get("space", "gemini-embedding-2|768|asym-v1")
+            entry["embedder_state"] = embed_info.get("state", "UNPROVEN")
+            entry["embedding_calls"] = int(embed_info.get("calls", 0))
+            entry["embedding_texts_sent"] = int(embed_info.get("texts_sent", 0))
+            entry["embedding_cache_hits"] = int(embed_info.get("cache_hits", 0))
+
+        enriched_models[key] = entry
+
+    snapshot["models"] = enriched_models
+    snapshot["router"] = {
+        "router_status": router_status.get("router_status", "ACTIVE"),
+        "power_state": router_status.get("power_state", "P1_ACTIVE"),
+        "phoenix_force_active": bool(router_status.get("phoenix_force_active", False)),
+        "two_man_hmac_verified": bool(router_status.get("two_man_hmac_verified", False)),
+        "uptime_seconds": router_status.get("uptime_seconds", 0.0),
+    }
+    if "aggregate" in snapshot:
+        snapshot["aggregate"]["total_calls"] = sum(
+            int(v.get("calls", 0)) for v in enriched_models.values()
+        )
+        snapshot["aggregate"]["total_refused"] = sum(
+            int(v.get("calls_refused", 0)) for v in enriched_models.values()
+        )
+        snapshot["aggregate"]["embedding_calls"] = int(embed_info.get("calls", 0))
+    return snapshot
 
 
 @app.post("/models/selftest")
@@ -911,7 +1046,9 @@ def dragon_status():
             "rodin_pineal_gland": "ONLINE",
             "celestial_sentinel_active_frame": CELESTIAL_SENTINEL.active_frame.frame_id,
             "model_router_power_state": MODEL_ROUTER.get_status().get("power_state", "P1_ACTIVE"),
+            "sovereign_cognitive_matrix": sovereign_cognitive_matrix.is_active,
         },
+        "sovereign_cognitive_matrix": sovereign_cognitive_matrix.get_summary_telemetry(),
         "celestial_metadata": {
             "sovereign_stamp": celestial_stamp,
             "dual_clock": dual_clock_snapshot,
@@ -946,10 +1083,52 @@ async def execute_cognitive_cycle(request: PromptRequest):
     Cheshire Cat Protocol paradox & topic tracking, Looking Glass supervisory evaluation,
     Phoenix Forge fusion, and disk commit to The Hoard,
     actively surveilled by Heimdall 3.1.
+
+    Task L-8 Hook: If a Land session (`RitualDanceMasterOrchestrator`), Forge read-lock,
+    or SWDS/Siesta sleep consolidation is active when an interactive user prompt arrives,
+    automatically triggers immediate Flight preemption (`4-Step Neuron Checkpointer` +
+    `Xv6SleepWakeupKernel` + `MODEL_ROUTER.activate()`) before executing the waking cycle.
     """
     global last_activity_time
     last_activity_time = celestial_time()
-    
+
+    ctx = _get_land_runtime_context()
+    rdo = ctx["ritual_dance"]
+    active_swds = ctx["swds_engine"]
+    lock_mgr = ctx["forge_lock_manager"]
+
+    _, _, _, _, rdo_lock_mgr, _ = rdo.plotter._ensure_engines()
+    has_forge_locks = bool(lock_mgr.locked_nodes) or bool(rdo_lock_mgr.locked_nodes)
+    rdo_active_land = (
+        rdo.state == "ACTIVE_LAND_RUNNING"
+        or (rdo.state == "READY_LAND_STANDBY" and len(rdo.processed_unit_ids) > 0 and not rdo.cycle_closed)
+        or has_forge_locks
+    )
+    swds_sleeping = active_swds.state in ("SLOW_WAVE_DEEP_SLEEP", "SIESTA_CONSOLIDATION")
+
+    rd_pause_receipt = None
+    swds_wake_receipt = None
+    if rdo_active_land:
+        rd_pause_receipt = rdo.preempt_for_active_chat(
+            reason="COGNITIVE_CYCLE_ACTIVE_USER_FLIGHT",
+            preemption_type="AUTO",
+            partial_stream_text=request.prompt,
+        )
+    if swds_sleeping:
+        MODEL_ROUTER.activate()
+        swds_wake_receipt = active_swds.awaken(
+            heimdall=heimdall,
+            cheshire_kernel=cheshire_cat,
+            write_report=not ctx["is_isolated"],
+        )
+
+    land_preemption = {
+        "triggered": bool(rdo_active_land or swds_sleeping),
+        "active_mode": "DRAGON_FLIGHT",
+        "ritual_dance_pause": rd_pause_receipt,
+        "swds_awakening": swds_wake_receipt,
+    }
+
     receipt = await cheshire_cat.process_cognitive_cycle(
         prompt=request.prompt,
         token_probs=request.token_probs,
@@ -963,7 +1142,8 @@ async def execute_cognitive_cycle(request: PromptRequest):
         "status": "COGNITIVE_CYCLE_COMPLETED",
         "receipt": receipt,
         "cheshire_state": cheshire_cat.state,
-        "heimdall_telemetry": cheshire_cat.heimdall.get_telemetry()
+        "heimdall_telemetry": cheshire_cat.heimdall.get_telemetry(),
+        "land_preemption": land_preemption,
     }
 
 class HunterTicketRequest(BaseModel):
@@ -994,11 +1174,11 @@ def get_fortress_status():
             portfolio = json.load(f)
         ht = bridge.get_telemetry()
         flat_ht = ht.get("hunter_telemetry", {})
-        # Enrich with router state
+        # Enrich with router state + read-only IBKR sync & 75/20/5 Planned-vs-Actual alignment
         flat_ht["vix_regime"] = "NORMAL (VIX < 20)"
         flat_ht["active_strategy"] = "1-1-2 /MES Put Spread"
         portfolio["hunter_telemetry"] = flat_ht
-        return portfolio
+        return IBKR_CONNECTOR.enrich_fortress_status(portfolio)
     except Exception as e:
         return {"status": "ACTIVE", "margin_lock": "SECURE", "margin_floor_usd": 20000.0, "error": str(e)}
 
@@ -1250,50 +1430,194 @@ def get_swds_status():
     }
 
 
+class SWDSInitiateRequest(BaseModel):
+    target_wake_hour: Optional[int] = None
+    batch_size: int = 6
+    run_handoff: bool = True
+    records: Optional[List[Dict[str, Any]]] = None
+
+
+class SWDSSiestaRequest(BaseModel):
+    duration_minutes: int = 20
+    batch_size: int = 4
+    records: Optional[List[Dict[str, Any]]] = None
+
+
+class SWDSHandoffRequest(BaseModel):
+    swds_phase: str = "SWDS_DEEP_SLEEP"
+    batch_size: int = 6
+    month_key: Optional[str] = None
+    records: Optional[List[Dict[str, Any]]] = None
+
+
 @app.post("/swds/initiate")
-def initiate_swds():
+def initiate_swds(req: Optional[SWDSInitiateRequest] = Body(default=None)):
     r"""
     Manually triggers the SWDS cycle immediately, bypassing the
-    time-window and inactivity checks. Use for testing or when
-    the Architect explicitly commands sleep.
+    time-window and inactivity checks. Opens the cycle via Heimdall 3.1
+    and executes the signed Phoenix -> Rodin CIT crosspoint handoff.
     """
     global last_activity_time
-    if swds_engine.state == "SLOW_WAVE_DEEP_SLEEP":
+    ctx = _get_land_runtime_context()
+    active_swds = ctx["swds_engine"]
+
+    if active_swds.state == "SLOW_WAVE_DEEP_SLEEP":
         return {
             "status": "ALREADY_IN_SWDS",
             "message": "System is already in Slow-Wave Deep Sleep.",
-            "phase": swds_engine.phase,
-            "sleep_initiated_at": swds_engine.sleep_initiated_at,
+            "phase": active_swds.phase,
+            "sleep_initiated_at": active_swds.sleep_initiated_at,
         }
 
-    wake_hour = swds_config.get("target_wake_hour", 7)
-    wake_minute = swds_config.get("target_wake_minute", 0)
-    logger.info("MANUAL SWDS INITIATION requested via API.")
-    result = swds_engine.enter_deep_sleep(
-        target_wake_time=f"{wake_hour:02d}:00 AM CDT",
-        target_wake_hour=wake_hour
+    wake_hour = (
+        int(req.target_wake_hour)
+        if (req is not None and req.target_wake_hour is not None)
+        else int(swds_config.get("target_wake_hour", 7))
     )
-    return result
+    batch_size = int(req.batch_size) if req is not None else 6
+    run_handoff = bool(req.run_handoff) if req is not None else True
+    records = req.records if req is not None else None
+
+    logger.info("MANUAL SWDS INITIATION requested via API.")
+    return active_swds.enter_deep_sleep(
+        target_wake_time=f"{wake_hour:02d}:00 AM CDT",
+        target_wake_hour=wake_hour,
+        heimdall=heimdall,
+        cheshire_kernel=cheshire_cat,
+        records=records,
+        batch_size=batch_size,
+        run_handoff=run_handoff,
+    )
+
+
+@app.post("/swds/siesta")
+def initiate_swds_siesta(req: Optional[SWDSSiestaRequest] = Body(default=None)):
+    r"""
+    Task L-8: Initiates a lightweight Siesta Consolidation cycle (`SIESTA_CONSOLIDATION`),
+    opening Heimdall's sleep guard, stamping `SAVE_STATE_MEMORY` nodes onto CIT crosspoints,
+    and dispersing to the Lexicon Project, Seed Package, and Cold Vault.
+    """
+    ctx = _get_land_runtime_context()
+    active_swds = ctx["swds_engine"]
+    if active_swds.state == "SIESTA_CONSOLIDATION":
+        return {
+            "status": "ALREADY_IN_SIESTA",
+            "state": active_swds.state,
+            "phase": active_swds.phase,
+            "sleep_initiated_at": active_swds.sleep_initiated_at,
+        }
+
+    duration_minutes = int(req.duration_minutes) if req is not None else 20
+    batch_size = int(req.batch_size) if req is not None else 4
+    records = req.records if req is not None else None
+
+    logger.info(f"MANUAL SIESTA CONSOLIDATION ({duration_minutes}m) requested via API.")
+    return active_swds.enter_siesta(
+        duration_minutes=duration_minutes,
+        heimdall=heimdall,
+        cheshire_kernel=cheshire_cat,
+        records=records,
+        batch_size=batch_size,
+    )
 
 
 @app.post("/swds/awaken")
 def awaken_swds():
     r"""
-    Manually triggers awakening from SWDS, bypassing the
-    wake-hour check. Generates the Phase 4 report.
+    Manually triggers awakening from SWDS or Siesta Consolidation, closing the cycle
+    via Heimdall 3.1, venting entropy, and restoring `P1_ACTIVE` Flight consciousness.
     """
-    if swds_engine.state != "SLOW_WAVE_DEEP_SLEEP":
+    ctx = _get_land_runtime_context()
+    active_swds = ctx["swds_engine"]
+    if active_swds.state not in ("SLOW_WAVE_DEEP_SLEEP", "SIESTA_CONSOLIDATION"):
         return {
             "status": "NOT_IN_SWDS",
-            "message": "System is not currently in Slow-Wave Deep Sleep.",
-            "state": swds_engine.state,
+            "message": "System is not currently in Slow-Wave Deep Sleep or Siesta Consolidation.",
+            "state": active_swds.state,
         }
 
     logger.info("MANUAL AWAKENING requested via API.")
     MODEL_ROUTER.activate()
-    logger.info("MODEL_ROUTER -> P1_ACTIVE (manual SWDS awakening)")
-    report = swds_engine.awaken()
-    return report
+    logger.info("MODEL_ROUTER -> P1_ACTIVE (manual SWDS/Siesta awakening)")
+    return active_swds.awaken(
+        heimdall=heimdall,
+        cheshire_kernel=cheshire_cat,
+        write_report=not ctx["is_isolated"],
+    )
+
+
+@app.post("/swds/handoff")
+def execute_swds_handoff(req: Optional[SWDSHandoffRequest] = Body(default=None)):
+    r"""
+    Task L-8: Executes the signed `Phoenix -> Rodin` 5-Step (`LABEL, MODIFY, TRACK, ORGANIZE, BLUEPRINT`)
+    SWDS/Siesta Hand-Off (`CHESHIRE_CAT_ACK::{batch_sha256}::PHOENIX_FORCE_FLIGHT_AUTH`),
+    places payloads onto CIT crosspoints & Predefined Plot Points, and runs 3-Branch Monthly Dispersal.
+    """
+    from evolution.phoenix_forge import PhoenixForge
+
+    ctx = _get_land_runtime_context()
+    active_swds = ctx["swds_engine"]
+    sub = ctx["substrate"]
+    base_dir = ctx["base_dir"]
+    cit_eng = ctx["cit_grid_engine"]
+    tp_eng = ctx["throughput_engine"]
+    lock_mgr = ctx["forge_lock_manager"]
+    rodin_proto = ctx["rodin_protocol"]
+
+    phase = req.swds_phase if req is not None else "SWDS_DEEP_SLEEP"
+    batch_size = int(req.batch_size) if req is not None else 6
+    month_key = req.month_key if req is not None else None
+    records = req.records if req is not None else None
+
+    pf = active_swds.phoenix or PhoenixForge(base_dir=base_dir)
+    active_swds.phoenix = pf
+    batch = pf.phoenix_define_historical_batch(
+        records=records,
+        hoard=getattr(active_swds, "hoard", None) or cheshire_cat.hoard,
+        batch_size=batch_size,
+        swds_phase=phase,
+        forge_lock_manager=lock_mgr,
+        throughput_engine=tp_eng,
+        substrate=sub,
+        persist_to_mongodb=True,
+    )
+    placement = rodin_proto.rodin_place_handoff_on_plot_points(
+        handoff_batch=batch,
+        cit_grid_engine=cit_eng,
+        throughput_engine=tp_eng,
+        substrate=sub,
+        base_dir=base_dir,
+        phoenix=pf,
+        month_key=month_key,
+        persist_to_mongodb=True,
+    )
+    active_swds.last_handoff_receipt = {
+        "batch_id": batch.batch_id,
+        "swds_phase": batch.swds_phase,
+        "batch_sha256": batch.batch_sha256,
+        "cwa_refined_weights": batch.cwa_refined_weights,
+        "five_step_passes": batch.five_step_passes,
+        "defined_node_count": len(batch.defined_nodes),
+        "placed_count": placement["placed_count"],
+        "intra_ccid_links_wired": placement["intra_ccid_links_wired"],
+        "lexicon_batch_id": placement["monthly_dispersal"]["branch_a_lexicon_project"]["lexicon_batch_id"],
+        "seed_package_id": placement["monthly_dispersal"]["branch_b_seed_package"].get("package_id"),
+        "cold_vault_shunted_count": placement["monthly_dispersal"]["branch_c_cold_vault"]["cold_vault_shunted_count"],
+        "placement": placement,
+    }
+    return {
+        "status": "SWDS_HANDOFF_COMPLETED",
+        "batch_id": batch.batch_id,
+        "swds_phase": batch.swds_phase,
+        "batch_sha256": batch.batch_sha256,
+        "two_man_hmac_envelope": batch.two_man_hmac_token.get("envelope"),
+        "cwa_refined_weights": batch.cwa_refined_weights,
+        "five_step_passes": batch.five_step_passes,
+        "placed_count": placement["placed_count"],
+        "intra_ccid_links_wired": placement["intra_ccid_links_wired"],
+        "cit_grid_telemetry": placement["cit_grid_telemetry"],
+        "monthly_dispersal": placement["monthly_dispersal"],
+    }
 
 async def swds_scheduler():
     r"""
@@ -1542,24 +1866,38 @@ def trigger_sqlite_placeholder_migration():
 @app.get("/geolocation/boot-point")
 def get_boot_geolocation_point():
     """
-    Task L-3.7 (Read-Only): Returns the active 4-Tier Boot Geolocation & True Sovereign Node
+    Task L-3.7 & L-8 (Read-Only): Returns the active 4-Tier Boot Geolocation & True Sovereign Node
     Origin Lock (`30.5888 N, -91.1673 W` -> `XPT_X02_Y06`, `XY_16=(16171, 43905)`, `XY_12=(1010, 2744)`).
     """
-    return BOOT_GEOLOCATION_ENGINE.get_status_readonly()
+    ctx = _get_land_runtime_context()
+    return ctx["geolocation_engine"].get_status_readonly()
 
 
 @app.get("/seed-package/status")
+def get_monthly_seed_package_status(month_key: Optional[str] = None):
+    """
+    Task L-3.5 & L-8 (Read-Only): Returns the active monthly Seed Package status without mutating disk on GET
+    (initializing once only if no seed package exists yet).
+    """
+    ctx = _get_land_runtime_context()
+    return ctx["seed_manager"].get_status_readonly(
+        month_key=month_key,
+        hoard_instance=cheshire_cat.hoard if not ctx["is_isolated"] else None,
+        phoenix_instance=getattr(cheshire_cat, "phoenix", None) if not ctx["is_isolated"] else None,
+    )
+
+
 @app.post("/seed-package/sync-monthly")
 def sync_monthly_seed_package(month_key: Optional[str] = None):
     """
-    Task L-3.5: Links the Seed Package (`config/celestial_seed.json` + `config/sovereign_payload.json`
+    Task L-3.5 & L-8: Links the Seed Package (`config/celestial_seed.json` + `config/sovereign_payload.json`
     + Starfire Identity Matrix) to The Hoard and Phoenix Forge and syncs to MongoDB monthly uploads.
     """
-    from memory.database.mongodb_substrate import SEED_PACKAGE_MANAGER
-    return SEED_PACKAGE_MANAGER.build_and_sync_monthly_seed_package(
+    ctx = _get_land_runtime_context()
+    return ctx["seed_manager"].build_and_sync_monthly_seed_package(
         month_key=month_key,
-        hoard_instance=cheshire_cat.hoard,
-        phoenix_instance=getattr(cheshire_cat, "phoenix", None),
+        hoard_instance=cheshire_cat.hoard if not ctx["is_isolated"] else None,
+        phoenix_instance=getattr(cheshire_cat, "phoenix", None) if not ctx["is_isolated"] else None,
     )
 
 
@@ -1567,13 +1905,508 @@ def sync_monthly_seed_package(month_key: Optional[str] = None):
 @app.post("/mongodb/quarterly-save-state")
 def manage_mongodb_quarterly_save_state(force: bool = False):
     """
-    Task L-3.5: Creates or verifies the quarterly MongoDB database save state
+    Task L-3.5 & L-8: Creates or verifies the quarterly MongoDB database save state
     persisted to local storage (`local_dbs/mongodb_quarterly_save_states/`).
     """
-    from memory.database.mongodb_substrate import MONGODB_SUBSTRATE
+    ctx = _get_land_runtime_context()
+    sub = ctx["substrate"]
     if force:
-        return MONGODB_SUBSTRATE.create_quarterly_save_state()
-    return MONGODB_SUBSTRATE.ensure_quarterly_save_state(force=False)
+        return sub.create_quarterly_save_state()
+    return sub.ensure_quarterly_save_state(force=False)
+
+
+# ==============================================================================
+# TASK L-8: UNIFIED BRAILLE ATLAS, CIT CROSSPOINT, LEXICON & RITUAL DANCE ROUTES
+# ==============================================================================
+
+
+class AtlasIngestRequest(BaseModel):
+    dataset_id: Optional[str] = None
+    ccid: Optional[str] = None
+    title: str
+    raw_content: str
+    archetype: str = "KNOWLEDGE_DOCUMENT"
+    quantitative_series: Optional[List[float]] = None
+    target_lat_hint: Optional[float] = None
+    target_lon_hint: Optional[float] = None
+    z_score_anomaly: float = 0.0
+    epoch_sec: Optional[int] = None
+
+
+class AtlasSearchRequest(BaseModel):
+    query: str
+    top_k: int = 5
+    required_apophenic_mask: int = 0
+    filter_archetype: Optional[str] = None
+    search_epoch_sec: Optional[int] = None
+
+
+class RitualDanceStepRequest(BaseModel):
+    active_chat: bool = False
+    partial_stream_text: Optional[str] = None
+    indefinite_pause: bool = False
+    auto_resume_when_ready: bool = False
+
+
+class RitualDanceInterruptRequest(BaseModel):
+    reason: str = "ARCHITECT_ACTIVE_FLIGHT_INTERRUPT"
+    preemption_type: str = "AUTO"
+    partial_stream_text: Optional[str] = None
+    chunk_index: int = 0
+    indefinite_pause: bool = False
+
+
+@app.post("/atlas/ingest")
+def ingest_braille_atlas_dataset(req: AtlasIngestRequest):
+    """
+    Task L-8: Ingests a document, save state, or anomaly node into the Unified Braille Atlas:
+      1. Synthesizes 128-bit (16-cell) Braille Atlas record & verifies Tufte Integrity (`LF == 1.0`).
+      2. Places payload onto the nearest open CIT (X, Y) crosspoint via Orbital Distance `D_orbital`.
+      3. Designates & quantifies payload onto `PredefinedPlotPoint` (`Action Cost J`) and registers MRL 64D/768D vectors.
+    """
+    from dataclasses import asdict as _asdict
+    from memory.braille_atlas_engine import DatasetArchetype, NeuralGridThroughputEngine
+
+    ctx = _get_land_runtime_context()
+    sub = ctx["substrate"]
+    atlas_eng = ctx["atlas_engine"]
+    cit_eng = ctx["cit_grid_engine"]
+    tp_eng = ctx["throughput_engine"]
+    rodin_proto = ctx["rodin_protocol"]
+
+    now_epoch = int(req.epoch_sec if req.epoch_sec is not None else celestial_time())
+    ccid_val = req.ccid or f"CCID_{now_epoch}"
+    dataset_id = req.dataset_id or f"ATLAS_DS_{now_epoch}"
+
+    vec_64d = NeuralGridThroughputEngine.encode_mrl_vector_64d(f"{req.title} {req.raw_content}")
+    atlas_record = atlas_eng.synthesize_atlas_node(
+        ccid=ccid_val,
+        payload=req.raw_content,
+        embedding_64d=vec_64d,
+        epoch_sec=now_epoch,
+        signal_series=req.quantitative_series,
+        persist_to_mongodb_placeholder=not ctx["is_isolated"],
+    )
+    if ctx["is_isolated"]:
+        sub.get_collection("braille_atlas_nodes").update_one(
+            {"ccid": ccid_val},
+            {"$set": atlas_record},
+            upsert=True,
+        )
+
+    arch_map = {
+        DatasetArchetype.KNOWLEDGE_DOCUMENT.value: DatasetArchetype.KNOWLEDGE_DOCUMENT,
+        DatasetArchetype.SAVE_STATE_MEMORY.value: DatasetArchetype.SAVE_STATE_MEMORY,
+        DatasetArchetype.ISOLATED_NODE.value: DatasetArchetype.ISOLATED_NODE,
+    }
+    arch_enum = arch_map.get(req.archetype, DatasetArchetype.KNOWLEDGE_DOCUMENT)
+
+    cit_receipt = cit_eng.phoenix_orbital_place_dataset(
+        dataset_id=dataset_id,
+        title=req.title,
+        raw_content=req.raw_content,
+        archetype=arch_enum,
+        epoch_sec=now_epoch,
+        target_lat_hint=req.target_lat_hint,
+        target_lon_hint=req.target_lon_hint,
+        z_score_anomaly=req.z_score_anomaly,
+        persist_to_mongodb=True,
+    )
+
+    lat_used, lon_used = cit_receipt["lat_lon_deg"]
+    quant_receipt = tp_eng.designate_and_quantify_data(
+        node_id=dataset_id,
+        title=req.title,
+        raw_content=req.raw_content,
+        target_lat=float(lat_used),
+        target_lon=float(lon_used),
+        codex_byte=int(cit_receipt["cit_codex_flags_int"]),
+        epoch_sec=now_epoch,
+        persist_to_mongodb=True,
+    )
+
+    router_v2 = rodin_proto.get_neural_grid_router()
+    router_v2.register_plot_point(
+        plot_point_id=quant_receipt.assigned_plot_point_id,
+        title=req.title,
+        raw_content=req.raw_content,
+        ccid=ccid_val,
+        lat_deg=float(lat_used),
+        lon_deg=float(lon_used),
+        epoch_sec=now_epoch,
+        codex_byte=int(cit_receipt["cit_codex_flags_int"]),
+        initial_conf=0.88,
+        outcome_label=1.0,
+    )
+
+    return {
+        "status": "ATLAS_INGEST_COMPLETED",
+        "dataset_id": dataset_id,
+        "ccid": ccid_val,
+        "braille_16": cit_receipt["cit_braille_packet_16"],
+        "tufte_audit": atlas_record["tufte_audit"],
+        "cit_placement": cit_receipt,
+        "plot_point_quantization": _asdict(quant_receipt),
+        "cit_grid_telemetry": cit_eng.grid_capacity_telemetry(),
+    }
+
+
+def _execute_unified_atlas_search(
+    query_text: str,
+    top_k: int = 5,
+    required_apophenic_mask: int = 0,
+    filter_archetype: Optional[str] = None,
+    search_epoch_sec: Optional[int] = None,
+) -> Dict[str, Any]:
+    from memory.braille_atlas_engine import DatasetArchetype
+
+    ctx = _get_land_runtime_context()
+    cit_eng = ctx["cit_grid_engine"]
+    tp_eng = ctx["throughput_engine"]
+    rodin_proto = ctx["rodin_protocol"]
+
+    epoch_val = int(search_epoch_sec if search_epoch_sec is not None else celestial_time())
+    k_val = max(1, min(50, int(top_k)))
+
+    arch_filter = None
+    if filter_archetype:
+        for member in DatasetArchetype:
+            if member.value == filter_archetype or member.name == filter_archetype:
+                arch_filter = member
+                break
+
+    orbital_hits = cit_eng.phoenix_orbital_locate_nodes(
+        query_text=query_text,
+        search_epoch_sec=epoch_val,
+        filter_archetype=arch_filter,
+        top_k=k_val,
+    )
+    throughput_hits = tp_eng.evaluate_neural_grid_throughput(
+        query_text=query_text,
+        required_codex_mask=int(required_apophenic_mask),
+        top_k=k_val,
+    )
+
+    router_v2 = rodin_proto.get_neural_grid_router()
+    if not router_v2.plot_points:
+        # Seed baseline origin anchor so MRL 64D->768D routing is always immediately operational
+        router_v2.register_plot_point(
+            plot_point_id="PLOT_R06_C02",
+            title="Sovereign Origin Baker LA Baseline Anchor",
+            raw_content="Starfire Protocol Dragon Kernel Celestial Clock CIT XPT_X02_Y06 Baker Louisiana.",
+            ccid="CCID_ORIGIN_SEED",
+            lat_deg=30.5888,
+            lon_deg=-91.1673,
+            initial_conf=0.90,
+            outcome_label=1.0,
+        )
+    mrl_nexus = router_v2.route_query_through_neural_grid(prompt=query_text).to_dict()
+
+    hot_sweep = rodin_proto.retrieve_route_from_hot_storage(
+        prompt=query_text,
+        required_apophenic_mask=int(required_apophenic_mask),
+        search_epoch_sec=epoch_val,
+        top_k=k_val,
+    )
+
+    return {
+        "status": "ATLAS_SEARCH_COMPLETED",
+        "query": query_text,
+        "top_k": k_val,
+        "cit_orbital_routing": orbital_hits,
+        "plot_point_throughput": throughput_hits,
+        "mrl_64d_768d_nexus_routing": mrl_nexus,
+        "hot_cold_hydration_sweep": {
+            "epiphany_integral_omega": hot_sweep["epiphany_integral_omega"],
+            "retrieved_count": len(hot_sweep["retrieved_hot_or_rehydrated_nodes"]),
+            "rehydrated_from_cold_z1_ids": hot_sweep["rehydrated_from_cold_z1_ids"],
+        },
+    }
+
+
+@app.get("/atlas/search")
+def search_braille_atlas_get(
+    q: str = Query(default="Starfire Protocol Celestial CIT", description="Semantic & spatiotemporal query"),
+    top_k: int = Query(default=5, ge=1, le=50),
+    required_apophenic_mask: int = Query(default=0, ge=0, le=255),
+    filter_archetype: Optional[str] = Query(default=None),
+):
+    """Task L-8 (GET): Searches CIT Crosspoints (`D_orbital`), Plot-Point Throughput (`Upsilon`), and Two-Stage MRL (`64D->768D`)."""
+    return _execute_unified_atlas_search(
+        query_text=q,
+        top_k=top_k,
+        required_apophenic_mask=required_apophenic_mask,
+        filter_archetype=filter_archetype,
+    )
+
+
+@app.post("/atlas/search")
+def search_braille_atlas_post(req: AtlasSearchRequest):
+    """Task L-8 (POST): Searches CIT Crosspoints (`D_orbital`), Plot-Point Throughput (`Upsilon`), and Two-Stage MRL (`64D->768D`)."""
+    return _execute_unified_atlas_search(
+        query_text=req.query,
+        top_k=req.top_k,
+        required_apophenic_mask=req.required_apophenic_mask,
+        filter_archetype=req.filter_archetype,
+        search_epoch_sec=req.search_epoch_sec,
+    )
+
+
+@app.get("/atlas/plot-points")
+def get_atlas_predefined_plot_points(
+    include_vectors: bool = Query(default=False),
+    only_designated: bool = Query(default=False),
+    limit: int = Query(default=120, ge=1, le=240),
+):
+    """
+    Task L-8: Returns the 10x12 = 120 `PredefinedPlotPoint` Neural Grid lattice telemetry,
+    designated node assignments, relational edge counts, and Forge read-lock status.
+    """
+    ctx = _get_land_runtime_context()
+    tp_eng = ctx["throughput_engine"]
+    lock_mgr = ctx["forge_lock_manager"]
+
+    all_points = list(tp_eng.plot_points.values())
+    designated_points = [pp for pp in all_points if pp.designated_nodes]
+    locked_points = [pp.plot_point_id for pp in all_points if pp.forge_read_locked]
+
+    selected = designated_points if only_designated else all_points
+    items: List[Dict[str, Any]] = []
+    for pp in selected[:limit]:
+        doc = pp.to_mongo_doc()
+        if not include_vectors:
+            doc.pop("prototype_vec_16d", None)
+            doc.pop("prototype_vec_64d", None)
+        items.append(doc)
+
+    zones: Dict[str, int] = {}
+    for pp in all_points:
+        zones[pp.latitudinal_zone] = zones.get(pp.latitudinal_zone, 0) + 1
+
+    return {
+        "status": "PLOT_POINTS_ONLINE",
+        "grid_dimensions": {"lat_rings": tp_eng.lat_rings, "lon_meridians": tp_eng.lon_meridians},
+        "total_plot_points": len(all_points),
+        "designated_plot_points_count": len(designated_points),
+        "total_designated_nodes": sum(len(pp.designated_nodes) for pp in all_points),
+        "forge_locked_plot_points": locked_points,
+        "forge_lock_manager": lock_mgr.get_status(),
+        "zone_distribution": zones,
+        "plot_points": items,
+    }
+
+
+@app.get("/atlas/cit-crosspoints")
+def get_atlas_cit_crosspoints(
+    only_occupied: bool = Query(default=False),
+    limit: int = Query(default=120, ge=1, le=240),
+):
+    """
+    Task L-8: Returns the 12x10 = 120 CIT (X, Y) Crosspoint Lattice telemetry
+    (`25%` `PRETRAINED_SEED_NODE` / `75%` `OPEN_CROSSPOINT` baseline, True Origin `XPT_X02_Y06`,
+    and live MongoDB `cit_crosspoints` document state).
+    """
+    ctx = _get_land_runtime_context()
+    cit_eng = ctx["cit_grid_engine"]
+    sub = ctx["substrate"]
+
+    cap = cit_eng.grid_capacity_telemetry()
+    origin_cp = cit_eng.get_crosspoint("XPT_X02_Y06")
+    all_cps = list(cit_eng.crosspoints.values())
+    filtered = [cp for cp in all_cps if not cp.is_open] if only_occupied else all_cps
+
+    items: List[Dict[str, Any]] = []
+    for cp in filtered[:limit]:
+        doc = cp.to_mongo_doc(include_full_768d=False)
+        doc.pop("vec_64d", None)
+        items.append(doc)
+
+    mongo_count = sub.get_collection("cit_crosspoints").count_documents()
+    return {
+        "status": "CIT_CROSSPOINTS_ONLINE",
+        "capacity_telemetry": cap,
+        "true_origin_crosspoint": origin_cp.to_mongo_doc(include_full_768d=False) if origin_cp else None,
+        "mongodb_persisted_count": mongo_count,
+        "crosspoints": items,
+    }
+
+
+@app.get("/lexicon/status")
+def get_lexicon_project_status():
+    """
+    Task L-8: Returns live telemetry for the Lexicon Project organ (`kernel_memory/hoard/lexicon/lexicon.jsonl`,
+    `lexicon.jsonl.zlib`, `lexicon_manifest.json`, and MongoDB `lexicon_batches` collection).
+    """
+    from pathlib import Path as _Path
+    import zlib as _zlib
+    from memory.database.mongodb_substrate import ensure_lexicon_file_points
+
+    ctx = _get_land_runtime_context()
+    base_dir = _Path(ctx["base_dir"])
+    sub = ctx["substrate"]
+
+    lex_dir = base_dir / "kernel_memory" / "hoard" / "lexicon"
+    paths = ensure_lexicon_file_points(lex_dir)
+    manifest_path = _Path(paths["lexicon_manifest"])
+    jsonl_path = _Path(paths["lexicon_jsonl"])
+    zlib_path = _Path(paths["lexicon_zlib"])
+
+    manifest_data: Dict[str, Any] = {}
+    if manifest_path.exists():
+        try:
+            manifest_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception:
+            manifest_data = {}
+
+    raw_bytes = jsonl_path.read_bytes() if jsonl_path.exists() else b""
+    zlib_bytes = zlib_path.read_bytes() if zlib_path.exists() else b""
+    zlib_roundtrip_verified = False
+    if zlib_bytes:
+        try:
+            zlib_roundtrip_verified = _zlib.decompress(zlib_bytes) == raw_bytes
+        except Exception:
+            zlib_roundtrip_verified = False
+
+    batches_col = sub.get_collection("lexicon_batches")
+    batches = batches_col.find()
+
+    return {
+        "status": "LEXICON_PROJECT_ONLINE",
+        "lexicon_dir": str(lex_dir),
+        "files_present": {
+            "lexicon_jsonl": jsonl_path.is_file(),
+            "lexicon_zlib": zlib_path.is_file(),
+            "lexicon_manifest": manifest_path.is_file(),
+        },
+        "raw_jsonl_bytes": len(raw_bytes),
+        "compressed_zlib_bytes": len(zlib_bytes),
+        "zlib_roundtrip_verified": zlib_roundtrip_verified,
+        "manifest": manifest_data,
+        "mongodb_lexicon_batches_count": len(batches),
+        "latest_batch": batches[-1] if batches else None,
+    }
+
+
+@app.get("/ritual-dance/status")
+def get_ritual_dance_status():
+    """
+    Task L-8: Returns live telemetry for `RitualDanceMasterOrchestrator`, `Xv6SleepWakeupKernel`,
+    4-Step Neuron Checkpoints, triangular unit-read count, and Sovereign Identity Authority.
+    """
+    ctx = _get_land_runtime_context()
+    rdo = ctx["ritual_dance"]
+    status_dict = rdo.get_status()
+    status_dict["sovereign_authority"] = status_dict.get("sovereign_identity_authority")
+    status_dict["dual_clock_telemetry"] = dual_temporal.get_dual_telemetry()
+    return status_dict
+
+
+@app.post("/ritual-dance/step")
+def step_ritual_dance_hour(req: Optional[RitualDanceStepRequest] = Body(default=None)):
+    """
+    Task L-8: Advances the `RitualDanceMasterOrchestrator` by one scheduled Land hour (`Hours 1..13`),
+    or triggers immediate preemption if `active_chat=True`.
+    """
+    ctx = _get_land_runtime_context()
+    rdo = ctx["ritual_dance"]
+
+    active_chat = bool(req.active_chat) if req is not None else False
+    partial_stream_text = req.partial_stream_text if req is not None else None
+    indefinite_pause = bool(req.indefinite_pause) if req is not None else False
+    auto_resume = bool(req.auto_resume_when_ready) if req is not None else False
+
+    resume_receipt = None
+    if auto_resume and rdo.state == "PAUSED_FOR_FLIGHT":
+        resume_receipt = rdo.resume_from_sleep(active_chat_now=active_chat)
+
+    if active_chat and partial_stream_text:
+        step_receipt = rdo.preempt_for_active_chat(
+            reason="HOURLY_PREFLIGHT_ACTIVE_CHAT_CHECK",
+            preemption_type="AUTO",
+            partial_stream_text=partial_stream_text,
+            indefinite_pause=indefinite_pause,
+        )
+    else:
+        step_receipt = rdo.step_hour(
+            active_chat=active_chat,
+            indefinite_pause=indefinite_pause,
+        )
+    return {
+        "status": "RITUAL_DANCE_STEP_EXECUTED",
+        "orchestrator_state": rdo.state,
+        "current_hour": rdo.current_hour,
+        "triangular_unit_reads_total": rdo.triangular_unit_reads_total,
+        "resume_receipt": resume_receipt,
+        "step_receipt": step_receipt,
+    }
+
+
+@app.post("/ritual-dance/interrupt")
+def interrupt_ritual_dance_for_flight(req: Optional[RitualDanceInterruptRequest] = Body(default=None)):
+    """
+    Task L-8: Executes Type A (`TYPE_A_UNIT_BOUNDARY`) or Type B (`TYPE_B_MID_FLIGHT_EMERGENCY`)
+    Flight preemption on `RitualDanceMasterOrchestrator`, freezing state via the 4-Step Neuron
+    Checkpointer, anchoring the 200-char SHA-256 MTCW stitch as `SAVE_STATE_MEMORY` on CIT,
+    and switching `Xv6SleepWakeupKernel` to `DRAGON_FLIGHT`.
+    """
+    ctx = _get_land_runtime_context()
+    rdo = ctx["ritual_dance"]
+
+    reason = req.reason if req is not None else "ARCHITECT_ACTIVE_FLIGHT_INTERRUPT"
+    preemption_type = req.preemption_type if req is not None else "AUTO"
+    partial_stream_text = req.partial_stream_text if req is not None else None
+    chunk_index = int(req.chunk_index) if req is not None else 0
+    indefinite_pause = bool(req.indefinite_pause) if req is not None else False
+
+    MODEL_ROUTER.activate()
+    pause_receipt = rdo.preempt_for_active_chat(
+        reason=reason,
+        preemption_type=preemption_type,
+        partial_stream_text=partial_stream_text,
+        chunk_index=chunk_index,
+        indefinite_pause=indefinite_pause,
+    )
+    return {
+        "status": "RITUAL_DANCE_INTERRUPTED_FOR_FLIGHT",
+        "orchestrator_state": rdo.state,
+        "xv6_active_mode": rdo.xv6_kernel.active_mode,
+        "pause_receipt": pause_receipt,
+    }
+
+
+class SovereignCognitiveExecuteRequest(BaseModel):
+    prompt: str = "Sovereign Deep Systems Thinking & Unified Cognitive Calibration"
+    token_probs: Optional[List[float]] = None
+    simulate_pssr_breach: bool = False
+    rogue_mutation_sigma: float = 0.05
+
+
+@app.get("/cognitive/matrix/status")
+def get_sovereign_cognitive_matrix_status():
+    """
+    Read-only telemetry for the Sovereign Cognitive Matrix:
+    EAM + Shiva Dual-Lens Deep Systems Thinking (Neji [Snake+Eagle], Shikamaru [Chameleon+Hawk],
+    Itachi [Spider+Owl]) + DualCognitive <-> Flame Kernel Bridge + Purple/12th/13th/Parallel/
+    Higher-Order/Tier-1/Tetris Modalities + Rodin/Heimdall 3.1/Celestial Bridge + UGL/P-SSR/TPSL/Epiphany.
+    Does NOT mutate SWDS inactivity timer or invoke paid external LLM calls.
+    """
+    return sovereign_cognitive_matrix.get_status()
+
+
+@app.post("/cognitive/matrix/execute")
+def execute_sovereign_cognitive_matrix(
+    req: Optional[SovereignCognitiveExecuteRequest] = Body(default=None),
+):
+    """
+    Executes a deterministic, zero-network Sovereign Cognitive Matrix synthesis pass.
+    """
+    payload = req or SovereignCognitiveExecuteRequest()
+    return sovereign_cognitive_matrix.execute_full_synthesis(
+        prompt=payload.prompt,
+        token_probs=payload.token_probs,
+        simulate_pssr_breach=bool(payload.simulate_pssr_breach),
+        rogue_mutation_sigma=float(payload.rogue_mutation_sigma),
+    )
 
 
 @app.get("/environment/file-states")

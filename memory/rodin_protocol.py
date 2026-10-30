@@ -88,6 +88,10 @@ class RodinProtocol:
         self.stale_threshold = stale_threshold_seconds
         self.embedder = embedder
         self._neural_grid_router: Optional["CompleteNeuralGridRouterV2"] = None
+        self._cit_grid_engine: Optional[Any] = None
+        self._throughput_engine: Optional[Any] = None
+        self._hot_storage_cache: Optional[Any] = None
+        self._dispersal_engine: Optional["MonthlyDataDispersalEngine"] = None
 
     def _service(self) -> EmbeddingService:
         return self.embedder or get_default_embedding_service()
@@ -507,6 +511,338 @@ class RodinProtocol:
             "embedding": stats,
             "coarse_dim": self.coarse_dim,
             "fine_dim": self.fine_dim,
+        }
+
+    # ─────────────────────────────────────────────────────────────────────────
+    #  TASK L-6 (`IntegraBrainMap` Tasks 5.5 & 8 + Oct 23 Master Directive):
+    #  RODIN HANDOFF PLACEMENT, HOT/COLD HYDRATION & MONTHLY DATA DISPERSAL
+    # ─────────────────────────────────────────────────────────────────────────
+
+    def rodin_place_handoff_on_plot_points(
+        self,
+        handoff_batch: Any,
+        authenticator: Optional[Any] = None,
+        cit_grid_engine: Optional[Any] = None,
+        throughput_engine: Optional[Any] = None,
+        hot_cache: Optional[Any] = None,
+        dispersal_engine: Optional["MonthlyDataDispersalEngine"] = None,
+        substrate: Optional[Any] = None,
+        base_dir: Optional[str] = None,
+        phoenix: Optional[Any] = None,
+        month_key: Optional[str] = None,
+        persist_to_mongodb: bool = True,
+    ) -> Dict[str, Any]:
+        r"""
+        Task L-6 (`IntegraBrainMap` Tasks 5.5 & 8 + Oct 23 Lexicon/Seed Master Directive):
+          1. Verifies canonical SHA-256 batch manifest digest + 2-Man HMAC-SHA256 token packet
+             (`CHESHIRE_CAT_ACK::{batch_sha256}::PHOENIX_FORCE_FLIGHT_AUTH`).
+          2. Places `KNOWLEDGE_DOCUMENT` / `SAVE_STATE_MEMORY` / `ISOLATED_KINTSUGI_NODE` payloads
+             onto open CIT crosspoints (`XPT_Xxx_Yyy`) via Orbital Distance $D_{\text{orbital}}$
+             and designates them onto Predefined Plot Points ($\Pi_{r,c}$, Action Cost $\mathcal{J}$).
+          3. Wires intra-CCID relational conductance links (`0.94`) between co-session plot points.
+          4. Hydrates `HotStorageRAMCache` (shunting `Z1_SOUTH_POLE` / `lat < -66.5` nodes to Cold Vault)
+             and ChromaDB (when available).
+          5. Executes `MonthlyDataDispersalEngine` across Branches A (`Lexicon Project`),
+             B (`Seed Package`), and C (`Cold Vault`).
+        """
+        import os as _os
+        from pathlib import Path as _Path
+        from evolution.phoenix_forge import compute_handoff_batch_sha256
+        from governance.security_protocols import PhoenixFlightTwoManAuthenticator
+        from memory.braille_atlas_engine import (
+            DatasetArchetype,
+            NEURAL_GRID_THROUGHPUT_ENGINE,
+            PHOENIX_CELESTIAL_GRID_ENGINE,
+            NeuralGridThroughputEngine,
+            PhoenixCelestialGridEngine,
+        )
+        from memory.the_hoard import HotStorageRAMCache
+
+        # 1. Cryptographic Integrity Verification (SHA-256 + 2-Man HMAC)
+        expected_sha256 = compute_handoff_batch_sha256(handoff_batch.defined_nodes)
+        if expected_sha256 != handoff_batch.batch_sha256:
+            raise PermissionError(
+                f"SWDS Handoff SHA-256 tamper detected: expected {expected_sha256}, got {handoff_batch.batch_sha256}"
+            )
+
+        auth = authenticator or PhoenixFlightTwoManAuthenticator()
+        hmac_check = auth.verify_2man_hmac_token(
+            batch_sha256=handoff_batch.batch_sha256,
+            token_packet=handoff_batch.two_man_hmac_token,
+            dragon_active=True,
+            heimdall_healthy=True,
+            h_smooth=0.0,
+        )
+        if not hmac_check.get("verified"):
+            raise PermissionError(
+                f"SWDS Handoff 2-Man HMAC verification failed: {hmac_check.get('reason')}"
+            )
+
+        # 2. Resolve isolated vs. canonical engines
+        sub = substrate
+        if sub is None and persist_to_mongodb:
+            try:
+                from memory.database.mongodb_substrate import MONGODB_SUBSTRATE
+
+                sub = MONGODB_SUBSTRATE
+            except Exception:
+                sub = None
+
+        if cit_grid_engine is not None:
+            cit_eng = cit_grid_engine
+        elif self._cit_grid_engine is not None:
+            cit_eng = self._cit_grid_engine
+        elif sub is not None and getattr(sub, "_is_custom_root", False):
+            cit_eng = PhoenixCelestialGridEngine(substrate=sub, persist_on_init=persist_to_mongodb)
+        else:
+            cit_eng = PHOENIX_CELESTIAL_GRID_ENGINE
+        self._cit_grid_engine = cit_eng
+
+        if throughput_engine is not None:
+            tp_eng = throughput_engine
+        elif self._throughput_engine is not None:
+            tp_eng = self._throughput_engine
+        elif sub is not None and getattr(sub, "_is_custom_root", False):
+            tp_eng = NeuralGridThroughputEngine(substrate=sub, persist_on_init=persist_to_mongodb)
+        else:
+            tp_eng = NEURAL_GRID_THROUGHPUT_ENGINE
+        self._throughput_engine = tp_eng
+
+        root_path = (
+            _Path(base_dir)
+            if base_dir is not None
+            else _Path(_os.path.abspath(_os.path.join(_os.path.dirname(__file__), "..")))
+        )
+        if hot_cache is not None:
+            cache = hot_cache
+        elif self._hot_storage_cache is not None:
+            cache = self._hot_storage_cache
+        else:
+            cold_dir = str(root_path / "kernel_memory" / "hoard" / "cold_vault_z1")
+            cache = HotStorageRAMCache(cold_vault_dir=cold_dir, max_hot_nodes=256)
+        self._hot_storage_cache = cache
+
+        router_v2 = self.get_neural_grid_router()
+        placed_entries: List[Dict[str, Any]] = []
+        ccid_to_plot_ids: Dict[str, List[str]] = {}
+        chroma_synced_count = 0
+
+        archetype_lookup = {
+            DatasetArchetype.KNOWLEDGE_DOCUMENT.value: DatasetArchetype.KNOWLEDGE_DOCUMENT,
+            DatasetArchetype.SAVE_STATE_MEMORY.value: DatasetArchetype.SAVE_STATE_MEMORY,
+            DatasetArchetype.ISOLATED_NODE.value: DatasetArchetype.ISOLATED_NODE,
+        }
+
+        for node in handoff_batch.defined_nodes:
+            arch_enum = archetype_lookup.get(node.archetype, DatasetArchetype.KNOWLEDGE_DOCUMENT)
+            cit_res = cit_eng.phoenix_orbital_place_dataset(
+                dataset_id=node.node_id,
+                title=node.title,
+                raw_content=node.raw_content,
+                archetype=arch_enum,
+                epoch_sec=int(node.epoch_sec),
+                target_lat_hint=node.latitude_deg,
+                target_lon_hint=node.longitude_deg,
+                z_score_anomaly=node.z_score_anomaly,
+                persist_to_mongodb=persist_to_mongodb,
+            )
+
+            quant_res = tp_eng.designate_and_quantify_data(
+                node_id=node.node_id,
+                title=node.title,
+                raw_content=node.raw_content,
+                target_lat=node.latitude_deg,
+                target_lon=node.longitude_deg,
+                codex_byte=node.apophenic_codex_mask,
+                epoch_sec=int(node.epoch_sec),
+                persist_to_mongodb=persist_to_mongodb,
+            )
+
+            router_v2.register_plot_point(
+                plot_point_id=quant_res.assigned_plot_point_id,
+                title=node.title,
+                raw_content=node.raw_content,
+                ccid=node.ccid,
+                lat_deg=node.latitude_deg,
+                lon_deg=node.longitude_deg,
+                stale_days=0.0,
+                outcome_label=node.outcome_label,
+                initial_conf=0.88,
+            )
+
+            ccid_to_plot_ids.setdefault(node.ccid, [])
+            if quant_res.assigned_plot_point_id not in ccid_to_plot_ids[node.ccid]:
+                ccid_to_plot_ids[node.ccid].append(quant_res.assigned_plot_point_id)
+
+            # Best-effort ChromaDB upsert when active Hoard vector store is attached
+            if self.hoard is not None and hasattr(self.hoard, "chroma_collection") and getattr(self.hoard, "chroma_collection", None) is not None:
+                try:
+                    self.hoard.chroma_collection.upsert(
+                        ids=[str(node.node_id)],
+                        embeddings=[list(node.vec_768d)],
+                        documents=[node.raw_content],
+                        metadatas=[
+                            {
+                                "ccid": node.ccid,
+                                "archetype": cit_res["archetype"],
+                                "cit_crosspoint_id": cit_res["assigned_crosspoint_id"],
+                                "plot_point_id": quant_res.assigned_plot_point_id,
+                                "braille_packet_16": cit_res["cit_braille_packet_16"],
+                            }
+                        ],
+                    )
+                    chroma_synced_count += 1
+                except Exception:
+                    pass
+
+            placed_entries.append(
+                {
+                    "node_id": node.node_id,
+                    "ccid": node.ccid,
+                    "title": node.title,
+                    "raw_content": node.raw_content,
+                    "archetype": cit_res["archetype"],
+                    "z_score_anomaly": node.z_score_anomaly,
+                    "latitude_deg": node.latitude_deg,
+                    "longitude_deg": node.longitude_deg,
+                    "hemisphere": node.hemisphere,
+                    "latitudinal_zone": node.latitudinal_zone,
+                    "domain_meridian": node.domain_meridian,
+                    "cit_crosspoint_id": cit_res["assigned_crosspoint_id"],
+                    "cit_coordinate_uri": cit_res["cit_coordinate_uri"],
+                    "orbital_distance_D": cit_res["orbital_distance_D"],
+                    "plot_point_id": quant_res.assigned_plot_point_id,
+                    "plot_taxonomy_uri": quant_res.plot_point_taxonomy_uri,
+                    "quantization_action_cost_J": quant_res.quantization_action_cost_J,
+                    "braille_packet_16": cit_res["cit_braille_packet_16"],
+                    "apophenic_codex_mask": node.apophenic_codex_mask,
+                    "apophenic_flags": list(node.apophenic_flags),
+                    "semantic_bq_56bit": node.semantic_bq_56bit,
+                    "vec_64d": list(node.vec_64d),
+                    "vec_768d": list(node.vec_768d),
+                    "outcome_label": node.outcome_label,
+                    "epoch_sec": node.epoch_sec,
+                }
+            )
+
+        # 3. Wire intra-CCID relational conductance links (0.94)
+        intra_ccid_links_wired = 0
+        for _, pids in ccid_to_plot_ids.items():
+            for i in range(len(pids)):
+                for j in range(i + 1, len(pids)):
+                    tp_eng.link_plot_points(
+                        pids[i],
+                        pids[j],
+                        weight=0.94,
+                        persist_to_mongodb=persist_to_mongodb,
+                    )
+                    intra_ccid_links_wired += 1
+
+        # 4. Execute Monthly Data Dispersal (Branches A Lexicon, B Seed Package, C Cold Vault)
+        disp = dispersal_engine or self._dispersal_engine or MonthlyDataDispersalEngine(
+            base_dir=str(root_path),
+            substrate=sub,
+            hot_cache=cache,
+        )
+        self._dispersal_engine = disp
+        dispersal_report = disp.execute_monthly_dispersal(
+            batch_id=handoff_batch.batch_id,
+            swds_phase=handoff_batch.swds_phase,
+            placed_entries=placed_entries,
+            hoard=self.hoard,
+            phoenix=phoenix,
+            month_key=month_key,
+            persist_to_mongodb=persist_to_mongodb,
+        )
+
+        # 5. Update `swds_handoff_batches` with Rodin placement receipt
+        if persist_to_mongodb and sub is not None:
+            sub.get_collection("swds_handoff_batches").update_one(
+                {"batch_id": handoff_batch.batch_id},
+                {
+                    "$set": {
+                        "rodin_handoff_status": "PLACED_AND_DISPERSED",
+                        "placed_count": len(placed_entries),
+                        "intra_ccid_links_wired": intra_ccid_links_wired,
+                        "lexicon_batch_id": dispersal_report["branch_a_lexicon_project"]["lexicon_batch_id"],
+                        "seed_package_id": dispersal_report["branch_b_seed_package"].get("package_id"),
+                        "cold_vault_shunted_count": dispersal_report["branch_c_cold_vault"]["cold_vault_shunted_count"],
+                    }
+                },
+                upsert=True,
+            )
+
+        return {
+            "status": "SWDS_HANDOFF_PLACED_AND_DISPERSED",
+            "batch_id": handoff_batch.batch_id,
+            "swds_phase": handoff_batch.swds_phase,
+            "sha256_verified": True,
+            "two_man_hmac_verified": True,
+            "placed_count": len(placed_entries),
+            "placed_entries": placed_entries,
+            "intra_ccid_links_wired": intra_ccid_links_wired,
+            "chroma_synced_count": chroma_synced_count,
+            "cit_grid_telemetry": cit_eng.grid_capacity_telemetry(),
+            "monthly_dispersal": dispersal_report,
+        }
+
+    def retrieve_route_from_hot_storage(
+        self,
+        prompt: str,
+        required_apophenic_mask: int = 0x00,
+        search_epoch_sec: Optional[int] = None,
+        top_k: int = 3,
+    ) -> Dict[str, Any]:
+        r"""
+        Task L-6: Evaluates Predefined Plot-Point Throughput $\Upsilon_{r,c}$ + CIT Orbital Sweep
+        and retrieves matched payloads from `HotStorageRAMCache`, transparently rehydrating any
+        `Z1_SOUTH_POLE` Cold Vault node back into Hot RAM on demand.
+        """
+        from memory.braille_atlas_engine import NEURAL_GRID_THROUGHPUT_ENGINE, PHOENIX_CELESTIAL_GRID_ENGINE
+
+        tp_eng = self._throughput_engine or NEURAL_GRID_THROUGHPUT_ENGINE
+        cit_eng = self._cit_grid_engine or PHOENIX_CELESTIAL_GRID_ENGINE
+        epoch_val = int(time.time() if search_epoch_sec is None else search_epoch_sec)
+
+        tp_eval = tp_eng.evaluate_neural_grid_throughput(
+            query_text=prompt,
+            required_codex_mask=required_apophenic_mask,
+            top_k=top_k,
+        )
+        orbital_eval = cit_eng.phoenix_orbital_locate_nodes(
+            query_text=prompt,
+            search_epoch_sec=epoch_val,
+            top_k=top_k,
+        )
+
+        candidate_ids: List[str] = []
+        for hit in orbital_eval.get("top_located_nodes", []):
+            did = hit.get("dataset_id")
+            if did and did not in candidate_ids:
+                candidate_ids.append(str(did))
+        for pp_hit in tp_eval.get("top_routed_plot_points", []):
+            for nid in pp_hit.get("designated_nodes", []):
+                if nid and nid not in candidate_ids:
+                    candidate_ids.append(str(nid))
+
+        retrieved_nodes: List[Dict[str, Any]] = []
+        rehydrated_ids: List[str] = []
+        if self._hot_storage_cache is not None:
+            for cid in candidate_ids[: max(top_k, 5)]:
+                res = self._hot_storage_cache.retrieve(cid)
+                if res.get("status") in ("HOT_RAM_HIT", "REHYDRATED_INTO_HOT_RAM"):
+                    if res["status"] == "REHYDRATED_INTO_HOT_RAM":
+                        rehydrated_ids.append(cid)
+                    retrieved_nodes.append(res)
+
+        return {
+            "prompt": prompt,
+            "required_apophenic_mask": required_apophenic_mask,
+            "epiphany_integral_omega": tp_eval["epiphany_integral_omega"],
+            "top_routed_plot_points": tp_eval["top_routed_plot_points"],
+            "top_orbital_crosspoints": orbital_eval["top_located_nodes"],
+            "retrieved_hot_or_rehydrated_nodes": retrieved_nodes,
+            "rehydrated_from_cold_z1_ids": rehydrated_ids,
         }
 
 
@@ -941,3 +1277,277 @@ class CompleteNeuralGridRouterV2:
             output_message=msg,
             checkpointer_receipt=ckpt,
         )
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# TASK L-6 (OCT 23 MASTER DIRECTIVE): MONTHLY DATA DISPERSAL ENGINE
+#   - Branch A: Lexicon Project (`lexicon.jsonl` + zlib-level-9 `lexicon.jsonl.zlib` + `lexicon_batches`)
+#   - Branch B: Seed Package (`SEED_PACKAGE_MANAGER` monthly upload sync)
+#   - Branch C: Cold Vault (`Z1_SOUTH_POLE` shunt + Hot RAM cache hydration)
+# ═════════════════════════════════════════════════════════════════════════════
+
+import os as _os_disp
+from pathlib import Path as _PathDisp
+import zlib as _zlib_disp
+
+
+class MonthlyDataDispersalEngine:
+    """
+    Task L-6 (`IntegraBrainMap` Task 8 + Oct 23 Lexicon/Seed Master Directive):
+    Executes the 3-Branch Monthly Data Dispersal across:
+      - Branch A (`Lexicon Project`): Writes structured JSONL records for Y789 Flash `T7`
+        embeddings and Nexus Pro `T8` cross-contextual themes to `kernel_memory/hoard/lexicon/lexicon.jsonl`,
+        writes zlib-level-9 compressed `lexicon.jsonl.zlib` + `lexicon_manifest.json`, and persists
+        batch metadata to MongoDB collection `lexicon_batches`.
+      - Branch B (`Seed Package`): Builds and syncs the monthly Seed Package (`SEED_PACKAGE_MANAGER`
+        or isolated `SeedPackageManager` when running in isolated test workspaces).
+      - Branch C (`Cold Vault`): Hydrates active nodes (`lat >= -66.5` deg) into `HotStorageRAMCache`
+        and shunts `Z1_SOUTH_POLE` (`lat < -66.5` deg) nodes into `cold_vault_z1/`.
+    """
+
+    STOPWORDS = {
+        "the", "and", "for", "with", "that", "this", "from", "into", "onto", "over",
+        "under", "have", "has", "been", "were", "are", "was", "will", "via",
+    }
+
+    def __init__(
+        self,
+        base_dir: Optional[str] = None,
+        substrate: Optional[Any] = None,
+        seed_manager: Optional[Any] = None,
+        hot_cache: Optional[Any] = None,
+    ):
+        self.root_dir = (
+            _PathDisp(base_dir)
+            if base_dir is not None
+            else _PathDisp(_os_disp.path.abspath(_os_disp.path.join(_os_disp.path.dirname(__file__), "..")))
+        )
+        self.lexicon_dir = self.root_dir / "kernel_memory" / "hoard" / "lexicon"
+        self.cold_vault_dir = self.root_dir / "kernel_memory" / "hoard" / "cold_vault_z1"
+        self.substrate = substrate
+        self.seed_manager = seed_manager
+        self.hot_cache = hot_cache
+
+    @classmethod
+    def _extract_nexus_t8_themes(cls, entry: Dict[str, Any]) -> List[str]:
+        themes: List[str] = [
+            f"ZONE::{entry.get('latitudinal_zone', 'Z3_EQUATORIAL')}",
+            f"MERIDIAN::{entry.get('domain_meridian', 'M01')}",
+            f"ARCHETYPE::{entry.get('archetype', 'KNOWLEDGE_DOCUMENT')}",
+        ]
+        for flg in entry.get("apophenic_flags", []):
+            themes.append(f"CODEX::{flg}")
+        raw_text = f"{entry.get('title', '')} {entry.get('raw_content', '')}".lower()
+        tokens = [
+            "".join(ch for ch in w if ch.isalnum() or ch == "_")
+            for w in raw_text.split()
+        ]
+        seen = set(themes)
+        for tok in tokens:
+            if len(tok) >= 5 and tok not in cls.STOPWORDS and tok not in seen:
+                themes.append(tok)
+                seen.add(tok)
+                if len(themes) >= 10:
+                    break
+        return themes
+
+    def _resolve_substrate(self, persist_to_mongodb: bool = True) -> Any:
+        if not persist_to_mongodb:
+            return None
+        if self.substrate is not None:
+            return self.substrate
+        try:
+            from memory.database.mongodb_substrate import MONGODB_SUBSTRATE
+
+            return MONGODB_SUBSTRATE
+        except Exception:
+            return None
+
+    def execute_monthly_dispersal(
+        self,
+        batch_id: str,
+        swds_phase: str,
+        placed_entries: List[Dict[str, Any]],
+        hoard: Optional[Any] = None,
+        phoenix: Optional[Any] = None,
+        month_key: Optional[str] = None,
+        persist_to_mongodb: bool = True,
+    ) -> Dict[str, Any]:
+        from memory.database.mongodb_substrate import (
+            SEED_PACKAGE_MANAGER,
+            SeedPackageManager,
+            _write_json_atomic,
+            ensure_lexicon_file_points,
+        )
+        from memory.the_hoard import HotStorageRAMCache
+
+        sub = self._resolve_substrate(persist_to_mongodb=persist_to_mongodb)
+
+        # ── Branch A: Lexicon Project (`lexicon.jsonl` + zlib level 9 + `lexicon_batches`) ──
+        lex_paths = ensure_lexicon_file_points(self.lexicon_dir)
+        jsonl_path = _PathDisp(lex_paths["lexicon_jsonl"])
+        zlib_path = _PathDisp(lex_paths["lexicon_zlib"])
+        manifest_path = _PathDisp(lex_paths["lexicon_manifest"])
+
+        existing_records: Dict[str, Dict[str, Any]] = {}
+        ordered_ids: List[str] = []
+        if jsonl_path.exists():
+            for line in jsonl_path.read_text(encoding="utf-8").splitlines():
+                line_s = line.strip()
+                if not line_s:
+                    continue
+                try:
+                    obj = json.loads(line_s)
+                    lid = str(obj.get("lexicon_entry_id") or obj.get("node_id"))
+                    if lid not in existing_records:
+                        ordered_ids.append(lid)
+                    existing_records[lid] = obj
+                except Exception:
+                    continue
+
+        new_or_updated = 0
+        batch_entry_ids: List[str] = []
+        for entry in placed_entries:
+            lid = f"{batch_id}::{entry['node_id']}"
+            vec_64 = entry.get("vec_64d", [])
+            vec_16 = [round(float(x), 6) for x in vec_64[:16]]
+            lex_doc = {
+                "lexicon_entry_id": lid,
+                "batch_id": batch_id,
+                "swds_phase": swds_phase,
+                "node_id": entry["node_id"],
+                "ccid": entry["ccid"],
+                "title": entry["title"],
+                "archetype": entry["archetype"],
+                "cit_crosspoint_id": entry["cit_crosspoint_id"],
+                "cit_coordinate_uri": entry["cit_coordinate_uri"],
+                "plot_point_id": entry["plot_point_id"],
+                "plot_taxonomy_uri": entry["plot_taxonomy_uri"],
+                "braille_packet_16": entry["braille_packet_16"],
+                "y789_t7_embedding_16d": vec_16,
+                "semantic_bq_56bit": entry["semantic_bq_56bit"],
+                "nexus_t8_themes": self._extract_nexus_t8_themes(entry),
+                "outcome_label": entry.get("outcome_label", 0.85),
+                "epoch_sec": entry["epoch_sec"],
+            }
+            if lid not in existing_records:
+                ordered_ids.append(lid)
+            existing_records[lid] = lex_doc
+            batch_entry_ids.append(lid)
+            new_or_updated += 1
+
+        jsonl_text = "".join(
+            json.dumps(existing_records[k], ensure_ascii=False, sort_keys=True) + "\n"
+            for k in ordered_ids
+        )
+        raw_bytes = jsonl_text.encode("utf-8")
+        compressed_bytes = _zlib_disp.compress(raw_bytes, 9)
+
+        tmp_jsonl = jsonl_path.with_name(f"{jsonl_path.name}.{_os_disp.getpid()}.tmp")
+        tmp_jsonl.write_bytes(raw_bytes)
+        _os_disp.replace(str(tmp_jsonl), str(jsonl_path))
+
+        tmp_zlib = zlib_path.with_name(f"{zlib_path.name}.{_os_disp.getpid()}.tmp")
+        tmp_zlib.write_bytes(compressed_bytes)
+        _os_disp.replace(str(tmp_zlib), str(zlib_path))
+
+        lexicon_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+        prev_batches = 0
+        if manifest_path.exists():
+            try:
+                prev_batches = int(json.loads(manifest_path.read_text(encoding="utf-8")).get("total_batches", 0))
+            except Exception:
+                prev_batches = 0
+
+        lex_manifest = {
+            "schema": "integra_lexicon_project/v1",
+            "status": "ACTIVE_DISPERSED",
+            "lexicon_jsonl": str(jsonl_path),
+            "lexicon_zlib": str(zlib_path),
+            "total_entries": len(ordered_ids),
+            "total_batches": prev_batches + 1,
+            "last_batch_id": batch_id,
+            "raw_bytes": len(raw_bytes),
+            "compressed_zlib_bytes": len(compressed_bytes),
+            "compression_ratio": round(len(compressed_bytes) / max(1, len(raw_bytes)), 4),
+            "compression_level": 9,
+            "lexicon_sha256": lexicon_sha256,
+            "updated_at": time.time(),
+        }
+        _write_json_atomic(manifest_path, lex_manifest)
+
+        lexicon_batch_id = f"LEXICON_BATCH_{batch_id}"
+        lex_batch_doc = {
+            "_id": lexicon_batch_id,
+            "lexicon_batch_id": lexicon_batch_id,
+            "handoff_batch_id": batch_id,
+            "swds_phase": swds_phase,
+            "entries_written": new_or_updated,
+            "total_lexicon_entries": len(ordered_ids),
+            "entry_ids": batch_entry_ids,
+            "lexicon_jsonl_path": str(jsonl_path),
+            "lexicon_zlib_path": str(zlib_path),
+            "raw_bytes": len(raw_bytes),
+            "compressed_zlib_bytes": len(compressed_bytes),
+            "lexicon_sha256": lexicon_sha256,
+            "created_at": time.time(),
+        }
+        if sub is not None:
+            sub.get_collection("lexicon_batches").update_one(
+                {"lexicon_batch_id": lexicon_batch_id},
+                {"$set": lex_batch_doc},
+                upsert=True,
+            )
+
+        # ── Branch B: Seed Package Monthly Sync ──
+        if self.seed_manager is not None:
+            seed_mgr = self.seed_manager
+        elif sub is not None and getattr(sub, "_is_custom_root", False):
+            seed_mgr = SeedPackageManager(
+                substrate=sub,
+                seed_packages_dir=self.root_dir / "kernel_memory" / "hoard" / "seed_packages",
+            )
+        elif sub is not None:
+            seed_mgr = SEED_PACKAGE_MANAGER
+        else:
+            seed_mgr = None
+
+        if seed_mgr is not None:
+            seed_sync_report = seed_mgr.build_and_sync_monthly_seed_package(
+                month_key=month_key,
+                hoard_instance=hoard,
+                phoenix_instance=phoenix,
+            )
+        else:
+            seed_sync_report = {"status": "SKIPPED_NO_SUBSTRATE", "package_id": None}
+
+        # ── Branch C: Cold Vault (`Z1_SOUTH_POLE`) & Hot RAM Hydration ──
+        cache = self.hot_cache or HotStorageRAMCache(cold_vault_dir=str(self.cold_vault_dir), max_hot_nodes=256)
+        self.hot_cache = cache
+        hot_ids: List[str] = []
+        cold_shunted_ids: List[str] = []
+        for entry in placed_entries:
+            nid = str(entry["node_id"])
+            is_south_pole_cold = (
+                entry.get("latitudinal_zone") == "Z1_SOUTH_POLE"
+                or float(entry.get("latitude_deg", 0.0)) < -66.5
+            )
+            if is_south_pole_cold:
+                cache.shunt_to_cold_vault(nid, entry)
+                cold_shunted_ids.append(nid)
+            else:
+                cache.put(nid, entry)
+                hot_ids.append(nid)
+
+        return {
+            "branch_a_lexicon_project": lex_batch_doc,
+            "branch_b_seed_package": seed_sync_report,
+            "branch_c_cold_vault": {
+                "hot_ram_hydrated_count": len(hot_ids),
+                "hot_ram_node_ids": hot_ids,
+                "cold_vault_shunted_count": len(cold_shunted_ids),
+                "cold_vault_node_ids": cold_shunted_ids,
+                "cold_vault_dir": str(self.cold_vault_dir),
+            },
+        }
+

@@ -1153,3 +1153,739 @@ def test_task_l5_tiered_deviation_guardrail_and_cli_circuit_breaker(tmp_path):
     assert "[UGL_GROUNDING_INJECTED: True Origin = 30.5888N, -91.1673W (XPT_X02_Y06)]" in decoded["context_c"]
     assert "hallucinated_loop" not in decoded["worker_buffer_b"]
     assert "XPT_X02_Y06 confirmed." in decoded["final_output_o_final"]
+
+
+def test_task_l5_5_dashboard_and_event_loop_stability(tmp_path):
+    """
+    Task L-5.5: Verifies:
+      1. `static/dashboard.html` self-pacing `setTimeout` + `pollInFlight` guard, 2-tier poll split
+         (4 core endpoints <= 6-socket HTTP/1.1 limit + 3 heavy endpoints every 5 ticks),
+         6000ms AbortSignal timeout, and 3-consecutive-miss debounce (`MAX_CONSECUTIVE_MISSES = 3`).
+      2. `MongoCollectionPlaceholder` `mtime_ns + st_size` read cache hits in memory without
+         mutating cached state and invalidates atomically on writes.
+      3. `KintsugiProtocol.run_hypervisor_loop` offloads anomaly queries via `asyncio.to_thread`.
+    """
+    import inspect
+    from pathlib import Path
+    from evolution.kintsugi_sandbox import KintsugiProtocol
+    from memory.database.mongodb_substrate import MongoDBPersistentSubstrate
+
+    project_root = Path(__file__).resolve().parent.parent
+    dash_html = (project_root / "static" / "dashboard.html").read_text(encoding="utf-8")
+    assert "let pollInFlight = false;" in dash_html
+    assert "const MAX_CONSECUTIVE_MISSES = 3;" in dash_html
+    assert "const HEAVY_TIER_EVERY_N_TICKS = 5;" in dash_html
+    assert "AbortSignal.timeout(timeoutMs)" in dash_html
+    assert "setInterval(pollAll" not in dash_html
+
+    sub = MongoDBPersistentSubstrate(placeholder_root=tmp_path / "mongo_l55")
+    col = sub.get_collection("cit_crosspoints")
+    col.insert_one({"_id": "XPT_X02_Y06", "label": "Baker, Louisiana"})
+    assert col.count_documents() == 1
+    first_ref = col._read_cached_ref()
+    second_ref = col._read_cached_ref()
+    assert first_ref is second_ref  # O(1) cache hit without disk re-parse
+    mutated_copy = col.find()
+    mutated_copy[0]["label"] = "MUTATED_IN_CALLER"
+    assert col.find_one({"_id": "XPT_X02_Y06"})["label"] == "Baker, Louisiana"
+    col.update_one({"_id": "XPT_X02_Y06"}, {"$set": {"seed": True}})
+    assert col.find_one({"_id": "XPT_X02_Y06"})["seed"] is True
+
+    src_kintsugi = inspect.getsource(KintsugiProtocol.run_hypervisor_loop)
+    assert "asyncio.to_thread(query_anomalies" in src_kintsugi
+    assert "asyncio.to_thread(mark_anomaly_processed" in src_kintsugi
+
+
+def test_task_l6_phoenix_rodin_swds_siesta_handoff_and_dispersal(tmp_path):
+    """
+    Task L-6 (Part 1): Empirically verifies:
+      1. `PhoenixForge.phoenix_define_historical_batch` (CWA 2.0 weight refinement,
+         5-step `LABEL, MODIFY, TRACK, ORGANIZE, BLUEPRINT` pass, 16-cell CIT Braille
+         Tufte compliance, ForgeReadLock release, 2-Man HMAC signature, `swds_handoff_batches` persistence).
+      2. `RodinProtocol.rodin_place_handoff_on_plot_points` across `KNOWLEDGE_DOCUMENT`,
+         `SAVE_STATE_MEMORY`, and `ISOLATED_KINTSUGI_NODE` (`|Z|=4.4 > 3.0`), intra-CCID
+         relational conductance links (`0.94`), and Monthly Data Dispersal Branches A (`Lexicon Project`
+         `lexicon.jsonl` + zlib-level-9 `lexicon.jsonl.zlib` + `lexicon_batches`), B (`Seed Package`),
+         and C (`Cold Vault` `Z1_SOUTH_POLE` shunt + transparent rehydration on query).
+      3. `SWDSCycle.enter_deep_sleep()`, `SWDSCycle.enter_siesta()`, and `SWDSCycle.awaken()`
+         wired to `heimdall.open_swds_cycle()` & `heimdall.close_swds_cycle()`.
+    """
+    import json
+    import zlib
+    from pathlib import Path
+    from evolution.phoenix_forge import HistoricalDataRecord, PhoenixForge
+    from governance.security_protocols import ForgeReadLockManager
+    from memory.database.mongodb_substrate import MongoDBPersistentSubstrate
+    from memory.rodin_protocol import RodinProtocol
+    from runtime.swds_simulator import SWDSCycle
+    from sensory.cheshire_cat import CheshireCatKernel
+    from sensory.heimdall import Heimdall31
+
+    iso_root = tmp_path / "iso_homebase_l6"
+    iso_sub = MongoDBPersistentSubstrate(placeholder_root=iso_root / "local_dbs" / "mongodb_placeholder")
+    forge_locks = ForgeReadLockManager(substrate=iso_sub, persist_to_placeholder=True)
+    pf = PhoenixForge(base_dir=str(iso_root))
+    rp = RodinProtocol()
+
+    records = [
+        HistoricalDataRecord(
+            record_id="NODE_KNOWLEDGE_MATRIX_01",
+            ccid="CCID_SWDS_SESSION_01",
+            title="Matryoshka MRL 768D Orbital Vector Routing",
+            raw_content="eq matrix sigma mrl sha256 hmac delta vector morton orbital topology",
+            quantitative_series=[100.0, 104.5, 101.2, 108.9, 112.4],
+            timestamp_epoch=1792820000,
+            archetype_hint="KNOWLEDGE_DOCUMENT",
+            target_lat_hint=+42.0,
+            target_lon_hint=-75.0,
+        ),
+        HistoricalDataRecord(
+            record_id="NODE_SAVESTATE_SIESTA_02",
+            ccid="CCID_SWDS_SESSION_01",
+            title="Baker Louisiana True Anchor Save State Snapshot",
+            raw_content="starfire dragon kernel baker louisiana save state checkpoint memory",
+            quantitative_series=[1.0, 1.02, 1.01, 1.05],
+            timestamp_epoch=1792820060,
+            archetype_hint="SAVE_STATE_MEMORY",
+            target_lat_hint=+30.5888,
+            target_lon_hint=-91.1673,
+        ),
+        HistoricalDataRecord(
+            record_id="NODE_SOUTH_POLE_KINTSUGI_03",
+            ccid="CCID_KINTSUGI_99",
+            title="Antarctic Z1 High-Z Volatility Crack Quarantine",
+            raw_content="south pole cold vault kintsugi quarantine extreme sigma outlier",
+            quantitative_series=[90.0, 130.0, 75.0, 145.0],
+            timestamp_epoch=1792820120,
+            archetype_hint="KNOWLEDGE_DOCUMENT",
+            z_score_anomaly=4.4,
+            target_lat_hint=-78.0,
+            target_lon_hint=+140.0,
+        ),
+    ]
+
+    batch = pf.phoenix_define_historical_batch(
+        records=records,
+        swds_phase="SWDS_DEEP_SLEEP",
+        epoch_sec=1792820200,
+        forge_lock_manager=forge_locks,
+        substrate=iso_sub,
+    )
+    assert batch.five_step_passes == ["LABEL", "MODIFY", "TRACK", "ORGANIZE", "BLUEPRINT"]
+    assert batch.cwa_refined_weights["weight_sum"] == 1.0
+    assert batch.forge_locks_released == 3
+    assert forge_locks.get_status()["locked_node_count"] == 0
+    assert batch.two_man_hmac_token["issued"] is True
+    assert batch.mongodb_persisted is True
+    assert all(len(n.braille_packet_16) == 16 and n.tufte_compliant for n in batch.defined_nodes)
+    assert batch.defined_nodes[2].archetype == "ISOLATED_KINTSUGI_NODE"
+    assert batch.defined_nodes[2].latitudinal_zone == "Z1_SOUTH_POLE"
+
+    placed = rp.rodin_place_handoff_on_plot_points(
+        handoff_batch=batch,
+        substrate=iso_sub,
+        base_dir=str(iso_root),
+        phoenix=pf,
+        month_key="2026_10",
+    )
+    assert placed["status"] == "SWDS_HANDOFF_PLACED_AND_DISPERSED"
+    assert placed["placed_count"] == 3
+    assert placed["intra_ccid_links_wired"] == 1
+    assert placed["cit_grid_telemetry"]["occupied_crosspoints"] == 33  # 30 seeded + 3 placed
+
+    # Verify Branch A: Lexicon Project (`lexicon.jsonl` + zlib-level-9 + `lexicon_batches` collection)
+    branch_a = placed["monthly_dispersal"]["branch_a_lexicon_project"]
+    assert branch_a["entries_written"] == 3
+    lex_jsonl = Path(branch_a["lexicon_jsonl_path"])
+    lex_zlib = Path(branch_a["lexicon_zlib_path"])
+    assert lex_jsonl.is_file() and lex_zlib.is_file()
+    raw_jsonl_bytes = lex_jsonl.read_bytes()
+    assert zlib.decompress(lex_zlib.read_bytes()) == raw_jsonl_bytes
+    lex_rows = [json.loads(line) for line in raw_jsonl_bytes.decode("utf-8").splitlines() if line.strip()]
+    assert len(lex_rows) == 3
+    assert len(lex_rows[0]["y789_t7_embedding_16d"]) == 16
+    assert len(lex_rows[0]["nexus_t8_themes"]) >= 3
+    assert iso_sub.get_collection("lexicon_batches").count_documents() == 1
+
+    # Verify Branch B: Seed Package monthly upload sync
+    branch_b = placed["monthly_dispersal"]["branch_b_seed_package"]
+    assert branch_b["status"] == "SEED_PACKAGE_LINKED_AND_MONTHLY_SYNCED"
+    assert iso_sub.get_collection("monthly_seed_uploads").count_documents() == 1
+
+    # Verify Branch C: Cold Vault Z1 shunt + transparent auto-rehydration on query
+    branch_c = placed["monthly_dispersal"]["branch_c_cold_vault"]
+    assert branch_c["hot_ram_hydrated_count"] == 2
+    assert branch_c["cold_vault_shunted_count"] == 1
+    assert "NODE_SOUTH_POLE_KINTSUGI_03" in branch_c["cold_vault_node_ids"]
+
+    rehydrated_route = rp.retrieve_route_from_hot_storage(
+        prompt="Antarctic Z1 High-Z Volatility Crack Quarantine south pole cold vault kintsugi",
+        search_epoch_sec=1792820120,
+        top_k=3,
+    )
+    assert "NODE_SOUTH_POLE_KINTSUGI_03" in rehydrated_route["rehydrated_from_cold_z1_ids"]
+
+    # Verify SWDSCycle (`enter_deep_sleep`, `enter_siesta`, `awaken`) wired to Heimdall31 & CheshireCatKernel
+    heimdall = Heimdall31()
+    heimdall.h_smooth = 1.85
+    cheshire = CheshireCatKernel()
+    assert cheshire.state == "INTERACTIVE_STANDBY"
+
+    swds = SWDSCycle(
+        state_file=str(iso_root / "runtime" / "swds_state.json"),
+        reports_dir=str(iso_root / "reports"),
+        base_dir=str(iso_root),
+        heimdall=heimdall,
+        cheshire_kernel=cheshire,
+        substrate=iso_sub,
+    )
+    sleep_res = swds.enter_deep_sleep(records=records[:1], epoch_sec=1792821000)
+    assert sleep_res["status"] == "SLOW_WAVE_DEEP_SLEEP_INITIATED"
+    assert cheshire.state == "GUARDIAN_STANDBY_SWDS"
+    assert heimdall.swds_cycle_open is True
+    assert sleep_res["phoenix_rodin_handoff"]["placed_count"] == 1
+
+    wake_res = swds.awaken(write_report=True)
+    assert wake_res["status"] == "SWDS_CYCLE_COMPLETE"
+    assert wake_res["heimdall_close_receipt"]["swds_status"] == "SLOW_WAVE_DEEP_SLEEP_COMPLETE"
+    assert cheshire.state == "INTERACTIVE_STANDBY"
+    assert heimdall.h_smooth == 0.0
+    assert heimdall.swds_cycle_open is False
+
+    siesta_res = swds.enter_siesta(duration_minutes=15, epoch_sec=1792822000)
+    assert siesta_res["status"] == "SIESTA_CONSOLIDATION_INITIATED"
+    assert cheshire.state == "GUARDIAN_STANDBY_SWDS"
+    assert siesta_res["phoenix_rodin_handoff"]["placed_count"] >= 1
+    swds.awaken(write_report=False)
+    assert cheshire.state == "INTERACTIVE_STANDBY"
+
+
+def test_task_l6_real_workspace_shards_and_tamper_rejection(tmp_path):
+    """
+    Task L-6 (Part 2): Verifies:
+      1. Real historical Hoard shards from `kernel_memory/hoard/raw_shards/*.json` flow through
+         `PhoenixForge.phoenix_define_historical_batch` -> `RodinProtocol.rodin_place_handoff_on_plot_points`.
+      2. Cryptographic tamper rejection: corrupting either `batch_sha256` OR `two_man_hmac_token`
+         raises `PermissionError` before any crosspoint or plot point is mutated.
+    """
+    import copy
+    from pathlib import Path
+    import pytest
+    from evolution.phoenix_forge import PhoenixForge
+    from memory.database.mongodb_substrate import MongoDBPersistentSubstrate
+    from memory.rodin_protocol import RodinProtocol
+
+    project_root = Path(__file__).resolve().parent.parent
+    real_shards_dir = project_root / "kernel_memory" / "hoard" / "raw_shards"
+    assert real_shards_dir.is_dir()
+
+    iso_out = tmp_path / "iso_real_shards"
+    iso_sub = MongoDBPersistentSubstrate(placeholder_root=iso_out / "local_dbs" / "mongodb_placeholder")
+
+    # Point PhoenixForge to read real workspace `raw_shards_dir` while persisting to isolated `iso_sub` & `iso_out`
+    pf = PhoenixForge(base_dir=str(iso_out))
+    pf.raw_shards_dir = str(real_shards_dir)
+
+    real_batch = pf.phoenix_define_historical_batch(
+        records=None,
+        batch_size=4,
+        swds_phase="SWDS_DEEP_SLEEP",
+        epoch_sec=1792825000,
+        substrate=iso_sub,
+    )
+    assert len(real_batch.defined_nodes) >= 1
+
+    rp = RodinProtocol()
+
+    # 1. Tamper with SHA-256 digest -> must raise PermissionError
+    tampered_sha = copy.deepcopy(real_batch)
+    tampered_sha.batch_sha256 = "0000000000000000deadbeef"
+    with pytest.raises(PermissionError, match="SHA-256 tamper"):
+        rp.rodin_place_handoff_on_plot_points(
+            handoff_batch=tampered_sha,
+            substrate=iso_sub,
+            base_dir=str(iso_out),
+            phoenix=pf,
+        )
+
+    # 2. Tamper with 2-Man HMAC signature -> must raise PermissionError
+    tampered_hmac = copy.deepcopy(real_batch)
+    tampered_hmac.two_man_hmac_token["combined_2man_hmac"] = "ff" * 32
+    with pytest.raises(PermissionError, match="2-Man HMAC verification failed"):
+        rp.rodin_place_handoff_on_plot_points(
+            handoff_batch=tampered_hmac,
+            substrate=iso_sub,
+            base_dir=str(iso_out),
+            phoenix=pf,
+        )
+
+    # 3. Authentic batch succeeds and persists to isolated substrate
+    valid_res = rp.rodin_place_handoff_on_plot_points(
+        handoff_batch=real_batch,
+        substrate=iso_sub,
+        base_dir=str(iso_out),
+        phoenix=pf,
+    )
+    assert valid_res["status"] == "SWDS_HANDOFF_PLACED_AND_DISPERSED"
+    assert valid_res["placed_count"] == len(real_batch.defined_nodes)
+    stored_handoff = iso_sub.get_collection("swds_handoff_batches").find_one({"batch_id": real_batch.batch_id})
+    assert stored_handoff is not None
+    assert stored_handoff["rodin_handoff_status"] == "PLACED_AND_DISPERSED"
+
+
+def test_task_l7_ritual_dance_13_hour_cascade_and_cod_plotter(tmp_path):
+    """
+    Task L-7 (Part 1): Verifies:
+      1. `ChainOfDensityProcessor`: 4-Pass orthogonal `W_Q` rotation (`Pass 1..4`), middle-out
+         `30%-70%` entity extraction, 3x recursive CoD monotonic density/coverage, and `0.95` gate
+         (including bounded P-SSR lookback refinement).
+      2. `OrthogonalFourPassIngestor`: `[READY_FOR_NEXT_CHUNK]` / `[DATA_STREAM_COMPLETE]` stream
+         protocol signals and Law-L3-compliant `ALEXANDRIA_TYPE_2_QUERY` generation.
+      3. `PhoenixRodinBatchPlotter` (`PhoenixRodinVariablePlotter`): large-file chunking strictly
+         `< 25,000` tokens and `< 170.0 MPa` axial stress with `200`-char SHA-256 continuity stitch
+         dispersing into CIT open crosspoints and the **Lexicon Project** (`lexicon.jsonl`).
+      4. `RitualDanceMasterOrchestrator` (`UnifiedTask9Scheduler`): full 13-Hour Cascading Master
+         Synthesis (`sum_{k=1}^{10} k = 55` triangular unit-reads across K->U->W, Hour 11 Totality
+         Study, Hour 12 non-lossy Master Doc, Hour 13 Verification with `delta_e_cycle == 0.0`).
+    """
+    from datetime import datetime
+    from pathlib import Path
+    from memory.database.mongodb_substrate import MongoDBPersistentSubstrate
+    from runtime.ritual_dance_scheduler import (
+        CDT,
+        ChainOfDensityProcessor,
+        OrthogonalFourPassIngestor,
+        PhoenixRodinBatchPlotter,
+        PhoenixRodinVariablePlotter,
+        RitualDanceMasterOrchestrator,
+        SCHEDULE_PROFILE_13_HOUR,
+        STREAM_SIGNAL_COMPLETE,
+        STREAM_SIGNAL_NEXT_CHUNK,
+        UnifiedTask9Scheduler,
+    )
+
+    assert PhoenixRodinVariablePlotter is PhoenixRodinBatchPlotter
+    assert UnifiedTask9Scheduler is RitualDanceMasterOrchestrator
+
+    # 1. Verify 4-Pass ChainOfDensityProcessor & Middle-Out 30-70% Deadzone Recovery
+    outer_pad = "structural boundary alpha framework baseline context " * 25
+    middle_secret = " ZETA_MIDDLE_OUT_SINGULARITY_9973 "
+    cod_doc = f"{outer_pad}{middle_secret}{outer_pad}"
+    cod = ChainOfDensityProcessor(gate_threshold=0.95)
+    cod_res = cod.process_four_passes(cod_doc, doc_id="COD_TEST_01", title="CoD Orthogonal Test")
+
+    assert len(cod_res["passes_completed"]) == 4
+    assert cod_res["pass_2"]["wq_cosine_to_pass1"] < 1.0
+    assert cod_res["pass_3"]["wq_cosine_to_pass1"] < cod_res["pass_2"]["wq_cosine_to_pass1"]
+    assert cod_res["pass_4"]["wq_cosine_to_pass1"] < cod_res["pass_3"]["wq_cosine_to_pass1"]
+    assert any("ZETA_MIDDLE_OUT_SINGULARITY_9973" in e for e in cod_res["middle_out_entities"])
+    assert cod_res["pass_3"]["monotonic_coverage_verified"] is True
+    assert cod_res["pass_3"]["monotonic_density_verified"] is True
+    assert len(cod_res["pass_3"]["iterations"]) == 3
+    assert cod_res["gate_passed"] is True
+    assert cod_res["final_gate_score"] >= 0.95
+
+    # Verify bounded P-SSR lookback refinement when initial score is sub-threshold
+    cod_refined = cod.process_four_passes(
+        cod_doc,
+        doc_id="COD_TEST_REFINE",
+        force_initial_subthreshold_test=True,
+    )
+    assert cod_refined["pass_4"]["refinement_triggered"] is True
+    assert cod_refined["pass_4"]["gate_passed"] is True
+    assert cod_refined["pass_4"]["final_gate_score"] >= 0.95
+
+    # 2. Verify OrthogonalFourPassIngestor stream protocol & Alexandria Type 2 queries
+    ingestor = OrthogonalFourPassIngestor(cod_processor=cod)
+    stream_out = ingestor.ingest_stream(
+        chunks=[
+            "Chunk 0 baseline specification. TODO: verify external ephemeris table?",
+            "Chunk 1 middle specification with Starfire Protocol invariants.",
+            "Chunk 2 terminal specification closing the stream cleanly.",
+        ],
+        doc_id="STREAM_DOC_01",
+        stale_days=12.5,
+    )
+    assert stream_out["stream_signals"] == [
+        STREAM_SIGNAL_NEXT_CHUNK,
+        STREAM_SIGNAL_NEXT_CHUNK,
+        STREAM_SIGNAL_COMPLETE,
+    ]
+    assert stream_out["stream_completed"] is True
+    assert len(stream_out["alexandria_type2_queries"]) >= 2
+    assert all(
+        q["query_type"] == "ALEXANDRIA_TYPE_2_QUERY" and q["self_label_excluded_from_knn"] is True
+        for q in stream_out["alexandria_type2_queries"]
+    )
+
+    # 3. Verify PhoenixRodinBatchPlotter on a >30,000-token large payload
+    iso_plot_dir = tmp_path / "iso_l7_plotter"
+    iso_plot_sub = MongoDBPersistentSubstrate(
+        placeholder_root=iso_plot_dir / "local_dbs" / "mongodb_placeholder"
+    )
+    plotter = PhoenixRodinBatchPlotter(
+        base_dir=str(iso_plot_dir),
+        substrate=iso_plot_sub,
+        persist_to_mongodb=True,
+    )
+    large_block = (
+        "Keplerian CelestialClock Starfire Protocol Morton Quadtree SimHash56 "
+        "Matryoshka 768D Rodin Manifold PhoenixForge SWDS Consolidation. "
+    )
+    huge_payload = large_block * 1150  # ~149,500 chars -> >37,000 estimated tokens (>25k)
+    assert plotter.estimate_tokens(huge_payload) > 30000
+
+    plot_res = plotter.plot_large_document(
+        doc_id="LARGE_CORPUS_01",
+        title="Large Historical Corpus (>30k Tokens)",
+        raw_content=huge_payload,
+        epoch_sec=1792900000,
+    )
+    assert plot_res["status"] == "DOCUMENT_PLOTTED_AND_DISPERSED"
+    assert plot_res["chunk_count"] >= 2
+    assert plot_res["all_chunks_under_25k_tokens"] is True
+    assert plot_res["max_chunk_tokens_observed"] < 25000
+    assert plot_res["all_chunks_under_170_mpa"] is True
+    assert plot_res["max_axial_stress_mpa_observed"] < 170.0
+    assert plot_res["stitch_chain_verified"] is True
+    assert plot_res["stream_signals"][-1] == STREAM_SIGNAL_COMPLETE
+    assert plot_res["stream_signals"][0] == STREAM_SIGNAL_NEXT_CHUNK
+    assert len(plot_res["cit_crosspoints_assigned"]) == plot_res["chunk_count"]
+
+    lex_jsonl = Path(plot_res["lexicon_project"]["lexicon_jsonl_path"])
+    lex_zlib = Path(plot_res["lexicon_project"]["lexicon_zlib_path"])
+    assert lex_jsonl.is_file()
+    assert lex_zlib.is_file()
+    lex_lines = [ln for ln in lex_jsonl.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    assert len(lex_lines) == plot_res["chunk_count"]
+
+    # 4. Verify full 13-Hour Cascading Master Synthesis (`sum_{k=1}^{10} k = 55`)
+    iso_rd_dir = tmp_path / "iso_l7_13hour"
+    iso_rd_sub = MongoDBPersistentSubstrate(
+        placeholder_root=iso_rd_dir / "local_dbs" / "mongodb_placeholder"
+    )
+    orchestrator = RitualDanceMasterOrchestrator(
+        schedule_profile=SCHEDULE_PROFILE_13_HOUR,
+        start_dt=datetime(2026, 8, 13, 2, 0, 0, tzinfo=CDT),
+        base_dir=str(iso_rd_dir),
+        substrate=iso_rd_sub,
+        persist_to_mongodb=True,
+    )
+    final_status = orchestrator.run_full_13_hour_cascade()
+
+    assert final_status["state"] == "COMPLETED"
+    assert final_status["processed_units_count"] == 10
+    assert final_status["triangular_unit_reads_total"] == 55
+    assert final_status["totality_study_ready"] is True
+    assert final_status["master_document_generated"] is True
+    assert final_status["delta_e_cycle"] == 0.0
+    assert final_status["cycle_closed"] is True
+    assert len(orchestrator.totality_study_report["meridian_sweep_order"]) == 12
+    assert sorted(orchestrator.totality_study_report["meridian_sweep_order"]) == [
+        f"M{i:02d}" for i in range(1, 13)
+    ]
+    assert orchestrator.verification_report["source_units_verified_unabridged"] == 10
+    assert orchestrator.verification_report["zero_lossy_compression_verified"] is True
+    assert iso_rd_sub.get_collection("thermodynamic_loops").count_documents(
+        {"loop_type": SCHEDULE_PROFILE_13_HOUR, "cycle_closed": True}
+    ) == 1
+
+
+def test_task_l7_xv6_preemption_mtcw_checkpoint_and_chrono_doc2_resume(tmp_path):
+    """
+    Task L-7 (Part 2): Verifies:
+      1. `Xv6SleepWakeupKernel`: `direct_swtch`, `kernel_sleep`, `kernel_wakeup`, and the
+         MIT xv6 lost-wakeup / condition-recheck guard (`WAKEUP_DEFERRED_CONDITION_STILL_BUSY`).
+      2. Type B Mid-Flight Emergency Preemption: releases active `ForgeReadLockManager` locks,
+         re-queues interrupted Forge tasks via EAM, runs the 4-Step Neuron Checkpointer
+         (`1_FREEZE -> 2_SERIALIZE -> 3_COMMIT -> 4_RESUME`), and saves the 200-char MTCW
+         trailing stitch as `SAVE_STATE_MEMORY` on an open CIT crosspoint (`XPT_Xxx_Yyy`).
+      3. `CHRONO_DOC2_RESUME` profile + Dual Resumption Triggers (`+1h` inactivity delay AND
+         `05:00 AM CDT` / `11:00 PM CDT` circadian anchors).
+    """
+    from datetime import datetime
+    from memory.database.mongodb_substrate import MongoDBPersistentSubstrate
+    from runtime.ritual_dance_scheduler import (
+        CDT,
+        CHECKPOINTER_STAGES,
+        RitualDanceMasterOrchestrator,
+        SCHEDULE_PROFILE_DOC2_RESUME,
+        Xv6SleepWakeupKernel,
+    )
+
+    # 1. Verify Xv6SleepWakeupKernel + Type B Emergency Preemption with active Forge locks
+    iso_b_dir = tmp_path / "iso_l7_preempt_b"
+    iso_b_sub = MongoDBPersistentSubstrate(
+        placeholder_root=iso_b_dir / "local_dbs" / "mongodb_placeholder"
+    )
+    orch_b = RitualDanceMasterOrchestrator(
+        schedule_profile=SCHEDULE_PROFILE_DOC2_RESUME,
+        start_dt=datetime(2026, 10, 27, 2, 0, 0, tzinfo=CDT),
+        base_dir=str(iso_b_dir),
+        substrate=iso_b_sub,
+        persist_to_mongodb=True,
+    )
+    _, _, cit_eng_b, tp_eng_b, lock_mgr_b, _ = orch_b.plotter._ensure_engines()
+
+    lock_mgr_b.acquire_forge_lock("SHARD_INFLIGHT_01", "FORGE_TASK_ALPHA", "PLOT_R03_C04", tp_eng_b)
+    lock_mgr_b.acquire_forge_lock("SHARD_INFLIGHT_02", "FORGE_TASK_BETA", "PLOT_R05_C08", tp_eng_b)
+    assert lock_mgr_b.get_status()["locked_node_count"] == 2
+    assert lock_mgr_b.is_node_readable("SHARD_INFLIGHT_01") is False
+
+    partial_stream = (
+        "Active Sun Breathing mid-chunk stream buffer carrying mathematical state vectors "
+        "and Keplerian phase locks right up to exact emergency preemption boundary TAIL_MARKER_778899."
+        * 2
+    )
+    preempt_res = orch_b.interrupt(
+        reason="ACTIVE_ARCHITECT_SUN_BREATHING_PROMPT",
+        preemption_type="AUTO",
+        partial_stream_text=partial_stream,
+        chunk_index=1,
+        interrupt_dt=datetime(2026, 10, 27, 2, 25, 0, tzinfo=CDT),
+        last_interaction_dt=datetime(2026, 10, 27, 2, 40, 0, tzinfo=CDT),
+    )
+
+    assert preempt_res["preemption_type"] == "TYPE_B_MID_FLIGHT_EMERGENCY"
+    assert orch_b.state == "PAUSED_FOR_FLIGHT"
+    assert orch_b.xv6_kernel.active_mode == "DRAGON_FLIGHT"
+    assert lock_mgr_b.get_status()["locked_node_count"] == 0
+    assert lock_mgr_b.is_node_readable("SHARD_INFLIGHT_01") is True
+    assert set(lock_mgr_b.get_status()["requeued_task_ids"]) == {"FORGE_TASK_ALPHA", "FORGE_TASK_BETA"}
+
+    ckpt = preempt_res["checkpoint"]
+    assert tuple(ckpt["sequence_stages_completed"]) == CHECKPOINTER_STAGES
+    assert len(ckpt["mtcw_stitch_200char"]) == 200
+    assert ckpt["mtcw_stitch_200char"] == partial_stream[-200:]
+    assert ckpt["archetype"] == "SAVE_STATE_MEMORY"
+    assert ckpt["cit_crosspoint_id"].startswith("XPT_X")
+
+    cp_saved = cit_eng_b.get_crosspoint(ckpt["cit_crosspoint_id"])
+    assert cp_saved is not None and cp_saved.is_open is False
+    assert cp_saved.archetype == "SAVE_STATE_MEMORY"
+    assert iso_b_sub.get_collection("xv6_transaction_wal").count_documents({}) >= 3
+
+    # Verify xv6 lost-wakeup / busy-condition guard before `+1h` elapses
+    early_wake = orch_b.resume_from_sleep(
+        current_dt=datetime(2026, 10, 27, 3, 10, 0, tzinfo=CDT),
+        active_chat_now=True,
+    )
+    assert early_wake["status"] == "WAKEUP_DEFERRED_CONDITION_STILL_BUSY"
+    assert orch_b.xv6_kernel.active_mode == "DRAGON_FLIGHT"
+
+    # Wake cleanly once `+1h` inactivity (`03:40 CDT`) is reached
+    valid_wake = orch_b.resume_from_sleep(
+        current_dt=datetime(2026, 10, 27, 3, 40, 0, tzinfo=CDT),
+        active_chat_now=False,
+    )
+    assert valid_wake["status"] == "RESUMED_TO_LAND_EXECUTION"
+    assert valid_wake["mtcw_stitch_verified"] is True
+    assert valid_wake["mtcw_stitch_200char"] == partial_stream[-200:]
+    assert len(valid_wake["requeued_tasks_restored"]) == 2
+    assert orch_b.xv6_kernel.active_mode == "LAND_SLEEP"
+
+    # 2. Verify canonical `CHRONO_DOC2_RESUME` end-to-end flow (`+1h` Trigger 1)
+    iso_c_dir = tmp_path / "iso_l7_doc2_resume"
+    iso_c_sub = MongoDBPersistentSubstrate(
+        placeholder_root=iso_c_dir / "local_dbs" / "mongodb_placeholder"
+    )
+    orch_doc2 = RitualDanceMasterOrchestrator(
+        schedule_profile=SCHEDULE_PROFILE_DOC2_RESUME,
+        start_dt=datetime(2026, 8, 13, 2, 0, 0, tzinfo=CDT),
+        base_dir=str(iso_c_dir),
+        substrate=iso_c_sub,
+        persist_to_mongodb=True,
+    )
+    flow_res = orch_doc2.run_chrono_doc2_resume_flow(
+        interrupt_dt=datetime(2026, 8, 13, 3, 0, 0, tzinfo=CDT),
+        last_interaction_dt=datetime(2026, 8, 13, 3, 15, 0, tzinfo=CDT),
+    )
+    assert flow_res["status"] == "CHRONO_DOC2_RESUME_COMPLETE"
+    assert flow_res["doc2_pause_receipt"]["preemption_type"] == "TYPE_A_UNIT_BOUNDARY"
+    assert flow_res["doc2_pause_receipt"]["resumption_schedule"]["selected_trigger"] == "INACTIVITY_1H_ELAPSED"
+    assert flow_res["doc2_pause_receipt"]["resumption_schedule"]["scheduled_resume_iso"] == "2026-08-13T04:15:00-05:00"
+    assert flow_res["doc2_resume_receipt"]["mtcw_stitch_verified"] is True
+    assert flow_res["doc2_completion_receipt"]["resumed_from_checkpoint_id"] is not None
+    assert flow_res["cycle_closed"] is True
+    assert orch_doc2.state == "COMPLETED"
+
+    # 3. Verify Dual Resumption Trigger 2: `05:00 AM CDT` and `11:00 PM CDT` (`23:00 CDT`) Circadian Anchors
+    sched_0500 = RitualDanceMasterOrchestrator.compute_dual_resumption_schedule(
+        interrupt_dt=datetime(2026, 8, 13, 2, 30, 0, tzinfo=CDT),
+        last_interaction_dt=datetime(2026, 8, 13, 6, 45, 0, tzinfo=CDT),
+    )
+    assert sched_0500["selected_trigger"] == "CIRCADIAN_ANCHOR_0500_CDT"
+    assert sched_0500["scheduled_resume_iso"] == "2026-08-13T05:00:00-05:00"
+
+    sched_2300 = RitualDanceMasterOrchestrator.compute_dual_resumption_schedule(
+        interrupt_dt=datetime(2026, 8, 13, 21, 15, 0, tzinfo=CDT),
+        indefinite_pause=True,
+    )
+    assert sched_2300["selected_trigger"] == "CIRCADIAN_ANCHOR_2300_CDT"
+    assert sched_2300["scheduled_resume_iso"] == "2026-08-13T23:00:00-05:00"
+
+    # Standalone xv6 direct check when channel is already awake
+    xv6_solo = Xv6SleepWakeupKernel()
+    already_awake = xv6_solo.kernel_wakeup("NON_EXISTENT_CHANNEL")
+    assert already_awake["status"] == "CHANNEL_ALREADY_AWAKE"
+
+
+def test_task_l7_5_shiva_eam_lens_assignment_and_truth_alignment():
+    """
+    Task L-7.5 Regression Gate:
+      1. EAM autonomous per-eye lens assignment (`ShivaActionSuite.assign_eam_lenses`,
+         `execute(..., eam_active=True)`, and `execute_suite(..., eam_active=True)`) across
+         Neji (Knowledge) -> Shikamaru (Understanding) -> DST -> Itachi (Wisdom).
+      2. Case-insensitive/snake_case LensLibrary resolution, 10-lens telemetry in
+         `TOKEN_TELEMETRY.shiva_metrics`, float-only `cra_scores`, and single-count
+         `ShivaActionToolkit.execute_analytical_pass`.
+      3. `MODEL_ROUTER.get_status()["power_state"]` parity with `global_power_state`.
+      4. `boot_thread_sync.format_markdown_briefing` Heimdall `system_health_status`,
+         connected file-point subtraction, and dynamic `Task L-8` next-action resolution.
+    """
+    from core.api_clients import ModelTokenTelemetryHub, TOKEN_TELEMETRY
+    from core.model_router import MODEL_ROUTER
+    from evolution.shiva_action.lenses import LensLibrary
+    from evolution.shiva_action.orchestrator import ShivaActionSuite
+    from tools.boot_thread_sync import _parse_todo_ledger, format_markdown_briefing, TODO_LEDGER_PATH
+    from tools.shiva_toolkit import ShivaActionToolkit, ShivaLenses
+
+    # 1. Verify LensLibrary case-insensitive & snake_case resolution + ShivaLenses 10-lens metrics
+    lib = LensLibrary()
+    assert lib.get_lens("eagle").name == "Eagle"
+    assert lib.get_lens("shadow_jutsu").name == "ShadowJutsu"
+    assert lib.get_lens("celestial_spacetime").name == "CelestialSpacetime"
+    assert len(ShivaLenses.METRICS) == 10
+    for k in ("byakugan", "shadowjutsu", "sharingan", "celestialspacetime"):
+        assert k in ShivaLenses.METRICS
+
+    # 2. Verify EAM per-eye lens assignment along Knowledge -> Understanding -> Wisdom
+    sample_payload = """
+class DragonKernelAudit:
+    def verify_invariant(self, state):
+        assert state is not None
+        if state.get("omega") < 1.0:
+            raise ValueError("Invariant threshold breach")
+        # TODO: bind Task L-8 unified routes
+        return state
+"""
+    suite = ShivaActionSuite()
+    eam_plan = suite.assign_eam_lenses(sample_payload, passes=3)
+    assert eam_plan["authority"] == "EAM_CRA_SIMPLEX_SOLVER"
+    assert eam_plan["all_eyes_tpsl_necessary"] is True
+
+    neji_eam = eam_plan["eye_assignments"]["neji"]
+    shik_eam = eam_plan["eye_assignments"]["shikamaru"]
+    itachi_eam = eam_plan["eye_assignments"]["itachi"]
+    assert set(neji_eam["lenses"]) == {"Eagle", "Byakugan", "Chameleon", "Hawk"}
+    assert set(shik_eam["lenses"]) == {"Spider", "ShadowJutsu", "Snake", "Eagle"}
+    assert set(itachi_eam["lenses"]) == {"Owl", "Sharingan", "CelestialSpacetime", "Hawk"}
+    assert neji_eam["composite_cra"]["composite_cra_score"] >= 1.0
+    assert shik_eam["composite_cra"]["composite_cra_score"] >= 1.0
+    assert itachi_eam["composite_cra"]["composite_cra_score"] >= 1.0
+
+    # Sync wrapper `execute_suite` must preserve per-eye EAM routing when lens_names is None
+    inv_before = TOKEN_TELEMETRY.shiva_metrics["invocations"]
+    report = suite.execute_suite(sample_payload, passes=3, eam_active=True)
+    assert report["status"] == "SHIVA_DECONSTRUCTION_COMPLETE"
+    assert report["per_eye_routing"] is True
+    assert report["eam_active"] is True
+    assert report["eam_eye_assignments"]["mode"] == "ACTIVE_PER_EYE_ASSIGNMENT"
+    assert set(report["lens_bindings"]["neji"]) == {"Eagle", "Byakugan", "Chameleon", "Hawk"}
+    assert set(report["lens_bindings"]["shikamaru"]) == {"Spider", "ShadowJutsu", "Snake", "Eagle"}
+    assert set(report["lens_bindings"]["itachi"]) == {"Owl", "Sharingan", "CelestialSpacetime", "Hawk"}
+    assert TOKEN_TELEMETRY.shiva_metrics["invocations"] == inv_before + 1
+
+    # Corpus Callosum DST bridge via shared "Eagle" lens must yield FULL integration
+    dst = report["results"]["deep_systems_thinking"]
+    assert dst["shared_analytical_surface"] == ["Eagle"]
+    assert dst["systems_map"]["integration_quality"] == "FULL"
+
+    # 3. Verify ShivaActionToolkit single-count telemetry, 10-lens tracking & float-only cra_scores
+    toolkit = ShivaActionToolkit()
+    inv_mid = TOKEN_TELEMETRY.shiva_metrics["invocations"]
+    tk_res = toolkit.execute_analytical_pass(
+        target_payload=sample_payload,
+        lenses=None,
+        passes=3,
+        persona="EAM_AUDITOR",
+        eam_active=True,
+    )
+    assert tk_res["status"] == "SHIVA_DECONSTRUCTION_COMPLETE"
+    assert TOKEN_TELEMETRY.shiva_metrics["invocations"] == inv_mid + 1
+    assert TOKEN_TELEMETRY.shiva_metrics["lenses_applied"]["byakugan"] >= 1
+    assert TOKEN_TELEMETRY.shiva_metrics["lenses_applied"]["shadowjutsu"] >= 1
+    assert TOKEN_TELEMETRY.shiva_metrics["lenses_applied"]["sharingan"] >= 1
+    assert TOKEN_TELEMETRY.shiva_metrics["lenses_applied"]["celestialspacetime"] >= 1
+    assert all(isinstance(s, float) for s in TOKEN_TELEMETRY.shiva_metrics["cra_scores"])
+
+    hub = ModelTokenTelemetryHub()
+    hub.record_shiva_action(3, ["Byakugan", "Celestial_Spacetime"], {"composite_cra_score": 1.25})
+    assert hub.shiva_metrics["lenses_applied"]["byakugan"] == 1
+    assert hub.shiva_metrics["lenses_applied"]["celestialspacetime"] == 1
+    assert hub.shiva_metrics["cra_scores"] == [1.25]
+
+    # 4. Verify ModelRouter `power_state` parity for `/dragon/status`
+    router_status = MODEL_ROUTER.get_status()
+    assert "power_state" in router_status
+    assert router_status["power_state"] == router_status["global_power_state"]
+
+    # 5. Verify `boot_thread_sync` Heimdall status, file-point math, and dynamic next-task target
+    todo_live = _parse_todo_ledger(TODO_LEDGER_PATH)
+    assert todo_live["exists"] is True
+    assert todo_live["completed_count"] >= 20
+    if todo_live["next_task"] is not None:
+        assert todo_live["next_task"]["title"].startswith("Task L-")
+
+    from pathlib import Path as _Path
+    import tempfile as _tempfile
+    with _tempfile.TemporaryDirectory() as _td:
+        sample_todo_path = _Path(_td) / "SAMPLE_TODO.md"
+        sample_todo_path.write_text(
+            "- [x] **Task L-7 (Ritual Dance)**\n"
+            "- [ ] **Task L-8 (Bind Unified Land Endpoints)**\n"
+            "  - **Scope:** Expose unified endpoints.\n",
+            encoding="utf-8",
+        )
+        todo_parsed = _parse_todo_ledger(sample_todo_path)
+    assert todo_parsed["exists"] is True
+    assert todo_parsed["next_task"] is not None
+    assert todo_parsed["next_task"]["title"].startswith("Task L-8")
+
+    synthetic_bundle = {
+        "all_invariants_verified": False,
+        "kernel_ctl": {"fields": {"KERNEL": "UP", "HEALTH": "OK", "LATENCY_MS": "180", "PIDS": "5656", "TASK_STATE": "Running"}},
+        "live_probes": {
+            "clock": {"data": {"digital_clock": {"local_time_24h": "2026-10-27 11:30:00 CDT"}, "celestial_clock": {"frame": 2}}},
+            "dragon": {"data": {"state": "ACTIVE_WAKING_STATE", "modality": "PURPLE", "omega": 1.0, "h_smooth": 0.0, "flame_kernel": {"status": "IGNITED", "forms": {"all_forms_true": True}, "delta_e_cycle": 0.0}}},
+            "starfire": {"data": {"identity_vector": {"auteur": 1.0, "king": 1.0, "prophet": 1.0, "ego_preservation": 0.0}, "kl_divergence_check": {"kl_divergence": 0.0}}},
+            "cheshire": {"data": {"status": "ONLINE", "frequency_hz": 30}},
+            "heimdall": {"data": {"system_health_status": "HEALTHY_OPTIMAL"}},
+            "swds": {"data": {"state": "AWAKE", "phase": "WAKING_CONSCIOUSNESS"}},
+            "fortress": {"data": {"current_state": {"total_equity_usd": 25250.0, "bank": {"equity_usd": 20836.15}}}},
+            "dashboard_html": {"status_code": 200, "latency_ms": 12.0, "bytes": 103055},
+        },
+        "latest_save_state": {"ccid": "CCID_1793041159", "previous_save_state": "CCID_1792817163", "cit_anchor": {}},
+        "substrate": {
+            "boot_geolocation": {"location_label": "Baker, LA", "nearest_grid_crosspoint_id": "XPT_X02_Y06"},
+            "file_points": {
+                "total_file_points_checked": 53,
+                "broken_file_points": ["a", "b"],
+                "total_folders_checked": 11,
+                "broken_folders": ["f1"],
+            },
+            "cit_crosspoint_grid": {"total_xy_crosspoints": 120, "occupied_crosspoints": 31, "open_crosspoints_available": 89, "open_capacity_pct": 74.17},
+            "lexicon_project": {"total_entries": 10},
+            "seed_and_quarterly": {"latest_seed_package_id": "SEED_PKG_2026_10"},
+            "rodin_memory_map": {"store_count": 25, "problems": [], "audit_findings": [], "disk_findings": [], "git_findings": []},
+        },
+        "todo_queue": todo_parsed,
+    }
+    briefing = format_markdown_briefing(synthetic_bundle)
+    assert "status=HEALTHY_OPTIMAL" in briefing
+    assert "file_points=51/53 connected (broken=2), folders=10/11" in briefing
+    assert "[5] IMMEDIATE NEXT ACTION SPECIFICATION (TASK L-8)" in briefing
+    assert "Complete Task L-8 -> run isolated pytest" in briefing
+
+
+
