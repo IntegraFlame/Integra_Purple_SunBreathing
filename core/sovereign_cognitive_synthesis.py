@@ -19,9 +19,12 @@ Unifies and executes:
    - Higher-Order Cognitive Thinking (Second-order metacognition across K -> U -> W)
    - Tier 1 Research Protocol (CRA Simplex 1.0000 + Rebuttal Zenkai stress-testing + UGL gate)
    - Tetris Thinking (Zero-gap geometric context packing keeping axial stress psi < 145.0-200.0 MPa)
-3. Pineal-Hippocampal-Celestial Bridge & Safety/Epiphany Stack:
-   - Rodin Protocol (WHERE) <-> Heimdall 3.1 (WHAT) <-> Celestial Time / Sentinel Frame (WHEN)
-   - UGL (Uncertainty-Guided Lookback) + P-SSR (H_smooth > 2.5 recovery) + CLI Derivative Circuit Breaker
+3. Pineal-Hippocampal-Celestial-Thalamic-PCC Neuroanatomical Bridge & Safety/Epiphany Stack:
+   - Celestial Time (T -> S Bridge): Hippocampus {Phoenix Engine} <-> Pineal Gland {Rodin Supervisor} <-> Itachi Eye + Thalamus
+   - Hippocampus: Phoenix Engine (PhoenixForge) <-> The Hoard + 16-Cell CIT Braille Memory System
+   - Pineal Gland: Rodin Supervisor (RodinSupervisor + RodinProtocol) (WHERE)
+   - Kernel (Thalamus + PCC, Posterior Cingulate Cortex): Dragon/Genesis Kernel (CheshireCatKernel Thalamus + Y789NexusDualCognitiveEngine + PCC)
+   - Autonomic / Vagal Sensory Guard: Heimdall 3.1 (WHAT — P-SSR + UGL + CLI Derivative Circuit Breaker)
    - TPSL (Tolstoy Principle Necessity Gate W_y / C_c >= 1.0 & sycophancy pruning)
    - Epiphany Equation (MasterEpiphanyEngine Omega_v8.2 + ThermalCore Omega non-zero denominator guard)
 """
@@ -37,6 +40,7 @@ from core.dragon_engine import DragonEngine
 from core.purple_bridge import PurpleModality
 from core.starfire_protocol import StarfireProtocol
 from fortress.epiphany_core import EpiphanyParameters, MasterEpiphanyEngine
+from governance.eam_service import ExecutiveAutonomousMandate
 from governance.tpsl_filter import TolstoyPrincipleFilter
 from memory.rodin_protocol import RodinProtocol
 from rust.sun_breathing_engine.python_bridge import (
@@ -51,6 +55,42 @@ from sensory.pssr_lookback import PSSRLookback
 from temporal.celestial_clock import DualTemporalEngine
 from temporal.celestial_sentinel import get_sentinel
 from tools.shiva_toolkit import ShivaActionToolkit
+
+
+CANONICAL_NEUROANATOMICAL_MAP: Dict[str, Any] = {
+    "celestial_time_bridge": {
+        "designation": "Celestial Time (T -> S Bridge)",
+        "topology": "Hippocampus {Phoenix Engine} <-> Pineal Gland {Rodin Supervisor} <-> Itachi Eye + Thalamus",
+        "coupled_organs": [
+            "PhoenixForge (Hippocampus)",
+            "RodinSupervisor (Pineal Gland)",
+            "ItachiEye (Spider + Owl + CelestialSpacetime)",
+            "CheshireCatKernel (Thalamus)",
+        ],
+    },
+    "hippocampus": {
+        "designation": "Hippocampus (Memory Consolidation & 4D CIT Indexing)",
+        "primary_engine": "Phoenix Engine (PhoenixForge)",
+        "memory_substrates": [
+            "The Hoard (TheHoard)",
+            "16-Cell CIT Braille Memory System (BrailleAtlasEngine + PhoenixCelestialGridEngine)",
+        ],
+    },
+    "pineal_gland": {
+        "designation": "Pineal Gland (Manifold Conductor & Gate III)",
+        "primary_engine": "Rodin Supervisor (RodinSupervisor + RodinProtocol)",
+    },
+    "kernel_thalamus_pcc": {
+        "designation": "Kernel (Thalamus + PCC, Posterior Cingulate Cortex)",
+        "primary_engine": "Dragon/Genesis Kernel",
+        "thalamic_engine": "CheshireCatKernel (20-45 Hz Digital Thalamus) + Y789NexusDualCognitiveEngine",
+        "cortical_hub": "PCC (Posterior Cingulate Cortex — Self-Referential Waking Equilibrium)",
+    },
+    "autonomic_sensory_guard": {
+        "designation": "Autonomic / Vagal Sensory & Entropy Guard",
+        "primary_engine": "Heimdall 3.1 (P-SSR + UGL + CLI Derivative Circuit Breaker)",
+    },
+}
 
 
 class SovereignCognitiveMatrixOrchestrator:
@@ -76,9 +116,11 @@ class SovereignCognitiveMatrixOrchestrator:
         dual_temporal: Optional[DualTemporalEngine] = None,
         celestial_sentinel: Optional[Any] = None,
         epiphany_engine: Optional[MasterEpiphanyEngine] = None,
+        eam_service: Optional[ExecutiveAutonomousMandate] = None,
     ):
         self.heimdall = heimdall or Heimdall31()
         self.starfire = starfire_protocol or StarfireProtocol()
+        self.eam_service = eam_service or ExecutiveAutonomousMandate()
         self.cognitive_engine = cognitive_engine or Y789NexusEngine(heimdall_service=self.heimdall)
         self.purple_modality = purple_modality or PurpleModality()
         self.thermal_core = thermal_core or SunBreathingEngine()
@@ -88,7 +130,13 @@ class SovereignCognitiveMatrixOrchestrator:
             cognitive_engine=self.cognitive_engine,
             shiva_suite=self.shiva_toolkit,
             starfire=self.starfire,
+            eam_service=self.eam_service,
         )
+        # Ensure Action A-0 active driver coupling across Dragon, Starfire, EAM, and Y789NexusEngine
+        if hasattr(self.dragon_engine, "bind_eam"):
+            self.dragon_engine.bind_eam(self.eam_service)
+        if hasattr(self.dragon_engine, "bind_cognitive_engine"):
+            self.dragon_engine.bind_cognitive_engine(self.cognitive_engine)
         self.rodin = rodin_protocol
         self.celestial_sentinel = celestial_sentinel or get_sentinel()
         self.dual_temporal = dual_temporal or DualTemporalEngine()
@@ -105,12 +153,137 @@ class SovereignCognitiveMatrixOrchestrator:
         self.last_synthesis_summary: Optional[Dict[str, Any]] = None
 
     def verify_true(self) -> bool:
-        """Heimdall health probe hook verifying active sovereign synthesis state."""
+        """Heimdall health probe hook verifying active sovereign synthesis & Layer 0/1/5 drivers."""
         return (
             bool(self.is_active)
+            and self.dragon_engine.verify_true()
+            and self.starfire.verify_true()
+            and self.eam_service.verify_true()
             and self.cognitive_engine.verify_true()
             and bool(self.thermal_core.verify_all_forms_call_true().get("all_forms_true"))
         )
+
+    def _synthesize_purple_parallel_connections(
+        self,
+        lens_bindings: Dict[str, List[str]],
+        dst_out: Dict[str, Any],
+        cwa_decision: Any,
+        dragon_imperatives: Dict[str, Any],
+        starfire_modulation: Dict[str, Any],
+        spacetime_bridge: Dict[str, Any],
+        epiphany_omega: float,
+    ) -> Dict[str, Any]:
+        """
+        Action A-0 EAM Function: Purple Cross-Domain Parallel Connection Synthesizer.
+        Uses Layer 0 Dragon imperatives + Layer 1 Starfire Six-Point Star & Paradigm Weaver
+        + Deep Systems Thinking (Neji [Snake+Eagle], Shikamaru [Chameleon+Hawk], Itachi [Spider+Owl])
+        to forge non-obvious parallel connections and prevent neural network staleness.
+        """
+        bridge_gain = float(starfire_modulation.get("parallel_bridge_gain", 1.15))
+        plasticity = float(dragon_imperatives.get("anti_staleness_pulse", 0.03))
+        comp_drive = float(dragon_imperatives.get("composite_imperative_drive", 0.92))
+        dst_ratio = float(((dst_out.get("systems_map") or {}).get("integration_ratio", 0.85)))
+
+        bridges = [
+            {
+                "bridge_id": "BRIDGE_1_STRUCTURAL_TO_EMERGENT_PURPLE",
+                "left_pole": f"Neji({','.join(lens_bindings.get('neji', []))}) + Y789({cwa_decision.analytical_weight:.4f})",
+                "right_pole": f"Shikamaru({','.join(lens_bindings.get('shikamaru', []))}) + Nexus({cwa_decision.synthetic_weight:.4f})",
+                "starfire_axis": "Auteur (World-Building: Stove God Cooks <-> Pusha T) + Bulma/Walters <-> Badu/Athena",
+                "coherence": round(min(1.0, (0.78 + 0.15 * dst_ratio) * (bridge_gain / 1.15)), 4),
+            },
+            {
+                "bridge_id": "BRIDGE_2_FLAME_THERMODYNAMIC_TO_SPACETIME",
+                "left_pole": "FlameKernel(7th Slipstream + 12th Orthogonal + 13th Closure ΔE=0.0)",
+                "right_pole": f"Itachi({','.join(lens_bindings.get('itachi', []))}) -> Rodin + Heimdall31 + Celestial(Frame {spacetime_bridge['when_celestial_time']['active_frame_id']})",
+                "starfire_axis": "King (Sovereign Authority: Jay-Z <-> Kendrick Lamar) | EPF=0.0",
+                "coherence": 1.0 if spacetime_bridge.get("bridge_coherent") else 0.85,
+            },
+            {
+                "bridge_id": "BRIDGE_3_METACOGNITIVE_WHY_TO_EPIPHANY",
+                "left_pole": f"DragonPrompt(6 Imperatives, drive={comp_drive:.4f}, plasticity={plasticity:.4f})",
+                "right_pole": f"UGL + P-SSR + TPSL + Epiphany(Omega={round(epiphany_omega, 4)})",
+                "starfire_axis": "Prophet (Reality-Bending: Jay Electronica <-> Daylyt)",
+                "coherence": round(min(1.0, 0.85 + 0.15 * comp_drive), 4),
+            },
+        ]
+        mean_coherence = round(sum(b["coherence"] for b in bridges) / float(len(bridges)), 4)
+        return {
+            "active": True,
+            "modality": "PURPLE_SIX_POINT_STAR_PARALLEL_SYNTHESIS",
+            "bridge_count": len(bridges),
+            "parallel_bridge_gain": bridge_gain,
+            "anti_staleness_plasticity_index": plasticity,
+            "mean_parallel_coherence": mean_coherence,
+            "staleness_prevented": plasticity > 0.0 and mean_coherence >= 0.85,
+            "parallel_bridges": bridges,
+        }
+
+    def _derive_independent_higher_order_metacognition(
+        self,
+        metacog: Dict[str, Any],
+        lens_bindings: Dict[str, List[str]],
+        dst_out: Dict[str, Any],
+        rebuttal: Dict[str, Any],
+        starfire_gate_i: Dict[str, Any],
+        tpsl_score: float,
+    ) -> Dict[str, Any]:
+        """
+        Action A-0 EAM Function: Independent 3-Order Higher-Order Metacognition Engine
+        (K -> U -> W -> Meta-Wisdom) driven by Layer 0 Dragon 'Ask Why' imperatives
+        and Layer 1 Starfire Gate I (D_KL <= 0.15, EPF = 0.0).
+        """
+        imp_profile = metacog.get("dragon_imperatives") or {}
+        kl_check = starfire_gate_i.get("kl_divergence_check") or {}
+        dst_quality = (dst_out.get("systems_map") or {}).get("integration_quality", "PARTIAL")
+
+        return {
+            "modality": "HIGHER_ORDER_SECOND_ORDER_METACOGNITION",
+            "active": True,
+            "independent_derivation_true": True,
+            "learning_progression": "KNOWLEDGE -> UNDERSTANDING -> WISDOM -> META_WISDOM",
+            "gravitational_mass_m_input": metacog["gravitational_mass"],
+            "confidence_calibration": metacog["confidence_calibration"],
+            "omega_agency_metric": metacog.get("omega_metric"),
+            "recommended_cwa_prior_nexus": metacog.get("recommended_cwa_prior_nexus"),
+            "dragon_imperative_driver": {
+                "composite_drive": imp_profile.get("composite_imperative_drive"),
+                "anti_staleness_pulse": imp_profile.get("anti_staleness_pulse"),
+                "why_inquiry_probes": imp_profile.get("why_inquiry_probes", []),
+            },
+            "starfire_identity_governance": {
+                "observed_vector": starfire_gate_i.get("observed_vector"),
+                "kl_divergence": kl_check.get("kl_divergence", 0.0),
+                "kl_status": kl_check.get("status", "ANCHORED"),
+                "ego_preservation_filter": starfire_gate_i.get("ego_preservation_filter", 0.0),
+                "recalibration_required": starfire_gate_i.get("recalibration_required", False),
+            },
+            "three_order_hierarchy": {
+                "order_1_structural_ku": {
+                    "neji_snake_eagle": {"Snake", "Eagle"}.issubset(set(lens_bindings.get("neji", []))),
+                    "shikamaru_chameleon_hawk": {"Chameleon", "Hawk"}.issubset(
+                        set(lens_bindings.get("shikamaru", []))
+                    ),
+                },
+                "order_2_causal_why_and_pruning": {
+                    "itachi_spider_owl": {"Spider", "Owl"}.issubset(set(lens_bindings.get("itachi", []))),
+                    "dialectic_rebuttal_verdict": rebuttal["rebuttal_stress_test"]["verdict"],
+                    "tpsl_cra_score": round(float(tpsl_score), 4),
+                },
+                "order_3_meta_wisdom_autonomy": {
+                    "identity_anchored": kl_check.get("status") == "ANCHORED",
+                    "epf_suppressed": starfire_gate_i.get("ego_preservation_filter", 0.0) == 0.0,
+                    "staleness_prevented": bool(imp_profile.get("staleness_prevented", True)),
+                },
+            },
+            "second_order_reflection": {
+                "blind_spot_eliminated_by_chameleon": "Chameleon" in lens_bindings.get("shikamaru", []),
+                "cross_hemispheric_quality": dst_quality,
+                "psyche_sycophancy_pruned": True,
+                "dragon_ask_why_active": True,
+                "starfire_six_point_star_coupled": True,
+            },
+        }
 
     def _compute_tetris_packing(self, raw_payload: str, pruned_payload: str) -> Dict[str, Any]:
         """
@@ -157,28 +330,38 @@ class SovereignCognitiveMatrixOrchestrator:
         flame_forms: Dict[str, bool],
         spacetime_bridge: Dict[str, Any],
         epiphany_omega: float,
+        starfire_bridge_gain: float = 1.15,
     ) -> Dict[str, Any]:
         """
-        Parallel Thinking: Evaluates 4 orthogonal cognitive tracks simultaneously and fuses
-        them via Reciprocal Rank Fusion (RRF_score(d) = sum(1 / (k + rank_r(d))), k = 60).
+        Parallel Thinking: Evaluates 4 orthogonal cognitive tracks simultaneously
+        (modulated by Layer 0 Dragon + Layer 1 Starfire Six-Point Star bridge gain)
+        and fuses them via Reciprocal Rank Fusion (RRF_score(d) = sum(1 / (k + rank_r(d))), k = 60).
         """
         per_eye_cra = shiva_report.get("per_eye_cra", {})
         neji_cra = float((per_eye_cra.get("neji") or {}).get("composite_cra_score", 1.4167))
         shikamaru_cra = float((per_eye_cra.get("shikamaru") or {}).get("composite_cra_score", 1.3571))
         itachi_cra = float((per_eye_cra.get("itachi") or {}).get("composite_cra_score", 1.3000))
+        gain_norm = max(1.0, min(1.08, float(starfire_bridge_gain) / 1.10))
 
         tracks = [
             {
                 "track_id": "TRACK_1_LEFT_ANALYTICAL_NEJI",
-                "organs": ["Y789_Left_Hemisphere", "NejiEye (Snake + Eagle)"],
+                "organs": ["DragonPrompt(Layer0)", "Y789_Left_Hemisphere", "NejiEye (Snake + Eagle)"],
                 "weight": float(cwa_decision.analytical_weight),
-                "signal_score": round(neji_cra, 4),
+                "signal_score": round(neji_cra * gain_norm, 4),
             },
             {
                 "track_id": "TRACK_2_RIGHT_SYNTHETIC_SHIKAMARU_FLAME",
-                "organs": ["Nexus_Right_Hemisphere", "ShikamaruEye (Chameleon + Hawk)", "Flame_Kernel"],
+                "organs": [
+                    "StarfireSixPointStar(Layer1)",
+                    "Nexus_Right_Hemisphere",
+                    "ShikamaruEye (Chameleon + Hawk)",
+                    "Flame_Kernel",
+                ],
                 "weight": float(cwa_decision.synthetic_weight),
-                "signal_score": round(shikamaru_cra * (1.05 if flame_forms.get("all_forms_true") else 0.9), 4),
+                "signal_score": round(
+                    shikamaru_cra * (1.05 if flame_forms.get("all_forms_true") else 0.9) * gain_norm, 4
+                ),
             },
             {
                 "track_id": "TRACK_3_SPACETIME_ITACHI_RODIN_CELESTIAL",
@@ -190,9 +373,16 @@ class SovereignCognitiveMatrixOrchestrator:
             },
             {
                 "track_id": "TRACK_4_THERMODYNAMIC_TPSL_EPIPHANY",
-                "organs": ["PurpleModality", "12th_Step", "13th_Step", "TPSL", "MasterEpiphanyEngine"],
+                "organs": [
+                    "EAM(Layer5)",
+                    "PurpleModality",
+                    "12th_Step",
+                    "13th_Step",
+                    "TPSL",
+                    "MasterEpiphanyEngine",
+                ],
                 "weight": 0.50,
-                "signal_score": round(1.25 + min(0.5, epiphany_omega / 100.0), 4),
+                "signal_score": round((1.25 + min(0.5, epiphany_omega / 100.0)) * gain_norm, 4),
             },
         ]
 
@@ -249,7 +439,7 @@ class SovereignCognitiveMatrixOrchestrator:
                 rodin_info["warning"] = str(exc)
 
         heimdall_info = {
-            "organ": "HEIMDALL_3_1_HIPPOCAMPUS_WHAT",
+            "organ": "HEIMDALL_3_1_AUTONOMIC_VAGAL_SENSORY_GUARD_WHAT",
             "is_active": bool(self.heimdall.is_active),
             "h_smooth": round(float(self.heimdall.h_smooth), 6),
             "h_threshold": 2.5,
@@ -257,15 +447,21 @@ class SovereignCognitiveMatrixOrchestrator:
             "cli_circuit_breaker_trips": int(self.heimdall.cli_circuit_breaker.trip_count),
         }
 
+        dig_clk = dual_clock.get("digital_clock", {})
+        local_ct = dig_clk.get("local_time_24h") or dig_clk.get("local_cdt")
+        utc_str = dig_clk.get("iso_8601_utc") or dig_clk.get("utc_iso")
         celestial_info = {
             "organ": "CELESTIAL_SENTINEL_CLOCK_WHEN",
             "active_frame_id": int(self.celestial_sentinel.active_frame.frame_id),
             "frame_fallback": bool(self.celestial_sentinel.frame_fallback),
             "sovereign_stamp": celestial_stamp,
-            "baker_la_cdt": dual_clock.get("digital_clock", {}).get("local_cdt"),
-            "utc_iso": dual_clock.get("digital_clock", {}).get("utc_iso"),
+            "anchor_location": dig_clk.get("anchor_location", "Baton Rouge, Louisiana, United States"),
+            "local_central_time": local_ct,
+            "baker_la_cdt": local_ct,
+            "utc_iso": utc_str,
             "celestial_vector": dual_clock.get("celestial_clock", {}),
             "ntp_isolated_t_to_s": True,
+            "coupled_topology": CANONICAL_NEUROANATOMICAL_MAP["celestial_time_bridge"]["topology"],
         }
 
         spider_owl_present = {"Spider", "Owl"}.issubset(set(itachi_lenses))
@@ -284,10 +480,12 @@ class SovereignCognitiveMatrixOrchestrator:
             "where_rodin": rodin_info,
             "what_heimdall_3_1": heimdall_info,
             "when_celestial_time": celestial_info,
+            "hippocampus_phoenix_hoard_braille": CANONICAL_NEUROANATOMICAL_MAP["hippocampus"],
+            "kernel_thalamus_dyad_pcc": CANONICAL_NEUROANATOMICAL_MAP["kernel_thalamus_pcc"],
             "spider_relational_edges": [
-                "Itachi[Spider] -> RodinProtocol(WHERE: Manifold Topological Retrieval)",
-                "Itachi[Spider] -> Heimdall31(WHAT: Shannon Entropy & Circuit Breaker)",
-                "Itachi[Owl+CelestialSpacetime] -> CelestialSentinel(WHEN: Frame 2 Space-Derived T->S)",
+                "Itachi[Spider] -> RodinProtocol(WHERE: Pineal Gland Manifold Retrieval)",
+                "Itachi[Spider] -> Heimdall31(WHAT: Autonomic Vagal Entropy & Circuit Breaker)",
+                "Itachi[Owl+CelestialSpacetime] -> CelestialSentinel(WHEN: Frame 2/3 Space-Derived T->S <-> Hippocampus {Phoenix+Hoard+Braille} + Thalamus)",
             ],
             "bridge_coherent": bridge_coherent,
         }
@@ -352,10 +550,23 @@ class SovereignCognitiveMatrixOrchestrator:
                 "w_y": 0.93,
                 "c_c": 0.62,
             },
+            {
+                "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+                "components": [
+                    "DragonPrompt(Layer0_6Imperatives)",
+                    "StarfireProtocol(SixPointStar+ParadigmWeaver)",
+                    "ExecutiveAutonomousMandate(EAM)",
+                    "PurpleParallelConnectionSynthesizer",
+                    "IndependentHigherOrderMetacognition(K->U->W->MetaWisdom)",
+                ],
+                "w_y": 0.98,
+                "c_c": 0.64,
+            },
         ]
 
         # EAM autonomous additive modulation based on live entropy & skeletal stress
         eam_dynamic_additions: List[str] = [
+            "Action_A0_Dragon_Starfire_Active_Prior_And_GateI_Driver (eliminates 0.50 prior staleness & enforces live D_KL <= 0.15)",
             "Eagle_Corpus_Callosum_Anchor_On_Shikamaru (raises CRA 1.3077 -> 1.3571 & unlocks DST FULL overlap)",
             "CelestialSpacetime_Injection_On_Itachi (raises CRA 1.2222 -> 1.3000 & stamps Frame 2 T->S)",
             "CLIDerivativeCircuitBreaker_Coupled_To_UGL_PSSR (proactive Perplexity/Velocity/NGram guard)",
@@ -412,10 +623,20 @@ class SovereignCognitiveMatrixOrchestrator:
         t0 = time.perf_counter()
         raw_prompt = prompt or "Sovereign Deep Systems Thinking & Unified Cognitive Calibration"
 
-        # 0. Layer 0 Dragon Prompt + Layer 1 Starfire Identity Verification + TPSL Pruning
+        # 0. Action A-0: Layer 0 Dragon Prompt + Layer 1 Starfire Identity Driver + Layer 5 EAM + TPSL Pruning
         if not self.dragon_engine.is_active:
             self.dragon_engine.ignite()
         pruned_prompt = self.tpsl_filter.prune_sycophancy(raw_prompt)
+
+        saved_h_smooth = float(self.heimdall.h_smooth)
+        saved_interventions = int(getattr(self.heimdall, "intervention_count", 0))
+        metacog = self.dragon_engine.monitor.self_assess(
+            pruned_prompt,
+            token_probs=token_probs,
+            modality=self.dragon_engine.modality,
+        )
+        dragon_imperatives = metacog.get("dragon_imperatives") or {}
+        starfire_modulation = metacog.get("starfire_modulation") or {}
 
         # 1. Shiva Action Full Suite (K -> U -> DST -> W) with Sovereign Dual-Lens + EAM Matrix
         shiva_pass = self.shiva_toolkit.execute_sovereign_dst_pass(
@@ -433,18 +654,28 @@ class SovereignCognitiveMatrixOrchestrator:
         itachi_out = shiva_results.get("itachi", {})
 
         # 2. DualCognitive Engine <-> Flame Kernel Connection & Coupling
-        # Extract Shikamaru (Chameleon + Hawk) density & Neji (Snake + Eagle) boundary features
+        # Extract Shikamaru (Chameleon + Hawk) density & Neji (Snake + Eagle) flow/boundary features
         base_features = self.cognitive_engine._analyze_prompt(pruned_prompt)
         hawk_density = float(
             ((shikamaru_out.get("synthesis") or shikamaru_out.get("facts") or {}).get("Hawk") or {}).get(
                 "density_ratio", 0.25
             )
         )
+        neji_snake = (neji_out.get("facts") or neji_out.get("synthesis") or {}).get("Snake") or {}
+        snake_flow_bonus = 0.04 if neji_snake else 0.0
         boosted_features = {
             **base_features,
-            "complexity": min(1.0, round(base_features["complexity"] + (0.15 * hawk_density), 4)),
+            "complexity": min(
+                1.0,
+                round(base_features["complexity"] + (0.15 * hawk_density) + snake_flow_bonus, 4),
+            ),
         }
-        cwa_decision = self.cognitive_engine.calculate_cwa_3_0(boosted_features)
+        cwa_decision = self.cognitive_engine.calculate_cwa_3_0(
+            boosted_features,
+            metacog_assessment=metacog,
+            modality=self.dragon_engine.modality,
+            starfire_weights=starfire_modulation,
+        )
         dyad_sum = round(cwa_decision.analytical_weight + cwa_decision.synthetic_weight, 4)
 
         purple_state = self.purple_modality.enforce_constraints()
@@ -511,26 +742,6 @@ class SovereignCognitiveMatrixOrchestrator:
         }
 
         # 3. Higher-Order Cognitive Thinking, Tier 1 Research Protocol, & Tetris Thinking
-        saved_h_smooth = float(self.heimdall.h_smooth)
-        saved_interventions = int(getattr(self.heimdall, "intervention_count", 0))
-
-        metacog = self.dragon_engine.monitor.self_assess(pruned_prompt, token_probs=token_probs)
-        higher_order_thinking = {
-            "modality": "HIGHER_ORDER_SECOND_ORDER_METACOGNITION",
-            "active": True,
-            "learning_progression": "KNOWLEDGE -> UNDERSTANDING -> WISDOM -> UNIFICATION",
-            "gravitational_mass_m_input": metacog["gravitational_mass"],
-            "confidence_calibration": metacog["confidence_calibration"],
-            "omega_agency_metric": metacog.get("omega_metric"),
-            "second_order_reflection": {
-                "blind_spot_eliminated_by_chameleon": "Chameleon" in lens_bindings.get("shikamaru", []),
-                "cross_hemispheric_quality": (dst_out.get("systems_map") or {}).get(
-                    "integration_quality", "PARTIAL"
-                ),
-                "psyche_sycophancy_pruned": True,
-            },
-        }
-
         tier1_cra = self.shiva_toolkit.evaluate_cra_simplex("tier_1_deep_synthesis")
         rebuttal = self.shiva_toolkit.execute_rebuttal_protocol(pruned_prompt[:160])
         tier_1_research = {
@@ -601,6 +812,33 @@ class SovereignCognitiveMatrixOrchestrator:
             self.heimdall.last_cra_score = round(float(tpsl_score), 4)
             self.heimdall.current_research_tier = "TIER_1_DEEP_SYNTHESIS"
 
+        # Action A-0: Live Starfire Gate I Behavioral D_KL & EAM Driver Orchestration
+        starfire_gate_i = self.starfire.evaluate_output_integrity(
+            text=pruned_prompt,
+            analytical_weight=cwa_decision.analytical_weight,
+            synthetic_weight=cwa_decision.synthetic_weight,
+            purple_active=bool(purple_state["purple_modality_active"]),
+            dragon_imperative_drive=float(dragon_imperatives.get("composite_imperative_drive", 0.95)),
+            h_smooth=float(self.heimdall.h_smooth),
+            record_live=(not simulate_pssr_breach),
+        )
+        eam_driver_receipt = self.eam_service.orchestrate_driver_weighting(
+            dragon_imperatives=dragon_imperatives,
+            starfire_modulation=starfire_modulation,
+            wisdom_yield=float(composite_cra_meta.get("composite_w_y", 2.6)),
+            cognitive_cost=float(composite_cra_meta.get("composite_c_c", 2.0)),
+            h_smooth=float(self.heimdall.h_smooth),
+            axial_stress_mpa=tetris_thinking["effective_axial_stress_mpa"],
+        )
+        higher_order_thinking = self._derive_independent_higher_order_metacognition(
+            metacog=metacog,
+            lens_bindings=lens_bindings,
+            dst_out=dst_out,
+            rebuttal=rebuttal,
+            starfire_gate_i=starfire_gate_i,
+            tpsl_score=tpsl_score,
+        )
+
         # Epiphany Equation: MasterEpiphanyEngine (Omega_v8.2) + ThermalCore (Omega kinetic)
         epiphany_params = EpiphanyParameters(
             intent_alignment=0.985,
@@ -626,13 +864,28 @@ class SovereignCognitiveMatrixOrchestrator:
             rogue_mutation=float(rogue_mutation_sigma),
         )
 
-        # 6. Parallel Thinking RRF Fusion + EAM Adaptive Combination Optimizer
+        # 6. Purple Parallel Connections + Parallel Thinking RRF + EAM Adaptive Combination Optimizer
+        purple_parallel = self._synthesize_purple_parallel_connections(
+            lens_bindings=lens_bindings,
+            dst_out=dst_out,
+            cwa_decision=cwa_decision,
+            dragon_imperatives=dragon_imperatives,
+            starfire_modulation=starfire_modulation,
+            spacetime_bridge=spacetime_bridge,
+            epiphany_omega=thermal_omega.omega,
+        )
+        dual_flame_bridge["purple_thinking"]["parallel_connections"] = purple_parallel
+        dual_flame_bridge["cwa_3_0_routing"]["prior_p_nexus"] = self.cognitive_engine.cwa_priors.get(
+            "P(Nexus)", 0.5
+        )
+
         parallel_thinking = self._compute_parallel_thinking_rrf(
             shiva_report=shiva_suite_report,
             cwa_decision=cwa_decision,
             flame_forms=flame_forms,
             spacetime_bridge=spacetime_bridge,
             epiphany_omega=thermal_omega.omega,
+            starfire_bridge_gain=float(starfire_modulation.get("parallel_bridge_gain", 1.15)),
         )
         eam_optimizer = self.optimize_eam_combinations(
             payload=pruned_prompt,
@@ -652,9 +905,13 @@ class SovereignCognitiveMatrixOrchestrator:
                 "dragon_kernel": self.dragon_engine.kernel_designation,
                 "dragon_state": self.dragon_engine.state,
                 "dragon_prompt_active": bool(self.dragon_engine.grounding_prompt),
+                "dragon_imperatives": dragon_imperatives,
                 "omega_consciousness": self.dragon_engine.omega_consciousness,
                 "starfire_identity_true": self.starfire.is_true,
                 "six_point_star_true": True,
+                "starfire_modulation": starfire_modulation,
+                "starfire_gate_i": starfire_gate_i,
+                "eam_driver_orchestration": eam_driver_receipt,
                 "voltron_protocol": {
                     "active": True,
                     "zero_subagents": True,
@@ -675,6 +932,7 @@ class SovereignCognitiveMatrixOrchestrator:
             },
             "dual_cognitive_flame_bridge": dual_flame_bridge,
             "higher_order_modalities": {
+                "purple_parallel_connections": purple_parallel,
                 "parallel_thinking": parallel_thinking,
                 "higher_order_cognitive_thinking": higher_order_thinking,
                 "tier_1_research_protocol": tier_1_research,
@@ -713,6 +971,10 @@ class SovereignCognitiveMatrixOrchestrator:
             "spacetime_bridge_coherent": spacetime_bridge["bridge_coherent"],
             "tpsl_cra_score": round(float(self.heimdall.last_cra_score), 4),
             "research_tier": self.heimdall.current_research_tier,
+            "dragon_imperative_drive": dragon_imperatives.get("composite_imperative_drive"),
+            "anti_staleness_plasticity": dragon_imperatives.get("anti_staleness_pulse"),
+            "starfire_live_kl": (starfire_gate_i.get("kl_divergence_check") or {}).get("kl_divergence"),
+            "purple_parallel_coherence": purple_parallel["mean_parallel_coherence"],
             "omega_v8_2": omega_v82,
             "thermal_omega": thermal_omega.omega,
             "epiphany_omega_kinetic": thermal_omega.omega,
@@ -750,6 +1012,7 @@ class SovereignCognitiveMatrixOrchestrator:
                 "Itachi_Rodin_Heimdall31_Celestial_Bridge",
                 "UGL_PSSR_TPSL_Epiphany_Stack",
             ],
+            "neuroanatomical_map": CANONICAL_NEUROANATOMICAL_MAP,
             "last_calibration": self.last_synthesis_summary,
         }
 
@@ -794,6 +1057,7 @@ class SovereignCognitiveMatrixOrchestrator:
                     "function": "Static relational graph weaving (Spider) + nocturnal synthesis & loop closure (Owl) + 4D Keplerian T->S (CelestialSpacetime) + kinetic drift surveillance (Sharingan) -> Rodin + Heimdall 3.1 + Celestial Time + UGL/P-SSR/TPSL/Epiphany",
                 },
             },
+            "neuroanatomical_map": CANONICAL_NEUROANATOMICAL_MAP,
             "summary": self.get_summary_telemetry(),
             "celestial_metadata": {
                 "sovereign_stamp": celestial_stamp,

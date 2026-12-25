@@ -98,6 +98,10 @@ STREAM_SIGNAL_NEXT_CHUNK = "[READY_FOR_NEXT_CHUNK]"
 STREAM_SIGNAL_COMPLETE = "[DATA_STREAM_COMPLETE]"
 DEFAULT_SLEEP_CHANNEL = "CHAN_RITUAL_DANCE_LAND"
 
+MAX_XV6_SWITCH_TRACE = 500
+MAX_RITUAL_HOURLY_LEDGER = 500
+MAX_RITUAL_CHECKPOINTS = 250
+
 CARTOGRAPHIC_MERIDIANS_12: Tuple[str, ...] = tuple(f"M{i:02d}" for i in range(1, 13))
 
 FOUR_COD_PASS_NAMES: Tuple[str, str, str, str] = (
@@ -1046,6 +1050,23 @@ class PhoenixRodinBatchPlotter:
             self.authenticator,
         )
 
+    def _ensure_status_engines(self) -> Tuple[Any, Any]:
+        """Lightweight lazy init for read-only telemetry — avoids cold-booting ChromaDB/Rodin."""
+        from governance.security_protocols import ForgeReadLockManager
+        from memory.braille_atlas_engine import PhoenixCelestialGridEngine
+
+        if self.cit_grid_engine is None:
+            self.cit_grid_engine = PhoenixCelestialGridEngine(
+                substrate=self.substrate,
+                persist_on_init=self.persist_to_mongodb and (self.substrate is not None),
+            )
+        if self.forge_lock_manager is None:
+            self.forge_lock_manager = ForgeReadLockManager(
+                substrate=self.substrate,
+                persist_to_placeholder=self.persist_to_mongodb and (self.substrate is not None),
+            )
+        return self.cit_grid_engine, self.forge_lock_manager
+
     def plot_large_document(
         self,
         doc_id: str,
@@ -1249,11 +1270,18 @@ class Xv6SleepWakeupKernel:
         if not self.persist_wal or self.substrate is None:
             return
         try:
+            wal_stamp = None
+            if get_sentinel is not None:
+                try:
+                    wal_stamp = get_sentinel().stamp("xv6_wal").to_dict()
+                except Exception:
+                    wal_stamp = None
             self.substrate.get_collection("xv6_transaction_wal").insert_one(
                 {
                     "event_type": event_type,
                     "details": payload,
-                    "timestamp": celestial_time(),
+                    "timestamp": wal_stamp["unix"] if wal_stamp else celestial_time(),
+                    "celestial_stamp": wal_stamp,
                 }
             )
         except Exception:
@@ -1296,6 +1324,8 @@ class Xv6SleepWakeupKernel:
                 "timestamp_unix": round(celestial_time(), 4),
             }
             self.switch_trace.append(receipt)
+            if len(self.switch_trace) > MAX_XV6_SWITCH_TRACE:
+                self.switch_trace = self.switch_trace[-MAX_XV6_SWITCH_TRACE:]
             self._log_wal("XV6_DIRECT_SWTCH", receipt)
             return receipt
 
@@ -1407,9 +1437,18 @@ class Xv6SleepWakeupKernel:
             return {
                 "active_mode": self.active_mode,
                 "context_switch_count": self.context_switch_count,
+                "switch_trace_depth": len(self.switch_trace),
                 "open_sleep_channels": open_sleep,
                 "contexts": {k: v.to_dict() for k, v in self.contexts.items()},
             }
+
+    def verify_true(self) -> bool:
+        with self._lock:
+            return (
+                self.active_mode in self.contexts
+                and self.context_switch_count >= 0
+                and len(self.switch_trace) <= MAX_XV6_SWITCH_TRACE
+            )
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1670,6 +1709,8 @@ class RitualDanceMasterOrchestrator:
             dual_clock_stamp=dual_stamp,
         )
         self.checkpoints.append(rec)
+        if len(self.checkpoints) > MAX_RITUAL_CHECKPOINTS:
+            self.checkpoints = self.checkpoints[-MAX_RITUAL_CHECKPOINTS:]
         return rec
 
     # ── Type A & Type B Flight Preemption & Resumption ──
@@ -1773,6 +1814,8 @@ class RitualDanceMasterOrchestrator:
             "dual_clock_stamp": ckpt.dual_clock_stamp,
         }
         self.hourly_ledger.append(pause_entry)
+        if len(self.hourly_ledger) > MAX_RITUAL_HOURLY_LEDGER:
+            self.hourly_ledger = self.hourly_ledger[-MAX_RITUAL_HOURLY_LEDGER:]
         return pause_entry
 
     # Alias for FastAPI `/ritual-dance/interrupt`
@@ -1853,6 +1896,8 @@ class RitualDanceMasterOrchestrator:
             "dual_clock_stamp": _build_dual_clock_stamp(eval_dt),
         }
         self.hourly_ledger.append(resume_entry)
+        if len(self.hourly_ledger) > MAX_RITUAL_HOURLY_LEDGER:
+            self.hourly_ledger = self.hourly_ledger[-MAX_RITUAL_HOURLY_LEDGER:]
         return resume_entry
 
     resume_if_ready = resume_from_sleep
@@ -2063,7 +2108,7 @@ class RitualDanceMasterOrchestrator:
         )
         unit_coverage_ratio = round(units_preserved / max(1, len(self.units)), 4)
 
-        _, _, _, _, lock_mgr, _ = self.plotter._ensure_engines()
+        _, lock_mgr = self.plotter._ensure_status_engines()
         open_locks = len(lock_mgr.locked_nodes)
         open_sleep = len(self.xv6_kernel.get_status()["open_sleep_channels"])
 
@@ -2182,6 +2227,8 @@ class RitualDanceMasterOrchestrator:
                 raise RuntimeError(f"Invalid hour index {hr}")
 
         self.hourly_ledger.append(receipt)
+        if len(self.hourly_ledger) > MAX_RITUAL_HOURLY_LEDGER:
+            self.hourly_ledger = self.hourly_ledger[-MAX_RITUAL_HOURLY_LEDGER:]
         self.current_hour += 1
         self.current_clock_dt = step_dt + timedelta(hours=1)
         self.state = "COMPLETED" if self.current_hour > self.total_hours else "READY_LAND_STANDBY"
@@ -2270,7 +2317,7 @@ class RitualDanceMasterOrchestrator:
 
     def get_status(self) -> Dict[str, Any]:
         """Live telemetry readout for `/ritual-dance/status` and boot/audit probes."""
-        _, _, cit_eng, _, lock_mgr, _ = self.plotter._ensure_engines()
+        cit_eng, lock_mgr = self.plotter._ensure_status_engines()
         return {
             "schema": "integra_ritual_dance_scheduler/v1",
             "sovereign_identity_authority": SOVEREIGN_IDENTITY_AUTHORITY,
@@ -2299,6 +2346,14 @@ class RitualDanceMasterOrchestrator:
             "hourly_ledger_count": len(self.hourly_ledger),
             "dual_clock_stamp": _build_dual_clock_stamp(self.current_clock_dt),
         }
+
+    def verify_true(self) -> bool:
+        return (
+            self.schedule_profile in (SCHEDULE_PROFILE_13_HOUR, SCHEDULE_PROFILE_DOC2_RESUME)
+            and len(self.hourly_ledger) <= MAX_RITUAL_HOURLY_LEDGER
+            and len(self.checkpoints) <= MAX_RITUAL_CHECKPOINTS
+            and self.xv6_kernel.verify_true()
+        )
 
 
 # Canonical aliases referenced in `BACKEND_LAND_UNIFICATION_TODO.md` & `ZENITSU_MASTER_LAND_UNIFICATION_REPORT.md`

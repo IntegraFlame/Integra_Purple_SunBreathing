@@ -31,12 +31,13 @@ CANONICAL_MODELS = {
         "role": "Thalamic Arbitrator, Fast Routing, & Paradox Detection",
     },
     "left_hemisphere": {
-        "model": "gemini-3.8-flash",
+        "model": "gemini-4-argon",
         "role": "Analytical Engine (Spock) / Deconstruction & Formal Verification",
         "deep_think": True,
         "extended_thinking": True,
-        "thinking_level": "high",  # placeholder for Gemini 4 Argon
+        "thinking_level": "high",
         "thinking_budget": 8192,
+        "token_budget": 250000,
     },
     "right_hemisphere": {
         "model": "claude-opus-5-5",
@@ -46,10 +47,12 @@ CANONICAL_MODELS = {
 
 DEFAULT_ENV_VARS = {
     "CHESHIRE_MODEL": "gemini-3.8-flash",
-    "Y789_MODEL": "gemini-3.8-flash",
+    "Y789_MODEL": "gemini-4-argon",
     "NEXUS_MODEL": "claude-opus-5-5",
     "SHIVA_MODEL": "claude-sonnet-5-5",
     "RODIN_MODEL": "gemini-3.8-flash",
+    "JEAN_GREY_MODEL": "gemini-3.8-flash",
+    "CHESHIRE_PROTOCOL_MODEL": "gemini-3.8-flash",
     "RODIN_EMBED_MODEL": "gemini-embedding-2",   # set explicitly (ADR-005 action 1); text-embedding-004 is shut down
     "RODIN_EMBED_DIM": "768",
     "THINKING_BUDGET": "8192",
@@ -179,10 +182,18 @@ def verify_env() -> Dict[str, bool]:
     """
     critical_keys = [
         "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "GOOGLE_GENAI_USE_VERTEXAI",
         "CLAUDE_API_KEY",
+        "ANTHROPIC_API_KEY",
         "CHESHIRE_MODEL",
         "Y789_MODEL",
         "NEXUS_MODEL",
+        "SHIVA_MODEL",
+        "RODIN_MODEL",
+        "JEAN_GREY_MODEL",
+        "CHESHIRE_PROTOCOL_MODEL",
+        "RODIN_EMBED_MODEL",
         "THINKING_BUDGET",
         "FIRECRAWL_API_KEY",
         "CHROMA_API_KEY",

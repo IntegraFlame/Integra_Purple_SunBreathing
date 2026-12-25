@@ -30,6 +30,12 @@ claudehemisphere.env
 *hemisphere*.env
 Git_personal_access.env
 *.env
+config/local_secrets/
+*integra-deployment-package*.json
+*service-account*.json
+*serviceaccount*.json
+github-recovery-codes*.txt
+redis_ca.zip
 
 # --- Runtime state written by the kernel ---
 # Legacy celestial checkpoint (Brain Map T1, S3, 2026-10-16): no longer written; the Celestial Sentinel's
@@ -78,3 +84,9 @@ Adobe/
 Antigravity/
 Antigravity IDE/
 scratch/
+The Hoard/antigravity_conversations/
+The Hoard/genesis_kernel.log
+*.crdownload
+kernel_memory/DockerDesktopWSL/
+*.vhdx
+legacy_root_archive/

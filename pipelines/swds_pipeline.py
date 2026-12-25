@@ -13,14 +13,27 @@ This pipeline:
   4. Returns active nodes for continued in-memory use
 """
 
+import argparse
 import json
 import logging
 import os
 import sqlite3
+import sys
+import time
 from datetime import datetime, timezone
 from typing import List, Dict, Any, Optional
 
 import numpy as np
+
+try:
+    from core.celestial_middleware import celestial_time
+except ImportError:
+    celestial_time = time.time
+
+try:
+    from temporal.celestial_sentinel import stamp_dict
+except ImportError:
+    stamp_dict = None  # type: ignore[assignment]
 
 try:
     from sklearn.ensemble import IsolationForest
@@ -67,9 +80,11 @@ class SWDSHistoryDB:
     def _init_db(self):
         """Create the database and tables if they don't exist."""
         conn = sqlite3.connect(self.db_path)
-        conn.executescript(self.SCHEMA)
-        conn.commit()
-        conn.close()
+        try:
+            conn.executescript(self.SCHEMA)
+            conn.commit()
+        finally:
+            conn.close()
 
     def archive_nodes(self, nodes: List[Dict[str, Any]]) -> int:
         """
@@ -80,58 +95,63 @@ class SWDSHistoryDB:
             return 0
 
         conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
-        archived_count = 0
+        try:
+            cursor = conn.cursor()
+            archived_count = 0
+            archived_iso = datetime.fromtimestamp(celestial_time(), tz=timezone.utc).isoformat()
 
-        for node in nodes:
-            payload = node.get("payload", {})
-            if isinstance(payload, str):
-                try:
-                    payload = json.loads(payload)
-                except json.JSONDecodeError:
-                    payload = {"raw": payload}
+            for node in nodes:
+                payload = node.get("payload", {})
+                if isinstance(payload, str):
+                    try:
+                        payload = json.loads(payload)
+                    except json.JSONDecodeError:
+                        payload = {"raw": payload}
 
-            content = str(payload.get("content", payload))
-            node_type = str(payload.get("type", "generic"))
-            metadata = json.dumps(payload.get("metadata", {}))
-            score = float(node.get("sufficiency_score", 0.0))
-            anomaly = float(node.get("anomaly_score", 0.0))
+                content = str(payload.get("content", payload))
+                node_type = str(payload.get("type", "generic"))
+                metadata = json.dumps(payload.get("metadata", {}))
+                score = float(node.get("sufficiency_score", node.get("outcome_label", 0.0)))
+                anomaly = float(node.get("anomaly_score", 0.0))
 
-            cursor.execute(
-                """INSERT INTO archived_nodes 
-                   (ccid, node_type, content, metadata, sufficiency_score, archived_at, anomaly_score)
-                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (
-                    node.get("ccid", "unknown"),
-                    node_type,
-                    content,
-                    metadata,
-                    score,
-                    datetime.now(timezone.utc).isoformat(),
-                    anomaly,
+                cursor.execute(
+                    """INSERT INTO archived_nodes 
+                       (ccid, node_type, content, metadata, sufficiency_score, archived_at, anomaly_score)
+                       VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        node.get("ccid", "unknown"),
+                        node_type,
+                        content,
+                        metadata,
+                        score,
+                        archived_iso,
+                        anomaly,
+                    )
                 )
-            )
-            archived_count += 1
+                archived_count += 1
 
-        conn.commit()
-        conn.close()
-        return archived_count
+            conn.commit()
+            return archived_count
+        finally:
+            conn.close()
 
     def get_archive_stats(self) -> Dict[str, Any]:
         """Returns summary statistics of the archive."""
         conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
-        cursor.execute("SELECT COUNT(*) FROM archived_nodes")
-        total = cursor.fetchone()[0]
-        cursor.execute("SELECT MIN(archived_at), MAX(archived_at) FROM archived_nodes")
-        date_range = cursor.fetchone()
-        conn.close()
-        return {
-            "total_archived": total,
-            "earliest": date_range[0],
-            "latest": date_range[1],
-            "db_path": self.db_path,
-        }
+        try:
+            cursor = conn.cursor()
+            cursor.execute("SELECT COUNT(*) FROM archived_nodes")
+            total = cursor.fetchone()[0]
+            cursor.execute("SELECT MIN(archived_at), MAX(archived_at) FROM archived_nodes")
+            date_range = cursor.fetchone()
+            return {
+                "total_archived": total,
+                "earliest": date_range[0],
+                "latest": date_range[1],
+                "db_path": self.db_path,
+            }
+        finally:
+            conn.close()
 
 
 # ═══════════════════════════════════════════════════════
@@ -170,7 +190,7 @@ def classify_nodes(nodes: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]
         active = []
         stale = []
         for node in nodes:
-            score = float(node.get("sufficiency_score", 1.0))
+            score = float(node.get("sufficiency_score", node.get("outcome_label", 1.0)))
             node["anomaly_score"] = float(score - 0.3)
             if score < 0.3:
                 stale.append(node)
@@ -180,7 +200,7 @@ def classify_nodes(nodes: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]
 
     features = []
     for node in nodes:
-        score = node.get("sufficiency_score", 1.0)
+        score = float(node.get("sufficiency_score", node.get("outcome_label", 1.0)))
         payload_len = len(str(node.get("payload", "")))
         features.append([score, payload_len])
 
@@ -193,7 +213,8 @@ def classify_nodes(nodes: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]
     stale = []
     for i, node in enumerate(nodes):
         node["anomaly_score"] = float(anomaly_scores[i])
-        if predictions[i] == -1 or node.get("sufficiency_score", 1.0) < 0.3:
+        eff_score = float(node.get("sufficiency_score", node.get("outcome_label", 1.0)))
+        if predictions[i] == -1 or eff_score < 0.3:
             stale.append(node)
         else:
             active.append(node)
@@ -244,6 +265,12 @@ def run_pipeline(
     # Archive stale nodes to SQLite
     db = SWDSHistoryDB(db_path=db_path)
     archived = db.archive_nodes(classified["stale"])
+    cel_stamp = None
+    if stamp_dict is not None:
+        try:
+            cel_stamp = stamp_dict("swds_pipeline_archive")
+        except Exception:
+            cel_stamp = None
 
     return {
         "status": "PIPELINE_COMPLETE",
@@ -253,10 +280,42 @@ def run_pipeline(
         "archived": archived,
         "archive_stats": db.get_archive_stats(),
         "storage_backend": "SQLite (local)",
+        "celestial_stamp": cel_stamp,
     }
+
+
+def run(
+    argv: Optional[List[str]] = None,
+    input_dir: Optional[str] = None,
+    db_path: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Canonical entrypoint matching `orchestration/swds_orchestration.yaml` (`pythonCallable: "run"`).
+    Supports both local arguments (`--input-dir`, `--db-path`) and Cloud Composer / Dataflow
+    options (`--input`, `--output_table`, `--runner`, `--project`, `--region`, `--temp_location`).
+    """
+    parser = argparse.ArgumentParser(description="Integra O/S SWDS Historical Archive Pipeline")
+    parser.add_argument("--input-dir", dest="input_dir", default=input_dir)
+    parser.add_argument("--input", dest="legacy_input", default=None)
+    parser.add_argument("--db-path", dest="db_path", default=db_path)
+    parser.add_argument("--output_table", default=None)
+    parser.add_argument("--runner", default="LocalSQLiteRunner")
+    parser.add_argument("--project", default=None)
+    parser.add_argument("--region", default=None)
+    parser.add_argument("--temp_location", default=None)
+    parsed, _ = parser.parse_known_args(argv if argv is not None else [])
+
+    resolved_input = parsed.input_dir
+    if resolved_input is None and parsed.legacy_input:
+        # Gracefully fall back to local raw_shards when given a gs:// URI in local sovereign mode
+        if not str(parsed.legacy_input).startswith("gs://"):
+            cand = str(parsed.legacy_input)
+            resolved_input = os.path.dirname(cand) if "*" in cand else cand
+
+    return run_pipeline(input_dir=resolved_input, db_path=parsed.db_path)
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    result = run_pipeline()
+    result = run(sys.argv[1:] if "sys" in globals() else None)
     print(json.dumps(result, indent=2))

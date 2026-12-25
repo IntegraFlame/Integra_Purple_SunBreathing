@@ -45,13 +45,13 @@ DOT6_BREAKDOWN = 0x20
 DOT7_PEAK_SELL_SIGNAL = 0x40
 DOT8_TROUGH_BUYBACK_SIGNAL = 0x80
 
-# ─── 5 LATITUDINAL ZONES & 12 MERIDIANS (TASK 4 TAXONOMY) ───────────────────
+# ─── 5 LATITUDINAL ZONES & 12 MERIDIANS (TASK 4 TAXONOMY — SOUTH-UP) ────────
 LATITUDINAL_ZONES = (
-    ("Z1_SOUTH_POLE", -90.0, -60.0, (8, 9), "Deep Archival Cold Storage Vault"),
-    ("Z2_SOUTH_TEMPERATE", -60.0, -20.0, (6, 7), "Episodic Operations, Market Telemetry & Tooling"),
+    ("Z1_SOUTH_POLE", -90.0, -60.0, (0, 1), "Deep Archival Cold Storage Vault"),
+    ("Z2_SOUTH_TEMPERATE", -60.0, -20.0, (2, 3), "Episodic Operations, Market Telemetry & Tooling"),
     ("Z3_EQUATORIAL_CORE", -20.0, 20.0, (4, 5), "Active Waking Synthesis & Cheshire Thalamic Routing"),
-    ("Z4_NORTH_TEMPERATE", 20.0, 60.0, (2, 3), "Analytical Logic, Code Verification & Formal Proofs"),
-    ("Z5_NORTH_POLE", 60.0, 90.0, (0, 1), "Sovereign Identity, Starfire Axioms & Immutable Laws"),
+    ("Z4_NORTH_TEMPERATE", 20.0, 60.0, (6, 7), "Analytical Logic, Code Verification & Formal Proofs"),
+    ("Z5_NORTH_POLE", 60.0, 90.0, (8, 9), "Sovereign Identity, Starfire Axioms & Immutable Laws"),
 )
 
 MERIDIAN_DOMAINS = (
@@ -70,56 +70,159 @@ MERIDIAN_DOMAINS = (
 )
 
 
+@dataclass(frozen=True)
+class CelestialSpacetimeVector:
+    """
+    Integra O/S Independent Celestial Kinematic Clock 32-Bit (4-Braille-Cell) T -> S Header:
+      - Byte 0: Quantized Solar True Anomaly [0, 360) deg -> 0..255
+      - Byte 1: Quantized Lunar Synodic Phase [0, 360) deg -> 0..255
+      - Byte 2: Quantized Earth Sidereal Rotation [0, 360) deg -> 0..255
+      - Byte 3: Obliquity Lock Code (default 0xEB = 235 -> 23.5 deg C_235 lock)
+    """
+
+    solar_true_anomaly_deg: float
+    lunar_synodic_phase_deg: float
+    earth_sidereal_era_deg: float
+    obliquity_lock_code: int = 0xEB
+
+    def to_uint32(self) -> int:
+        b0 = int(((float(self.solar_true_anomaly_deg) % 360.0) / 360.0) * 256.0) & 0xFF
+        b1 = int(((float(self.lunar_synodic_phase_deg) % 360.0) / 360.0) * 256.0) & 0xFF
+        b2 = int(((float(self.earth_sidereal_era_deg) % 360.0) / 360.0) * 256.0) & 0xFF
+        b3 = int(self.obliquity_lock_code) & 0xFF
+        return ((b0 << 24) | (b1 << 16) | (b2 << 8) | b3) & 0xFFFFFFFF
+
+    def to_braille_4(self) -> str:
+        raw = struct.pack(">I", self.to_uint32())
+        return "".join(chr(BRAILLE_BASE + b) for b in raw)
+
+    @classmethod
+    def from_uint32(cls, header_u32: int) -> "CelestialSpacetimeVector":
+        val = int(header_u32) & 0xFFFFFFFF
+        b0 = (val >> 24) & 0xFF
+        b1 = (val >> 16) & 0xFF
+        b2 = (val >> 8) & 0xFF
+        b3 = val & 0xFF
+        return cls(
+            solar_true_anomaly_deg=round((b0 / 256.0) * 360.0, 4),
+            lunar_synodic_phase_deg=round((b1 / 256.0) * 360.0, 4),
+            earth_sidereal_era_deg=round((b2 / 256.0) * 360.0, 4),
+            obliquity_lock_code=b3,
+        )
+
+    @classmethod
+    def from_braille_4(cls, braille_4: str) -> "CelestialSpacetimeVector":
+        if len(braille_4) != 4:
+            raise ValueError(f"Expected 4 Braille cells for CelestialSpacetimeVector, got {len(braille_4)}.")
+        raw = bytes((ord(ch) - BRAILLE_BASE) & 0xFF for ch in braille_4)
+        return cls.from_uint32(struct.unpack(">I", raw)[0])
+
+
 class BrailleCodec:
     """
     128-Bit (16-Byte / 16-Cell) Unicode Braille Semantic Codec (`U+2800`–`U+28FF`).
     """
 
+    # Tactile Row-Pair Bit Positions:
+    # Left Column (Lat Y): Dots 1,2,3,7 -> bits (0, 1, 2, 6)
+    # Right Column (Lon X): Dots 4,5,6,8 -> bits (3, 4, 5, 7)
+    TACTILE_LAT_BITS: Tuple[int, int, int, int] = (0, 1, 2, 6)
+    TACTILE_LON_BITS: Tuple[int, int, int, int] = (3, 4, 5, 7)
+
+    @classmethod
+    def morton_byte_to_tactile_byte(cls, morton_byte: int) -> int:
+        """
+        Bijectively permutes a Morton-interleaved byte [(Y1,X1), (Y2,X2), (Y3,X3), (Y4,X4)]
+        into physical Braille column alignment (Left Column = Y1..Y4, Right Column = X1..X4).
+        """
+        mb = int(morton_byte) & 0xFF
+        out = 0
+        for step in range(4):
+            y_bit = (mb >> (step * 2)) & 1
+            x_bit = (mb >> (step * 2 + 1)) & 1
+            out |= (y_bit << cls.TACTILE_LAT_BITS[step])
+            out |= (x_bit << cls.TACTILE_LON_BITS[step])
+        return out & 0xFF
+
+    @classmethod
+    def tactile_byte_to_morton_byte(cls, tactile_byte: int) -> int:
+        """Lossless inverse permutation from Tactile Column alignment back to Morton bit order."""
+        tb = int(tactile_byte) & 0xFF
+        out = 0
+        for step in range(4):
+            y_bit = (tb >> cls.TACTILE_LAT_BITS[step]) & 1
+            x_bit = (tb >> cls.TACTILE_LON_BITS[step]) & 1
+            out |= (y_bit << (step * 2)) | (x_bit << (step * 2 + 1))
+        return out & 0xFF
+
+    @classmethod
+    def morton_braille_to_tactile_braille(cls, braille_4: str) -> str:
+        """Converts a 4-cell Morton Braille string into tactile Left/Right column Braille."""
+        return "".join(
+            chr(BRAILLE_BASE + cls.morton_byte_to_tactile_byte((ord(ch) - BRAILLE_BASE) & 0xFF))
+            for ch in braille_4
+        )
+
+    @classmethod
+    def tactile_braille_to_morton_braille(cls, tactile_4: str) -> str:
+        """Losslessly restores a 4-cell tactile Braille string back into canonical Morton Braille."""
+        return "".join(
+            chr(BRAILLE_BASE + cls.tactile_byte_to_morton_byte((ord(ch) - BRAILLE_BASE) & 0xFF))
+            for ch in tactile_4
+        )
+
     @staticmethod
     def morton_interleave_16bit(x: int, y: int) -> int:
-        """Interleaves two 16-bit unsigned integers (x, y in 0..65535) into a 32-bit Morton Z-order key."""
-        x = max(0, min(0xFFFF, int(x)))
-        y = max(0, min(0xFFFF, int(y)))
-
-        def _part1by1(n: int) -> int:
-            n &= 0x0000FFFF
-            n = (n | (n << 8)) & 0x00FF00FF
-            n = (n | (n << 4)) & 0x0F0F0F0F
-            n = (n | (n << 2)) & 0x33333333
-            n = (n | (n << 1)) & 0x55555555
-            return n
-
-        return (_part1by1(x) | (_part1by1(y) << 1)) & 0xFFFFFFFF
+        """
+        Interleaves two 16-bit unsigned integers (x = Lon, y = Lat in 0..65535) into the canonical
+        32-bit Morton Z-order key using per-byte MSB-to-dot0 packing (bits 0,2,4,6 = Y/Lat,
+        bits 1,3,5,7 = X/Lon — bit-identical to CITBrailleCodec and IntegraBootGeolocationEngine).
+        """
+        x_clamped = max(0, min(0xFFFF, int(x)))
+        y_clamped = max(0, min(0xFFFF, int(y)))
+        morton = 0
+        for c_idx in range(4):
+            b = 0
+            for step in range(4):
+                shift = 15 - (c_idx * 4 + step)
+                yb = (y_clamped >> shift) & 1
+                xb = (x_clamped >> shift) & 1
+                off = step * 2
+                b |= (yb << off) | (xb << (off + 1))
+            morton = (morton << 8) | b
+        return morton & 0xFFFFFFFF
 
     @staticmethod
     def morton_deinterleave_32bit(morton_code: int) -> Tuple[int, int]:
-        """De-interleaves a 32-bit Morton Z-order key back into (x_16bit, y_16bit)."""
-        morton_code = int(morton_code) & 0xFFFFFFFF
-
-        def _compact1by1(n: int) -> int:
-            n &= 0x55555555
-            n = (n | (n >> 1)) & 0x33333333
-            n = (n | (n >> 2)) & 0x0F0F0F0F
-            n = (n | (n >> 4)) & 0x00FF00FF
-            n = (n | (n >> 8)) & 0x0000FFFF
-            return n
-
-        return _compact1by1(morton_code), _compact1by1(morton_code >> 1)
+        """De-interleaves a canonical 32-bit Morton Z-order key back into (x_16bit, y_16bit)."""
+        m = int(morton_code) & 0xFFFFFFFF
+        x16 = 0
+        y16 = 0
+        for c_idx in range(4):
+            b = (m >> (24 - 8 * c_idx)) & 0xFF
+            for step in range(4):
+                shift = 15 - (c_idx * 4 + step)
+                off = step * 2
+                yb = (b >> off) & 1
+                xb = (b >> (off + 1)) & 1
+                y16 |= yb << shift
+                x16 |= xb << shift
+        return x16, y16
 
     @staticmethod
     def latlon_to_grid_65536(lat_deg: float, lon_deg: float) -> Tuple[int, int]:
-        """Quantizes latitude [-90, +90] and longitude [-180, +180] into (x_65536, y_65536)."""
+        """Quantizes latitude [-90, +90] and longitude [-180, +180] into canonical (x_65536, y_65536)."""
         lat_clamped = max(-90.0, min(90.0, float(lat_deg)))
         lon_clamped = max(-180.0, min(180.0, float(lon_deg)))
-        x = int(round(((lon_clamped + 180.0) / 360.0) * 65535))
-        y = int(round(((lat_clamped + 90.0) / 180.0) * 65535))
-        return max(0, min(65535, x)), max(0, min(65535, y))
+        nx = min(0.999999, max(0.0, (lon_clamped + 180.0) / 360.0))
+        ny = min(0.999999, max(0.0, (lat_clamped + 90.0) / 180.0))
+        return int(nx * 65536), int(ny * 65536)
 
     @staticmethod
     def grid_65536_to_latlon(x: int, y: int) -> Tuple[float, float]:
         """Reconstructs (lat_deg, lon_deg) from quantized 16-bit grid coordinates."""
-        lon = (float(x) / 65535.0) * 360.0 - 180.0
-        lat = (float(y) / 65535.0) * 180.0 - 90.0
+        lon = ((float(x) + 0.5) / 65536.0) * 360.0 - 180.0
+        lat = ((float(y) + 0.5) / 65536.0) * 180.0 - 90.0
         return round(lat, 4), round(lon, 4)
 
     @staticmethod
@@ -190,6 +293,7 @@ class BrailleCodec:
         gx, gy = cls.morton_deinterleave_32bit(morton_32)
         lat_deg, lon_deg = cls.grid_65536_to_latlon(gx, gy)
         return {
+            "packet_namespace": "APOPHENIC",
             "braille_16": braille_16,
             "time_braille_4": braille_16[:4],
             "epoch_sec": epoch_sec,
@@ -308,9 +412,23 @@ class ApophenicCodexEngine:
         peak_sell_target = round(mean_v + 1.618 * std_v, 4)
         trough_buyback_target = round(max(0.0001, mean_v - 1.618 * std_v), 4)
 
+        flag_table = (
+            (DOT1_TREND_UP, "TREND_UP"),
+            (DOT2_TREND_DOWN, "TREND_DOWN"),
+            (DOT3_VOL_EXPANSION, "VOL_EXPANSION"),
+            (DOT4_MEAN_REVERSION, "MEAN_REVERSION"),
+            (DOT5_BREAKOUT, "BREAKOUT"),
+            (DOT6_BREAKDOWN, "BREAKDOWN"),
+            (DOT7_PEAK_SELL_SIGNAL, "PEAK_SELL_SIGNAL"),
+            (DOT8_TROUGH_BUYBACK_SIGNAL, "TROUGH_BUYBACK_SIGNAL"),
+        )
+        active_flags = [name for bit_mask, name in flag_table if (mask & bit_mask)]
+
         return {
+            "packet_namespace": "APOPHENIC",
             "codex_mask_8bit": mask,
             "codex_braille_cell": chr(BRAILLE_BASE + mask),
+            "active_flags": active_flags,
             "regime": regime,
             "markov_transition_matrix": self.get_markov_matrix(),
             "zigzag_extrema_count": len(extrema),
@@ -365,8 +483,8 @@ class CartographicTaxonomy:
         meridian_id, col_idx = cls.resolve_meridian(lon)
         hemisphere = cls.resolve_hemisphere(lat, lon)
 
-        # Map latitude [-90, +90] -> Macro row 9..0 (Row 0 = North Pole, Row 9 = South Pole)
-        norm_lat = (90.0 - lat) / 180.0
+        # Map latitude [-90, +90] -> Macro ring 0..9 (Row 0 = South Pole, Row 9 = North Pole — unified with CIT XPT_Xxx_Yyy)
+        norm_lat = min(0.999999, max(0.0, (lat + 90.0) / 180.0))
         macro_row = max(0, min(9, int(norm_lat * 10.0)))
 
         # 3D Unit Sphere (x, y, z)
@@ -389,20 +507,160 @@ class CartographicTaxonomy:
             "zone_description": zone_desc,
             "hemisphere": hemisphere,
             "meridian": meridian_id,
-            "macro_plot_point": {"row": macro_row, "col": col_idx, "id": f"PP_R{macro_row:02d}_C{col_idx:02d}"},
+            "macro_plot_point": {
+                "row": macro_row,
+                "col": col_idx,
+                "id": f"PP_R{macro_row:02d}_C{col_idx:02d}",
+                "cit_crosspoint_id": f"XPT_X{col_idx:02d}_Y{macro_row:02d}",
+            },
             "meso_grid_4096": {"x": gx_4096, "y": gy_4096},
             "micro_grid_65536": {"x": gx_65536, "y": gy_65536},
             "morton_32bit": morton_32,
             "unit_sphere_3d": {"x": x_3d, "y": y_3d, "z": z_3d},
         }
 
+    @staticmethod
+    def lat_lon_to_unit_xyz(lat_deg: float, lon_deg: float) -> Tuple[float, float, float]:
+        """Projects geographic (lat_deg, lon_deg) onto the 3D unit sphere S^2."""
+        phi = math.radians(max(-90.0, min(90.0, float(lat_deg))))
+        lam = math.radians(float(lon_deg))
+        cos_p = math.cos(phi)
+        return (cos_p * math.cos(lam), cos_p * math.sin(lam), math.sin(phi))
+
+    @staticmethod
+    def unit_xyz_to_lat_lon(x: float, y: float, z: float) -> Tuple[float, float]:
+        """Projects a 3D vector on S^2 back into (lat_deg, lon_deg)."""
+        r = math.sqrt(x * x + y * y + z * z) or 1.0
+        lat = math.degrees(math.asin(max(-1.0, min(1.0, z / r))))
+        lon = math.degrees(math.atan2(y / r, x / r))
+        return lat, lon
+
+    @classmethod
+    def geodesic_slerp_lat_lon(
+        cls,
+        lat0: float,
+        lon0: float,
+        lat1: float,
+        lon1: float,
+        t: float,
+    ) -> Tuple[float, float]:
+        """
+        True Spherical Linear Interpolation (SLERP) on S^2.
+        Eliminates the +/-180 deg Antimeridian wrap-around discontinuity.
+        """
+        t_clamped = max(0.0, min(1.0, float(t)))
+        u0 = cls.lat_lon_to_unit_xyz(lat0, lon0)
+        u1 = cls.lat_lon_to_unit_xyz(lat1, lon1)
+        dot = max(-1.0, min(1.0, u0[0] * u1[0] + u0[1] * u1[1] + u0[2] * u1[2]))
+        omega = math.acos(dot)
+        sin_om = math.sin(omega)
+        if sin_om < 1e-6:
+            bx = (1.0 - t_clamped) * u0[0] + t_clamped * u1[0]
+            by = (1.0 - t_clamped) * u0[1] + t_clamped * u1[1]
+            bz = (1.0 - t_clamped) * u0[2] + t_clamped * u1[2]
+        else:
+            w0 = math.sin((1.0 - t_clamped) * omega) / sin_om
+            w1 = math.sin(t_clamped * omega) / sin_om
+            bx = w0 * u0[0] + w1 * u1[0]
+            by = w0 * u0[1] + w1 * u1[1]
+            bz = w0 * u0[2] + w1 * u1[2]
+        return cls.unit_xyz_to_lat_lon(bx, by, bz)
+
+    @classmethod
+    def get_spherical_matrix_neighbors(
+        cls,
+        x_idx: int,
+        y_idx: int,
+        grid_dim_x: int = 4096,
+        grid_dim_y: Optional[int] = None,
+        *,
+        grid_dim: Optional[int] = None,
+    ) -> Dict[str, Tuple[int, int]]:
+        """
+        Computes the 8-way Moore neighborhood around (x_idx, y_idx) on a South-up
+        spherical matrix of size `dim_x x dim_y`:
+          - East/West wraps seamlessly across the Antimeridian (+/-180 deg).
+          - North/South crossing over either Pole reflects latitude and shifts
+            longitude by 180 deg: `(nx + dim_x // 2) % dim_x`.
+        """
+        dim_x = max(2, int(grid_dim if grid_dim is not None else grid_dim_x))
+        dim_y = max(2, int(grid_dim if grid_dim is not None else (grid_dim_y if grid_dim_y is not None else dim_x)))
+        half_x = dim_x // 2
+        directions = {
+            "N": (0, +1),
+            "NE": (+1, +1),
+            "E": (+1, 0),
+            "SE": (+1, -1),
+            "S": (0, -1),
+            "SW": (-1, -1),
+            "W": (-1, 0),
+            "NW": (-1, +1),
+        }
+        neighbors: Dict[str, Tuple[int, int]] = {}
+        for name, (dx, dy) in directions.items():
+            ny = int(y_idx) + dy
+            nx = (int(x_idx) + dx) % dim_x
+            if ny >= dim_y:
+                ny = (2 * dim_y - 1) - ny
+                nx = (nx + half_x) % dim_x
+            elif ny < 0:
+                ny = -ny - 1
+                nx = (nx + half_x) % dim_x
+            neighbors[name] = (nx, ny)
+        return neighbors
+
+    @staticmethod
+    def shared_taxonomic_depth(braille_a: str, braille_b: str) -> Dict[str, Any]:
+        """
+        Compares two 4-cell Morton Braille spatial signatures to determine their deepest
+        shared taxonomic ancestor (Hemisphere, L1 Macro, L2 Region, L3 Local, L4 Micro).
+        """
+        if len(braille_a) < 1 or len(braille_b) < 1:
+            raise ValueError("Braille spatial signatures must be non-empty.")
+        shared_cells = 0
+        for ca, cb in zip(braille_a[:4], braille_b[:4]):
+            if ca == cb:
+                shared_cells += 1
+            else:
+                break
+
+        b0_a = (ord(braille_a[0]) - BRAILLE_BASE) & 0xFF
+        b0_b = (ord(braille_b[0]) - BRAILLE_BASE) & 0xFF
+        same_hemisphere = (b0_a & 0x03) == (b0_b & 0x03)
+
+        level_names = {
+            0: "SAME_HEMISPHERE_ONLY" if same_hemisphere else "GLOBAL_MANIFOLD_ROOT",
+            1: "L1_MACRO_SECTOR (16x16 Grid Match)",
+            2: "L2_REGIONAL_BLOCK (256x256 Grid Match)",
+            3: "L3_LOCAL_PLOT_POINT (4096x4096 Grid Match)",
+            4: "L4_EXACT_MICRO_ENDPOINT (65536x65536 Grid Match)",
+        }
+        return {
+            "shared_braille_prefix": braille_a[:shared_cells],
+            "shared_quadtree_cells": shared_cells,
+            "same_hemisphere": same_hemisphere,
+            "lowest_common_ancestor": level_names[shared_cells],
+        }
+
 
 class SphericalKohonenSOM:
     """
-    Task 3 (`core/IntegraBrainMap.md`): Geodesic Great-Circle Spherical Self-Organizing Map (SOM).
+    Task 3 (`core/IntegraBrainMap.md`): South-Up Phase-Locked Geodesic Great-Circle
+    Spherical Self-Organizing Map (SOM).
     Projects 64D/768D semantic embeddings onto the 10x12 spherical lattice (`120` neurons)
-    using geodesic great-circle distance on $S^2$.
+    using Fibonacci-Sphere basis alignment and geodesic great-circle distance on $S^2$
+    (Row 0 = South Pole `-81°`, Row 9 = North Pole `+81°`, aligned with CIT crosspoints).
     """
+
+    GOLDEN_ANGLE = math.pi * (3.0 - math.sqrt(5.0))
+    FIBONACCI_BASIS_64: Tuple[Tuple[float, float, float], ...] = tuple(
+        (
+            math.sqrt(max(0.0, 1.0 - (1.0 - (2.0 * (i + 0.5)) / 64.0) ** 2)) * math.cos(i * (math.pi * (3.0 - math.sqrt(5.0)))),
+            math.sqrt(max(0.0, 1.0 - (1.0 - (2.0 * (i + 0.5)) / 64.0) ** 2)) * math.sin(i * (math.pi * (3.0 - math.sqrt(5.0)))),
+            1.0 - (2.0 * (i + 0.5)) / 64.0,
+        )
+        for i in range(64)
+    )
 
     def __init__(self, rows: int = 10, cols: int = 12, dim: int = 64):
         self.rows = rows
@@ -412,16 +670,53 @@ class SphericalKohonenSOM:
         self.neuron_latlon: Dict[Tuple[int, int], Tuple[float, float]] = {}
         self._init_lattice()
 
+    @classmethod
+    def spherical_to_prototype_vector(cls, lat_deg: float, lon_deg: float, dim: int = 64) -> List[float]:
+        """Phase-locks a geographic coordinate (lat, lon) onto a unit prototype vector via Fibonacci basis."""
+        ux, uy, uz = CartographicTaxonomy.lat_lon_to_unit_xyz(lat_deg, lon_deg)
+        if dim == 64:
+            basis = cls.FIBONACCI_BASIS_64
+        else:
+            basis = tuple(
+                (
+                    math.sqrt(max(0.0, 1.0 - (1.0 - (2.0 * (i + 0.5)) / max(1, dim)) ** 2)) * math.cos(i * cls.GOLDEN_ANGLE),
+                    math.sqrt(max(0.0, 1.0 - (1.0 - (2.0 * (i + 0.5)) / max(1, dim)) ** 2)) * math.sin(i * cls.GOLDEN_ANGLE),
+                    1.0 - (2.0 * (i + 0.5)) / max(1, dim),
+                )
+                for i in range(dim)
+            )
+        vec = [bx * ux + by * uy + bz * uz for (bx, by, bz) in basis]
+        norm = math.sqrt(sum(v * v for v in vec)) or 1.0
+        return [v / norm for v in vec]
+
+    @staticmethod
+    def _full_entropy_seed_vector(seed_label: str, dim: int) -> List[float]:
+        """Generates a zero-periodicity deterministic unit vector across all `dim` slots."""
+        raw: List[float] = []
+        block_idx = 0
+        while len(raw) < dim:
+            digest = hashlib.sha256(f"{seed_label}|{block_idx}".encode("utf-8")).digest()
+            for i in range(64):
+                if len(raw) >= dim:
+                    break
+                base_bit = i * 4
+                nibble = (digest[base_bit >> 3] >> (base_bit & 7)) & 0x0F
+                raw.append((2 * nibble - 15) / 15.0)
+            block_idx += 1
+        norm = math.sqrt(sum(v * v for v in raw)) or 1.0
+        return [v / norm for v in raw]
+
     def _init_lattice(self) -> None:
         for r in range(self.rows):
-            lat = 90.0 - ((r + 0.5) / self.rows) * 180.0
+            # South-up latitude ordering: Row 0 = South Pole (-81 deg), Row 9 = North Pole (+81 deg)
+            lat = -90.0 + ((r + 0.5) / self.rows) * 180.0
             for c in range(self.cols):
                 lon = -180.0 + ((c + 0.5) / self.cols) * 360.0
                 self.neuron_latlon[(r, c)] = (round(lat, 4), round(lon, 4))
-                # Deterministic orthogonal basis initialization on unit hypersphere
-                seed = f"SOM_NEURON_R{r:02d}_C{c:02d}".encode("utf-8")
-                digest = hashlib.sha512(seed).digest()
-                vec = [((digest[i % len(digest)] / 127.5) - 1.0) for i in range(self.dim)]
+                # Phase-locked Fibonacci-Sphere prototype + full-entropy tie-breaker
+                base_vec = self.spherical_to_prototype_vector(lat, lon, dim=self.dim)
+                jitter = self._full_entropy_seed_vector(f"SOM_NEURON_R{r:02d}_C{c:02d}", self.dim)
+                vec = [0.92 * b + 0.08 * j for b, j in zip(base_vec, jitter)]
                 norm = math.sqrt(sum(v * v for v in vec)) or 1.0
                 self.weights[(r, c)] = [round(v / norm, 6) for v in vec]
 
@@ -526,7 +821,15 @@ class BrailleAtlasEngine:
         signal_series: Optional[List[float]] = None,
         persist_to_mongodb_placeholder: bool = True,
     ) -> Dict[str, Any]:
-        ts = int(time.time() if epoch_sec is None else epoch_sec)
+        if epoch_sec is None:
+            try:
+                from temporal.celestial_sentinel import celestial_time
+
+                ts = int(celestial_time())
+            except Exception:
+                ts = int(time.time())
+        else:
+            ts = int(epoch_sec)
         bmu = self.som.train_step(embedding_64d)
         carto = bmu["cartography"]
         codex_eval = self.codex.evaluate_series(signal_series or [100.0, 103.5, 101.0, 106.2])
@@ -708,6 +1011,7 @@ class CITBrailleCodec:
         x16, y16 = cls.deinterleave_morton_xy16(morton_32)
         sem_56 = int.from_bytes(raw[9:16], "big")
         return {
+            "packet_namespace": "CIT",
             "packet_16": packet_16,
             "epoch_sec": epoch_sec,
             "codex_flags": codex_flags,
@@ -735,8 +1039,8 @@ class PlanetaryTrajectoryState:
 
 class CelestialOrbitalClock:
     """
-    Derives Spatial Coordinates from Time (T -> S) using pure orbital kinematics
-    anchored to the initial geolocation ping (Baker, LA: 30.5888 N, -91.1673 W).
+    Derives Spatial Coordinates from Time (T -> S) using deterministic 3-Body Ephemeris
+    orbital kinematics anchored to Baton Rouge, Louisiana (`30.4515°N, 91.1871°W`).
     Compounds spatial accuracy exponentially at each orbital checkpoint.
     """
 
@@ -746,9 +1050,9 @@ class CelestialOrbitalClock:
     ORBIT_ECCENTRICITY = 0.0167086
     AXIAL_OBLIQUITY_DEG = 23.43928
 
-    def __init__(self, ping_lat: float = 30.5888, ping_lon: float = -91.1673):
-        self.ping_lat = ping_lat
-        self.ping_lon = ping_lon
+    def __init__(self, ping_lat: float = 30.4515, ping_lon: float = -91.1871):
+        self.ping_lat = float(ping_lat)
+        self.ping_lon = float(ping_lon)
         self.completed_orbits = 0
         self.eclipse_alignments_logged = 0
         self._calibration_decay = 0.0
@@ -773,33 +1077,40 @@ class CelestialOrbitalClock:
 
     def step_planetary_trajectory(self, epoch_sec: int) -> PlanetaryTrajectoryState:
         b_time_4 = CITBrailleCodec.bytes_to_braille(struct.pack(">I", int(epoch_sec) & 0xFFFFFFFF))
+        sigma_acc = round(1.0 - 0.015 * math.exp(-self._calibration_decay), 6)
 
-        rot_fraction = (epoch_sec % self.SIDEREAL_DAY_SEC) / self.SIDEREAL_DAY_SEC
-        theta_rot_deg = (self.ping_lon + rot_fraction * 360.0) % 360.0
+        from temporal.celestial_clock import CelestialClockArchitecture, FRAME_1
+        try:
+            from temporal.celestial_sentinel import get_sentinel
 
-        ref_new_moon_epoch = 1735689600  # 2025-01-01T00:00:00Z
-        phi_lunar = ((epoch_sec - ref_new_moon_epoch) % self.SYNODIC_LUNAR_SEC) / self.SYNODIC_LUNAR_SEC
+            active_frame = get_sentinel().active_frame
+        except Exception:
+            active_frame = FRAME_1
 
-        orbital_elapsed = (epoch_sec - ref_new_moon_epoch) % self.SIDEREAL_YEAR_SEC
-        mean_anom = (2.0 * math.pi * orbital_elapsed) / self.SIDEREAL_YEAR_SEC
-        ecc_anom = self.solve_kepler_equation(mean_anom)
-
-        true_anom_rad = 2.0 * math.atan2(
-            math.sqrt(1.0 + self.ORBIT_ECCENTRICITY) * math.sin(ecc_anom / 2.0),
-            math.sqrt(1.0 - self.ORBIT_ECCENTRICITY) * math.cos(ecc_anom / 2.0),
+        cel_arch = CelestialClockArchitecture(
+            seed_lat=self.ping_lat, seed_lon=self.ping_lon, frame=active_frame
         )
-        true_anom_deg = math.degrees(true_anom_rad) % 360.0
-        r_au = 1.000001018 * (1.0 - self.ORBIT_ECCENTRICITY * math.cos(ecc_anom))
+        eph = cel_arch.compute_true_geolocation_ephemeris(
+            at=float(epoch_sec),
+            frame=active_frame,
+            lat_deg=self.ping_lat,
+            lon_deg=self.ping_lon,
+        )
 
-        obliq_rad = math.radians(self.AXIAL_OBLIQUITY_DEG)
-        solar_declination_deg = math.degrees(math.asin(math.sin(obliq_rad) * math.sin(true_anom_rad)))
-        lunar_lat_modulation = 5.145 * math.sin(2.0 * math.pi * phi_lunar)
+        earth_b = eph["bodies"]["earth"]
+        sun_b = eph["bodies"]["sun"]
+        moon_b = eph["bodies"]["moon"]
+
+        theta_rot_deg = float(earth_b["lmst_deg"]) % 360.0
+        phi_lunar = (float(moon_b["phase_elongation_deg"]) % 360.0) / 360.0
+        true_anom_deg = float(earth_b["true_anomaly_deg"]) % 360.0
+        r_au = float(earth_b["heliocentric_radius_au"])
+        solar_declination_deg = float(sun_b["declination_deg"])
+        lunar_lat_modulation = float(moon_b["geocentric_ecliptic_lat_deg"])
 
         traj_lat_y = max(-90.0, min(90.0, solar_declination_deg * 3.2 + lunar_lat_modulation))
         traj_lon_x = ((theta_rot_deg + true_anom_deg + phi_lunar * 360.0) % 360.0) - 180.0
-
-        sigma_acc = round(1.0 - 0.015 * math.exp(-self._calibration_decay), 6)
-        part_key = f"ROT_{int(theta_rot_deg):03d}_LUN_{int(phi_lunar * 1000):03d}_ORB_{int(true_anom_deg):03d}"
+        part_key = str(eph["celestial_partition_key_3body"])
 
         return PlanetaryTrajectoryState(
             epoch_sec=int(epoch_sec),
@@ -902,6 +1213,8 @@ class PhoenixCelestialGridEngine:
 
     DIM_64 = 64
     DIM_768 = 768
+    TRUE_ORIGIN_CROSSPOINT_ID = "XPT_X02_Y06"
+    TRUE_ORIGIN_DATASET_ID = "BOOT_ORIGIN_ANCHOR_XPT_X02_Y06"
 
     def __init__(
         self,
@@ -910,6 +1223,7 @@ class PhoenixCelestialGridEngine:
         pretrained_capacity_ratio: float = 0.25,
         substrate: Any = None,
         persist_on_init: bool = False,
+        rehydrate_on_init: bool = True,
     ):
         if not (0.20 <= pretrained_capacity_ratio <= 0.30):
             raise ValueError("Initial deployment ratio must be within 20-30% of total capacity.")
@@ -921,6 +1235,8 @@ class PhoenixCelestialGridEngine:
         self.substrate = substrate
         self.crosspoints: Dict[str, GridCrosspointPlotPoint] = {}
         self._init_xy_crosspoint_lattice()
+        if rehydrate_on_init:
+            self.rehydrate_from_mongodb()
         if persist_on_init and self.substrate is not None:
             self.sync_lattice_to_mongodb()
 
@@ -934,6 +1250,87 @@ class PhoenixCelestialGridEngine:
         except Exception:
             return None
 
+    def rehydrate_from_mongodb(self) -> Dict[str, Any]:
+        """
+        Rehydrates persisted dynamic CIT crosspoint nodes (`KNOWLEDGE_DOCUMENT`,
+        `SAVE_STATE_MEMORY`, `ISOLATED_KINTSUGI_NODE`) from MongoDB `cit_crosspoints`
+        into RAM on startup without disturbing the 25% baseline seed lattice when
+        the collection is empty.
+        """
+        sub = self._resolve_substrate()
+        if sub is None:
+            return {"status": "NO_SUBSTRATE", "rehydrated_dynamic_nodes": 0}
+        try:
+            docs = sub.get_collection("cit_crosspoints").find()
+        except Exception:
+            return {"status": "COLLECTION_UNAVAILABLE", "rehydrated_dynamic_nodes": 0}
+        if not docs:
+            return {"status": "EMPTY_COLLECTION", "rehydrated_dynamic_nodes": 0}
+
+        rehydrated = 0
+        static_archetypes = {
+            DatasetArchetype.PRETRAINED_SEED.value,
+            DatasetArchetype.OPEN_UNALLOCATED.value,
+        }
+        for doc in docs:
+            if not isinstance(doc, dict):
+                continue
+            cid = doc.get("crosspoint_id")
+            if not cid or cid not in self.crosspoints or cid == self.TRUE_ORIGIN_CROSSPOINT_ID:
+                continue
+            arch = str(doc.get("archetype") or "")
+            is_open = bool(doc.get("is_open", True))
+            if is_open or arch in static_archetypes:
+                continue
+
+            cp = self.crosspoints[cid]
+            cp.is_open = False
+            cp.archetype = arch
+            cp.stored_dataset_id = doc.get("stored_dataset_id")
+            cp.stored_title = doc.get("stored_title")
+            cp.cit_braille_packet_16 = doc.get("cit_braille_packet_16")
+            cp.celestial_partition_key = doc.get("celestial_partition_key")
+            cp.z_score_anomaly = float(doc.get("z_score_anomaly", 0.0) or 0.0)
+
+            payload_b64 = doc.get("compressed_payload_zlib_b64")
+            reconstructed_text = ""
+            if isinstance(payload_b64, str) and payload_b64:
+                try:
+                    compressed_bytes = base64.b64decode(payload_b64.encode("ascii"))
+                    cp.compressed_payload = compressed_bytes
+                    payload_obj = json.loads(zlib.decompress(compressed_bytes).decode("utf-8"))
+                    if isinstance(payload_obj, dict):
+                        t_str = str(payload_obj.get("title", cp.stored_title or ""))
+                        c_str = str(payload_obj.get("content", ""))
+                        reconstructed_text = f"{t_str} {c_str}".strip()
+                except Exception:
+                    reconstructed_text = ""
+
+            stored_v768 = doc.get("vec_768d")
+            stored_v64 = doc.get("vec_64d")
+            if isinstance(stored_v768, list) and len(stored_v768) == self.DIM_768:
+                cp.vec_768d = [float(v) for v in stored_v768]
+                if isinstance(stored_v64, list) and len(stored_v64) == self.DIM_64:
+                    cp.vec_64d = [float(v) for v in stored_v64]
+                else:
+                    s64 = cp.vec_768d[: self.DIM_64]
+                    n64 = math.sqrt(sum(x * x for x in s64)) or 1.0
+                    cp.vec_64d = [x / n64 for x in s64]
+                cp.semantic_bq_56bit = int(doc.get("semantic_bq_56bit", cp.semantic_bq_56bit))
+            else:
+                seed_text = reconstructed_text or str(cp.stored_title or cid)
+                v64, v768, bq56, _ = self.encode_semantic_hash_and_vectors(seed_text)
+                if isinstance(stored_v64, list) and len(stored_v64) == self.DIM_64 and not reconstructed_text:
+                    cp.vec_64d = [float(v) for v in stored_v64]
+                else:
+                    cp.vec_64d = v64
+                cp.vec_768d = v768
+                cp.semantic_bq_56bit = int(doc.get("semantic_bq_56bit", bq56))
+
+            rehydrated += 1
+
+        return {"status": "REHYDRATED", "rehydrated_dynamic_nodes": rehydrated}
+
     def sync_lattice_to_mongodb(self, include_full_768d: bool = False) -> Optional[Dict[str, Any]]:
         sub = self._resolve_substrate()
         if sub is None:
@@ -943,16 +1340,24 @@ class PhoenixCelestialGridEngine:
         return col.replace_many(docs, key_field="crosspoint_id")
 
     @classmethod
-    def encode_semantic_hash_and_vectors(cls, text: str) -> Tuple[List[float], List[float], int, str]:
+    def unfold_mrl_768d_and_64d(cls, text: str) -> Tuple[List[float], List[float]]:
+        """
+        Domain-separated counter-block SHA-512 bit unfolding across all 768 MRL dimensions
+        (3 independent 256-bit blocks per shingle: `sha512(f"{tok}|{i // 256}")`),
+        guaranteeing zero periodic cloning across dimensions 0..767.
+        """
         raw_768 = [0.0] * cls.DIM_768
         tokens = text.lower().replace("?", "").replace(".", "").replace(",", "").split() or [text]
         shingles = tokens + [f"{tokens[i]}_{tokens[i + 1]}" for i in range(len(tokens) - 1)]
 
+        num_blocks = (cls.DIM_768 + 255) // 256
         for tok in shingles:
-            digest = hashlib.sha512(tok.encode("utf-8")).digest()
+            blocks = [hashlib.sha512(f"{tok}|{b}".encode("utf-8")).digest() for b in range(num_blocks)]
             for i in range(cls.DIM_768):
                 w = 2.0 if i < cls.DIM_64 else 1.0
-                bit = (digest[i % len(digest)] >> (i % 8)) & 1
+                blk = blocks[i >> 8]
+                in_blk = i & 0xFF
+                bit = (blk[in_blk >> 3] >> (i & 7)) & 1
                 raw_768[i] += w if bit else -w
 
         n768 = math.sqrt(sum(x * x for x in raw_768)) or 1.0
@@ -960,6 +1365,11 @@ class PhoenixCelestialGridEngine:
         s64 = v768[: cls.DIM_64]
         n64 = math.sqrt(sum(x * x for x in s64)) or 1.0
         v64 = [x / n64 for x in s64]
+        return v64, v768
+
+    @classmethod
+    def encode_semantic_hash_and_vectors(cls, text: str) -> Tuple[List[float], List[float], int, str]:
+        v64, v768 = cls.unfold_mrl_768d_and_64d(text)
 
         bq_56 = 0
         for i in range(56):
@@ -980,7 +1390,20 @@ class PhoenixCelestialGridEngine:
     def _init_xy_crosspoint_lattice(self) -> None:
         total_points = self.x_meridians * self.y_rings
         target_seeded = int(round(total_points * self.pretrained_ratio))
-        seeded_count = 0
+
+        # Reserve Sovereign Boot Origin crosspoint (XPT_X02_Y06) inside the exact 25% seeded budget
+        seeded_cids: set[str] = set()
+        if self.x_meridians > 2 and self.y_rings > 6 and target_seeded >= 1:
+            seeded_cids.add(self.TRUE_ORIGIN_CROSSPOINT_ID)
+        for y_idx in range(self.y_rings):
+            for x_idx in range(self.x_meridians):
+                if len(seeded_cids) >= target_seeded:
+                    break
+                cid_cand = f"XPT_X{x_idx:02d}_Y{y_idx:02d}"
+                if ((y_idx * self.x_meridians + x_idx) % 4 == 0) and cid_cand not in seeded_cids:
+                    seeded_cids.add(cid_cand)
+            if len(seeded_cids) >= target_seeded:
+                break
 
         init_orbit = self.clock.step_planetary_trajectory(1792800000)
 
@@ -1013,13 +1436,22 @@ class PhoenixCelestialGridEngine:
                 meridian = f"M{x_idx + 1:02d}"
                 cit_uri = f"CIT://{hem}/{zone}/{meridian}/{cid}/QUAD_{b_spatial_4}/XY_{x12:04d}_{y12:04d}"
 
-                is_seeded = ((y_idx * self.x_meridians + x_idx) % 4 == 0) and (seeded_count < target_seeded)
+                is_seeded = cid in seeded_cids
 
                 if is_seeded:
-                    seeded_count += 1
-                    seed_title = f"Pretrained Baseline Axiom @ {cid} ({zone})"
+                    if cid == self.TRUE_ORIGIN_CROSSPOINT_ID:
+                        seed_dataset_id = self.TRUE_ORIGIN_DATASET_ID
+                        seed_title = (
+                            f"Sovereign Boot Origin Anchor @ {cid} "
+                            "(Baton Rouge, LA — 30.4515°N, 91.1871°W)"
+                        )
+                        seed_flags = int(CITCodexFlag.DOT1_EXPANSION | CITCodexFlag.DOT2_MACRO_ORBIT)
+                    else:
+                        seed_dataset_id = f"SEED_{cid}"
+                        seed_title = f"Pretrained Baseline Axiom @ {cid} ({zone})"
+                        seed_flags = int(CITCodexFlag.DOT1_EXPANSION)
                     v64, v768, bq56, b_sem_7 = self.encode_semantic_hash_and_vectors(seed_title)
-                    codex_b1 = CITBrailleCodec.byte_to_braille(int(CITCodexFlag.DOT1_EXPANSION))
+                    codex_b1 = CITBrailleCodec.byte_to_braille(seed_flags)
                     packet_16 = f"{init_orbit.braille_time_4}{codex_b1}{b_spatial_4}{b_sem_7}"
                     self.crosspoints[cid] = GridCrosspointPlotPoint(
                         crosspoint_id=cid,
@@ -1039,7 +1471,7 @@ class PhoenixCelestialGridEngine:
                         cit_coordinate_uri=cit_uri,
                         is_open=False,
                         archetype=DatasetArchetype.PRETRAINED_SEED.value,
-                        stored_dataset_id=f"SEED_{cid}",
+                        stored_dataset_id=seed_dataset_id,
                         stored_title=seed_title,
                         cit_braille_packet_16=packet_16,
                         celestial_partition_key=init_orbit.celestial_partition_key,
@@ -1103,30 +1535,61 @@ class PhoenixCelestialGridEngine:
         target_lat = target_lat_hint if target_lat_hint is not None else orbit_state.trajectory_lat_y
         target_lon = target_lon_hint if target_lon_hint is not None else orbit_state.trajectory_lon_x
 
-        open_candidates = [cp for cp in self.crosspoints.values() if cp.is_open]
-        if not open_candidates:
-            raise RuntimeError("No open (X, Y) crosspoints remaining on the neural grid!")
+        if dataset_id == self.TRUE_ORIGIN_DATASET_ID:
+            raise PermissionError(
+                f"{self.TRUE_ORIGIN_CROSSPOINT_ID} ({self.TRUE_ORIGIN_DATASET_ID}) is reserved "
+                "for the Sovereign Boot Origin Anchor and cannot be overwritten."
+            )
 
-        best_cp: Optional[GridCrosspointPlotPoint] = None
-        best_d_orbital = 1e9
-
-        for cp in open_candidates:
-            d_geo = self.haversine_rad(target_lat, target_lon, cp.latitude_y_deg, cp.longitude_x_deg) / math.pi
+        existing_cp = next(
+            (
+                cp
+                for cp in self.crosspoints.values()
+                if not cp.is_open
+                and cp.crosspoint_id != self.TRUE_ORIGIN_CROSSPOINT_ID
+                and cp.stored_dataset_id == dataset_id
+            ),
+            None,
+        )
+        if existing_cp is not None:
+            best_cp = existing_cp
+            d_geo = self.haversine_rad(target_lat, target_lon, best_cp.latitude_y_deg, best_cp.longitude_x_deg) / math.pi
             d_traj = self.haversine_rad(
                 orbit_state.trajectory_lat_y,
                 orbit_state.trajectory_lon_x,
-                cp.latitude_y_deg,
-                cp.longitude_x_deg,
+                best_cp.latitude_y_deg,
+                best_cp.longitude_x_deg,
             ) / math.pi
-            d_ham = CITBrailleCodec.hamming_distance_56bit(bq56, cp.semantic_bq_56bit) / 56.0
-            sim_64 = sum(a * b for a, b in zip(v64, cp.vec_64d))
-            sim_768 = sum(a * b for a, b in zip(v768, cp.vec_768d))
-            d_vec = (1.0 - (0.30 * sim_64 + 0.70 * sim_768)) / 2.0
+            best_d_orbital = 0.40 * d_geo + 0.25 * d_traj
+        else:
+            open_candidates = [
+                cp
+                for cp in self.crosspoints.values()
+                if cp.is_open and cp.crosspoint_id != self.TRUE_ORIGIN_CROSSPOINT_ID
+            ]
+            if not open_candidates:
+                raise RuntimeError("No open (X, Y) crosspoints remaining on the neural grid!")
 
-            d_orbital = 0.40 * d_geo + 0.25 * d_traj + 0.20 * d_ham + 0.15 * d_vec
-            if d_orbital < best_d_orbital:
-                best_d_orbital = d_orbital
-                best_cp = cp
+            best_cp = None
+            best_d_orbital = 1e9
+
+            for cp in open_candidates:
+                d_geo = self.haversine_rad(target_lat, target_lon, cp.latitude_y_deg, cp.longitude_x_deg) / math.pi
+                d_traj = self.haversine_rad(
+                    orbit_state.trajectory_lat_y,
+                    orbit_state.trajectory_lon_x,
+                    cp.latitude_y_deg,
+                    cp.longitude_x_deg,
+                ) / math.pi
+                d_ham = CITBrailleCodec.hamming_distance_56bit(bq56, cp.semantic_bq_56bit) / 56.0
+                sim_64 = sum(a * b for a, b in zip(v64, cp.vec_64d))
+                sim_768 = sum(a * b for a, b in zip(v768, cp.vec_768d))
+                d_vec = (1.0 - (0.30 * sim_64 + 0.70 * sim_768)) / 2.0
+
+                d_orbital = 0.40 * d_geo + 0.25 * d_traj + 0.20 * d_ham + 0.15 * d_vec
+                if d_orbital < best_d_orbital:
+                    best_d_orbital = d_orbital
+                    best_cp = cp
 
         assert best_cp is not None
 
@@ -1388,6 +1851,7 @@ class NeuralGridThroughputEngine:
         lon_meridians: int = 12,
         substrate: Any = None,
         persist_on_init: bool = False,
+        rehydrate_on_init: bool = True,
     ):
         self.lat_rings = max(5, int(lat_rings))
         self.lon_meridians = max(6, int(lon_meridians))
@@ -1395,6 +1859,8 @@ class NeuralGridThroughputEngine:
         self.plot_points: Dict[str, PredefinedPlotPoint] = {}
         self.node_registry: Dict[str, DesignatedDataQuantization] = {}
         self._init_predefined_plot_point_grid()
+        if rehydrate_on_init:
+            self.rehydrate_from_mongodb()
         if persist_on_init and self.substrate is not None:
             self.sync_plot_points_to_mongodb()
 
@@ -1408,6 +1874,59 @@ class NeuralGridThroughputEngine:
         except Exception:
             return None
 
+    def rehydrate_from_mongodb(self) -> Dict[str, Any]:
+        """
+        Rehydrates persisted `plot_points_state` designations, relational edges,
+        updated prototype vectors, and lock flags from MongoDB into RAM on startup.
+        """
+        sub = self._resolve_substrate()
+        if sub is None:
+            return {"status": "NO_SUBSTRATE", "rehydrated_plot_points": 0}
+        try:
+            docs = sub.get_collection("plot_points_state").find()
+        except Exception:
+            return {"status": "COLLECTION_UNAVAILABLE", "rehydrated_plot_points": 0}
+        if not docs:
+            return {"status": "EMPTY_COLLECTION", "rehydrated_plot_points": 0}
+
+        rehydrated = 0
+        for doc in docs:
+            if not isinstance(doc, dict):
+                continue
+            pid = doc.get("plot_point_id")
+            if not pid or pid not in self.plot_points:
+                continue
+            has_dynamic_state = bool(
+                doc.get("designated_nodes")
+                or doc.get("relational_edges")
+                or int(doc.get("vector_clock_ticks", 1) or 1) > 1
+                or bool(doc.get("forge_read_locked", False))
+            )
+            if not has_dynamic_state:
+                continue
+
+            pp = self.plot_points[pid]
+            pp.designated_nodes = [str(n) for n in (doc.get("designated_nodes") or [])]
+            pp.relational_edges = {
+                str(k): float(v) for k, v in (doc.get("relational_edges") or {}).items()
+            }
+            pp.apophenic_codex_byte = int(doc.get("apophenic_codex_byte", pp.apophenic_codex_byte))
+            pp.vector_clock_ticks = int(doc.get("vector_clock_ticks", pp.vector_clock_ticks))
+            pp.last_updated_epoch = int(doc.get("last_updated_epoch", pp.last_updated_epoch))
+            pp.forge_read_locked = bool(doc.get("forge_read_locked", False))
+
+            p64 = doc.get("prototype_vec_64d")
+            if isinstance(p64, list) and len(p64) == self.EMBED_DIM:
+                nrm = math.sqrt(sum(float(x) * float(x) for x in p64)) or 1.0
+                pp.prototype_vec_64d = [float(x) / nrm for x in p64]
+                pp.prototype_vec_16d = self.slice_and_normalize(pp.prototype_vec_64d, 16)
+                pp.semantic_bq_56bit, pp.braille_semantic_7 = self.quantize_56bit_simhash(
+                    pp.prototype_vec_64d
+                )
+            rehydrated += 1
+
+        return {"status": "REHYDRATED", "rehydrated_plot_points": rehydrated}
+
     def sync_plot_points_to_mongodb(self) -> Optional[Dict[str, Any]]:
         sub = self._resolve_substrate()
         if sub is None:
@@ -1418,15 +1937,21 @@ class NeuralGridThroughputEngine:
 
     @classmethod
     def encode_mrl_vector_64d(cls, text: str) -> List[float]:
+        """
+        Full-entropy 4-bit-per-dimension 256-bit SHA-256 unfolding across all 64 dimensions
+        (4 disjoint bits per dimension -> zero-mean non-zero dyadic bipolar value `(2*nibble - 15)/15`),
+        eliminating the v1.0 `gcd(32, 8) = 8` 24-bit SimHash tail clone.
+        """
         raw = [0.0] * cls.EMBED_DIM
         tokens = text.lower().replace("\n", " ").split() or [text]
         shingles = tokens + [f"{tokens[i]}_{tokens[i + 1]}" for i in range(len(tokens) - 1)]
         for tok in shingles:
-            digest = hashlib.sha256(tok.encode("utf-8")).digest()
+            digest = hashlib.sha256(tok.encode("utf-8")).digest()  # 32 bytes = 256 independent bits
             for i in range(cls.EMBED_DIM):
                 w = 1.0 + (cls.EMBED_DIM - i) / cls.EMBED_DIM
-                bit = (digest[i % len(digest)] >> (i % 8)) & 1
-                raw[i] += w if bit else -w
+                base_bit = i * 4
+                nibble = (digest[base_bit >> 3] >> (base_bit & 7)) & 0x0F
+                raw[i] += w * ((2 * nibble - 15) / 15.0)
         norm = math.sqrt(sum(x * x for x in raw)) or 1.0
         return [x / norm for x in raw]
 

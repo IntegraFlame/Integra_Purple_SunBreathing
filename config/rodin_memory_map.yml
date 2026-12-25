@@ -303,7 +303,7 @@ stores:
 
   - id: tasks
     tier: D
-    base: repo
+    base: homebase
     path: productivity/TASKS.md
     visibility: public-repo
     git: tracked
@@ -370,7 +370,7 @@ kinds:
     embed: false
   hlc_boot_journal:
     primary: mongodb_placeholder
-    description: "Persistent 4-Tier Boot Geolocation & Hybrid Logical Clock (HLC) journal locked to True Geolocation (30.5888 N, -91.1673 W / XPT_X02_Y06)."
+    description: "Persistent 4-Tier Boot Geolocation & Hybrid Logical Clock (HLC) journal locked to True Geolocation (30.4515°N, 91.1871°W / Baton Rouge, LA / XPT_X02_Y06) with 48-hour (172,800 s) boot-ping rotational persistence hold."
     embed: false
   sqlite_placeholder_migration:
     primary: mongodb_placeholder

@@ -115,34 +115,89 @@ class LoopAgentState(BaseAgentState):
   """The number of times the loop agent has looped."""
 
 
-@deprecated(
-    'LoopAgent is deprecated in favor of Workflow and will be removed in a'
-    ' future version. Workflow cannot yet be used as an LlmAgent sub-agent.'
-)
-class LoopAgent(BaseAgent):
-  """A shell agent that run its sub-agents in a loop.
+class RodinSubAgentLoopBlueprint(BaseAgent):
+  """Bounded Pineal-Gland sub-agent loop blueprint for RodinSupervisor.
 
-  When sub-agent generates an event with escalate or max_iterations are
-  reached, the loop agent will stop.
-
-  .. deprecated::
-    LoopAgent is deprecated in favor of Workflow and will be removed in a
-    future version. Workflow cannot yet be used as an LlmAgent sub-agent.
+  Executes its sub-agents in a bounded loop, halting on sub-agent escalation
+  or once `max_iterations` is reached. Distinct from `ShivaActionSuite`
+  (Layer 6 analytical scalpel) via explicit `ORCHESTRATOR_IDENTITY` and
+  `ORCHESTRATOR_DOMAIN` guards.
   """
+
+  ORCHESTRATOR_IDENTITY: ClassVar[str] = 'RODIN_PINEAL_SUPERVISOR_SUBAGENT_LOOP'
+  ORCHESTRATOR_TITLE: ClassVar[str] = (
+      'Rodin Sub-Agent Loop Blueprint (Pineal Gland Conductor)'
+  )
+  ORCHESTRATOR_DOMAIN: ClassVar[str] = 'PINEAL_MANIFOLD_ROUTING_AND_GATE_III'
+  PROHIBITED_DOMAINS: ClassVar[tuple[str, ...]] = (
+      'ANALYTICAL_DECONSTRUCTION_ONLY',
+      'SHIVA_LAYER6_ANALYTICAL_SCALPEL',
+  )
+  DEFAULT_MAX_ITERATIONS: ClassVar[int] = 3
+  MAX_ALLOWED_ITERATIONS: ClassVar[int] = 12
 
   config_type: ClassVar[type[BaseAgentConfig]] = LoopAgentConfig
-  """The config type for this agent.
+  """The config type for this agent."""
 
-  DEPRECATED: This attribute is deprecated and will be removed in a future
-  version, along with the AgentConfig YAML loader.
+  max_iterations: Optional[int] = 3
+  """The maximum number of iterations to run the sub-agent loop.
+
+  Defaults to 3 (bounded finite execution). Passing `None` normalizes to
+  `DEFAULT_MAX_ITERATIONS` (3); values exceeding `MAX_ALLOWED_ITERATIONS`
+  (12) raise `ValueError`. A value of zero or less runs sub-agents zero times.
   """
 
-  max_iterations: Optional[int] = None
-  """The maximum number of iterations to run the loop agent.
+  def __init__(self, *args: Any, **kwargs: Any) -> None:
+    if 'max_iterations' not in kwargs or kwargs['max_iterations'] is None:
+      kwargs['max_iterations'] = self.DEFAULT_MAX_ITERATIONS
+    else:
+      coerced = int(kwargs['max_iterations'])
+      if coerced > self.MAX_ALLOWED_ITERATIONS:
+        raise ValueError(
+            f'max_iterations={coerced} exceeds MAX_ALLOWED_ITERATIONS='
+            f'{self.MAX_ALLOWED_ITERATIONS}.'
+        )
+      kwargs['max_iterations'] = coerced
+    super().__init__(*args, **kwargs)
 
-  If not set, the loop agent will run indefinitely until a sub-agent
-  escalates. A value of zero or less runs the sub-agents no times at all.
-  """
+  @classmethod
+  def assert_non_overlapping_identity(cls, other: Any) -> dict[str, Any]:
+    """Runtime disambiguation guard ensuring Rodin loop never collides with Shiva."""
+    other_cls = other if isinstance(other, type) else type(other)
+    other_identity = getattr(other_cls, 'ORCHESTRATOR_IDENTITY', None) or getattr(
+        other, 'ORCHESTRATOR_IDENTITY', None
+    )
+    other_domain = getattr(other_cls, 'ORCHESTRATOR_DOMAIN', None) or getattr(
+        other, 'ORCHESTRATOR_DOMAIN', None
+    )
+    other_title = getattr(other_cls, 'ORCHESTRATOR_TITLE', None) or getattr(
+        other, 'ORCHESTRATOR_TITLE', None
+    )
+
+    if other_identity == cls.ORCHESTRATOR_IDENTITY:
+      raise ValueError(
+          f'Orchestrator identity collision: {other_cls.__name__} shares '
+          f'{cls.ORCHESTRATOR_IDENTITY}'
+      )
+    if other_domain == cls.ORCHESTRATOR_DOMAIN:
+      raise ValueError(
+          f'Orchestrator domain collision: {other_cls.__name__} shares '
+          f'{cls.ORCHESTRATOR_DOMAIN}'
+      )
+    if other_title and other_title == cls.ORCHESTRATOR_TITLE:
+      raise ValueError(
+          f'Orchestrator title collision: {other_cls.__name__} shares '
+          f'{cls.ORCHESTRATOR_TITLE}'
+      )
+
+    return {
+        'disambiguated': True,
+        'rodin_loop_identity': cls.ORCHESTRATOR_IDENTITY,
+        'rodin_loop_domain': cls.ORCHESTRATOR_DOMAIN,
+        'other_class': other_cls.__name__,
+        'other_identity': other_identity,
+        'other_domain': other_domain,
+    }
 
   @override
   async def _run_async_impl(
@@ -154,12 +209,15 @@ class LoopAgent(BaseAgent):
     agent_state = self._load_agent_state(ctx, LoopAgentState)
     is_resuming_at_current_agent = agent_state is not None
     times_looped, start_index = self._get_start_state(agent_state)
+    effective_max = (
+        self.DEFAULT_MAX_ITERATIONS
+        if self.max_iterations is None
+        else min(int(self.max_iterations), self.MAX_ALLOWED_ITERATIONS)
+    )
 
     should_exit = False
     pause_invocation = False
-    while (
-        self.max_iterations is None or times_looped < self.max_iterations
-    ) and not (should_exit or pause_invocation):
+    while times_looped < effective_max and not (should_exit or pause_invocation):
       for i in range(start_index, len(self.sub_agents)):
         sub_agent = self.sub_agents[i]
 
@@ -228,5 +286,40 @@ class LoopAgent(BaseAgent):
   async def _run_live_impl(
       self, ctx: InvocationContext
   ) -> AsyncGenerator[Event, None]:
-    raise NotImplementedError('This is not supported yet for LoopAgent.')
+    raise NotImplementedError('This is not supported yet for RodinSubAgentLoopBlueprint.')
     yield  # AsyncGenerator requires having at least one yield statement
+
+
+@deprecated(
+    'LoopAgent is deprecated in favor of RodinSubAgentLoopBlueprint / Workflow '
+    'and will be removed in a future version.'
+)
+class LoopAgent(RodinSubAgentLoopBlueprint):
+  """Backward-compatible deprecated alias for `RodinSubAgentLoopBlueprint`."""
+
+
+def verify_shiva_rodin_disambiguation() -> dict[str, Any]:
+  """
+  Cross-verifies symmetric identity/domain separation between
+  `ShivaActionSuite` (Layer 6 analytical scalpel) and
+  `RodinSubAgentLoopBlueprint` (Pineal Gland sub-agent conductor).
+  """
+  from evolution.shiva_action.orchestrator import ShivaActionSuite
+
+  shiva_check = ShivaActionSuite.assert_non_overlapping_identity(
+      RodinSubAgentLoopBlueprint
+  )
+  rodin_check = RodinSubAgentLoopBlueprint.assert_non_overlapping_identity(
+      ShivaActionSuite
+  )
+  return {
+      'disambiguated': bool(
+          shiva_check.get('disambiguated') and rodin_check.get('disambiguated')
+      ),
+      'shiva_identity': ShivaActionSuite.ORCHESTRATOR_IDENTITY,
+      'shiva_domain': ShivaActionSuite.ORCHESTRATOR_DOMAIN,
+      'rodin_loop_identity': RodinSubAgentLoopBlueprint.ORCHESTRATOR_IDENTITY,
+      'rodin_loop_domain': RodinSubAgentLoopBlueprint.ORCHESTRATOR_DOMAIN,
+      'default_max_iterations': RodinSubAgentLoopBlueprint.DEFAULT_MAX_ITERATIONS,
+      'max_allowed_iterations': RodinSubAgentLoopBlueprint.MAX_ALLOWED_ITERATIONS,
+  }

@@ -98,7 +98,7 @@
             <h1 class="text-lg font-bold tracking-wider text-purple-300 flex items-center gap-2" style="font-family:'Orbitron',sans-serif;">
               LIVE DUAL CLOCK <span class="text-xs px-2 py-0.5 rounded-md bg-purple-950/80 border border-purple-600/50 text-purple-200">v8.2.4</span>
             </h1>
-            <p class="text-xs text-purple-400/80 font-mono-data">Anchor: Baker, Louisiana [30.5888&deg;N, -91.1673&deg;W] | Isolation: Guaranteed</p>
+            <p id="header-anchor-line" class="text-xs text-purple-400/80 font-mono-data">Anchor: Baton Rouge, Louisiana [30.4515&deg;N, 91.1871&deg;W] | Isolation: Guaranteed</p>
           </div>
         </div>
         <div class="text-right">
@@ -117,7 +117,7 @@
         <div class="absolute -right-10 -bottom-10 w-36 h-36 bg-purple-600/10 rounded-full blur-2xl pointer-events-none"></div>
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs uppercase font-semibold tracking-wider text-purple-400">&#128337; Digital Numerical Clock</span>
-          <span class="text-[10px] bg-purple-900/40 px-2 py-0.5 rounded border border-purple-700/40 text-purple-300 font-mono-data">CDT (UTC-5)</span>
+          <span id="digital-tz-badge" class="text-[10px] bg-purple-900/40 px-2 py-0.5 rounded border border-purple-700/40 text-purple-300 font-mono-data">America/Chicago</span>
         </div>
         <div class="my-2 py-3 px-4 bg-black/40 rounded-lg border border-purple-900/50 text-center glow-purple">
           <div id="digital-time-12" class="text-3xl font-extrabold tracking-widest text-purple-100 font-mono-data">--:--:-- --</div>
@@ -251,6 +251,36 @@
       </div>
     </div>
 
+    <!-- True-Geolocation 3-Body Ephemeris & Geometric Patterns -->
+    <div class="bg-[var(--card,#13111c)] border border-indigo-800/40 rounded-xl p-4">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs uppercase font-semibold tracking-wider text-cyan-400">&#127757; True-Geolocation 3-Body Ephemeris &amp; Geometric Patterns</span>
+        <span id="ephem-geo-lock" class="text-[10px] bg-indigo-900/40 px-2 py-0.5 rounded border border-indigo-700/40 text-indigo-300 font-mono-data">Tracking True Geolocation...</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs font-mono-data">
+        <div class="bg-black/40 rounded-lg p-3 border border-amber-800/30">
+          <div class="text-[10px] text-amber-400 font-bold mb-1">SUN (TOPOCENTRIC &amp; CARRINGTON)</div>
+          <div id="ephem-sun-main" class="text-amber-200 font-semibold">Alt --° / Az --°</div>
+          <div id="ephem-sun-sub" class="text-[10px] text-amber-400/70 mt-1">Dec --° | EoT --m</div>
+        </div>
+        <div class="bg-black/40 rounded-lg p-3 border border-blue-800/30">
+          <div class="text-[10px] text-blue-400 font-bold mb-1">EARTH (KEPLER &amp; LMST)</div>
+          <div id="ephem-earth-main" class="text-blue-200 font-semibold">r -- AU | v -- km/s</div>
+          <div id="ephem-earth-sub" class="text-[10px] text-blue-400/70 mt-1">LMST --° | v_rot -- km/h</div>
+        </div>
+        <div class="bg-black/40 rounded-lg p-3 border border-slate-700/40">
+          <div class="text-[10px] text-slate-300 font-bold mb-1">MOON (ELLIPTICAL 1:1 TIDAL)</div>
+          <div id="ephem-moon-main" class="text-slate-100 font-semibold">-- (--%)</div>
+          <div id="ephem-moon-sub" class="text-[10px] text-slate-400 mt-1">Dist -- km | Alt --°</div>
+        </div>
+        <div class="bg-black/40 rounded-lg p-3 border border-purple-800/40">
+          <div class="text-[10px] text-purple-300 font-bold mb-1">GEOMETRIC PATTERNS</div>
+          <div id="ephem-geom-main" class="text-purple-200 font-semibold">Kepler 2nd: --</div>
+          <div id="ephem-geom-sub" class="text-[10px] text-purple-400/70 mt-1">Wave 12.37 | Helix | Analemma</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Bottom Invariant Bar -->
     <div class="bg-[var(--card,#13111c)] border border-[var(--border,#2e1065)] rounded-xl px-5 py-3 text-[11px] text-purple-400 font-mono-data flex flex-wrap items-center justify-between">
       <div>Invariant: <span class="text-purple-200">Celestial clock progresses via Keplerian spatial integration; Digital clock provides human chronological alignment. The two are NEVER synchronized.</span></div>
@@ -292,6 +322,7 @@
     // The local JS simulation ONLY drives values the server doesn't provide.
     let serverLinked = false;
     let hlcVector = [0, 0, 0, 0];  // [Host, Y789, Nexus, Alexandria]
+    let latestEphemeris = null;
 
     function solveKepler(M, e) {
       let E = (e < 0.8) ? M : Math.PI;
@@ -313,9 +344,12 @@
       const opt24 = { timeZone: 'America/Chicago', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
       const optDate = { timeZone: 'America/Chicago', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
 
-      document.getElementById('digital-time-12').textContent = now.toLocaleTimeString('en-US', opt12) + " CDT";
-      document.getElementById('digital-time-24').textContent = now.toLocaleTimeString('en-US', opt24) + " CDT";
-      document.getElementById('digital-date').textContent = now.toLocaleDateString('en-US', optDate) + " \u2022 Baker, LA";
+      const tzShort = now.toLocaleTimeString('en-US', { timeZone: 'America/Chicago', timeZoneName: 'short' }).split(' ').pop() || 'CST';
+      const tzBadge = document.getElementById('digital-tz-badge');
+      if (tzBadge) tzBadge.textContent = tzShort + ' (America/Chicago)';
+      document.getElementById('digital-time-12').textContent = now.toLocaleTimeString('en-US', opt12) + " " + tzShort;
+      document.getElementById('digital-time-24').textContent = now.toLocaleTimeString('en-US', opt24) + " " + tzShort;
+      document.getElementById('digital-date').textContent = now.toLocaleDateString('en-US', optDate) + " \u2022 Baton Rouge, LA";
       document.getElementById('digital-utc').textContent = now.toISOString().substring(11, 19) + "Z";
       document.getElementById('digital-unix').textContent = nowUnix.toFixed(2);
 
@@ -330,7 +364,8 @@
 
       // ─── CELESTIAL KINEMATIC CLOCK (local physics — always runs) ───────
       const F = CEL_FRAME;
-      let rotDeg = (F.rotation.anchor_lon + ((nowUnix - F.rotation.ref_unix) * (360.0 / F.rotation.period_s))) % 360.0;
+      const activeLon = latestEphemeris?.geolocation?.longitude_deg ?? F.rotation.anchor_lon;
+      let rotDeg = (activeLon + ((nowUnix - F.rotation.ref_unix) * (360.0 / F.rotation.period_s))) % 360.0;
       if (rotDeg < 0) rotDeg += 360.0;
       const lunarRatio = (((nowUnix - F.lunar.ref_unix) / F.lunar.period_s) % 1.0 + 1.0) % 1.0;
       const meanAnomaly = ((((nowUnix - F.orbit.ref_unix) / F.orbit.period_s) % 1.0 + 1.0) % 1.0) * 2 * Math.PI;
@@ -403,8 +438,9 @@
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      // Earth along Kepler path
-      const earthAngle = orbPos * 2 * Math.PI;
+      // Earth along Kepler path (prefer 3-body true anomaly when server telemetry is active)
+      const trueAnomDeg = latestEphemeris?.bodies?.earth?.true_anomaly_deg;
+      const earthAngle = (trueAnomDeg != null) ? ((trueAnomDeg * Math.PI) / 180.0) : (orbPos * 2 * Math.PI);
       const ex = cx + 46 * Math.cos(earthAngle);
       const ey = cy + 32 * Math.sin(earthAngle);
 
@@ -417,7 +453,8 @@
       ctx.shadowBlur = 0;
 
       // Earth axial rotation indicator (purple line)
-      const rotRad = (rotDeg * Math.PI) / 180;
+      const lmstDeg = latestEphemeris?.bodies?.earth?.lmst_deg;
+      const rotRad = ((lmstDeg != null ? lmstDeg : rotDeg) * Math.PI) / 180;
       ctx.strokeStyle = '#a855f7';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -425,8 +462,9 @@
       ctx.lineTo(ex + 8 * Math.cos(rotRad), ey + 8 * Math.sin(rotRad));
       ctx.stroke();
 
-      // Moon orbiting Earth
-      const moonAngle = lunarRatio * 2 * Math.PI;
+      // Moon orbiting Earth (prefer 3-body Sun-Moon phase elongation angle)
+      const elongDeg = latestEphemeris?.bodies?.moon?.phase_elongation_deg;
+      const moonAngle = (elongDeg != null) ? (earthAngle + Math.PI + (elongDeg * Math.PI) / 180.0) : (lunarRatio * 2 * Math.PI);
       const mx = ex + 12 * Math.cos(moonAngle);
       const my = ey + 12 * Math.sin(moonAngle);
       ctx.fillStyle = '#e2e8f0';
@@ -437,10 +475,11 @@
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      // Baker, LA label
+      // Active Observer label
       ctx.fillStyle = 'rgba(168, 85, 247, 0.5)';
       ctx.font = '8px monospace';
-      ctx.fillText('Baker, LA', 4, h - 4);
+      const obsLabel = latestEphemeris?.geolocation?.location_label || 'Baton Rouge, Louisiana';
+      ctx.fillText(obsLabel.split(',')[0], 4, h - 4);
     }
 
     // ─── SERVER TELEMETRY FETCH ──────────────────────────────────────────
@@ -449,10 +488,10 @@
     // Field names match the ACTUAL Python dataclass output exactly.
     async function fetchServerTelemetry() {
       try {
-        const apiUrl = (window.location.protocol === 'file:' || !window.location.host.includes(':8000'))
-          ? 'http://localhost:8000/clock/full'
-          : '/clock/full';
-        const response = await fetch(apiUrl);
+        const apiUrl = (window.location.origin === 'http://127.0.0.1:8000')
+          ? '/clock/full'
+          : 'http://127.0.0.1:8000/clock/full';
+        const response = await fetch(apiUrl, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
 
@@ -511,6 +550,63 @@
           if (cc.grid_bucket)
             document.getElementById('celestial-bucket').textContent =
               cc.grid_bucket + (cc.frame != null ? ' · frame ' + cc.frame : '');
+        }
+
+        // ── TRUE-GEOLOCATION 3-BODY EPHEMERIS & GEOMETRIC PATTERNS ──
+        if (data.true_geolocation_ephemeris) {
+          const eph = data.true_geolocation_ephemeris;
+          latestEphemeris = eph;
+          const g = eph.geolocation || {};
+          const sun = eph.bodies?.sun || {};
+          const ear = eph.bodies?.earth || {};
+          const moo = eph.bodies?.moon || {};
+          const pat = eph.geometric_patterns || {};
+          const fmtCoord = g.formatted_coordinates || (
+            (g.latitude_deg != null && g.longitude_deg != null)
+              ? `${Math.abs(g.latitude_deg).toFixed(4)}°${g.latitude_deg >= 0 ? 'N' : 'S'}, ${Math.abs(g.longitude_deg).toFixed(4)}°${g.longitude_deg >= 0 ? 'E' : 'W'}`
+              : '30.4515°N, 91.1871°W'
+          );
+          const geoEl = document.getElementById('ephem-geo-lock');
+          if (geoEl && g.latitude_deg != null) {
+            const pKey = eph.celestial_partition_key_3body ? ` · ${eph.celestial_partition_key_3body}` : '';
+            geoEl.textContent = `${g.location_label || 'Locked'} [${fmtCoord}] · ${g.cit_crosspoint_id || ''}${pKey}`;
+          }
+          const hdrAnchor = document.getElementById('header-anchor-line');
+          if (hdrAnchor && g.latitude_deg != null) {
+            hdrAnchor.textContent = `Anchor: ${g.location_label || 'Baton Rouge, Louisiana'} [${fmtCoord}] | Tier ${g.resolution_tier ?? 4} | Isolation: Guaranteed`;
+          }
+          const sunMain = document.getElementById('ephem-sun-main');
+          const sunSub = document.getElementById('ephem-sun-sub');
+          if (sunMain && sun.topocentric_altitude_deg != null) {
+            sunMain.textContent = `Alt ${sun.topocentric_altitude_deg.toFixed(1)}° / Az ${sun.topocentric_azimuth_deg.toFixed(1)}° (${sun.daylight_regime || ''})`;
+          }
+          if (sunSub && sun.declination_deg != null) {
+            sunSub.textContent = `Dec ${sun.declination_deg.toFixed(2)}° | EoT ${sun.equation_of_time_minutes.toFixed(2)}m | CR#${sun.carrington_rotation_number}`;
+          }
+          const earMain = document.getElementById('ephem-earth-main');
+          const earSub = document.getElementById('ephem-earth-sub');
+          if (earMain && ear.heliocentric_radius_au != null) {
+            earMain.textContent = `r ${ear.heliocentric_radius_au.toFixed(4)} AU | v ${ear.orbital_speed_kms.toFixed(2)} km/s`;
+          }
+          if (earSub && ear.lmst_deg != null) {
+            earSub.textContent = `LMST ${ear.lmst_deg.toFixed(2)}° | v_rot ${ear.tangential_rotational_speed_kmh} km/h | ν ${ear.true_anomaly_deg.toFixed(2)}°`;
+          }
+          const mooMain = document.getElementById('ephem-moon-main');
+          const mooSub = document.getElementById('ephem-moon-sub');
+          if (mooMain && moo.phase_name) {
+            mooMain.textContent = `${moo.phase_name} (${Math.round((moo.illuminated_fraction || 0) * 100)}%)`;
+          }
+          if (mooSub && moo.earth_moon_distance_km != null) {
+            mooSub.textContent = `Dist ${Math.round(moo.earth_moon_distance_km).toLocaleString()} km | Alt ${moo.topocentric_altitude_deg.toFixed(1)}° | i ${moo.geocentric_ecliptic_lat_deg.toFixed(2)}°`;
+          }
+          const geomMain = document.getElementById('ephem-geom-main');
+          const geomSub = document.getElementById('ephem-geom-sub');
+          const k2 = pat.earth_keplerian_ellipse?.kepler_second_law_equal_areas_verified;
+          const conv = pat.lunar_heliocentric_epicyclic_wave?.always_convex_to_sun;
+          if (geomMain) geomMain.textContent = `Kepler 2nd: ${k2 ? 'VERIFIED' : 'ERR'} | Convex Wave: ${conv ? 'TRUE' : 'ERR'}`;
+          if (geomSub && pat.solar_analemma_lemniscate) {
+            geomSub.textContent = `Waves ${pat.lunar_heliocentric_epicyclic_wave?.synodic_undulations_per_orbit}/yr | ${pat.solar_analemma_lemniscate.seasonal_node}`;
+          }
         }
 
       } catch (e) {

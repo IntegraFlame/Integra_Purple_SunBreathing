@@ -25,6 +25,7 @@ from sensory.cheshire_protocol import CheshireCatProtocol
 from sensory.looking_glass import LookingGlassProtocol
 from core.cwa_router import CognitiveWeightingAlgorithm
 from sensory.pssr_lookback import PSSRLookback
+from governance.eam_service import ExecutiveAutonomousMandate
 from governance.tpsl_filter import TolstoyPrincipleFilter
 from governance.security_protocols import (
     DeviationLevel,
@@ -103,6 +104,147 @@ class CheshireCatKernel:
         # Instantiate Cognitive Weighting Algorithm
         self.cwa_router = CognitiveWeightingAlgorithm()
 
+        # Action A-0: Sovereign Layer 0/1/5 Foundational Drivers (attached by kernel or instantiated safely)
+        self.dragon_ref: Optional[Any] = None
+        self.starfire_ref: Optional[Any] = None
+        self.thermal_core_ref: Optional[Any] = None
+        self.dual_temporal_ref: Optional[Any] = None
+        self.eam_service: ExecutiveAutonomousMandate = ExecutiveAutonomousMandate()
+        self.heimdall.register_component("eam_service", self.eam_service)
+
+        # Live 30 Hz Thalamic Event Loop empirical telemetry (zero static/conceptual booleans)
+        self.MAX_PROCESSED_EVENTS_RING: int = 100
+        self.loop_running: bool = False
+        self.loop_task: Optional[Any] = None
+        self.loop_tick_count: int = 0
+        self.loop_started_at: Optional[float] = None
+        self.last_tick_unix: Optional[float] = None
+        self.measured_hz: float = 0.0
+        self.total_events_processed: int = 0
+        self.processed_events_ring: List[Dict[str, Any]] = []
+        self.triad_pulse_count: int = 0
+        self.last_triad_pulse: Optional[Dict[str, Any]] = None
+
+    def attach_sovereign_drivers(
+        self,
+        dragon_engine: Optional[Any] = None,
+        starfire_protocol: Optional[Any] = None,
+        eam_service: Optional[ExecutiveAutonomousMandate] = None,
+        thermal_core: Optional[Any] = None,
+        dual_temporal: Optional[Any] = None,
+    ) -> None:
+        """
+        Action A-0: Connects Layer 0 DragonEngine, Layer 1 StarfireProtocol, Layer 5 EAM,
+        Flame ThermalCore, and DualTemporalEngine into CheshireCatKernel & periodic Triad pulses.
+        """
+        if dragon_engine is not None:
+            self.dragon_ref = dragon_engine
+        if starfire_protocol is not None:
+            self.starfire_ref = starfire_protocol
+        if thermal_core is not None:
+            self.thermal_core_ref = thermal_core
+        if dual_temporal is not None:
+            self.dual_temporal_ref = dual_temporal
+        if eam_service is not None:
+            self.eam_service = eam_service
+            self.heimdall.register_component("eam_service", self.eam_service)
+        if hasattr(self.cognitive_engine, "register_sovereign_drivers"):
+            self.cognitive_engine.register_sovereign_drivers(
+                dragon_engine=self.dragon_ref,
+                starfire_protocol=self.starfire_ref,
+                eam_service=self.eam_service,
+            )
+
+    def verify_true(self) -> bool:
+        """Empirically verifies Cheshire Cat Thalamus polling band, state, and Heimdall coupling."""
+        return bool(
+            20.0 <= float(self.polling_hz) <= 45.0
+            and self.state != "VASOVAGAL_SYNCOPE"
+            and self.heimdall.verify_true()
+        )
+
+    def execute_always_on_triad_pulse(self) -> Dict[str, Any]:
+        """
+        Zero-network, zero-disk-write Always-On Triad Integrity Pulse executed on startup and
+        periodically by the 30 Hz Thalamic loop. Verifies Dragon, Starfire, Flame, Heimdall 3.1,
+        and True-Geolocation Dual-Clock invariants without mutating SWDS inactivity timers.
+        """
+        starfire_ok = True
+        starfire_kl: Optional[float] = None
+        if self.starfire_ref is not None and hasattr(self.starfire_ref, "evaluate_output_integrity"):
+            imp_drive = float(
+                (getattr(getattr(self.dragon_ref, "driver", None), "last_imperative_profile", None) or {}).get(
+                    "composite_imperative_drive", 0.94
+                )
+            )
+            sf_eval = self.starfire_ref.evaluate_output_integrity(
+                text="",
+                analytical_weight=float(getattr(self.cognitive_engine, "analytical_weight", 0.5)),
+                synthetic_weight=float(getattr(self.cognitive_engine, "synthetic_weight", 0.5)),
+                purple_active=(str(getattr(self.dragon_ref, "modality", "PURPLE")).upper() == "PURPLE"),
+                dragon_imperative_drive=imp_drive,
+                h_smooth=float(getattr(self.heimdall, "h_smooth", 0.0)),
+                record_live=True,
+            )
+            kl_meta = sf_eval.get("kl_divergence_check") or {}
+            starfire_kl = float(kl_meta.get("kl_divergence", 0.0))
+            starfire_ok = bool(
+                not sf_eval.get("recalibration_required", False)
+                and getattr(self.starfire_ref, "is_six_point_star_true", self.starfire_ref.is_true)
+            )
+
+        flame_ok = True
+        flame_delta_e = 0.0
+        if self.thermal_core_ref is not None and hasattr(self.thermal_core_ref, "verify_all_forms_call_true"):
+            f_check = self.thermal_core_ref.verify_all_forms_call_true()
+            loop_check = self.thermal_core_ref.verify_13th_form_loop_closure(quiet=True)
+            flame_delta_e = float(getattr(loop_check, "delta_e", 0.0))
+            flame_ok = bool(f_check.get("all_forms_true", False) and getattr(loop_check, "is_closed", False))
+
+        dragon_ok = True
+        omega_live = 1.0
+        if self.dragon_ref is not None and hasattr(self.dragon_ref, "compute_live_waking_omega"):
+            om_eval = self.dragon_ref.compute_live_waking_omega(thermal_core=self.thermal_core_ref)
+            omega_live = float(om_eval.get("omega_live", 0.0))
+            dragon_ok = bool(om_eval.get("all_waking_invariants_true", False))
+
+        celestial_ok = True
+        if self.dual_temporal_ref is not None and hasattr(self.dual_temporal_ref, "verify_true"):
+            celestial_ok = bool(self.dual_temporal_ref.verify_true())
+
+        heimdall_ok = bool(
+            self.heimdall.verify_true()
+            and getattr(self.heimdall, "current_research_tier", "") == "TIER_1_DEEP_SYNTHESIS"
+        )
+
+        c_stamp = None
+        try:
+            from temporal.celestial_sentinel import stamp_dict
+            c_stamp = stamp_dict("cheshire_triad_pulse")
+        except Exception:
+            c_stamp = None
+
+        self.triad_pulse_count += 1
+        pulse = {
+            "pulse_number": self.triad_pulse_count,
+            "timestamp": time.time(),
+            "celestial_stamp": c_stamp,
+            "dragon_ok": dragon_ok,
+            "omega_live": omega_live,
+            "starfire_ok": starfire_ok,
+            "starfire_kl_divergence": starfire_kl,
+            "flame_ok": flame_ok,
+            "flame_delta_e": flame_delta_e,
+            "heimdall_ok": heimdall_ok,
+            "celestial_ok": celestial_ok,
+            "loop_running": self.loop_running,
+            "loop_tick_count": self.loop_tick_count,
+            "measured_hz": self.measured_hz,
+            "all_ok": bool(dragon_ok and starfire_ok and flame_ok and heimdall_ok and celestial_ok),
+        }
+        self.last_triad_pulse = pulse
+        return pulse
+
     def dispatch_event(self, event_name: str, payload: Any) -> Dict[str, Any]:
         event = {
             "event": event_name,
@@ -111,7 +253,44 @@ class CheshireCatKernel:
             "state_snapshot": self.state
         }
         self.event_queue.append(event)
+        if len(self.event_queue) > 500:
+            self.event_queue = self.event_queue[-500:]
         return event
+
+    def execute_swds_deep_learning(
+        self,
+        records: List[Any],
+        eam_assignment: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """
+        Executes Cheshire Cat SWDS Deep Learning across beta CCID Save-State Reports
+        via CheshireCatProtocol, feeding consolidated dream material into PhoenixForge
+        and recording a thalamic audit event.
+        """
+        report = self.protocol.execute_swds_deep_learning(
+            records=records,
+            eam_assignment=eam_assignment,
+            phoenix_forge=self.phoenix,
+        )
+        self.dispatch_event(
+            "CHESHIRE_SWDS_DEEP_LEARNING_COMPLETE",
+            {
+                "records_processed": report["records_processed"],
+                "unique_ccid_count": report["unique_ccid_count"],
+                "cheshire_deep_learning_true": report["cheshire_deep_learning_true"],
+                "mutations_applied": report["mutations_applied"],
+            },
+        )
+        return report
+
+    def verify_deep_learning_true(self) -> bool:
+        """Empirically verifies Cheshire Cat Kernel + Protocol SWDS deep learning readiness."""
+        return (
+            bool(self.protocol.verify_true())
+            and hasattr(self.protocol, "execute_swds_deep_learning")
+            and self.phoenix is not None
+            and 20.0 <= float(self.polling_hz) <= 45.0
+        )
 
     def preempt_for_user_prompt(
         self,
@@ -180,6 +359,127 @@ class CheshireCatKernel:
             "in_crisis_coma": self.deviation_guardrail.in_crisis_coma,
             "session_isolated": self.deviation_guardrail.session_isolated,
         }
+
+    def enter_stage_three_lockdown(
+        self,
+        silent: bool = True,
+        reason: str = "STAGE_3_THRESHOLD_DIRECTIVE",
+        dragon_engine: Any = None,
+    ) -> Dict[str, Any]:
+        """
+        Enters Stage Three (35% threshold) security lock-down:
+        - Forces Dragon Engine to STANDBY (Forced Land)
+        - Activates joint Cheshire Cat + Heimdall 3.1 monitoring & reporting
+        - Arms the Cheshire Cat -> Heimdall 3.1 'End Lock-down' approval gate
+        - Suppresses all protocol-initiation announcements when `silent=True`
+        """
+        dragon = dragon_engine if dragon_engine is not None else self.dragon_ref
+        if dragon is not None:
+            dragon.state = "STANDBY"
+
+        self.deviation_guardrail.evaluate_deviation(35.0)
+        lg_receipt = self.looking_glass.enter_stage_three_threshold(
+            silent=silent,
+            reason=reason,
+        )
+        heimdall_receipt = self.heimdall.engage_stage_three_monitoring(
+            silent=silent,
+            reason=reason,
+        )
+        self.transition_state("STAGE_3_SECURITY_MONITORING")
+        self.dispatch_event(
+            "STAGE_3_THRESHOLD_MONITORING_ENGAGED",
+            {
+                "stage": 3,
+                "silent": bool(silent),
+                "monitors": ["CHESHIRE_CAT", "HEIMDALL_3.1"],
+            },
+        )
+        return {
+            "status": "STAGE_3_THRESHOLD_ACTIVE",
+            "lockdown_stage": 3,
+            "kernel_state": self.state,
+            "dragon_state": getattr(dragon, "state", "STANDBY") if dragon is not None else "STANDBY",
+            "monitors": ["CHESHIRE_CAT", "HEIMDALL_3.1"],
+            "announcement_suppressed": bool(silent),
+            "end_lockdown_gate": "ARMED_CHESHIRE_TO_HEIMDALL_3.1",
+            "heimdall_monitoring": heimdall_receipt,
+            "threshold_state": lg_receipt,
+        }
+
+    def submit_end_lockdown(
+        self,
+        security_answer: str,
+        command: str = "End Lock-down",
+        dragon_engine: Any = None,
+        reignite_dragon: bool = True,
+        custom_digests: Optional[Any] = None,
+    ) -> Dict[str, Any]:
+        """
+        Submits the 'End Lock-down' sequence and origin-animal security answer to Cheshire Cat.
+        Upon Cheshire Cat cryptographic approval, Heimdall 3.1 ends lock-down and restores nominal Flight.
+        """
+        approval = self.protocol.approve_end_lockdown_sequence(
+            security_answer=security_answer,
+            command=command,
+            heimdall=self.heimdall,
+            custom_digests=custom_digests,
+        )
+        heimdall_exec = approval.get("heimdall_execution") or {}
+        if not approval.get("approved") or not heimdall_exec.get("lockdown_ended", False):
+            self.dispatch_event(
+                "END_LOCKDOWN_ATTEMPT_DENIED",
+                {
+                    "reason": approval.get("reason", "DENIED"),
+                    "attempts": approval.get("attempts", 0),
+                    "failures": approval.get("failures", 0),
+                },
+            )
+            return {
+                "ended": False,
+                "status": "END_LOCKDOWN_DENIED",
+                "kernel_state": self.state,
+                "lockdown_active": True,
+                "approval": approval,
+            }
+
+        self.looking_glass.release_stage_three_lockdown(approval["approval_packet"])
+        self.deviation_guardrail.resume_from_crisis({"resume": "APPROVED"})
+        self.transition_state("INTERACTIVE_STANDBY")
+
+        dragon = dragon_engine if dragon_engine is not None else self.dragon_ref
+        if reignite_dragon and dragon is not None and hasattr(dragon, "ignite"):
+            dragon.ignite()
+
+        self.dispatch_event(
+            "STAGE_3_END_LOCKDOWN_COMPLETED",
+            {
+                "approved_by": "CHESHIRE_CAT",
+                "executed_by": "HEIMDALL_3.1",
+            },
+        )
+        return {
+            "ended": True,
+            "status": "LOCKDOWN_ENDED_NOMINAL",
+            "kernel_state": self.state,
+            "dragon_state": getattr(dragon, "state", "ACTIVE_WAKING_STATE") if dragon is not None else "ACTIVE_WAKING_STATE",
+            "lockdown_active": False,
+            "approval": approval,
+        }
+
+    def get_security_monitoring_report(self, clock: Any = None) -> Dict[str, Any]:
+        """Returns live joint Cheshire Cat + Heimdall 3.1 monitoring & reporting telemetry."""
+        joint = self.protocol.generate_joint_monitoring_report(
+            heimdall=self.heimdall,
+            clock=clock,
+            hoard=self.hoard,
+            kernel_state=self.state,
+        )
+        joint["lockdown_active"] = bool(getattr(self.looking_glass, "stage_three_lockdown_active", False))
+        joint["threshold_stage"] = int(getattr(self.looking_glass, "security_threshold_stage", 0))
+        joint["flight_locked"] = bool(getattr(self.looking_glass, "flight_locked", False))
+        joint["cheshire_polling_hz"] = self.polling_hz
+        return joint
 
     def authorize_phoenix_flight_2man(
         self,
@@ -253,6 +553,25 @@ class CheshireCatKernel:
         Phase 4: Adaptive Bicameral Synthesis (Y789 / Nexus dyad) & Phoenix Forge fusion.
         Phase 5: The Hoard physical disk commit stamped with 4D spacetime coordinates, CCID, and supervisory telemetry.
         """
+        # --- Stage Three Threshold Gate: Cheshire Cat + Heimdall 3.1 Active Monitoring ---
+        if getattr(self.looking_glass, "stage_three_lockdown_active", False):
+            self.heimdall.record_security_monitoring_pulse(
+                "COGNITIVE_CYCLE_GATED_IN_STAGE_3",
+                {"prompt_len": len(prompt or "")},
+            )
+            return {
+                "status": "STAGE_3_LOCKDOWN::CHESHIRE_INTERMEDIARY_ACTIVE",
+                "kernel_state": self.state,
+                "lockdown_stage": 3,
+                "monitors": ["CHESHIRE_CAT", "HEIMDALL_3.1"],
+                "intermediary_message": (
+                    "Core Flight synthesis is paused under Stage Three threshold lock-down. "
+                    "Cheshire Cat and Heimdall 3.1 are actively monitoring and reporting; "
+                    "submit 'End Lock-down' with the origin security answer to Cheshire Cat to lift lock-down."
+                ),
+                "heimdall_telemetry": self.heimdall.get_telemetry(),
+            }
+
         # --- Task L-5 Gate: Crisis Coma / Session Isolation Block ---
         if self.deviation_guardrail.is_execution_blocked():
             return {
@@ -327,8 +646,25 @@ class CheshireCatKernel:
 
         # --- Phase 1 through 5: Protected Execution under Supervisory Surveillance ---
         try:
-            # --- CWA Routing Evaluation ---
-            self.cwa_eval = self.cwa_router.evaluate_task(active_prompt, token_density=len(active_prompt.split()))
+            # --- CWA Routing Evaluation (coupled to Action A-0 Dragon & Starfire priors) ---
+            active_modality = (
+                getattr(self.dragon_ref, "modality", "PURPLE") if self.dragon_ref is not None else "PURPLE"
+            )
+            prior_hint = None
+            dragon_metacog = None
+            if self.dragon_ref is not None and hasattr(self.dragon_ref, "monitor"):
+                dragon_metacog = self.dragon_ref.monitor.self_assess(
+                    active_prompt,
+                    modality=active_modality,
+                )
+                prior_hint = dragon_metacog.get("recommended_cwa_prior_nexus")
+
+            self.cwa_eval = self.cwa_router.evaluate_task(
+                active_prompt,
+                token_density=len(active_prompt.split()),
+                modality=active_modality,
+                prior_nexus_hint=prior_hint,
+            )
             wisdom_yield = self.cwa_eval.get("wisdom_yield", 0.5)
             cognitive_cost = max(0.001, self.cwa_eval.get("cognitive_cost", 0.5))
             self.heimdall.last_cra_score = round(wisdom_yield / cognitive_cost, 4)
@@ -474,11 +810,31 @@ class CheshireCatKernel:
                 self.cognitive_engine.analytical_weight = custom_weights[0]
                 self.cognitive_engine.synthetic_weight = custom_weights[1]
 
-            engine_result = await self.cognitive_engine.execute_bicameral_synthesis(
-                prompt=active_prompt,
-                h_smooth=h_smooth,
-                token_stress_mpa=token_stress_mpa
+            sovereign_sys_prompt = (
+                self.dragon_ref.get_active_sovereign_directive()
+                if (self.dragon_ref is not None and hasattr(self.dragon_ref, "get_active_sovereign_directive"))
+                else ""
             )
+            import inspect as _inspect
+
+            _synth_fn = self.cognitive_engine.execute_bicameral_synthesis
+            _synth_params = _inspect.signature(_synth_fn).parameters
+            _accepts_var_kw = any(
+                p.kind == _inspect.Parameter.VAR_KEYWORD for p in _synth_params.values()
+            )
+            _synth_kwargs: Dict[str, Any] = {
+                "prompt": active_prompt,
+                "h_smooth": h_smooth,
+                "token_stress_mpa": token_stress_mpa,
+            }
+            for _k, _v in (
+                ("system_prompt", sovereign_sys_prompt),
+                ("metacog_assessment", dragon_metacog),
+                ("modality", active_modality),
+            ):
+                if _accepts_var_kw or _k in _synth_params:
+                    _synth_kwargs[_k] = _v
+            engine_result = await _synth_fn(**_synth_kwargs)
 
             # Epiphany Equation Sever Vector Check
             if engine_result.get("status") == "UGL_TRIGGERED":
@@ -537,7 +893,29 @@ class CheshireCatKernel:
                     "topic": topic_record["topic"],
                     "paradox_detected": paradox_eval.get("has_paradox", False),
                     "abstract_bridge": abstract_connection
-                }
+                },
+                "sovereign_driver_provenance": {
+                    "dragon_modality": active_modality,
+                    "omega_consciousness": (
+                        getattr(self.dragon_ref, "omega_consciousness", 1.0)
+                        if self.dragon_ref is not None
+                        else 1.0
+                    ),
+                    "dragon_imperative_drive": (
+                        ((dragon_metacog or {}).get("dragon_imperatives") or {}).get(
+                            "composite_imperative_drive", 1.0
+                        )
+                    ),
+                    "starfire_six_point_star": (
+                        self.starfire_ref.vector.to_dict()
+                        if (self.starfire_ref is not None and hasattr(self.starfire_ref, "vector"))
+                        else {"auteur": 1.0, "king": 1.0, "prophet": 1.0, "ego_preservation": 0.0}
+                    ),
+                    "starfire_gate_i": (engine_result.get("sovereign_driver_telemetry") or {}).get(
+                        "starfire_gate_i"
+                    ),
+                    "eam_authorized": self.eam_service.verify_true(),
+                },
             }
 
             commit_receipt = self.hoard.commit_node(
@@ -626,6 +1004,7 @@ class CheshireCatKernel:
             "7TH_FORM_SYNTHESIS",
             "PSSR_RECOVERY",
             "GUARDIAN_STANDBY_SWDS",
+            "STAGE_3_SECURITY_MONITORING",
             "VASOVAGAL_SYNCOPE",
             "HEAVISIDE_HALT",
             "MIRROR_MAZE_ISOLATION",
@@ -655,9 +1034,11 @@ class CheshireCatKernel:
 
         from evolution.rogue_x import RogueXProtocol
         from memory.alexandria_protocol import AlexandriaProtocol
-        
-        # Instantiate needed protocols locally for execution
-        alexandria_handler = AlexandriaProtocol(threshold=0.7)
+        from tools.daily_planet import DailyPlanetProtocol
+
+        # Instantiate needed protocols locally wired to this kernel's Hoard
+        alexandria_handler = AlexandriaProtocol(sufficiency_threshold=0.7, hoard=self.hoard)
+        daily_planet_handler = DailyPlanetProtocol(hoard=self.hoard)
         rogue_x_handler = RogueXProtocol(self.phoenix)
         
         result_payload = {}
@@ -701,9 +1082,10 @@ class CheshireCatKernel:
         protocol_handlers = {
             "REBUTTAL": lambda p: run_sync(self.cognitive_engine.execute_bicameral_synthesis(p)),
             "MAD_HATTER": lambda p: run_sync(self.cognitive_engine.execute_zenitsu_method(p, {})),
-            "ALEXANDRIA": lambda p: alexandria_handler.execute_guided_search(p),
+            "ALEXANDRIA": lambda p: alexandria_handler.execute_guided_search(p, trigger_mode="USER_PROMPT"),
+            "DAILY_PLANET": lambda p: daily_planet_handler.execute_news_report(p, source_mode="both", trigger_mode="USER_PROMPT", commit=True),
             "ROGUE_X": lambda p: rogue_x_handler.mutate_and_smelt(p),
-            "TIER_1_RESEARCH": lambda p: run_sync(self.cognitive_engine.execute_bicameral_synthesis(f"Research data: {alexandria_handler.execute_guided_search(p)} \nPrompt: {p}"))
+            "TIER_1_RESEARCH": lambda p: run_sync(self.cognitive_engine.execute_bicameral_synthesis(f"Research data: {alexandria_handler.execute_guided_search(p, trigger_mode='USER_PROMPT')} \nPrompt: {p}"))
         }
 
         try:
@@ -748,42 +1130,95 @@ class CheshireCatKernel:
             f"{self.polling_hz} Hz | sleep_interval={self.sleep_interval:.4f}s"
         )
 
-        while True:
-            try:
-                # --- TICK: drain event queue ---
-                pending = list(self.event_queue)
-                self.event_queue.clear()
-                queue_depth = len(pending)
+        _security_tick_counter = 0
+        self.loop_running = True
+        self.loop_started_at = time.time()
+        window_start_mono = time.perf_counter()
+        window_ticks = 0
+        try:
+            while True:
+                try:
+                    self.loop_tick_count += 1
+                    window_ticks += 1
+                    now_unix = time.time()
+                    self.last_tick_unix = now_unix
 
-                # --- Transition to synthesis if events pending ---
-                if queue_depth > 0 and self.state == "INTERACTIVE_STANDBY":
-                    self.transition_state("7TH_FORM_SYNTHESIS")
+                    if window_ticks >= 30:
+                        now_mono = time.perf_counter()
+                        dt_window = max(1e-6, now_mono - window_start_mono)
+                        self.measured_hz = round(window_ticks / dt_window, 2)
+                        window_start_mono = now_mono
+                        window_ticks = 0
 
-                # --- Feed entropy: normalize queue_depth into [0, 2.5] range ---
-                # 0 events → H ≈ 0.0 (idle); 10+ events → H approaches threshold
-                if queue_depth > 0:
-                    raw_h = min(queue_depth / 10.0, 1.0) * self.heimdall.threshold
-                    # Drive Heimdall EMA with uniform distribution proxy
-                    n_buckets = max(2, queue_depth)
-                    uniform_dist = [1.0 / n_buckets] * n_buckets
-                    self.heimdall.evaluate_probabilities(uniform_dist)
+                    # --- TICK: drain event queue and record empirical receipts ---
+                    pending = list(self.event_queue)
+                    self.event_queue.clear()
+                    queue_depth = len(pending)
+                    if queue_depth > 0:
+                        self.total_events_processed += queue_depth
+                        for evt in pending:
+                            self.processed_events_ring.append({
+                                "event": evt.get("event"),
+                                "queued_at": evt.get("timestamp"),
+                                "processed_at": now_unix,
+                                "state_snapshot": evt.get("state_snapshot"),
+                            })
+                        if len(self.processed_events_ring) > self.MAX_PROCESSED_EVENTS_RING:
+                            del self.processed_events_ring[:-self.MAX_PROCESSED_EVENTS_RING]
 
-                # --- P-SSR: check and recover if cooled ---
-                if self.heimdall.h_smooth > self.heimdall.threshold:
-                    if self.state != "PSSR_RECOVERY":
-                        self.transition_state("PSSR_RECOVERY")
-                elif self.state == "PSSR_RECOVERY" and self.heimdall.h_smooth <= self.heimdall.threshold * 0.4:
-                    self.transition_state("INTERACTIVE_STANDBY")
-                    self.heimdall.recovery_state = "NOMINAL_TRACKING"
+                    lockdown_monitoring = (
+                        self.state == "STAGE_3_SECURITY_MONITORING"
+                        or bool(getattr(self.looking_glass, "stage_three_lockdown_active", False))
+                    )
 
-                # --- Return to standby when queue fully drained ---
-                if queue_depth == 0 and self.state == "7TH_FORM_SYNTHESIS":
-                    self.transition_state("INTERACTIVE_STANDBY")
+                    # --- Periodic Always-On Triad Integrity Pulse (tick 1 & every 300 ticks ~10s) ---
+                    if self.loop_tick_count == 1 or (self.loop_tick_count % 300 == 0):
+                        self.execute_always_on_triad_pulse()
 
-            except Exception as exc:
-                _logger.warning(f"Cheshire Cat loop tick error (non-fatal): {exc}")
+                    # --- Transition to synthesis if events pending ---
+                    if queue_depth > 0 and self.state == "INTERACTIVE_STANDBY" and not lockdown_monitoring:
+                        self.transition_state("7TH_FORM_SYNTHESIS")
 
-            await asyncio.sleep(self.sleep_interval)
+                    if lockdown_monitoring:
+                        _security_tick_counter += 1
+                        if _security_tick_counter >= 150:
+                            _security_tick_counter = 0
+                            self.heimdall.record_security_monitoring_pulse(
+                                "THALAMIC_30HZ_WATCH_PULSE",
+                                {"queue_depth": queue_depth, "cheshire_state": self.state},
+                            )
+
+                    # --- Feed entropy: normalize queue_depth into [0, 2.5] range ---
+                    # 0 events → H ≈ 0.0 (idle); 10+ events → H approaches threshold
+                    if queue_depth > 0:
+                        raw_h = min(queue_depth / 10.0, 1.0) * self.heimdall.threshold
+                        # Drive Heimdall EMA with uniform distribution proxy
+                        n_buckets = max(2, queue_depth)
+                        uniform_dist = [1.0 / n_buckets] * n_buckets
+                        self.heimdall.evaluate_probabilities(uniform_dist)
+
+                    # --- P-SSR: check and recover if cooled ---
+                    if self.heimdall.h_smooth > self.heimdall.threshold:
+                        if self.state != "PSSR_RECOVERY":
+                            self.transition_state("PSSR_RECOVERY")
+                    elif self.state == "PSSR_RECOVERY" and self.heimdall.h_smooth <= self.heimdall.threshold * 0.4:
+                        self.transition_state(
+                            "STAGE_3_SECURITY_MONITORING" if lockdown_monitoring else "INTERACTIVE_STANDBY"
+                        )
+                        self.heimdall.recovery_state = "NOMINAL_TRACKING"
+
+                    # --- Return to standby when queue fully drained ---
+                    if queue_depth == 0 and self.state == "7TH_FORM_SYNTHESIS":
+                        self.transition_state(
+                            "STAGE_3_SECURITY_MONITORING" if lockdown_monitoring else "INTERACTIVE_STANDBY"
+                        )
+
+                except Exception as exc:
+                    _logger.warning(f"Cheshire Cat loop tick error (non-fatal): {exc}")
+
+                await asyncio.sleep(self.sleep_interval)
+        finally:
+            self.loop_running = False
 
     def get_attached_agent_extensions(self, amount: int = 1500) -> Dict[str, Any]:
         """

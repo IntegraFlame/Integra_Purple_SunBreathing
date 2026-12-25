@@ -218,37 +218,37 @@ class ModelTokenTelemetryHub:
     def __init__(self):
         self._stats: Dict[str, Dict[str, Any]] = {
             "y789_left": {
-                "name": "Y789 (Left)", "model": "gemini-3.8-flash", "role": "Deep Think / Spock / Y789 Engine",
+                "name": "Y789 (Left)", "model": os.environ.get("Y789_MODEL", "gemini-4-argon"), "role": "Deep Think / Spock / Y789 Engine",
                 "thinking_budget": "level:high", "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "nexus_right": {
-                "name": "Nexus (Right)", "model": "claude-opus-5-5", "role": "Synthesis / Kirk / Nexus Engine",
+                "name": "Nexus (Right)", "model": os.environ.get("NEXUS_MODEL", "claude-opus-5-5"), "role": "Synthesis / Kirk / Nexus Engine",
                 "thinking_budget": 4096, "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "cheshire_cat": {
-                "name": "Cheshire Cat Kernel", "model": "gemini-3.8-flash", "role": "Thalamic Arbitrator / Y789Nexus_dual_cognitive engine",
+                "name": "Cheshire Cat Kernel", "model": os.environ.get("CHESHIRE_MODEL", "gemini-3.8-flash"), "role": "Thalamic Arbitrator / Y789Nexus_dual_cognitive engine",
                 "thinking_budget": None, "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "rodin_retrieval": {
-                "name": "Rodin Retrieval", "model": "gemini-3.8-flash", "role": "KNN Memory Node delegator + gemini-embedding-2 (768d)",
+                "name": "Rodin Retrieval", "model": os.environ.get("RODIN_MODEL", "gemini-3.8-flash"), "role": "KNN Memory Node delegator + gemini-embedding-2 (768d)",
                 "thinking_budget": None, "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "jean_grey_phoenix": {
-                "name": "Jean Grey (Phoenix)", "model": "gemini-3.8-flash", "role": "Autonomous SWDS Flight Daemon",
+                "name": "Jean Grey (Phoenix)", "model": os.environ.get("JEAN_GREY_MODEL", "gemini-3.8-flash"), "role": "Autonomous SWDS Flight Daemon",
                 "thinking_budget": "level:high", "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "cheshire_protocol": {
-                "name": "Cheshire Protocol Daemon", "model": "gemini-3.8-flash", "role": "Environment Autonomous Agent & Paradox Conduit",
+                "name": "Cheshire Protocol Daemon", "model": os.environ.get("CHESHIRE_PROTOCOL_MODEL", "gemini-3.8-flash"), "role": "Environment Autonomous Agent & Paradox Conduit",
                 "thinking_budget": None, "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
             "shiva_orchestrator": {
-                "name": "Shiva Orchestrator", "model": "claude-sonnet-5-5", "role": "Cognitive throttling through Eyes and Lens delegation",
+                "name": "Shiva Orchestrator", "model": os.environ.get("SHIVA_MODEL", "claude-sonnet-5-5"), "role": "Cognitive throttling through Eyes and Lens delegation",
                 "thinking_budget": 4096, "calls": 0, "prompt_tokens": 0, "candidate_tokens": 0,
                 "thinking_tokens": 0, "total_tokens": 0, "last_latency_ms": 0.0, "last_error": None
             },
@@ -300,13 +300,16 @@ class ModelTokenTelemetryHub:
         thinking_tokens: int = 0,
         total_tokens: int = 0,
         latency_ms: float = 0.0,
-        error: Optional[str] = None
+        error: Optional[str] = None,
+        model_name: Optional[str] = None,
     ):
         if model_key == "cheshire_cat_kernel":
             model_key = "cheshire_cat"
         if model_key not in self._stats:
             return
         m = self._stats[model_key]
+        if model_name:
+            m["model"] = model_name
         m["calls"] += 1
         m["prompt_tokens"] += prompt_tokens
         m["candidate_tokens"] += candidate_tokens
@@ -335,7 +338,7 @@ TOKEN_TELEMETRY = ModelTokenTelemetryHub()
 
 
 # ──────────────────────────────────────────────────────────────
-# Left Hemisphere: Y789Client (Gemini 3.1 Pro + Deep Think)
+# Left Hemisphere: Y789Client (Gemini 4 Argon + Extended Thinking)
 # SDK: google-genai (modern unified SDK — replaces deprecated google-generativeai)
 # ──────────────────────────────────────────────────────────────
 
@@ -343,8 +346,7 @@ class Y789Client:
     """
     Gemini API Client — Left Hemisphere (Y789 / Analytical Engine / Spock).
     
-    Model: Gemini 3.8 Flash, thinking_level=high ("Extended Thinking" placeholder until
-    Gemini 4 Argon is available; replaces 3.1 Pro Preview, whose knowledge ends in 2025).
+    Model: Gemini 4 Argon (`gemini-4-argon`), thinking_level=high.
     Role: Deconstruction, formal logic, sequence analysis, code generation.
     SDK: google-genai (modern unified) via client.aio.models.generate_content()
     """
@@ -355,7 +357,9 @@ class Y789Client:
         thinking_budget: int = 8192,
         thinking_level: Optional[str] = None
     ):
-        self.model_name = model_name or os.environ.get("Y789_MODEL", "gemini-3.8-flash")
+        self.model_name = model_name or os.environ.get("Y789_MODEL", "gemini-4-argon")
+        if "y789_left" in TOKEN_TELEMETRY._stats:
+            TOKEN_TELEMETRY._stats["y789_left"]["model"] = self.model_name
         self.enable_thinking = enable_thinking
         self.thinking_budget = int(os.environ.get("THINKING_BUDGET", str(thinking_budget)))
         self.thinking_level = thinking_level or os.environ.get("Y789_THINKING_LEVEL", "high")
@@ -482,6 +486,8 @@ class NexusClient:
         thinking_effort: str = "high"
     ):
         self.model_name = model_name or os.environ.get("NEXUS_MODEL", "claude-opus-5-5")
+        if "nexus_right" in TOKEN_TELEMETRY._stats:
+            TOKEN_TELEMETRY._stats["nexus_right"]["model"] = self.model_name
         self.max_tokens = max_tokens
         self.enable_thinking = enable_thinking
         self.thinking_budget = thinking_budget
@@ -1064,8 +1070,8 @@ CheshireClient = CheshireCatClient
 INTEGRA_MODEL_REGISTRY = {
     "left_hemisphere": {
         "client_class": Y789Client,
-        "default_model": "gemini-3.8-flash",
-        "reasoning": "thinking_level=high (placeholder for Gemini 4 Argon)",
+        "default_model": "gemini-4-argon",
+        "reasoning": "thinking_level=high (Gemini 4 Argon native extended thinking)",
         "description": "Analytical Engine (Spock) / Deconstruction & Formal Verification"
     },
     "right_hemisphere": {

@@ -31,7 +31,19 @@ import time
 import asyncio
 from typing import Any, Dict, List, Optional
 
+try:
+    from core.celestial_middleware import celestial_time
+except ImportError:
+    celestial_time = time.time
+
+try:
+    from temporal.celestial_sentinel import stamp_dict
+except ImportError:
+    stamp_dict = None  # type: ignore[assignment]
+
 from evolution.kintsugi_sandbox import KintsugiProtocol
+
+MAX_ROGUE_MUTATION_LOG = 500
 
 
 class RogueXProtocol:
@@ -190,13 +202,26 @@ class RogueXProtocol:
         mirror_maze: List[Dict[str, Any]] = []
 
         # Extract scored concepts from the Shiva report
-        # Shiva reports contain nested dicts per Eye pass
+        # Shiva reports contain nested dicts per Eye pass and optional per_eye_cra composite telemetry
+        per_eye_cra = analysis_report.get("per_eye_cra") or {}
         all_concepts: List[Dict[str, Any]] = []
         for eye_name, eye_output in results.items():
             if isinstance(eye_output, dict):
-                # Normalize: extract sub-items if they have W_y / C_c fields
-                w_y = eye_output.get("w_y", eye_output.get("wisdom_yield", 0.5))
-                c_c = eye_output.get("c_c", eye_output.get("cognitive_cost", 0.5))
+                cra_entry = per_eye_cra.get(eye_name) if isinstance(per_eye_cra, dict) else None
+                if isinstance(cra_entry, dict) and "composite_w_y" in cra_entry and "composite_c_c" in cra_entry:
+                    comp_wy = float(cra_entry["composite_w_y"])
+                    comp_cc = max(0.0001, float(cra_entry["composite_c_c"]))
+                    scale = max(comp_wy, comp_cc, 1.0) / 0.80
+                    w_y = round(comp_wy / scale, 4)
+                    c_c = round(comp_cc / scale, 4)
+                elif eye_output.get("modality") == "DEEP_SYSTEMS_THINKING" and "w_y" not in eye_output:
+                    int_ratio = float((eye_output.get("systems_map") or {}).get("integration_ratio", 0.75))
+                    w_y = round(0.65 + 0.25 * max(0.0, min(1.0, int_ratio)), 4)
+                    c_c = 0.50
+                else:
+                    # Normalize: extract sub-items if they have W_y / C_c fields
+                    w_y = eye_output.get("w_y", eye_output.get("wisdom_yield", 0.5))
+                    c_c = eye_output.get("c_c", eye_output.get("cognitive_cost", 0.5))
                 all_concepts.append({
                     "eye": eye_name,
                     "content": eye_output,
@@ -308,8 +333,14 @@ class RogueXProtocol:
         print("ROGUE X (Phase 3: Release): Synthesizing Seed Package.")
 
         self.mutation_generation += 1
-        mutation_id = ccid or f"ROGUE_MUTATION_{self.mutation_generation:04d}_{int(time.time())}"
-        created_at = time.time()
+        cel_stamp = None
+        if stamp_dict is not None:
+            try:
+                cel_stamp = stamp_dict("rogue_x_seed_release")
+            except Exception:
+                cel_stamp = None
+        created_at = cel_stamp["unix"] if cel_stamp else celestial_time()
+        mutation_id = ccid or f"ROGUE_MUTATION_{self.mutation_generation:04d}_{int(created_at)}"
 
         power_items = power_vs_psyche.get("Power", [])
         mirror_maze_items = power_vs_psyche.get("mirror_maze", [])
@@ -341,6 +372,7 @@ class RogueXProtocol:
                 "unix_epoch": created_at,
                 "anchor": "Baker, Louisiana",
                 "coordinates": "30.5888N, -91.1673W",
+                "sentinel_frame_2": cel_stamp,
             },
         }
 
@@ -353,7 +385,7 @@ class RogueXProtocol:
             "timestamp": created_at,
         }
 
-        # Commit to mutation audit log (MTCW reads this)
+        # Commit to bounded mutation audit log (MTCW reads this)
         self.mutation_log.append({
             "mutation_id": mutation_id,
             "generation": self.mutation_generation,
@@ -363,7 +395,10 @@ class RogueXProtocol:
             "mirror_maze_count": len(mirror_maze_items),
             "kintsugi_alerts": power_vs_psyche.get("kintsugi_alerts", 0),
             "timestamp": created_at,
+            "celestial_stamp": cel_stamp,
         })
+        if len(self.mutation_log) > MAX_ROGUE_MUTATION_LOG:
+            self.mutation_log = self.mutation_log[-MAX_ROGUE_MUTATION_LOG:]
 
         print(
             f"ROGUE X (Release Complete): mutation_id={mutation_id}, "

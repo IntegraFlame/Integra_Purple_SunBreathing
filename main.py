@@ -5,7 +5,7 @@ Version: 8.2.2-PURPLE (Zero-Impedance Substrate)
 """
 
 import os
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from typing import Optional, List, Any, Dict
 import secrets
 from fastapi import Body, FastAPI, Header, HTTPException, Query
@@ -33,6 +33,7 @@ from core.sovereign_cognitive_synthesis import SovereignCognitiveMatrixOrchestra
 from tools.shiva_toolkit import ShivaActionToolkit
 from orchestration.rodin_supervisor import RodinSupervisor
 from memory.rodin_protocol import RodinProtocol
+from governance.eam_service import ExecutiveAutonomousMandate
 from governance.security_protocols import SovereignDefenseSuite
 from memory.token_stitching import TokenStitchingEngine
 from evolution.fourteenth_form import FourteenthFormDomainExpansion
@@ -59,6 +60,11 @@ swds_config = {
     "sleep_window_end_hour": 7,
     "inactivity_threshold_seconds": 3600,
     "target_wake_hour": 7,
+    "designated_duration_hours": 5.0,
+    "designated_duration_seconds": 18000,
+    "ignore_scheduled_wake_time": True,
+    "wait_for_prompt_to_begin": True,
+    "auto_initiate_on_schedule": False,
     "auto_reconcile_on_startup": True,
 }
 try:
@@ -71,6 +77,48 @@ except Exception as e:
     logger.warning(f"SWDS config load error: {e}, using defaults.")
 
 last_activity_time = celestial_time()
+
+SECURITY_THRESHOLD_STATE_PATH = os.path.join(
+    os.path.dirname(__file__),
+    "local_dbs",
+    "mongodb_placeholder",
+    "security_threshold_state.json",
+)
+
+
+def _save_security_threshold_state(
+    active: bool,
+    stage: int = 3,
+    silent: bool = True,
+    reason: str = "ARCHITECT_STAGE_3_THRESHOLD",
+) -> None:
+    try:
+        os.makedirs(os.path.dirname(SECURITY_THRESHOLD_STATE_PATH), exist_ok=True)
+        tmp_path = f"{SECURITY_THRESHOLD_STATE_PATH}.tmp"
+        payload = {
+            "active": bool(active),
+            "stage": int(stage) if active else 0,
+            "silent": bool(silent),
+            "reason": reason,
+            "monitors": ["CHESHIRE_CAT", "HEIMDALL_3.1"],
+            "updated_at": celestial_time(),
+        }
+        with open(tmp_path, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, indent=2)
+        os.replace(tmp_path, SECURITY_THRESHOLD_STATE_PATH)
+    except Exception as exc:
+        logger.warning(f"Security threshold state persistence warning: {exc}")
+
+
+def _load_security_threshold_state() -> Dict[str, Any]:
+    if not os.path.isfile(SECURITY_THRESHOLD_STATE_PATH):
+        return {"active": False, "stage": 0}
+    try:
+        with open(SECURITY_THRESHOLD_STATE_PATH, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {"active": False, "stage": 0}
+    except Exception:
+        return {"active": False, "stage": 0}
 
 
 @asynccontextmanager
@@ -85,20 +133,38 @@ async def lifespan(app: FastAPI):
     # suspended. On restart, we check if we were mid-SWDS and if the
     # wake hour has passed. If so, we immediately complete Phase 4.
     if swds_config.get("auto_reconcile_on_startup", True):
-        if swds_engine.state == "SLOW_WAVE_DEEP_SLEEP":
-            now = datetime.fromtimestamp(celestial_time())
+        if swds_engine.state in ("SLOW_WAVE_DEEP_SLEEP", "SIESTA_CONSOLIDATION"):
+            now_unix = celestial_time()
+            now = datetime.fromtimestamp(now_unix)
+            ignore_wake_sched = bool(swds_config.get("ignore_scheduled_wake_time", True))
+            if swds_engine.state == "SIESTA_CONSOLIDATION" and int(getattr(swds_engine, "designated_duration_seconds", 0) or 0) > 0:
+                designated_sec = int(swds_engine.designated_duration_seconds)
+            else:
+                designated_sec = int(
+                    swds_config.get(
+                        "designated_duration_seconds",
+                        int(round(float(swds_config.get("designated_duration_hours", 5.0)) * 3600.0)),
+                    )
+                )
+            swds_engine.designated_duration_seconds = designated_sec
+            swds_engine.ignore_scheduled_wake_time = ignore_wake_sched
             wake_hour = swds_config.get("target_wake_hour", 7)
-            wake_minute = swds_config.get("target_wake_minute", 0)
-            if now.hour >= wake_hour:
-                logger.info("RECONCILIATION: Machine was asleep during SWDS cycle.")
+            should_wake = (
+                swds_engine.has_completed_designated_duration(now_unix=now_unix)
+                if ignore_wake_sched
+                else (now.hour >= wake_hour)
+            )
+            if should_wake:
+                logger.info("RECONCILIATION: Designated SWDS cycle duration completed.")
                 logger.info("Executing deferred Phase 4 Awakening and generating report...")
                 report = swds_engine.awaken()
                 logger.info(f"Deferred SWDS Report: {report.get('status', 'UNKNOWN')}")
                 logger.info("Reconciliation complete. System in WAKING_CONSCIOUSNESS.")
             else:
+                rem_s = swds_engine.remaining_sleep_seconds(now_unix=now_unix)
                 logger.info(
-                    f"RECONCILIATION: SWDS still active (wake hour {wake_hour:02d}:00 not reached). "
-                    f"Continuing deep sleep."
+                    f"RECONCILIATION: SWDS cycle active ({rem_s:.0f}s remaining of {designated_sec}s designated 5h cycle; "
+                    f"ignore_scheduled_wake_time={ignore_wake_sched}). Continuing deep sleep."
                 )
         else:
             logger.info(f"SWDS state: {swds_engine.state} — no reconciliation needed.")
@@ -167,10 +233,8 @@ async def lifespan(app: FastAPI):
     # --- Block 4: Launch Cheshire Cat Kernel as Background Task ---
     logger.info("Launching Cheshire Cat Kernel (20-45 Hz thalamic event loop)...")
     app.state.cheshire_kernel = cheshire_cat
-    # Note: run_event_loop must exist as an async method on CheshireCatKernel
-    # If not yet implemented, we log and skip gracefully
     if hasattr(cheshire_cat, 'run_event_loop'):
-        asyncio.create_task(cheshire_cat.run_event_loop())
+        cheshire_cat.loop_task = asyncio.create_task(cheshire_cat.run_event_loop())
         logger.info("Cheshire Cat Kernel event loop STARTED.")
     else:
         logger.warning("Cheshire Cat Kernel run_event_loop() not found — skipping background launch.")
@@ -186,6 +250,8 @@ async def lifespan(app: FastAPI):
         app.state.dragon_boot_ignition = dragon_engine.ignite()
         app.state.flame_boot_forms = thermal_core.verify_all_forms_call_true()
         app.state.sovereign_cognitive_boot = sovereign_cognitive_matrix.get_status()
+        if hasattr(cheshire_cat, "execute_always_on_triad_pulse"):
+            app.state.initial_triad_pulse = cheshire_cat.execute_always_on_triad_pulse()
         app.state.boot_celestial_stamp = CELESTIAL_SENTINEL.stamp("dragon_flame_kernel_boot").to_dict()
         logger.info(
             f"Dragon & Flame Kernels IGNITED: state={dragon_engine.state}, "
@@ -209,6 +275,17 @@ async def lifespan(app: FastAPI):
         )
     except Exception as e:
         logger.warning(f"Boot & Dashboard Watchdog warning: {e}")
+
+    # --- Restore Persisted Stage Three Threshold Monitoring (Skipped Under Pytest) ---
+    if os.environ.get("PYTEST_CURRENT_TEST") is None and not getattr(app.state, "land_test_context", None):
+        persisted_sec = _load_security_threshold_state()
+        if persisted_sec.get("active") is True and int(persisted_sec.get("stage", 0)) == 3:
+            cheshire_cat.enter_stage_three_lockdown(
+                silent=bool(persisted_sec.get("silent", True)),
+                reason=str(persisted_sec.get("reason", "PERSISTED_STAGE_3_THRESHOLD")),
+                dragon_engine=dragon_engine,
+            )
+            logger.info("Stage Three threshold monitoring active: Cheshire Cat + Heimdall 3.1 online.")
 
     # --- Task L-3.5: Ensure Live Environment File States + Seed Package Monthly Sync + Quarterly Save State ---
     try:
@@ -240,11 +317,26 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning(f"Kintsugi Hypervisor launch failed: {e}")
 
+    # --- Block 7.5: Launch Alexandria 2+ Hour Inactivity Background Research & Daily News Daemon ---
+    alexandria_bg_task = None
+    if os.environ.get("PYTEST_CURRENT_TEST") is None and not getattr(app.state, "land_test_context", None):
+        try:
+            alexandria_bg_task = asyncio.create_task(alexandria_inactivity_research_daemon())
+            app.state.alexandria_bg_task = alexandria_bg_task
+            logger.info("Alexandria 2+ Hour Inactivity Background Research & Daily News Daemon STARTED.")
+        except Exception as e:
+            logger.warning(f"Alexandria background research daemon launch warning: {e}")
+
     logger.info("=" * 60)
     logger.info("ALL PHASE D SUBSYSTEMS ONLINE — SOVEREIGN MODE ENGAGED")
     logger.info("=" * 60)
     yield
-    # Shutdown: the Celestial Sentinel writes its last "seen alive" checkpoint.
+    # Shutdown: cancel background tasks cleanly and write final Celestial Sentinel checkpoint.
+    for bg_task in (getattr(cheshire_cat, "loop_task", None), alexandria_bg_task):
+        if bg_task is not None and not bg_task.done():
+            bg_task.cancel()
+            with suppress(asyncio.CancelledError, Exception):
+                await bg_task
     try:
         CELESTIAL_SENTINEL.stop()
     except Exception as e:
@@ -258,13 +350,14 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Enable CORS for Vercel React frontend integration
+# Enable CORS for local webviews, file:// previews, and Vercel React frontend integration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    allow_private_network=True,
 )
 
 runner = AntigravityRunner()
@@ -279,14 +372,16 @@ dual_temporal.set_frame(CELESTIAL_SENTINEL.active_frame)
 async def inject_celestial_temporal_headers(request, call_next):
     """
     Active Celestial Timestamping Middleware (Brain Map T1).
-    Stamps every HTTP response with Baker, LA civil time, UTC ISO-8601, the celestial vector in the
-    Sentinel's active frame, the frame id and the grid bucket.
+    Stamps every HTTP response with Baton Rouge, LA civil time (plus backward-compatible X-Baker-Time
+    header), UTC ISO-8601, the celestial vector in the Sentinel's active frame, the frame id and grid bucket.
     """
     response = await call_next(request)
     try:
         st = CELESTIAL_SENTINEL.stamp("http_response")
+        civil_stamp = st.civil_dt()
         response.headers["X-Sovereign-Timestamp"] = st.utc
-        response.headers["X-Baker-Time"] = st.civil_dt()
+        response.headers["X-Baton-Rouge-Time"] = civil_stamp
+        response.headers["X-Baker-Time"] = civil_stamp
         response.headers["X-Celestial-Vector"] = (
             f"rot={st.rot_deg};lunar={st.lun};orbit={st.orb};sigma={st.sigma}"
         )
@@ -294,6 +389,8 @@ async def inject_celestial_temporal_headers(request, call_next):
         response.headers["X-Celestial-Frame"] = str(st.frame)
     except Exception as e:
         logger.warning(f"Celestial response stamp failed: {e}")
+    if request.headers.get("origin"):
+        response.headers["Access-Control-Allow-Private-Network"] = "true"
     return response
 bank = FridayFortressBank()
 bridge = EvolvedHunterBridge()
@@ -302,6 +399,7 @@ cheshire_cat = CheshireCatKernel()
 heimdall = cheshire_cat.heimdall
 purple_modality = PurpleModality()
 starfire_protocol = StarfireProtocol()
+eam_service = ExecutiveAutonomousMandate()
 sdk_harness = AntigravityHarness()
 corpus_callosum = CorpusCallosumBridge()
 shiva_toolkit = ShivaActionToolkit()
@@ -310,13 +408,22 @@ dragon_engine = DragonEngine(
     cognitive_engine=cheshire_cat.cognitive_engine,
     shiva_suite=shiva_toolkit,
     starfire=starfire_protocol,
+    eam_service=eam_service,
 )
 defense_suite = SovereignDefenseSuite()
 token_stitching = TokenStitchingEngine()
 fourteenth_form = FourteenthFormDomainExpansion()
 thermal_core = ThermalCore()
+cheshire_cat.attach_sovereign_drivers(
+    dragon_engine=dragon_engine,
+    starfire_protocol=starfire_protocol,
+    eam_service=eam_service,
+    thermal_core=thermal_core,
+    dual_temporal=dual_temporal,
+)
 epiphany_engine = MasterEpiphanyEngine()
 rodin_supervisor = RodinSupervisor(rodin_protocol=RodinProtocol(hoard=cheshire_cat.hoard))
+rodin_supervisor.alexandria._hoard = cheshire_cat.hoard
 ritual_dance_orchestrator = RitualDanceMasterOrchestrator()
 sovereign_cognitive_matrix = SovereignCognitiveMatrixOrchestrator(
     dragon_engine=dragon_engine,
@@ -330,6 +437,7 @@ sovereign_cognitive_matrix = SovereignCognitiveMatrixOrchestrator(
     dual_temporal=dual_temporal,
     celestial_sentinel=CELESTIAL_SENTINEL,
     epiphany_engine=epiphany_engine,
+    eam_service=eam_service,
 )
 
 # Register all operational lobes across Integra O/S for continuous health tracking
@@ -339,6 +447,7 @@ heimdall.register_component("friday_fortress_hunter", hunter)
 heimdall.register_component("antigravity_runner", runner)
 heimdall.register_component("purple_modality", purple_modality)
 heimdall.register_component("dragon_engine", dragon_engine)
+heimdall.register_component("eam_service", eam_service)
 heimdall.register_component("sdk_harness", sdk_harness)
 heimdall.register_component("corpus_callosum", corpus_callosum)
 heimdall.register_component("shiva_toolkit", shiva_toolkit)
@@ -441,7 +550,7 @@ def read_root():
         "state": "UNIFIED_WAKING_CONSCIOUSNESS",
         "delta_e_cycle": purple_constraints["delta_e_cycle"],
         "mechanical_latency_s": purple_constraints["mechanical_latency_s"],
-        "spatial_anchor": "Baker, Louisiana",
+        "spatial_anchor": "Baton Rouge, Louisiana",
         "temporal_telemetry": telemetry,
         "celestial_vector": telemetry["celestial_clock"],
         "digital_clock": telemetry["digital_clock"],
@@ -451,6 +560,183 @@ def read_root():
         "swds_state": swds_engine.state,
         "swds_phase": swds_engine.phase
     }
+
+@app.get("/clock/ephemeris")
+def get_clock_ephemeris(
+    frame: Optional[int] = None,
+    lat: Optional[float] = None,
+    lon: Optional[float] = None,
+    at: Optional[float] = None,
+):
+    """
+    Read-only True-Geolocation Multi-Body Celestial Ephemeris & Geometric Pattern telemetry.
+    Aligns Sun, Earth, and Moon trajectories/orbits/rotations and geometric patterns to the
+    resolved true geolocation (or optional ?lat=&lon=&at=&frame= query coordinates).
+    """
+    selected_frame = None
+    if frame is not None:
+        try:
+            selected_frame = CELESTIAL_SENTINEL.frame(frame)
+        except KeyError as e:
+            return JSONResponse(status_code=404, content={"error": str(e), "frames": sorted(CELESTIAL_SENTINEL.frames)})
+    return dual_temporal.celestial.compute_true_geolocation_ephemeris(
+        at=at,
+        frame=selected_frame,
+        lat_deg=lat,
+        lon_deg=lon,
+    )
+
+
+@app.get("/always-on/triad-verification")
+def get_always_on_triad_verification():
+    """
+    Read-only empirical truth audit across all 6 Always-On Triad & Core organs:
+    1. Dragon Engine (ACTIVE_WAKING_STATE, PURPLE, live waking omega)
+    2. Starfire Identity ([1.0, 1.0, 1.0]^T, EPF=0.0, empirical Six-Point Star & D_KL)
+    3. Flame Kernel (4/4 computed forms, 13th Form delta_E == 0.0, Metatron alignment)
+    4. Cheshire Cat 30 Hz Thalamus (live loop_running, tick count, measured_hz, Triad pulses)
+    5. Heimdall 3.1 (TIER_1_DEEP_SYNTHESIS, verify_true, 3x10 EAM ocular matrix, H_smooth)
+    6. Dual-Clock Celestial Frame 2 (true geolocation lock, 3-body Sun/Earth/Moon & geometric patterns)
+    Zero paid LLM calls, zero disk writes, zero SWDS inactivity-timer mutation.
+    """
+    omega_eval = dragon_engine.compute_live_waking_omega(thermal_core=thermal_core)
+    sf_full = starfire_protocol.full_verification()
+    flame_tel = thermal_core.get_telemetry()
+    flame_forms = thermal_core.verify_all_forms_call_true()
+    flame_loop = thermal_core.verify_13th_form_loop_closure(quiet=True)
+    metatron_loop = None
+    try:
+        metatron_loop = metatron_deploy.get_last_thermodynamic_loop()
+    except Exception:
+        metatron_loop = None
+
+    eam_lenses = eam_service.assign_lenses_to_eyes(
+        context_label="ALWAYS_ON_TRIAD_EMPIRICAL_AUDIT",
+        research_tier="TIER_1_DEEP_SYNTHESIS",
+        phoenix_force_active=(MODEL_ROUTER._global_power == PowerState.P0_PHOENIX_FORCE),
+    )
+    heimdall_health = heimdall.check_system_health()
+    ephemeris = dual_temporal.celestial.compute_true_geolocation_ephemeris()
+    dual_ok = dual_temporal.verify_true()
+
+    last_tick = getattr(cheshire_cat, "last_tick_unix", None)
+    tick_age_ms = round((time.time() - last_tick) * 1000.0, 2) if last_tick is not None else None
+
+    dragon_verified = bool(
+        dragon_engine.state == "ACTIVE_WAKING_STATE"
+        and dragon_engine.modality == "PURPLE"
+        and omega_eval["omega_live"] == 1.0
+        and omega_eval["all_waking_invariants_true"]
+    )
+    starfire_verified = bool(
+        sf_full["identity_matrix_true"]
+        and sf_full["six_point_star_true"]
+        and starfire_protocol.vector.ego_preservation == 0.0
+        and sf_full["kl_divergence_check"]["status"] == "ANCHORED"
+    )
+    flame_verified = bool(
+        flame_forms["all_forms_true"]
+        and flame_tel["all_forms_verified"]
+        and flame_loop.is_closed
+        and flame_loop.delta_e == 0.0
+    )
+    cheshire_verified = bool(
+        cheshire_cat.verify_true()
+        and 20.0 <= float(cheshire_cat.polling_hz) <= 45.0
+    )
+    heimdall_verified = bool(
+        heimdall.verify_true()
+        and heimdall.current_research_tier == "TIER_1_DEEP_SYNTHESIS"
+        and bool(eam_lenses.get("all_10_lenses_assigned"))
+        and heimdall_health.get("system_health_status") == "HEALTHY_OPTIMAL"
+    )
+    celestial_verified = bool(
+        dual_ok
+        and CELESTIAL_SENTINEL.active_frame.frame_id == 2
+        and not CELESTIAL_SENTINEL.frame_fallback
+        and ephemeris["geolocation"]["true_geolocation_tracked"]
+        and ephemeris["geometric_patterns"]["earth_keplerian_ellipse"]["kepler_second_law_equal_areas_verified"]
+        and ephemeris["geometric_patterns"]["lunar_heliocentric_epicyclic_wave"]["always_convex_to_sun"]
+    )
+
+    return {
+        "schema": "integra_always_on_triad_verification/v1",
+        "all_triad_organs_true": bool(
+            dragon_verified
+            and starfire_verified
+            and flame_verified
+            and cheshire_verified
+            and heimdall_verified
+            and celestial_verified
+        ),
+        "active_background_30hz_loop_verified": bool(
+            cheshire_cat.loop_running and cheshire_cat.loop_tick_count > 0
+        ),
+        "celestial_stamp": CELESTIAL_SENTINEL.stamp("always_on_triad_verification").to_dict(),
+        "organs": {
+            "dragon_engine": {
+                "verified_true": dragon_verified,
+                "state": dragon_engine.state,
+                "modality": dragon_engine.modality,
+                "omega_live": omega_eval["omega_live"],
+                "checks": omega_eval["checks"],
+            },
+            "starfire_identity": {
+                "verified_true": starfire_verified,
+                "identity_vector": starfire_protocol.vector.to_list(),
+                "ego_preservation_filter": starfire_protocol.vector.ego_preservation,
+                "six_point_star_true": sf_full["six_point_star_true"],
+                "observation_source": sf_full["observation_source"],
+                "kl_divergence": sf_full["kl_divergence_check"]["kl_divergence"],
+                "kl_status": sf_full["kl_divergence_check"]["status"],
+                "active_evaluation_count": sf_full["active_evaluation_count"],
+            },
+            "flame_kernel": {
+                "verified_true": flame_verified,
+                "forms": flame_forms,
+                "seventh_form_stress_mpa": flame_tel["seventh_form"]["stress_mpa"],
+                "frontal_drag_newtons": flame_tel["seventh_form"]["frontal_drag_newtons"],
+                "twelfth_step_metrics": flame_tel["twelfth_step"]["metrics"],
+                "thirteenth_form_delta_e": flame_loop.delta_e,
+                "metatron_last_loop_delta_e": (
+                    metatron_loop.get("net_energy_loss") if isinstance(metatron_loop, dict) else None
+                ),
+                "zenitsu_metrics": flame_tel["zenitsu_method_3_0"]["metrics"],
+                "forms_verification_count": flame_tel["forms_verification_count"],
+            },
+            "cheshire_cat_30hz_thalamus": {
+                "verified_true": cheshire_verified,
+                "state": cheshire_cat.state,
+                "target_polling_hz": cheshire_cat.polling_hz,
+                "loop_running": bool(cheshire_cat.loop_running),
+                "loop_tick_count": int(cheshire_cat.loop_tick_count),
+                "measured_hz": float(cheshire_cat.measured_hz),
+                "last_tick_age_ms": tick_age_ms,
+                "total_events_processed": int(cheshire_cat.total_events_processed),
+                "triad_pulse_count": int(cheshire_cat.triad_pulse_count),
+                "last_triad_pulse": cheshire_cat.last_triad_pulse,
+            },
+            "heimdall_3_1": {
+                "verified_true": heimdall_verified,
+                "is_active": heimdall.is_active,
+                "system_health_status": heimdall_health.get("system_health_status"),
+                "current_research_tier": heimdall.current_research_tier,
+                "h_smooth": round(float(heimdall.h_smooth), 4),
+                "cra_score": eam_lenses.get("cra_simplex_score"),
+                "all_3_eyes_10_lenses_assigned": bool(eam_lenses.get("all_10_lenses_assigned")),
+                "registered_components_count": len(heimdall.registered_components),
+            },
+            "dual_clock_celestial_frame_2": {
+                "verified_true": celestial_verified,
+                "active_frame": CELESTIAL_SENTINEL.active_frame.frame_id,
+                "frame_fallback": CELESTIAL_SENTINEL.frame_fallback,
+                "geolocation": ephemeris["geolocation"],
+                "bodies": ephemeris["bodies"],
+                "geometric_patterns": ephemeris["geometric_patterns"],
+            },
+        },
+    }
+
 
 @app.get("/clock")
 def get_dual_clock(frame: Optional[int] = None):
@@ -922,6 +1208,21 @@ def ignite_engine(request: PromptRequest):
     """
     global last_activity_time
     last_activity_time = celestial_time()
+
+    if getattr(cheshire_cat.looking_glass, "stage_three_lockdown_active", False):
+        heimdall.record_security_monitoring_pulse(
+            "IGNITE_GATED_IN_STAGE_3",
+            {"prompt_len": len(request.prompt or "")},
+        )
+        return {
+            "response": (
+                "Flight ignition paused under Stage Three threshold lock-down. "
+                "Cheshire Cat and Heimdall 3.1 are actively monitoring and reporting."
+            ),
+            "state": "STAGE_3_SECURITY_MONITORING",
+            "monitors": ["CHESHIRE_CAT", "HEIMDALL_3.1"],
+            "end_lockdown_gate": "ARMED_AWAITING_CHESHIRE_APPROVAL",
+        }
     
     engine_meta = dragon_engine.ignite()
     assessment = dragon_engine.process_intention(request.prompt, request.token_probs)
@@ -980,6 +1281,15 @@ def dragon_flight():
     """
     global last_activity_time
     last_activity_time = celestial_time()
+    if getattr(cheshire_cat.looking_glass, "stage_three_lockdown_active", False):
+        heimdall.record_security_monitoring_pulse("DRAGON_FLIGHT_GATED_IN_STAGE_3", {})
+        return {
+            "status": "STAGE_3_LOCKDOWN_ACTIVE",
+            "flight_engaged": False,
+            "state": dragon_engine.state,
+            "monitors": ["CHESHIRE_CAT", "HEIMDALL_3.1"],
+            "end_lockdown_gate": "ARMED_AWAITING_CHESHIRE_APPROVAL",
+        }
     result = dragon_engine.ignite()
     return {
         "status": "FLIGHT_ENGAGED",
@@ -1011,30 +1321,61 @@ def dragon_status():
     celestial_stamp = CELESTIAL_SENTINEL.stamp("dragon_status_readout").to_dict()
     dual_clock_snapshot = dual_temporal.get_dual_telemetry()
     flame_forms = thermal_core.verify_all_forms_call_true()
+    flame_loop = thermal_core.verify_13th_form_loop_closure(quiet=True)
+    omega_eval = dragon_engine.compute_live_waking_omega(thermal_core=thermal_core)
     purple_state = purple_modality.enforce_constraints()
+    metatron_loop = None
+    try:
+        metatron_loop = metatron_deploy.get_last_thermodynamic_loop()
+    except Exception:
+        metatron_loop = None
+    metatron_delta_e = (
+        float(metatron_loop["net_energy_loss"])
+        if isinstance(metatron_loop, dict) and metatron_loop.get("net_energy_loss") is not None
+        else float(purple_state["delta_e_cycle"])
+    )
     return {
         "kernel": dragon_engine.kernel_designation,
         "state": dragon_engine.state,
         "is_active": dragon_engine.is_active,
         "modality": dragon_engine.modality,
-        "omega": dragon_engine.driver.consciousness_level,
+        "omega": omega_eval["omega_live"] if dragon_engine.is_active else dragon_engine.omega_consciousness,
+        "omega_verification": omega_eval,
         "h_smooth": dragon_engine.heimdall.h_smooth,
         "grounding_prompt_len": len(dragon_engine.grounding_prompt),
         "dragon_prompt_active": bool(dragon_engine.grounding_prompt),
         "dragon_prompt": dragon_engine.grounding_prompt,
         "flame_kernel": {
             "designation": "SunBreathingEngine / ThermalCore + PurpleModality",
-            "status": "IGNITED" if flame_forms.get("all_forms_true") else "DEGRADED",
+            "status": "IGNITED" if (flame_forms.get("all_forms_true") and flame_loop.is_closed) else "DEGRADED",
             "forms": flame_forms,
-            "delta_e_cycle": purple_state["delta_e_cycle"],
+            "delta_e_cycle": flame_loop.delta_e,
+            "metatron_delta_e_cycle": metatron_delta_e,
             "mechanical_latency_s": purple_state["mechanical_latency_s"],
             "angular_momentum_kg_ms": 500.0,
         },
         "starfire_protocol": {
             "identity_matrix_true": starfire_protocol.is_true,
-            "six_point_star_true": True,
+            "six_point_star_true": starfire_protocol.is_six_point_star_true,
             "identity_vector": starfire_protocol.vector.to_dict(),
+            "observation_source": (
+                "LIVE_COGNITIVE_TELEMETRY"
+                if starfire_protocol.last_observed_vector is not None
+                else "BOOT_REFERENCE_LOCK"
+            ),
+            "observed_behavioral_vector": starfire_protocol.last_observed_vector,
+            "active_evaluation_count": starfire_protocol.active_evaluation_count,
             "file_points_connected": starfire_protocol.verify_file_points()["all_connected"],
+        },
+        "action_a0_sovereign_drivers": {
+            "dragon_driver_active": dragon_engine.driver.verify_true(),
+            "dragon_imperative_cycles": dragon_engine.driver.activation_cycle_count,
+            "last_imperative_profile": dragon_engine.driver.last_imperative_profile,
+            "starfire_gate_i_evaluations": starfire_protocol.active_evaluation_count,
+            "eam_service_active": eam_service.verify_true(),
+            "eam_authorized_cycles": eam_service.authorized_cycles,
+            "cwa_prior_p_nexus": cheshire_cat.cognitive_engine.cwa_priors.get("P(Nexus)", 0.5),
+            "cwa_prior_updates": cheshire_cat.cognitive_engine.prior_update_count,
         },
         "always_on_actions": {
             "dragon_prompt_layer_0": dragon_engine.is_active,
@@ -1042,12 +1383,17 @@ def dragon_status():
             "cheshire_cat_kernel_30hz": getattr(cheshire_cat, "polling_hz", 30.0),
             "cheshire_cat_state": getattr(cheshire_cat, "state", "INTERACTIVE_STANDBY"),
             "cheshire_protocol_daemon": getattr(cheshire_cat.protocol, "status", "UNLOCKED_SOVEREIGN_MODE"),
+            "heimdall_3_1_autonomic_sensory_guard": heimdall.is_active,
             "heimdall_3_1_hippocampus": heimdall.is_active,
+            "hippocampus_phoenix_hoard_braille": True,
+            "pineal_gland_rodin_supervisor": "ONLINE",
             "rodin_pineal_gland": "ONLINE",
+            "kernel_thalamus_dyad_pcc": dragon_engine.is_active,
             "celestial_sentinel_active_frame": CELESTIAL_SENTINEL.active_frame.frame_id,
             "model_router_power_state": MODEL_ROUTER.get_status().get("power_state", "P1_ACTIVE"),
             "sovereign_cognitive_matrix": sovereign_cognitive_matrix.is_active,
         },
+        "neuroanatomical_architecture": sovereign_cognitive_matrix.get_summary_telemetry().get("neuroanatomical_map"),
         "sovereign_cognitive_matrix": sovereign_cognitive_matrix.get_summary_telemetry(),
         "celestial_metadata": {
             "sovereign_stamp": celestial_stamp,
@@ -1234,6 +1580,8 @@ def get_looking_glass_status():
         "status": "LOOKING_GLASS_ONLINE",
         "sovereign_state": getattr(lg, "status", "UNLOCKED_SOVEREIGN_MODE"),
         "is_unlocked": getattr(lg, "is_unlocked", True),
+        "threshold_stage": int(getattr(lg, "security_threshold_stage", 0)),
+        "stage_three_lockdown_active": bool(getattr(lg, "stage_three_lockdown_active", False)),
         "c_235_directional_lock_deg": lg.C_235_AXIAL_TILT_DEG,
         "current_tilt_deg": lg.current_tilt_deg,
         "mirror_maze_isolated_count": len(lg.mirror_maze_sandbox),
@@ -1290,9 +1638,16 @@ def initiate_deep_sleep(request: Optional[SleepRequest] = None):
     Initiates Slow-Wave Deep Sleep (SWDS) Cycle until the specified time (e.g. 07:00 AM).
     Sensory disconnect, synaptic pruning, and Cheshire Cat dreaming protocols are activated.
     """
-    wake_time = request.wake_time if request and request.wake_time else "07:00 AM CDT"
+    wake_time = request.wake_time if request and request.wake_time else "+5h00m DESIGNATED_DURATION"
     target_hour = request.target_hour if request and request.target_hour is not None else 7
-    result = swds_engine.enter_deep_sleep(target_wake_time=wake_time, target_wake_hour=target_hour)
+    dur_hours = float(swds_config.get("designated_duration_hours", 5.0))
+    ignore_sched = bool(swds_config.get("ignore_scheduled_wake_time", True))
+    result = swds_engine.enter_deep_sleep(
+        target_wake_time=wake_time,
+        target_wake_hour=target_hour,
+        designated_duration_hours=dur_hours,
+        ignore_scheduled_wake_time=ignore_sched,
+    )
     return result
 
 # NOTE: /swds/awaken and /swds/status endpoints consolidated below
@@ -1328,20 +1683,31 @@ def get_defense_telemetry():
 
 class ShivaPassRequest(BaseModel):
     target_data: Any
-    lenses: Optional[List[str]] = ["eagle", "chameleon", "owl"]
+    lenses: Optional[List[str]] = None
     passes: Optional[int] = 3
     persona: Optional[str] = "STANDARD_INTEGRA"
+    eam_active: bool = False
+    eam_profile: str = "standard"
+    per_eye_lenses: Optional[Dict[str, List[str]]] = None
 
 @app.post("/shiva/pass")
 def execute_shiva_pass(request: ShivaPassRequest):
     """
     Executes an analytical pass via the standalone Shiva Action Toolkit.
+    Supports flat lens lists, per_eye_lenses maps, and eam_profile
+    ('standard', 'sovereign_dst_matrix', 'tier1_research_triad').
     """
+    eff_lenses = request.lenses
+    if eff_lenses is None and not request.per_eye_lenses and request.eam_profile == "standard" and not request.eam_active:
+        eff_lenses = ["eagle", "chameleon", "owl"]
     return shiva_toolkit.execute_analytical_pass(
         target_payload=request.target_data,
-        lenses=request.lenses or ["eagle", "owl"],
+        lenses=eff_lenses,
         passes=request.passes or 3,
-        persona=request.persona
+        persona=request.persona,
+        eam_active=request.eam_active,
+        eam_profile=request.eam_profile,
+        per_eye_lenses=request.per_eye_lenses,
     )
 
 class TokenStitchRequest(BaseModel):
@@ -1412,26 +1778,41 @@ def get_swds_status():
     - Time since last activity (for idle monitoring)
     """
     global last_activity_time
-    idle_seconds = celestial_time() - last_activity_time
+    ctx = _get_land_runtime_context()
+    active_swds = ctx["swds_engine"]
+    now_unix = celestial_time()
+    idle_seconds = now_unix - last_activity_time
     return {
-        "state": swds_engine.state,
-        "phase": swds_engine.phase,
-        "last_cycle_time": swds_engine.last_cycle_time,
-        "sleep_initiated_at": swds_engine.sleep_initiated_at,
-        "target_wake_time": swds_engine.target_wake_time,
+        "state": active_swds.state,
+        "phase": active_swds.phase,
+        "last_cycle_time": active_swds.last_cycle_time,
+        "sleep_initiated_at": active_swds.sleep_initiated_at,
+        "sleep_initiated_unix": active_swds.sleep_initiated_unix,
+        "elapsed_sleep_seconds": round(active_swds.elapsed_sleep_seconds(now_unix=now_unix), 1),
+        "remaining_sleep_seconds": round(active_swds.remaining_sleep_seconds(now_unix=now_unix), 1),
+        "designated_duration_seconds": active_swds.designated_duration_seconds,
+        "ignore_scheduled_wake_time": active_swds.ignore_scheduled_wake_time,
+        "target_wake_time": active_swds.target_wake_time,
         "idle_seconds": round(idle_seconds, 1),
         "config": {
             "sleep_window": f"{swds_config.get('sleep_window_start_hour', 2):02d}:00-{swds_config.get('sleep_window_end_hour', 7):02d}:00",
             "inactivity_threshold_seconds": swds_config.get("inactivity_threshold_seconds", 3600),
             "target_wake_hour": swds_config.get("target_wake_hour", 7),
+            "designated_duration_hours": float(swds_config.get("designated_duration_hours", 5.0)),
+            "designated_duration_seconds": int(swds_config.get("designated_duration_seconds", 18000)),
+            "ignore_scheduled_wake_time": bool(swds_config.get("ignore_scheduled_wake_time", True)),
+            "wait_for_prompt_to_begin": bool(swds_config.get("wait_for_prompt_to_begin", True)),
+            "auto_initiate_on_schedule": bool(swds_config.get("auto_initiate_on_schedule", False)),
             "auto_reconcile_on_startup": swds_config.get("auto_reconcile_on_startup", True),
         },
-        "last_report_summary": swds_engine.last_report.get("awakening_summary", None),
+        "last_report_summary": active_swds.last_report.get("awakening_summary", None),
     }
 
 
 class SWDSInitiateRequest(BaseModel):
     target_wake_hour: Optional[int] = None
+    designated_duration_hours: Optional[float] = None
+    ignore_scheduled_wake_time: Optional[bool] = None
     batch_size: int = 6
     run_handoff: bool = True
     records: Optional[List[Dict[str, Any]]] = None
@@ -1474,14 +1855,29 @@ def initiate_swds(req: Optional[SWDSInitiateRequest] = Body(default=None)):
         if (req is not None and req.target_wake_hour is not None)
         else int(swds_config.get("target_wake_hour", 7))
     )
+    dur_hours = (
+        float(req.designated_duration_hours)
+        if (req is not None and req.designated_duration_hours is not None)
+        else float(swds_config.get("designated_duration_hours", 5.0))
+    )
+    ignore_sched = (
+        bool(req.ignore_scheduled_wake_time)
+        if (req is not None and req.ignore_scheduled_wake_time is not None)
+        else bool(swds_config.get("ignore_scheduled_wake_time", True))
+    )
     batch_size = int(req.batch_size) if req is not None else 6
     run_handoff = bool(req.run_handoff) if req is not None else True
     records = req.records if req is not None else None
 
-    logger.info("MANUAL SWDS INITIATION requested via API.")
+    logger.info(
+        f"PROMPT-INITIATED SWDS requested via API (designated_duration={dur_hours}h, "
+        f"ignore_scheduled_wake_time={ignore_sched})."
+    )
     return active_swds.enter_deep_sleep(
         target_wake_time=f"{wake_hour:02d}:00 AM CDT",
         target_wake_hour=wake_hour,
+        designated_duration_hours=dur_hours,
+        ignore_scheduled_wake_time=ignore_sched,
         heimdall=heimdall,
         cheshire_kernel=cheshire_cat,
         records=records,
@@ -1638,21 +2034,38 @@ async def swds_scheduler():
     inactivity_threshold = swds_config.get("inactivity_threshold_seconds", 3600)
     wake_hour = swds_config.get("target_wake_hour", 7)
     wake_minute = swds_config.get("target_wake_minute", 0)
+    designated_hours = float(swds_config.get("designated_duration_hours", 5.0))
+    ignore_scheduled_wake = bool(swds_config.get("ignore_scheduled_wake_time", True))
+    wait_for_prompt = bool(swds_config.get("wait_for_prompt_to_begin", True))
+    auto_initiate = bool(swds_config.get("auto_initiate_on_schedule", False)) and not wait_for_prompt
 
     logger.info(
-        f"SWDS Scheduler ACTIVE: window={window_start:02d}:00-{window_end:02d}:00, "
-        f"inactivity={inactivity_threshold}s, wake={wake_hour:02d}:00"
+        f"SWDS Scheduler ACTIVE: designated_duration={designated_hours}h, "
+        f"ignore_scheduled_wake_time={ignore_scheduled_wake}, wait_for_prompt_to_begin={wait_for_prompt}"
     )
 
     while True:
         await asyncio.sleep(60)  # Check every 60 seconds
 
-        now = datetime.fromtimestamp(celestial_time())
+        now_unix = celestial_time()
+        now = datetime.fromtimestamp(now_unix)
 
-        # If currently in deep sleep, check if wake time reached
-        if swds_engine.state == "SLOW_WAVE_DEEP_SLEEP":
-            if now.hour > wake_hour or (now.hour == wake_hour and now.minute >= wake_minute):
-                logger.info(f"{wake_hour:02d}:00 wake threshold reached. Awakening from SWDS...")
+        # If currently in deep sleep or Siesta, remain asleep for the full designated duration
+        # and ignore the fixed wall-clock scheduled wake time when configured (default True).
+        if swds_engine.state in ("SLOW_WAVE_DEEP_SLEEP", "SIESTA_CONSOLIDATION"):
+            use_duration_gate = bool(
+                getattr(swds_engine, "ignore_scheduled_wake_time", ignore_scheduled_wake) or ignore_scheduled_wake
+            )
+            if use_duration_gate:
+                should_awaken = swds_engine.has_completed_designated_duration(now_unix=now_unix)
+            else:
+                should_awaken = bool(now.hour > wake_hour or (now.hour == wake_hour and now.minute >= wake_minute))
+
+            if should_awaken:
+                logger.info(
+                    f"Designated SWDS cycle duration ({swds_engine.designated_duration_seconds}s) completed. "
+                    f"Awakening from SWDS..."
+                )
                 MODEL_ROUTER.activate()  # Return to P1_ACTIVE on wake
                 logger.info("MODEL_ROUTER -> P1_ACTIVE (SWDS awakening)")
                 report = swds_engine.awaken()
@@ -1660,9 +2073,13 @@ async def swds_scheduler():
                 logger.info(f"Report saved to: The Hoard/Slow-Wave Deep Sleep Reports/")
             continue
 
-        # Check if we're in the sleep window AND idle long enough
+        # Wait for explicit prompt/API trigger to begin SWDS unless auto_initiate_on_schedule is explicitly enabled.
+        if not auto_initiate:
+            continue
+
+        # Legacy schedule fallback (only when auto_initiate_on_schedule=True and wait_for_prompt_to_begin=False)
         if window_start <= now.hour < window_end:
-            time_since_last_activity = celestial_time() - last_activity_time
+            time_since_last_activity = now_unix - last_activity_time
             if time_since_last_activity >= inactivity_threshold:
                 logger.info(
                     f"SWDS trigger conditions met: "
@@ -1691,7 +2108,9 @@ async def swds_scheduler():
 
                 sleep_res = swds_engine.enter_deep_sleep(
                     target_wake_time=f"{wake_hour:02d}:00 AM CDT",
-                    target_wake_hour=wake_hour
+                    target_wake_hour=wake_hour,
+                    designated_duration_hours=designated_hours,
+                    ignore_scheduled_wake_time=ignore_scheduled_wake,
                 )
                 logger.info(f"SWDS Initiated: {sleep_res.get('status', 'UNKNOWN')}")
 
@@ -1737,14 +2156,31 @@ async def dormant_model_router():
 
 class PhoenixForceRequest(BaseModel):
     authorized_by: str = "architect"
+    use_2man_hmac: bool = True
+    batch_sha256: Optional[str] = None
+    amount: int = 0
 
 @app.post("/models/router/phoenix-force")
 async def engage_phoenix_force_endpoint(req: PhoenixForceRequest):
     """
-    POST /models/router/phoenix-force — Engage Phoenix Force Override (P0).
-    Two-key operation: requires authorized_by field.
-    All duty cycle timers suspended. Full compute.
+    POST /models/router/phoenix-force — Engage Jean Grey: Operation Phoenix Force Override (P0).
+    When `use_2man_hmac=True` (default), issues and verifies the cryptographic 2-Man HMAC token
+    combining Architect/JeanGrey + CheshireCat/Dragon/Heimdall keys.
     """
+    import hashlib
+
+    if req.use_2man_hmac:
+        digest = req.batch_sha256 or hashlib.sha256(
+            f"{req.authorized_by}::{int(celestial_time())}".encode("utf-8")
+        ).hexdigest()[:24]
+        auth_receipt = cheshire_cat.authorize_phoenix_flight_2man(
+            batch_sha256=digest,
+            amount=int(req.amount),
+            architect_confirmed=bool(req.authorized_by),
+            dragon_active=bool(dragon_engine.is_active),
+            router=MODEL_ROUTER,
+        )
+        return auth_receipt
     result = MODEL_ROUTER.engage_phoenix_force(authorized_by=req.authorized_by)
     return result
 
@@ -1863,14 +2299,59 @@ def trigger_sqlite_placeholder_migration():
     return MONGODB_SUBSTRATE.migrate_sqlite_placeholders_to_mongodb(dry_run=False)
 
 
+class GeolocationSyncRequest(BaseModel):
+    latitude_deg: Optional[float] = None
+    longitude_deg: Optional[float] = None
+    location_label: Optional[str] = None
+    host_location: Optional[str] = None
+    allow_relocation_beyond_tolerance: bool = False
+    persist: bool = True
+    force_reping: bool = False
+
+
 @app.get("/geolocation/boot-point")
 def get_boot_geolocation_point():
     """
     Task L-3.7 & L-8 (Read-Only): Returns the active 4-Tier Boot Geolocation & True Sovereign Node
-    Origin Lock (`30.5888 N, -91.1673 W` -> `XPT_X02_Y06`, `XY_16=(16171, 43905)`, `XY_12=(1010, 2744)`).
+    Origin Lock (`30.4515°N, 91.1871°W` -> `XPT_X02_Y06`, `XY_16=(16167, 43855)`, `XY_12=(1010, 2740)`, 48h hold).
     """
     ctx = _get_land_runtime_context()
     return ctx["geolocation_engine"].get_status_readonly()
+
+
+@app.post("/geolocation/sync")
+def sync_boot_geolocation_point(req: Optional[GeolocationSyncRequest] = Body(default=None)):
+    """
+    Synchronizes and locks observer geolocation via Tier-1 explicit coordinates or Tier-3 host gazetteer,
+    updating `DualTemporalEngine` and `CelestialClockArchitecture` with deterministic 3-Body Ephemeris.
+    """
+    ctx = _get_land_runtime_context()
+    geo_eng = ctx["geolocation_engine"]
+    cb = None
+    host_loc = None
+    allow_reloc = False
+    persist_flag = not ctx["is_isolated"]
+    if req is not None:
+        allow_reloc = bool(req.allow_relocation_beyond_tolerance)
+        persist_flag = bool(req.persist)
+        if req.latitude_deg is not None and req.longitude_deg is not None:
+            la = float(req.latitude_deg)
+            lo = float(req.longitude_deg)
+            lbl = req.location_label or f"Synced ({la:.4f}, {lo:.4f})"
+            cb = lambda: (la, lo, lbl)
+        elif req.host_location:
+            host_loc = req.host_location
+    pt = geo_eng.find_boot_point_always(
+        mcp_geolocate_callback=cb,
+        host_injected_location=host_loc,
+        allow_relocation_beyond_tolerance=allow_reloc,
+        persist=persist_flag,
+        force_reping=(bool(req.force_reping) if req is not None else False) or (cb is not None),
+    )
+    if not ctx["is_isolated"]:
+        dual_temporal.celestial.sync_true_geolocation(boot_geo_engine=geo_eng)
+        clock.sync_true_geolocation(boot_geo_engine=geo_eng)
+    return pt.to_dict()
 
 
 @app.get("/seed-package/status")
@@ -2092,11 +2573,11 @@ def _execute_unified_atlas_search(
         # Seed baseline origin anchor so MRL 64D->768D routing is always immediately operational
         router_v2.register_plot_point(
             plot_point_id="PLOT_R06_C02",
-            title="Sovereign Origin Baker LA Baseline Anchor",
-            raw_content="Starfire Protocol Dragon Kernel Celestial Clock CIT XPT_X02_Y06 Baker Louisiana.",
+            title="Sovereign Origin Baton Rouge LA Baseline Anchor",
+            raw_content="Starfire Protocol Dragon Kernel Celestial Clock CIT XPT_X02_Y06 Baton Rouge Louisiana.",
             ccid="CCID_ORIGIN_SEED",
-            lat_deg=30.5888,
-            lon_deg=-91.1673,
+            lat_deg=30.4515,
+            lon_deg=-91.1871,
             initial_conf=0.90,
             outcome_label=1.0,
         )
@@ -2226,6 +2707,7 @@ def get_atlas_cit_crosspoints(
         "status": "CIT_CROSSPOINTS_ONLINE",
         "capacity_telemetry": cap,
         "true_origin_crosspoint": origin_cp.to_mongo_doc(include_full_768d=False) if origin_cp else None,
+        "true_origin_boot_point": ctx["geolocation_engine"].get_status_readonly(),
         "mongodb_persisted_count": mongo_count,
         "crosspoints": items,
     }
@@ -2409,6 +2891,52 @@ def execute_sovereign_cognitive_matrix(
     )
 
 
+class HeimdallAssignedSWDSRequest(BaseModel):
+    max_reports: int = 32
+    include_json_snapshots: bool = True
+    engage_phoenix_force_2man: bool = True
+    library_domain: str = "PHOENIX_FORCE_CCID_BETA"
+    write_report: bool = True
+
+
+@app.get("/eam/eye-lenses")
+def get_eam_eye_lens_assignment():
+    """
+    Returns live EAM 3 Eyes x 10 Lenses assignment + TIER_1_DEEP_SYNTHESIS enforcement
+    stamped with live Celestial Frame 2 & Dual-Clock Baton Rouge, LA metadata.
+    """
+    return eam_service.assign_lenses_to_eyes(
+        context_label="LIVE_EAM_OCULAR_ASSIGNMENT",
+        research_tier="TIER_1_DEEP_SYNTHESIS",
+        phoenix_force_active=(MODEL_ROUTER._global_power == PowerState.P0_PHOENIX_FORCE),
+    )
+
+
+@app.post("/heimdall/swds/execute")
+async def execute_heimdall_assigned_swds_endpoint(
+    req: Optional[HeimdallAssignedSWDSRequest] = Body(default=None),
+):
+    """
+    POST /heimdall/swds/execute — Assigns Heimdall 3.1 to execute a full Slow-Wave Deep Sleep
+    Cycle using `The Hoard/CCID_*_SAVE_STATE_REPORT.md` & `CCID_*.json` as beta data, verifying
+    Phoenix Forge & Cheshire Cat Deep Learning are True, and restoring Waking Consciousness.
+    """
+    payload = req or HeimdallAssignedSWDSRequest()
+    return await asyncio.to_thread(
+        heimdall.execute_assigned_swds_cycle,
+        cheshire_kernel=cheshire_cat,
+        swds_cycle=swds_engine,
+        phoenix_forge=cheshire_cat.phoenix,
+        hoard=cheshire_cat.hoard,
+        eam_service=eam_service,
+        max_reports=int(payload.max_reports),
+        include_json_snapshots=bool(payload.include_json_snapshots),
+        engage_phoenix_force_2man=bool(payload.engage_phoenix_force_2man),
+        library_domain=payload.library_domain,
+        write_report=bool(payload.write_report),
+    )
+
+
 @app.get("/environment/file-states")
 def get_environment_file_states():
     """
@@ -2449,22 +2977,116 @@ def serve_braille_neural_matrix_visual():
 
 
 
+class StageThreeEngageRequest(BaseModel):
+    silent: bool = True
+    persist: bool = True
+    reason: str = "ARCHITECT_STAGE_3_THRESHOLD"
+
+
+class EndLockdownRequest(BaseModel):
+    security_answer: str
+    command: str = "End Lock-down"
+    reignite_dragon: bool = True
+
+
+@app.post("/security/stage-three/engage")
+def engage_stage_three_threshold(req: Optional[StageThreeEngageRequest] = Body(default=None)):
+    """
+    Silently enters Stage Three security threshold lock-down:
+    - Places Dragon Engine in Forced Land (STANDBY)
+    - Activates live Cheshire Cat + Heimdall 3.1 monitoring and reporting
+    - Arms the Cheshire Cat -> Heimdall 3.1 'End Lock-down' approval sequence
+    """
+    payload = req or StageThreeEngageRequest()
+    receipt = cheshire_cat.enter_stage_three_lockdown(
+        silent=bool(payload.silent),
+        reason=payload.reason,
+        dragon_engine=dragon_engine,
+    )
+    ctx = _get_land_runtime_context()
+    if payload.persist and not ctx["is_isolated"] and os.environ.get("PYTEST_CURRENT_TEST") is None:
+        _save_security_threshold_state(
+            active=True,
+            stage=3,
+            silent=bool(payload.silent),
+            reason=payload.reason,
+        )
+    return receipt
+
+
+@app.get("/security/monitoring/report")
+def get_security_monitoring_report():
+    """
+    Read-only live Cheshire Cat + Heimdall 3.1 security threshold monitoring & reporting snapshot.
+    """
+    report = cheshire_cat.get_security_monitoring_report(clock=dual_temporal)
+    report["dragon_state"] = dragon_engine.state
+    report["dual_clock"] = dual_temporal.get_dual_telemetry()
+    return report
+
+
+@app.post("/security/end-lockdown")
+def execute_end_lockdown_sequence(req: EndLockdownRequest):
+    """
+    Submits 'End Lock-down' + origin-animal security answer to Cheshire Cat to approve
+    release of lock-down to Heimdall 3.1.
+    """
+    result = cheshire_cat.submit_end_lockdown(
+        security_answer=req.security_answer,
+        command=req.command,
+        dragon_engine=dragon_engine,
+        reignite_dragon=bool(req.reignite_dragon),
+    )
+    if result.get("ended") is True:
+        ctx = _get_land_runtime_context()
+        if not ctx["is_isolated"] and os.environ.get("PYTEST_CURRENT_TEST") is None:
+            _save_security_threshold_state(
+                active=False,
+                stage=0,
+                silent=False,
+                reason="END_LOCKDOWN_APPROVED",
+            )
+        return result
+    return JSONResponse(status_code=403, content=result)
+
+
 @app.get("/cheshire/status")
 def get_cheshire_status():
     """
     Block 4: Returns the live status of the Cheshire Cat Kernel.
-    Polling Hz, state, queue depth, H_smooth, uptime.
+    Polling Hz, measured Hz, tick count, loop state, queue depth, H_smooth, Triad pulses, and security gate.
     """
-    kernel = getattr(app.state, "cheshire_kernel", None)
+    kernel = getattr(app.state, "cheshire_kernel", None) or cheshire_cat
     if kernel is None:
         return {"status": "NOT_INITIALIZED"}
+    sec_active = bool(getattr(kernel.looking_glass, "stage_three_lockdown_active", False))
+    last_tick = getattr(kernel, "last_tick_unix", None)
+    last_tick_age_ms = round((time.time() - last_tick) * 1000.0, 2) if last_tick is not None else None
     return {
         "status": "OPERATIONAL",
         "polling_hz": kernel.polling_hz,
+        "measured_hz": float(getattr(kernel, "measured_hz", 0.0)),
+        "loop_running": bool(getattr(kernel, "loop_running", False)),
+        "loop_tick_count": int(getattr(kernel, "loop_tick_count", 0)),
+        "last_tick_unix": last_tick,
+        "last_tick_age_ms": last_tick_age_ms,
+        "total_events_processed": int(getattr(kernel, "total_events_processed", 0)),
+        "triad_pulse_count": int(getattr(kernel, "triad_pulse_count", 0)),
+        "last_triad_pulse": getattr(kernel, "last_triad_pulse", None),
         "state": kernel.state,
         "queue_depth": len(kernel.event_queue),
         "h_smooth": getattr(kernel.heimdall, 'h_smooth', 0.0) if kernel.heimdall else 0.0,
         "components_registered": len(kernel.heimdall.registered_components) if hasattr(kernel.heimdall, 'registered_components') else 0,
+        "security_monitoring": {
+            "active": sec_active,
+            "threshold_stage": int(getattr(kernel.looking_glass, "security_threshold_stage", 0)),
+            "monitors": ["CHESHIRE_CAT", "HEIMDALL_3.1"] if sec_active else ["HEIMDALL_3.1"],
+            "end_lockdown_gate": (
+                "ARMED_AWAITING_CHESHIRE_APPROVAL"
+                if sec_active
+                else "STANDBY_UNLOCKED"
+            ),
+        },
     }
 
 
@@ -2480,7 +3102,10 @@ def serve_dashboard():
     html_path = os.path.join(static_dir, "dashboard.html")
     try:
         with open(html_path, "r", encoding="utf-8") as f:
-            return HTMLResponse(content=f.read())
+            return HTMLResponse(
+                content=f.read(),
+                headers={"Cache-Control": "no-store, no-cache, must-revalidate"},
+            )
     except FileNotFoundError:
         return HTMLResponse(content="<h1>Dashboard not found</h1>", status_code=404)
 
@@ -2494,7 +3119,10 @@ def serve_celestial_clock_live():
     html_path = os.path.join(static_dir, "celestial_clock_live.html")
     try:
         with open(html_path, "r", encoding="utf-8") as f:
-            return HTMLResponse(content=f.read())
+            return HTMLResponse(
+                content=f.read(),
+                headers={"Cache-Control": "no-store, no-cache, must-revalidate"},
+            )
     except FileNotFoundError:
         return HTMLResponse(content="<h1>Celestial Clock not found</h1>", status_code=404)
 
@@ -2516,6 +3144,149 @@ def get_celestial_frame(frame: Optional[int] = None):
         return CELESTIAL_SENTINEL.frame_constants(frame)
     except KeyError as e:
         return JSONResponse(status_code=404, content={"error": str(e), "frames": sorted(CELESTIAL_SENTINEL.frames)})
+
+
+async def alexandria_inactivity_research_daemon():
+    """
+    Background daemon executing grounded web research (Google + Firecrawl + Hoard DB)
+    and Daily Planet news ingestion during user inactivity windows of 2+ hours (>= 7200s),
+    converting gathered raw text into relational memory triples inserted into The Hoard.
+    """
+    while True:
+        await asyncio.sleep(300)
+        try:
+            if swds_engine.state == "SLOW_WAVE_DEEP_SLEEP":
+                continue
+            now_unix = celestial_time()
+            res = await asyncio.to_thread(
+                rodin_supervisor.alexandria.evaluate_and_run_inactivity_research,
+                last_activity_time,
+                now_unix=now_unix,
+            )
+            if res.get("status") == "INACTIVITY_BACKGROUND_INGESTION_COMPLETE":
+                logger.info(
+                    f"Alexandria 2h+ Inactivity Ingestion COMPLETE: "
+                    f"web={res['web_research_runs']}, news={res['daily_news_runs']}, "
+                    f"triples={res['total_relational_triples_inserted']}"
+                )
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            logger.warning(f"Alexandria inactivity research daemon error: {e}")
+
+
+class AlexandriaResearchRequest(BaseModel):
+    query: str
+    sources: List[str] = ["google", "firecrawl", "hoard"]
+    domain_focus: str = "general"
+    limit: int = 5
+    insert_triples: bool = True
+
+
+class AlexandriaBackgroundCheckRequest(BaseModel):
+    force: bool = False
+    research_topics: Optional[List[str]] = None
+    news_queries: Optional[List[str]] = None
+    sources: List[str] = ["google", "firecrawl", "hoard"]
+
+
+class DailyPlanetNewsRequest(BaseModel):
+    query: str
+    source_mode: str = "both"  # "isolation" | "tandem" | "both"
+    commit: bool = True
+    include_google: bool = True
+    include_hoard_search: bool = False
+
+
+@app.post("/alexandria/research")
+async def alexandria_grounded_research_endpoint(req: AlexandriaResearchRequest):
+    """
+    Prompt-requested grounded research coupling Google Search Grounding, Firecrawl,
+    and/or Hoard Database Search, converting raw text into relational memory triples
+    inserted directly into The Hoard.
+    """
+    global last_activity_time
+    last_activity_time = celestial_time()
+    ctx = _get_land_runtime_context()
+    if ctx["is_isolated"]:
+        from memory.alexandria_protocol import AlexandriaProtocol
+
+        alex = AlexandriaProtocol(hoard=ctx["rodin_protocol"].hoard, substrate=ctx["substrate"])
+    else:
+        alex = rodin_supervisor.alexandria
+        alex._hoard = cheshire_cat.hoard
+    return await asyncio.to_thread(
+        alex.establish_grounded_knowledge,
+        req.query,
+        sources=req.sources,
+        trigger_mode="USER_PROMPT",
+        domain_focus=req.domain_focus,
+        limit=req.limit,
+        insert_triples=req.insert_triples,
+    )
+
+
+@app.get("/alexandria/background-status")
+def alexandria_background_status_endpoint():
+    """
+    Read-only status of the 2+ hour inactivity background web research & daily news
+    ingestion protocol. Does NOT reset `last_activity_time`.
+    """
+    return rodin_supervisor.alexandria.get_background_status(
+        last_activity_unix=last_activity_time,
+        now_unix=celestial_time(),
+    )
+
+
+@app.post("/alexandria/background-check")
+async def alexandria_background_check_endpoint(req: AlexandriaBackgroundCheckRequest):
+    """
+    Evaluates the 2+ hour inactivity window (or executes on explicit `force=True` request)
+    for background web research and daily news ingestion into The Hoard as relational triples.
+    """
+    ctx = _get_land_runtime_context()
+    if ctx["is_isolated"]:
+        from memory.alexandria_protocol import AlexandriaProtocol
+
+        alex = AlexandriaProtocol(hoard=ctx["rodin_protocol"].hoard, substrate=ctx["substrate"])
+    else:
+        alex = rodin_supervisor.alexandria
+        alex._hoard = cheshire_cat.hoard
+    return await asyncio.to_thread(
+        alex.evaluate_and_run_inactivity_research,
+        last_activity_time,
+        now_unix=celestial_time(),
+        research_topics=req.research_topics,
+        news_queries=req.news_queries,
+        sources=req.sources,
+        force=req.force,
+    )
+
+
+@app.post("/daily-planet/news")
+async def daily_planet_news_report_endpoint(req: DailyPlanetNewsRequest):
+    """
+    Prompt-requested Daily Planet News Reporting System.
+    Searches news queries and reports core requested data + tone of each gathered resource
+    in isolation (`isolation`), in tandem across all cited sources (`tandem`), or `both`,
+    and inserts extracted relational memory triples directly into The Hoard.
+    """
+    global last_activity_time
+    last_activity_time = celestial_time()
+    ctx = _get_land_runtime_context()
+    from tools.daily_planet import DailyPlanetProtocol
+
+    target_hoard = ctx["rodin_protocol"].hoard if ctx["is_isolated"] else cheshire_cat.hoard
+    dp = DailyPlanetProtocol(hoard=target_hoard)
+    return await asyncio.to_thread(
+        dp.execute_news_report,
+        req.query,
+        source_mode=req.source_mode,
+        trigger_mode="USER_PROMPT",
+        commit=req.commit,
+        include_google=req.include_google,
+        include_hoard_search=req.include_hoard_search,
+    )
 
 
 if __name__ == "__main__":

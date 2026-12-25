@@ -88,6 +88,28 @@ SOVEREIGN_DST_DUAL_LENS_BINDINGS: Dict[str, Dict[str, Any]] = {
     },
 }
 
+# Tier 1 Research Protocol Triad:
+#   - Neji Eye (Chameleon Lens): Middle-Out 30%-70% blind-spot elimination & structural truth (CRA = 1.3333)
+#   - Shikamaru Eye (Snake Lens): Dynamic process kinetics & Kaigaku entropy tracking (CRA = 1.1818)
+#   - Itachi Eye (Spider Lens): Static relational matrix weaving & Tier-1 invariant loop closure (CRA = 1.1538)
+TIER1_RESEARCH_TRIAD_BINDINGS: Dict[str, Dict[str, Any]] = {
+    "neji": {
+        "lenses": ["Chameleon"],
+        "hemisphere": "LEFT_Y789_ANALYTICAL",
+        "function": "Middle-Out 30%-70% Blind-Spot Elimination & Structural Truth Extraction",
+    },
+    "shikamaru": {
+        "lenses": ["Snake"],
+        "hemisphere": "RIGHT_NEXUS_SYNTHETIC",
+        "function": "Dynamic Process Kinetics, Temporal Flow & Kaigaku Entropy Detection",
+    },
+    "itachi": {
+        "lenses": ["Spider"],
+        "hemisphere": "PINEAL_HIPPOCAMPAL_CELESTIAL_BRIDGE",
+        "function": "Static Relational Matrix Weaving, Invariant Graph & Tier-1 Loop Closure",
+    },
+}
+
 
 class ShivaActionSuite:
     """
@@ -103,11 +125,69 @@ class ShivaActionSuite:
     The same set of lenses is applied across all passes unless EAM
     overrides with autonomous selection.
     """
+
+    ORCHESTRATOR_IDENTITY: str = "SHIVA_LAYER6_ANALYTICAL_SCALPEL"
+    ORCHESTRATOR_TITLE: str = "Shiva Action Orchestrator (Layer 6 Analytical Toolkit)"
+    ORCHESTRATOR_DOMAIN: str = "ANALYTICAL_DECONSTRUCTION_ONLY"
+    PROHIBITED_DOMAINS: tuple[str, ...] = (
+        "PINEAL_MANIFOLD_ROUTING_AND_GATE_III",
+        "RODIN_PINEAL_SUPERVISOR",
+        "RODIN_PINEAL_SUPERVISOR_SUBAGENT_LOOP",
+    )
+
+    @classmethod
+    def assert_non_overlapping_identity(cls, other: Any) -> Dict[str, Any]:
+        """
+        Runtime disambiguation guard ensuring `ShivaActionSuite` (Layer 6 analytical scalpel)
+        never overlaps in identity, title, or domain with `RodinSupervisor` /
+        `RodinSubAgentLoopBlueprint` (Pineal Gland manifold routing & Gate III).
+        """
+        other_cls = other if isinstance(other, type) else type(other)
+        other_identity = getattr(other_cls, "ORCHESTRATOR_IDENTITY", None) or getattr(
+            other, "ORCHESTRATOR_IDENTITY", None
+        )
+        other_domain = getattr(other_cls, "ORCHESTRATOR_DOMAIN", None) or getattr(
+            other, "ORCHESTRATOR_DOMAIN", None
+        )
+        other_title = getattr(other_cls, "ORCHESTRATOR_TITLE", None) or getattr(
+            other, "ORCHESTRATOR_TITLE", None
+        )
+
+        if other_identity == cls.ORCHESTRATOR_IDENTITY:
+            raise ValueError(
+                f"Orchestrator identity collision: {other_cls.__name__} shares {cls.ORCHESTRATOR_IDENTITY}"
+            )
+        if other_domain == cls.ORCHESTRATOR_DOMAIN:
+            raise ValueError(
+                f"Orchestrator domain collision: {other_cls.__name__} shares {cls.ORCHESTRATOR_DOMAIN}"
+            )
+        if other_title and other_title == cls.ORCHESTRATOR_TITLE:
+            raise ValueError(
+                f"Orchestrator title collision: {other_cls.__name__} shares {cls.ORCHESTRATOR_TITLE}"
+            )
+
+        return {
+            "disambiguated": True,
+            "shiva_identity": cls.ORCHESTRATOR_IDENTITY,
+            "shiva_domain": cls.ORCHESTRATOR_DOMAIN,
+            "other_class": other_cls.__name__,
+            "other_identity": other_identity,
+            "other_domain": other_domain,
+        }
+
     def __init__(self, lens_library: Optional[LensLibrary] = None):
         self.neji = NejiEye()
         self.shikamaru = ShikamaruEye()
         self.itachi = ItachiEye()
         self.lens_library = lens_library or LensLibrary()
+
+    def verify_true(self) -> bool:
+        return (
+            self.neji is not None
+            and self.shikamaru is not None
+            and self.itachi is not None
+            and len(self.lens_library.list_available()) >= 10
+        )
 
     def _profile_payload_for_eam(self, target_data: Any) -> Dict[str, Any]:
         """
@@ -396,6 +476,70 @@ class ShivaActionSuite:
             ),
         }
 
+    def assign_tier1_research_triad(
+        self,
+        target_data: Any,
+        passes: int = 3,
+    ) -> Dict[str, Any]:
+        """
+        Tier 1 Research Protocol Ocular Triad:
+          - Neji Eye (Chameleon Lens): CRA = (0.3+0.5)/(0.2+0.4) = 1.3333 >= 1.0
+          - Shikamaru Eye (Snake Lens): CRA = (0.6+0.7)/(0.5+0.6) = 1.1818 >= 1.0
+          - Itachi Eye (Spider Lens): CRA = (1.0+0.5)/(0.9+0.4) = 1.1538 >= 1.0
+        """
+        profile = self._profile_payload_for_eam(target_data)
+        neji_gate = self._enforce_cra_tpsl_gate(
+            NejiEye.W_Y, NejiEye.C_C, list(TIER1_RESEARCH_TRIAD_BINDINGS["neji"]["lenses"])
+        )
+        shikamaru_gate = self._enforce_cra_tpsl_gate(
+            ShikamaruEye.W_Y, ShikamaruEye.C_C, list(TIER1_RESEARCH_TRIAD_BINDINGS["shikamaru"]["lenses"])
+        )
+        itachi_gate = self._enforce_cra_tpsl_gate(
+            ItachiEye.W_Y, ItachiEye.C_C, list(TIER1_RESEARCH_TRIAD_BINDINGS["itachi"]["lenses"])
+        )
+        eye_assignments = {
+            "neji": {
+                "pass": "KNOWLEDGE",
+                "lenses": neji_gate["lenses"],
+                "pruned_by_tpsl": neji_gate["pruned_by_tpsl"],
+                "composite_cra": neji_gate["cra"],
+                "hemisphere": TIER1_RESEARCH_TRIAD_BINDINGS["neji"]["hemisphere"],
+                "function": TIER1_RESEARCH_TRIAD_BINDINGS["neji"]["function"],
+            },
+            "shikamaru": {
+                "pass": "UNDERSTANDING",
+                "lenses": shikamaru_gate["lenses"],
+                "pruned_by_tpsl": shikamaru_gate["pruned_by_tpsl"],
+                "composite_cra": shikamaru_gate["cra"],
+                "hemisphere": TIER1_RESEARCH_TRIAD_BINDINGS["shikamaru"]["hemisphere"],
+                "function": TIER1_RESEARCH_TRIAD_BINDINGS["shikamaru"]["function"],
+            },
+            "itachi": {
+                "pass": "WISDOM",
+                "lenses": itachi_gate["lenses"],
+                "pruned_by_tpsl": itachi_gate["pruned_by_tpsl"],
+                "composite_cra": itachi_gate["cra"],
+                "hemisphere": TIER1_RESEARCH_TRIAD_BINDINGS["itachi"]["hemisphere"],
+                "function": TIER1_RESEARCH_TRIAD_BINDINGS["itachi"]["function"],
+            },
+        }
+        return {
+            "authority": "SHIVA_TIER1_RESEARCH_TRIAD",
+            "profile": "tier1_research_triad",
+            "research_tier": "TIER_1_DEEP_SYNTHESIS",
+            "sequence": [
+                "KNOWLEDGE (Neji :: Chameleon)",
+                "UNDERSTANDING (Shikamaru :: Snake)",
+                "WISDOM (Itachi :: Spider)",
+            ],
+            "passes_planned": min(max(passes, 1), 3),
+            "payload_profile": profile,
+            "eye_assignments": eye_assignments,
+            "all_eyes_tpsl_necessary": all(
+                entry["composite_cra"]["is_necessary"] for entry in eye_assignments.values()
+            ),
+        }
+
     def execute_suite(
         self,
         target_payload: Any,
@@ -404,11 +548,12 @@ class ShivaActionSuite:
         eam_active: bool = False,
         use_models: bool = False,
         eam_profile: str = "standard",
+        per_eye_lenses: Optional[Dict[str, List[str]]] = None,
     ) -> Dict[str, Any]:
         """
         Synchronous wrapper for execute() to maintain backward compatibility
         with existing callers that expect a synchronous interface.
-        Preserves per-eye routing (0930 defaults or EAM assignment) when lens_names is None.
+        Preserves per-eye routing (0930 defaults, EAM assignment, Tier 1 Triad, or explicit per_eye_lenses).
         """
         import asyncio
         
@@ -427,6 +572,7 @@ class ShivaActionSuite:
                             eam_active,
                             use_models,
                             eam_profile=eam_profile,
+                            per_eye_lenses=per_eye_lenses,
                         )
                     )
                 )
@@ -441,6 +587,7 @@ class ShivaActionSuite:
                     eam_active,
                     use_models,
                     eam_profile=eam_profile,
+                    per_eye_lenses=per_eye_lenses,
                 )
             )
 
@@ -452,6 +599,7 @@ class ShivaActionSuite:
         eam_active: bool = False,
         use_models: bool = False,
         eam_profile: str = "standard",
+        per_eye_lenses: Optional[Dict[str, List[str]]] = None,
     ) -> Dict[str, Any]:
         """
         Executes the Shiva Action workflow with modular, interchangeable lenses.
@@ -480,13 +628,21 @@ class ShivaActionSuite:
         Returns:
             A comprehensive report with K/U/W/DST outputs and CRA telemetry.
         """
-        # --- Resolve EAM autonomous plan (when eam_active is True or sovereign_dst_matrix requested) ---
-        use_sovereign_dst = str(eam_profile or "standard").lower() in (
+        # --- Resolve EAM autonomous plan (when eam_active, sovereign_dst_matrix, or tier1_research_triad) ---
+        profile_norm = str(eam_profile or "standard").lower().strip()
+        use_sovereign_dst = profile_norm in (
             "sovereign_dst_matrix",
             "sovereign_cognitive_matrix",
             "dst_dual_lens",
         )
-        if use_sovereign_dst:
+        use_tier1_triad = profile_norm in (
+            "tier1_research_triad",
+            "tier_1_research",
+            "chameleon_snake_spider",
+        )
+        if use_tier1_triad:
+            eam_plan = self.assign_tier1_research_triad(target_data, passes=passes)
+        elif use_sovereign_dst:
             eam_plan = self.assign_sovereign_dst_matrix(
                 target_data, passes=passes, eam_adaptive=bool(eam_active)
             )
@@ -496,17 +652,49 @@ class ShivaActionSuite:
             eam_plan = None
 
         # --- Resolve per-eye lens sets ---
-        use_per_eye_routing = lens_names is None
+        has_explicit_per_eye = isinstance(per_eye_lenses, dict) and len(per_eye_lenses) > 0
+        use_per_eye_routing = has_explicit_per_eye or (lens_names is None)
         
-        if use_per_eye_routing:
-            if (eam_active or use_sovereign_dst) and eam_plan is not None:
+        def _norm_lens_list(names: List[str]) -> List[str]:
+            return [
+                (self.lens_library._resolve_name(n) or n)
+                if hasattr(self.lens_library, "_resolve_name") else n
+                for n in names
+            ]
+
+        if has_explicit_per_eye:
+            neji_lens_names = _norm_lens_list(
+                list(per_eye_lenses.get("neji") or DEFAULT_EYE_LENS_BINDINGS["neji"]["lenses"])  # type: ignore[union-attr]
+            )
+            shikamaru_lens_names = _norm_lens_list(
+                list(per_eye_lenses.get("shikamaru") or DEFAULT_EYE_LENS_BINDINGS["shikamaru"]["lenses"])  # type: ignore[union-attr]
+            )
+            itachi_lens_names = _norm_lens_list(
+                list(per_eye_lenses.get("itachi") or DEFAULT_EYE_LENS_BINDINGS["itachi"]["lenses"])  # type: ignore[union-attr]
+            )
+            if eam_plan is not None:
+                eam_plan["mode"] = "EXPLICIT_PER_EYE_ASSIGNMENT"
+            executed_lenses: List[str] = []
+            if passes >= 1:
+                executed_lenses.extend(neji_lens_names)
+            if passes >= 2:
+                executed_lenses.extend(shikamaru_lens_names)
+            if passes >= 3:
+                executed_lenses.extend(itachi_lens_names)
+            all_active_lens_names = list(set(executed_lenses))
+        elif use_per_eye_routing:
+            if (eam_active or use_sovereign_dst or use_tier1_triad) and eam_plan is not None:
                 neji_lens_names = eam_plan["eye_assignments"]["neji"]["lenses"]
                 shikamaru_lens_names = eam_plan["eye_assignments"]["shikamaru"]["lenses"]
                 itachi_lens_names = eam_plan["eye_assignments"]["itachi"]["lenses"]
                 eam_plan["mode"] = (
-                    "SOVEREIGN_DST_DUAL_LENS_ASSIGNMENT"
-                    if use_sovereign_dst
-                    else "ACTIVE_PER_EYE_ASSIGNMENT"
+                    "TIER1_RESEARCH_TRIAD_ASSIGNMENT"
+                    if use_tier1_triad
+                    else (
+                        "SOVEREIGN_DST_DUAL_LENS_ASSIGNMENT"
+                        if use_sovereign_dst
+                        else "ACTIVE_PER_EYE_ASSIGNMENT"
+                    )
                 )
             else:
                 # Brain Model 0930: each Eye gets its canonical lens constellation
@@ -514,7 +702,7 @@ class ShivaActionSuite:
                 shikamaru_lens_names = DEFAULT_EYE_LENS_BINDINGS["shikamaru"]["lenses"]
                 itachi_lens_names = DEFAULT_EYE_LENS_BINDINGS["itachi"]["lenses"]
 
-            executed_lenses: List[str] = []
+            executed_lenses = []
             if passes >= 1:
                 executed_lenses.extend(neji_lens_names)
             if passes >= 2:
@@ -524,11 +712,7 @@ class ShivaActionSuite:
             all_active_lens_names = list(set(executed_lenses))
         else:
             # Explicit lens set — all Eyes share it (backward compatible)
-            normalized_explicit = [
-                (self.lens_library._resolve_name(n) or n)
-                if hasattr(self.lens_library, "_resolve_name") else n
-                for n in lens_names
-            ]
+            normalized_explicit = _norm_lens_list(list(lens_names or []))
             if eam_plan is not None:
                 eam_plan["mode"] = "ADVISORY_EXPLICIT_OVERRIDE"
             neji_lens_names = normalized_explicit
@@ -547,9 +731,9 @@ class ShivaActionSuite:
         if use_models:
             try:
                 from core.model_router import MODEL_ROUTER
-                neji_client = MODEL_ROUTER.get_client("y789_left")
-                shikamaru_client = MODEL_ROUTER.get_client("nexus_right")
-                itachi_client = MODEL_ROUTER.get_client("shiva_orchestrator")
+                neji_client = MODEL_ROUTER.get_routed_client("y789_left")
+                shikamaru_client = MODEL_ROUTER.get_routed_client("nexus_right")
+                itachi_client = MODEL_ROUTER.get_routed_client("shiva_orchestrator")
             except ImportError:
                 pass  # Model Router not available — continue with local analysis
         
@@ -597,6 +781,8 @@ class ShivaActionSuite:
         
         # Build the comprehensive report
         report: Dict[str, Any] = {
+            "orchestrator_identity": self.ORCHESTRATOR_IDENTITY,
+            "orchestrator_domain": self.ORCHESTRATOR_DOMAIN,
             "passes_requested": passes,
             "passes_executed": min(passes, 3),
             "lenses_active": sorted(set(all_active_lens_names)),
@@ -630,12 +816,15 @@ class ShivaActionSuite:
             report["composite_cra"] = neji_cra
             
         cra_float = float((report.get("composite_cra") or {}).get("composite_cra_score", 0.0))
-        from core.api_clients import TOKEN_TELEMETRY
-        TOKEN_TELEMETRY.record_shiva_action(
-            passes=min(passes, 3),
-            lenses=sorted(set(all_active_lens_names)),
-            cra_score=cra_float
-        )
+        try:
+            from core.api_clients import TOKEN_TELEMETRY
+            TOKEN_TELEMETRY.record_shiva_action(
+                passes=min(passes, 3),
+                lenses=sorted(set(all_active_lens_names)),
+                cra_score=cra_float
+            )
+        except ImportError:
+            pass
         
         report["status"] = "SHIVA_DECONSTRUCTION_COMPLETE"
         return report

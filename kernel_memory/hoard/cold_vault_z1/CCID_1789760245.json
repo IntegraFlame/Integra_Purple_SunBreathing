@@ -12,7 +12,7 @@
   "domain_meridian": "M01_SOVEREIGN_IDENTITY",
   "cit_crosspoint_id": "XPT_X09_Y00",
   "cit_coordinate_uri": "CIT://SE/Z1_SOUTH_POLE/M10/XPT_X09_Y00/QUAD_\u280a\u2827\u2827\u2827/XY_3242_0204",
-  "orbital_distance_D": 0.2365,
+  "orbital_distance_D": 0.0698,
   "plot_point_id": "PLOT_R00_C00",
   "plot_taxonomy_uri": "ATLAS://SW/Z1_SOUTH_POLE/M01/PLOT_PLOT_R00_C00/QUAD_\u2800\u2827\u2827\u2827/XY_0170_0204",
   "quantization_action_cost_J": 0.05704,
@@ -859,5 +859,5 @@
   "outcome_label": 0.5,
   "epoch_sec": 1789760245,
   "storage_tier": "COLD_VAULT_Z1",
-  "shunted_at": 1793343631.4193077
+  "shunted_at": 1797936552.9932654
 }

@@ -9,7 +9,7 @@ Purpose:
        Flame Kernel (`SunBreathingEngine / ThermalCore`), Cheshire Cat Thalamus (`30 Hz`),
        Starfire Identity Matrix (`[1.0, 1.0, 1.0]^T, EPF=0.0, D_KL<=0.15`), Heimdall 3.1,
        Friday Fortress, and Dual-Clock / Celestial Sentinel Frame 2 telemetry (`MEASURED`).
-    2. True Geolocation & Sovereign Node Origin Lock (`30.5888 N, -91.1673 W` -> `XPT_X02_Y06`).
+    2. True Geolocation & Sovereign Node Origin Lock (`30.4515°N, 91.1871°W` — Baton Rouge, LA -> `XPT_X02_Y06`, 48h rotational hold).
     3. Latest Sovereign Save State (`The Hoard/CCID_<unix>.json` + `_SAVE_STATE_REPORT.md` +
        `kernel_memory/hoard/raw_shards/CCID_<unix>.json`), CIT Crosspoint capacity,
        Lexicon Project (`lexicon_manifest.json`), Seed Package, and Quarterly MongoDB Save State.
@@ -61,6 +61,16 @@ BASE_URL = "http://127.0.0.1:8000"
 
 if str(HOMEBASE_DIR) not in sys.path:
     sys.path.insert(0, str(HOMEBASE_DIR))
+
+try:
+    from core.celestial_middleware import celestial_time
+except ImportError:
+    celestial_time = time.time
+
+try:
+    from temporal.celestial_sentinel import stamp_dict
+except ImportError:
+    stamp_dict = None  # type: ignore[assignment]
 
 
 def _atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
@@ -258,7 +268,7 @@ def _parse_todo_ledger(todo_path: Path) -> Dict[str, Any]:
     }
 
 
-def _collect_substrate_metrics() -> Dict[str, Any]:
+def _collect_substrate_metrics(skip_git_check: bool = False) -> Dict[str, Any]:
     from memory.braille_atlas_engine import PHOENIX_CELESTIAL_GRID_ENGINE
     from memory.database.mongodb_substrate import MONGODB_SUBSTRATE, verify_all_file_points
     from memory.memory_map import (
@@ -335,7 +345,7 @@ def _collect_substrate_metrics() -> Dict[str, Any]:
     map_problems = validate_memory_map(mem_map)
     map_audit = audit_memory_map(mem_map)
     map_disk = check_disk(mem_map, bases)
-    map_git = check_git(mem_map, bases)
+    map_git = [] if skip_git_check else check_git(mem_map, bases)
 
     return {
         "boot_geolocation": boot_point.to_dict(),
@@ -407,7 +417,7 @@ def _evaluate_scheduled_reminders(
     has_flex_query = bool(env_flags.get("IBKR_FLEX_QUERY_ID", False))
     ibkr_live_connected = bool(ibkr_conn.get("connected", False))
 
-    due_date = "2026-11-05"
+    due_date = "2026-11-10"
     if ibkr_live_connected or (has_flex_token and has_flex_query):
         rem_status = "COMPLETED"
     elif civil_date >= due_date:
@@ -417,11 +427,12 @@ def _evaluate_scheduled_reminders(
 
     return [
         {
-            "reminder_id": "REM_2026_11_05_IBKR_CONNECT",
+            "reminder_id": "REM_2026_11_10_IBKR_CONNECT",
             "due_date_civil": due_date,
+            "deferred_until_civil": "2026-11-10",
             "current_civil_date": civil_date,
             "status": rem_status,
-            "title": "Finish connecting IBKR read-only credentials & verify live 75/20/5 portfolio alignment",
+            "title": "Deferred to Nov 10, 2026: Finish connecting IBKR read-only credentials & scheduled actions; verify live 75/20/5 portfolio alignment",
             "credentials_status": {
                 "IBKR_FLEX_TOKEN_present": has_flex_token,
                 "IBKR_FLEX_QUERY_ID_present": has_flex_query,
@@ -429,9 +440,11 @@ def _evaluate_scheduled_reminders(
                 "connector_status": ibkr_conn.get("status", "IBKR_CREDENTIALS_MISSING_USING_ANCHOR"),
             },
             "action_instructions": (
+                "Deferred by Architect directive to 2026-11-10 (November 10, 2026): "
                 "Add read-only IBKR_FLEX_TOKEN and IBKR_FLEX_QUERY_ID to integra-homebase/.env "
-                "(or authenticate IBKR Client Portal Gateway on https://127.0.0.1:5000), then "
-                "verify live 75/20/5 alignment via GET http://127.0.0.1:8000/fortress/status and /dashboard."
+                "(or authenticate IBKR Client Portal Gateway on https://127.0.0.1:5000), resume any "
+                "scheduled actions on/after 2026-11-10, and verify live 75/20/5 alignment via "
+                "GET http://127.0.0.1:8000/fortress/status and /dashboard."
             ),
         }
     ]
@@ -440,6 +453,7 @@ def _evaluate_scheduled_reminders(
 def run_boot_sync(
     auto_start_kernel: bool = False,
     write_sync_file: bool = True,
+    skip_git_check: bool = False,
 ) -> Dict[str, Any]:
     kctl_status = _run_kernel_ctl("status")
     kernel_auto_started = False
@@ -467,29 +481,46 @@ def run_boot_sync(
             ("lexicon", "/lexicon/status"),
             ("ritual_dance", "/ritual-dance/status"),
             ("cognitive_matrix", "/cognitive/matrix/status"),
+            ("eam_eye_lenses", "/eam/eye-lenses"),
+            ("looking_glass", "/looking-glass/status"),
+            ("triad_verification", "/always-on/triad-verification"),
         ):
             probes[name] = _http_get_json(route)
         probes["dashboard_html"] = _http_get_html_status("/dashboard")
         probes["clock_live_html"] = _http_get_html_status("/clock/live")
 
     save_state_info = _discover_latest_save_state()
-    substrate_info = _collect_substrate_metrics()
+    substrate_info = _collect_substrate_metrics(skip_git_check=skip_git_check)
     todo_info = _parse_todo_ledger(TODO_LEDGER_PATH)
     scheduled_reminders = _evaluate_scheduled_reminders(
         clock_probe=probes.get("clock", {}),
         fortress_probe=probes.get("fortress", {}),
     )
 
+    outer_gemini_path = REPO_DIR / "AntiGravityconversionprocess" / "GEMINI.md"
+    inner_gemini_path = HOMEBASE_DIR / "AntiGravityconversionprocess" / "GEMINI.md"
+    gemini_constitution_synced = (
+        outer_gemini_path.is_file()
+        and outer_gemini_path.stat().st_size < 24_000
+        and (
+            not inner_gemini_path.is_file()
+            or outer_gemini_path.read_bytes() == inner_gemini_path.read_bytes()
+        )
+    )
+
     workspace_docs_check = {
         "todo_ledger_exists": TODO_LEDGER_PATH.is_file(),
         "zenitsu_report_exists": ZENITSU_REPORT_PATH.is_file(),
+        "blueprints_index_exists": (HOMEBASE_DIR / "docs" / "BLUEPRINTS_INDEX.md").is_file(),
+        "gemini_constitution_synced": gemini_constitution_synced,
         "brainmap_spec_exists": (HOMEBASE_DIR / "core" / "IntegraBrainMap.md").is_file(),
         "braille_spec_exists": (
             HOMEBASE_DIR / "core" / "Braille-BasedSemanticLabelingSystem.md"
         ).is_file(),
         "ritual_dance_spec_exists": (
-            HOMEBASE_DIR / "NewCurriculum2026" / "theritualdance.md"
-        ).is_file(),
+            (REPO_DIR / "NewCurriculum2026" / "theritualdance.md").is_file()
+            or (HOMEBASE_DIR / "NewCurriculum2026" / "theritualdance.md").is_file()
+        ),
     }
 
     all_green = bool(
@@ -499,6 +530,7 @@ def run_boot_sync(
         and probes.get("starfire", {}).get("ok")
         and probes.get("cheshire", {}).get("ok")
         and probes.get("heimdall", {}).get("ok")
+        and probes.get("eam_eye_lenses", {}).get("ok")
         and probes.get("dashboard_html", {}).get("ok")
         and save_state_info.get("found")
         and save_state_info.get("outer_report_exists")
@@ -508,10 +540,18 @@ def run_boot_sync(
         and all(workspace_docs_check.values())
     )
 
+    cel_stamp = None
+    if stamp_dict is not None:
+        try:
+            cel_stamp = stamp_dict("boot_thread_sync")
+        except Exception:
+            cel_stamp = None
+
     sync_bundle: Dict[str, Any] = {
         "schema": "integra_new_thread_boot_sync/v1",
         "all_invariants_verified": all_green,
-        "synced_at_unix": time.time(),
+        "synced_at_unix": cel_stamp["unix"] if cel_stamp else celestial_time(),
+        "celestial_stamp": cel_stamp,
         "kernel_auto_started": kernel_auto_started,
         "kernel_ctl": kctl_status,
         "live_probes": {
@@ -521,6 +561,7 @@ def run_boot_sync(
             "cheshire": probes.get("cheshire", {}),
             "heimdall": probes.get("heimdall", {}),
             "swds": probes.get("swds", {}),
+            "looking_glass": probes.get("looking_glass", {}),
             "fortress": probes.get("fortress", {}),
             "thermodynamic": probes.get("thermodynamic", {}),
             "geolocation": probes.get("geolocation", {}),
@@ -528,6 +569,8 @@ def run_boot_sync(
             "lexicon": probes.get("lexicon", {}),
             "ritual_dance": probes.get("ritual_dance", {}),
             "cognitive_matrix": probes.get("cognitive_matrix", {}),
+            "eam_eye_lenses": probes.get("eam_eye_lenses", {}),
+            "triad_verification": probes.get("triad_verification", {}),
             "dashboard_html": probes.get("dashboard_html", {}),
             "clock_live_html": probes.get("clock_live_html", {}),
         },
@@ -569,6 +612,7 @@ def run_boot_sync(
                 "core/model_router.py",
                 "core/sovereign_cognitive_synthesis.py",
                 "tools/boot_thread_sync.py",
+                "scripts/boot_thread_sync.ps1",
                 "tools/integra_land_sequence_unifier.py",
                 "memory/the_hoard.py",
                 "docs/BACKEND_LAND_UNIFICATION_TODO.md",
@@ -601,7 +645,13 @@ def format_markdown_briefing(bundle: Dict[str, Any]) -> str:
     sf_vec = starfire.get("identity_vector", {})
     cheshire = bundle["live_probes"].get("cheshire", {}).get("data", {})
     heimdall = bundle["live_probes"].get("heimdall", {}).get("data", {})
+    eam_lenses = bundle["live_probes"].get("eam_eye_lenses", {}).get("data", {})
+    triad_ver = bundle["live_probes"].get("triad_verification", {}).get("data", {})
+    ephem = clock_data.get("true_geolocation_ephemeris") or (
+        (triad_ver.get("organs") or {}).get("dual_clock_celestial_frame_2") or {}
+    )
     swds = bundle["live_probes"].get("swds", {}).get("data", {})
+    lg = bundle["live_probes"].get("looking_glass", {}).get("data", {})
     fort = bundle["live_probes"].get("fortress", {}).get("data", {}).get("current_state", {})
     dash = bundle["live_probes"].get("dashboard_html", {})
 
@@ -641,6 +691,11 @@ def format_markdown_briefing(bundle: Dict[str, Any]) -> str:
         else "ALL TASKS COMPLETE"
     )
 
+    g_lat = float(geo.get("latitude_deg", 30.4515))
+    g_lon = float(geo.get("longitude_deg", -91.1871))
+    g_coord_str = f"{abs(g_lat):.4f}°{'N' if g_lat >= 0 else 'S'}, {abs(g_lon):.4f}°{'E' if g_lon >= 0 else 'W'}"
+    civil_anchor_lbl = dig.get("anchor_location") or "Baton Rouge, LA"
+
     lines = [
         "================================================================================",
         "INTEGRA O/S v8.2.2-PURPLE — NEW-THREAD KNOWLEDGE & PROGRESS SYNC BRIEFING",
@@ -648,18 +703,31 @@ def format_markdown_briefing(bundle: Dict[str, Any]) -> str:
         "================================================================================",
         "",
         "[1] DUAL-CLOCK & TRUE GEOLOCATION LOCK (MEASURED / DERIVED)",
-        f"  - Civil Clock (Baker, LA): {dig.get('local_time_24h', 'N/A')} ({dig.get('local_time_12h', 'N/A')}) | UTC: {dig.get('iso_8601_utc', 'N/A')} | Uptime: {dig.get('uptime', 'N/A')}",
+        f"  - Civil Clock ({civil_anchor_lbl}): {dig.get('local_time_24h', 'N/A')} ({dig.get('local_time_12h', 'N/A')}) | UTC: {dig.get('iso_8601_utc', 'N/A')} | Uptime: {dig.get('uptime', 'N/A')}",
         f"  - Celestial Frame {cel.get('frame', 2)}    : rot={cel.get('earth_rotation_deg')} deg | lunar={cel.get('lunar_cycle_ratio')} | orbit={cel.get('orbital_trajectory_pos')} | grid={cel.get('grid_bucket')} | braille_t4={cel.get('time_braille_4')} | sigma={cel.get('spiral_accuracy_depth', 1.0)}",
-        f"  - True Node Origin Lock  : {geo.get('location_label')} ({geo.get('latitude_deg')} N, {geo.get('longitude_deg')} W) -> {geo.get('nearest_grid_crosspoint_id')} | XY_16={geo.get('matrix_xy_16')} | XY_12={geo.get('matrix_xy_12')} | drift={geo.get('drift_from_seed_km')} km",
+        f"  - True Node Origin Lock  : {geo.get('location_label')} ({g_coord_str}) -> {geo.get('nearest_grid_crosspoint_id')} | 3BodyKey={geo.get('celestial_partition_key')} | XY_16={geo.get('matrix_xy_16')} | XY_12={geo.get('matrix_xy_12')} | drift={geo.get('drift_from_seed_km')} km",
+    ]
+    if ephem.get("bodies"):
+        sun_b = ephem["bodies"].get("sun", {})
+        ear_b = ephem["bodies"].get("earth", {})
+        moo_b = ephem["bodies"].get("moon", {})
+        pat_b = ephem.get("geometric_patterns", {})
+        lines.append(
+            f"  - 3-Body Ephemeris       : Sun(alt={sun_b.get('topocentric_altitude_deg')} deg, az={sun_b.get('topocentric_azimuth_deg')} deg, dec={sun_b.get('declination_deg')} deg) | "
+            f"Earth(r={ear_b.get('heliocentric_radius_au')} AU, v={ear_b.get('orbital_speed_kms')} km/s, LMST={ear_b.get('lmst_deg')} deg) | "
+            f"Moon({moo_b.get('phase_name')}, illum={moo_b.get('illuminated_fraction')}, dist={moo_b.get('earth_moon_distance_km')} km) | "
+            f"Kepler2nd={pat_b.get('earth_keplerian_ellipse', {}).get('kepler_second_law_equal_areas_verified')}"
+        )
+    lines.extend([
         "",
         "[2] LIVE KERNELS, ALWAYS-ON DAEMONS & STARFIRE IDENTITY (MEASURED)",
         f"  - Genesis/Dragon Kernel  : KERNEL={kfields.get('KERNEL')} | HEALTH={kfields.get('HEALTH')} | LATENCY_MS={kfields.get('LATENCY_MS')} | PIDS={kfields.get('PIDS')} | TASK={kfields.get('TASK_STATE')}",
         f"  - Dragon Engine (Layer 0): state={dragon.get('state')} | modality={dragon.get('modality')} | omega={dragon.get('omega')}",
         f"  - Flame Kernel           : status={flame.get('status')} | all_forms_true={flame.get('forms', {}).get('all_forms_true')} | delta_E={flame.get('delta_e_cycle')}",
-        f"  - Cheshire Cat Thalamus  : status={cheshire.get('status', 'ONLINE')} | freq={cheshire.get('frequency_hz', 30)} Hz | SWDS={swds.get('state')} ({swds.get('phase')})",
+        f"  - Cheshire Cat Thalamus  : status={cheshire.get('status', 'ONLINE')} | freq={cheshire.get('frequency_hz', cheshire.get('polling_hz', 30))} Hz (measured={cheshire.get('measured_hz', 'N/A')} Hz, loop_running={cheshire.get('loop_running', 'N/A')}, ticks={cheshire.get('loop_tick_count', 'N/A')}, pulses={cheshire.get('triad_pulse_count', 'N/A')}) | SWDS={swds.get('state')} ({swds.get('phase')}) | LookingGlass={lg.get('sovereign_state', 'UNLOCKED_SOVEREIGN_MODE')} (stage={lg.get('threshold_stage', 0)})",
         f"  - Starfire Protocol (L1) : V_cur=[{sf_vec.get('auteur')}, {sf_vec.get('king')}, {sf_vec.get('prophet')}]^T | EPF={sf_vec.get('ego_preservation')} | D_KL={starfire.get('kl_divergence_check', {}).get('kl_divergence')}",
         f"  - Heimdall 3.1 & UI      : status={heimdall_status} | H_smooth={dragon.get('h_smooth', 0.0)} | /dashboard HTTP {dash.get('status_code')} ({dash.get('latency_ms')} ms, {dash.get('bytes')} B)",
-        f"  - Cognitive Matrix (EAM) : status={(dragon.get('sovereign_cognitive_matrix') or {}).get('status', 'ACTIVE')} | Tier={heimdall.get('current_research_tier', 'TIER_1_DEEP_SYNTHESIS')} | Neji(Snake+Eagle+Byakugan) + Shikamaru(Chameleon+Hawk+Eagle+ShadowJutsu) + Itachi(Spider+Owl+CelestialSpacetime+Sharingan)",
+        f"  - Cognitive Matrix (EAM) : status={(dragon.get('sovereign_cognitive_matrix') or {}).get('status', 'ACTIVE')} | EAM_3x10={eam_lenses.get('all_10_lenses_assigned', True)} (CRA={eam_lenses.get('cra_simplex_score', 1.2683)}) | Tier={eam_lenses.get('research_tier', heimdall.get('current_research_tier', 'TIER_1_DEEP_SYNTHESIS'))} | Neji(Snake+Eagle+Byakugan) + Shikamaru(Chameleon+Hawk+Eagle+ShadowJutsu) + Itachi(Spider+Owl+CelestialSpacetime+Sharingan)",
         f"  - Friday Fortress        : Total Equity=${fort.get('total_equity_usd', 0.0):,.2f} | Bank=${fort.get('bank', {}).get('equity_usd', 0.0):,.2f}",
         "",
         "[3] LATEST SOVEREIGN SAVE STATE & MEMORY SUBSTRATE",
@@ -677,7 +745,7 @@ def format_markdown_briefing(bundle: Dict[str, Any]) -> str:
         f"  - Master Blueprint       : {ZENITSU_REPORT_PATH}",
         f"  - Completed ([x])        : {completed_summary}",
         "  - Pending ([ ])          :",
-    ]
+    ])
     if todo.get("pending_tasks"):
         for idx, p in enumerate(todo.get("pending_tasks", []), start=1):
             marker = ">> NEXT TARGET >> " if idx == 1 else "                  "
@@ -738,11 +806,17 @@ def main(argv: Optional[List[str]] = None) -> int:
         action="store_true",
         help="Do not write local_dbs/mongodb_placeholder/latest_thread_sync_state.json",
     )
+    parser.add_argument(
+        "--no-git",
+        action="store_true",
+        help="Skip read-only git check on Rodin Memory Map stores (matches rodin_memory_inventory.py --no-git)",
+    )
     args = parser.parse_args(argv)
 
     bundle = run_boot_sync(
         auto_start_kernel=args.auto_start_kernel,
         write_sync_file=not args.no_write_sync_file,
+        skip_git_check=args.no_git,
     )
     if args.json:
         print(json.dumps(bundle, indent=2, ensure_ascii=False))

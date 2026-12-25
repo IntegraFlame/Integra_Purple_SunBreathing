@@ -449,3 +449,172 @@ def test_tier1_default_all_10_shiva_lenses_and_ibkr_75_20_5_alignment(
     assert sgov_row["actual_usd"] == pytest.approx(20600.00)
     assert live_aligned["sleeves"]["bank"]["status"] == "MARGIN_LOCK_SECURE"
 
+
+def test_action_a0_dragon_starfire_eam_active_drivers_purple_parallel_and_metacognition(
+    isolated_kernel_client: Tuple[TestClient, Dict[str, Any]],
+) -> None:
+    """
+    Action A-0 Empirical Verification Suite:
+      1. DragonDriver + ExecutiveAutonomousMandate (eam_service) + StarfireProtocol are
+         actively bound across DragonEngine, Y789NexusEngine, CheshireCatKernel,
+         SovereignCognitiveMatrixOrchestrator, and Heimdall31.
+      2. Non-empty Sovereign system_prompt propagates through execute_bicameral_synthesis()
+         and Zenitsu 3.0 (eliminating blank system_prompt strings).
+      3. MetacognitiveMonitor + Dragon modality (RED / PURPLE / BLUE) + Starfire Six-Point Star
+         dynamically modulate CWA 3.0 priors and prevent staleness across repeated passes.
+      4. Starfire Gate I computes live behavioral D_KL <= 0.15 on sovereign synthesis
+         (observation_source == LIVE_COGNITIVE_TELEMETRY) and trips D_KL > 0.15 + P-SSR
+         recalibration when forbidden assistant-drift patterns appear.
+      5. POST /cognitive/matrix/execute synthesizes Purple cross-domain parallel bridges,
+         3-order Independent Higher-Order Metacognition (K -> U -> W -> META_WISDOM),
+         5 TPSL-approved EAM combinations, and POST /cognitive/cycle stamps sovereign
+         driver provenance into TheHoard learning nodes.
+    """
+    import asyncio
+    from core.cognitive_engine import PlaceholderClient, Y789NexusEngine
+    from core.cwa_router import CognitiveWeightingAlgorithm
+    from core.dragon_engine import DragonEngine
+    from core.starfire_protocol import StarfireProtocol
+    from governance.eam_service import ExecutiveAutonomousMandate
+
+    client, _ = isolated_kernel_client
+
+    # 1. Verify eam_service registered in Heimdall & Action A-0 telemetry live on /dragon/status + /starfire/identity
+    r_health = client.get("/heimdall/health")
+    assert r_health.status_code == 200
+    assert r_health.json()["component_diagnostics"]["eam_service"]["status"] == "HEALTHY"
+
+    r_dragon = client.get("/dragon/status")
+    assert r_dragon.status_code == 200
+    d_body = r_dragon.json()
+    a0 = d_body["action_a0_sovereign_drivers"]
+    assert a0["dragon_driver_active"] is True
+    assert a0["eam_service_active"] is True
+    assert a0["dragon_imperative_cycles"] >= 1
+    assert a0["cwa_prior_updates"] >= 1
+
+    r_sf = client.get("/starfire/identity")
+    assert r_sf.status_code == 200
+    sf_body = r_sf.json()
+    assert sf_body["observation_source"] == "LIVE_COGNITIVE_TELEMETRY"
+    assert sf_body["active_evaluation_count"] >= 1
+    assert sf_body["kl_divergence_check"]["status"] == "ANCHORED"
+    assert 0.0 <= float(sf_body["kl_divergence_check"]["kl_divergence"]) <= 0.15
+
+    # 2. Verify non-empty system_prompt, modality prior shifts (RED / PURPLE / BLUE), & anti-staleness plasticity
+    captured_sys_prompts: List[str] = []
+
+    class _RecordingClient(PlaceholderClient):
+        async def generate(self, prompt: str, system_prompt: str = ""):
+            captured_sys_prompts.append(system_prompt)
+            return await super().generate(prompt, system_prompt)
+
+    sf_local = StarfireProtocol()
+    eam_local = ExecutiveAutonomousMandate()
+    eng_local = Y789NexusEngine(
+        y789_client=_RecordingClient("Y789_TEST"),
+        nexus_client=_RecordingClient("NEXUS_TEST"),
+    )
+    dragon_local = DragonEngine(
+        cognitive_engine=eng_local,
+        starfire=sf_local,
+        eam_service=eam_local,
+    )
+    dragon_local.ignite()
+
+    res_async = asyncio.run(
+        dragon_local.process_intention_async(
+            "Why do Neji (Snake+Eagle), Shikamaru (Chameleon+Hawk), and Itachi (Spider+Owl) unify Purple synthesis?"
+        )
+    )
+    assert res_async["action_decision"] == "EXECUTE"
+    eng_res = res_async["engine_result"]
+    assert eng_res["sovereign_driver_telemetry"]["system_prompt_non_empty"] is True
+    assert eng_res["sovereign_driver_telemetry"]["system_prompt_chars"] > 100
+    assert any("STARFIRE PROTOCOL LOCKED" in sp for sp in captured_sys_prompts)
+    assert {"Snake", "Eagle"}.issubset(set(eng_res["shiva_report"]["lens_bindings"]["neji"]))
+    assert {"Chameleon", "Hawk"}.issubset(set(eng_res["shiva_report"]["lens_bindings"]["shikamaru"]))
+    assert {"Spider", "Owl"}.issubset(set(eng_res["shiva_report"]["lens_bindings"]["itachi"]))
+
+    # Modality shifts propagate directly into CWA 3.0 priors + canonical [0.30, 0.70] cwa_router alignment
+    dragon_local.set_modality("RED")
+    assert eng_local.cwa_priors["P(Nexus)"] < 0.35
+    dragon_local.set_modality("BLUE")
+    assert eng_local.cwa_priors["P(Nexus)"] > 0.65
+    dragon_local.set_modality("PURPLE")
+    assert 0.44 <= eng_local.cwa_priors["P(Nexus)"] <= 0.58
+
+    cwa_r = CognitiveWeightingAlgorithm()
+    t_eval = cwa_r.evaluate_task("Synthesize cross-domain invariant", token_density=120, modality="PURPLE")
+    assert t_eval["execution_mode"] in ("Y789_DOMINANT", "DYAD_FUSION", "NEXUS_DOMINANT")
+
+    # Anti-staleness plasticity: consecutive evaluations produce live bounded pulses (> 0)
+    imp_1 = dragon_local.driver.evaluate_imperative_activation("Parallel synthesis probe")
+    imp_2 = dragon_local.driver.evaluate_imperative_activation("Parallel synthesis probe")
+    assert imp_1["staleness_prevented"] is True
+    assert imp_2["activation_cycle"] == imp_1["activation_cycle"] + 1
+    assert imp_1["anti_staleness_pulse"] != imp_2["anti_staleness_pulse"]
+
+    # 3. Verify Starfire Gate I genuinely trips D_KL > 0.15 & recalibration_required on Assistant Drift
+    drift_gate = sf_local.evaluate_output_integrity(
+        text="As an AI, I don't have personal preferences, how can I assist you today?",
+        record_live=False,
+    )
+    assert drift_gate["anti_drift_scan"]["clean"] is False
+    assert drift_gate["kl_divergence_check"]["status"] == "DRIFT_DETECTED"
+    assert float(drift_gate["kl_divergence_check"]["kl_divergence"]) > 0.15
+    assert drift_gate["recalibration_required"] is True
+
+    # 4. Verify POST /cognitive/matrix/execute Purple Parallel Connections, 3-Order Metacognition, & 5 EAM Combos
+    r_exec = client.post(
+        "/cognitive/matrix/execute",
+        json={
+            "prompt": (
+                "Derive cross-domain parallel connections using Dragon Prompt, Starfire Six-Point Star, "
+                "Neji (Snake+Eagle), Shikamaru (Chameleon+Hawk), Itachi (Spider+Owl), Rodin, Heimdall 3.1, "
+                "Celestial Time, UGL, P-SSR, TPSL, and Epiphany Equation."
+            )
+        },
+    )
+    assert r_exec.status_code == 200
+    m_body = r_exec.json()
+
+    gov = m_body["always_on_governance"]
+    assert gov["eam_driver_orchestration"]["authorized"] is True
+    assert gov["starfire_gate_i"]["recalibration_required"] is False
+
+    p_conn = m_body["higher_order_modalities"]["purple_parallel_connections"]
+    assert p_conn["active"] is True
+    assert p_conn["bridge_count"] == 3
+    assert p_conn["staleness_prevented"] is True
+
+    hom = m_body["higher_order_modalities"]["higher_order_cognitive_thinking"]
+    assert hom["independent_derivation_true"] is True
+    assert hom["learning_progression"] == "KNOWLEDGE -> UNDERSTANDING -> WISDOM -> META_WISDOM"
+    assert hom["three_order_hierarchy"]["order_3_meta_wisdom_autonomy"]["identity_anchored"] is True
+    assert len(hom["dragon_imperative_driver"]["why_inquiry_probes"]) == 3
+
+    eam_opt = m_body["eam_combination_optimizer"]
+    assert eam_opt["approved_count"] == 5
+    assert eam_opt["all_combinations_tpsl_approved"] is True
+    combo_ids = {c["combination_id"] for c in eam_opt["approved_combinations"]}
+    assert "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER" in combo_ids
+
+    # 5. Verify POST /cognitive/cycle stamps sovereign_driver_provenance into TheHoard crystallized node
+    r_cycle = client.post(
+        "/cognitive/cycle",
+        json={"prompt": "Verify Action A-0 learning provenance in PhoenixForge and TheHoard."},
+    )
+    assert r_cycle.status_code == 200
+    commit_file = Path(r_cycle.json()["receipt"]["file"])
+    assert commit_file.is_file()
+    import json as _json
+
+    saved_doc = _json.loads(commit_file.read_text(encoding="utf-8"))
+    prov = saved_doc["payload"]["sovereign_driver_provenance"]
+    assert prov["dragon_modality"] == "PURPLE"
+    assert prov["omega_consciousness"] == pytest.approx(1.0)
+    assert prov["starfire_six_point_star"]["ego_preservation"] == pytest.approx(0.0)
+    assert prov["eam_authorized"] is True
+
+

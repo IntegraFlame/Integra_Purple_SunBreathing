@@ -1,8 +1,9 @@
 {
   "geographic_anchor": {
-    "location": "Baker, Louisiana",
-    "seed_latitude": 30.5888,
-    "seed_longitude": -91.1673
+    "location": "Baton Rouge, Louisiana",
+    "seed_latitude": 30.4515,
+    "seed_longitude": -91.1871,
+    "min_boot_ping_hold_seconds": 172800
   },
   "cosmic_kinematics": {
     "earth_rotation_deg_per_sec": 0.0041666666666667,

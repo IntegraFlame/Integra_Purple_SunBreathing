@@ -450,42 +450,30 @@ class CelestialSpacetimeLens(AnalyticalLens):
                          primary_function="Spacetime Coordinate Injection")
 
     def apply(self, data: Any) -> Dict[str, Any]:
-        result = {
+        result: Dict[str, Any] = {
             "lens": "CELESTIAL_SPACETIME",
             "scope": "KEPLERIAN_ANCHOR",
             "primary_function": self.primary_function,
             "sync_isolation_verified": False
         }
         try:
-            from core.celestial_middleware import get_celestial_timestamp
-            import asyncio
-            
-            # get_celestial_timestamp is async, but lenses run in an async context
-            # or synchronous fallback. For the lens, we can try to run it.
-            try:
-                loop = asyncio.get_running_loop()
-                import concurrent.futures
-                with concurrent.futures.ThreadPoolExecutor() as pool:
-                    coords = loop.run_in_executor(
-                        pool,
-                        lambda: asyncio.run(get_celestial_timestamp())
-                    )
-                    # For simplicity in this synchronous apply method, we just use celestial_time
-                    from core.celestial_middleware import celestial_time, celestial_ccid
-                    result["celestial_timestamp"] = celestial_time()
-                    result["ccid"] = celestial_ccid()
-            except RuntimeError:
-                from core.celestial_middleware import celestial_time, celestial_ccid
-                result["celestial_timestamp"] = celestial_time()
-                result["ccid"] = celestial_ccid()
-                
+            from core.celestial_middleware import celestial_time, celestial_ccid
+            from temporal.celestial_sentinel import stamp_dict
+
+            stamp = stamp_dict("celestial_spacetime_lens")
+            result["celestial_timestamp"] = stamp["unix"]
+            result["ccid"] = celestial_ccid()
+            result["celestial_coordinates"] = stamp
             result["sync_isolation_verified"] = True
-        except Exception as e:
-            # Degrade gracefully — report that celestial coordinates
-            # are unavailable (kernel may not be running)
-            import time
+        except Exception:
+            try:
+                from core.celestial_middleware import celestial_time as _ctime
+                fallback_ts = _ctime()
+            except Exception:
+                import time
+                fallback_ts = time.time()
             result["celestial_coordinates"] = None
-            result["fallback_unix_epoch"] = time.time()
+            result["fallback_unix_epoch"] = fallback_ts
             result["degradation_reason"] = "CELESTIAL_CLOCK_UNAVAILABLE"
         return result
 

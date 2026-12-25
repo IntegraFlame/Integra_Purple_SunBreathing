@@ -93,8 +93,13 @@ class ItachiEye:
             try:
                 prompt = self.structure_prompt(str(understanding))
                 llm_result = await model_client.generate(prompt)
+                resolved_model = (
+                    getattr(model_client, "model_name", None)
+                    or getattr(model_client, "MODEL_NAME", None)
+                    or getattr(llm_result, "model_name", "unknown")
+                )
                 llm_augmentation = {
-                    "model": getattr(model_client, 'MODEL_NAME', 'unknown'),
+                    "model": resolved_model,
                     "augmented": True,
                     "result": llm_result
                 }

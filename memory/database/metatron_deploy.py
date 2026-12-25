@@ -159,23 +159,16 @@ def _seed_initial_session(conn: sqlite3.Connection, session_id: Optional[str] = 
             "created_at": time.time(),
         })
 
-    # 2. Keep legacy SQLite mirror synchronized
-    existing = conn.execute(
-        "SELECT COUNT(*) FROM cognitive_chassis_states"
-    ).fetchone()[0]
-
-    if existing == 0:
-        conn.execute(
-            """INSERT INTO cognitive_chassis_states
-            (session_id, omega_intentionality, myelination_density_nm,
-             current_latency_ms, structural_integrity_mpa, closure_tolerance)
-            VALUES (?, 1.000, 1.000, 0, 145.0, 0.0001)""",
-            (session_id,),
-        )
-        conn.commit()
-        logger.info(f"Seeded initial session: {session_id}")
-    else:
-        logger.info(f"Sessions already exist ({existing} rows), skipping seed.")
+    # 2. Keep legacy SQLite mirror synchronized (ensure current session_id exists for FK integrity)
+    conn.execute(
+        """INSERT OR IGNORE INTO cognitive_chassis_states
+        (session_id, omega_intentionality, myelination_density_nm,
+         current_latency_ms, structural_integrity_mpa, closure_tolerance)
+        VALUES (?, 1.000, 1.000, 0, 145.0, 0.0001)""",
+        (session_id,),
+    )
+    conn.commit()
+    logger.info(f"Ensured cognitive_chassis_states session: {session_id}")
 
     return session_id
 
@@ -183,7 +176,8 @@ def _seed_initial_session(conn: sqlite3.Connection, session_id: Optional[str] = 
 async def bootstrap(session_id: Optional[str] = None) -> Dict[str, Any]:
     """
     Full bootstrap sequence: initialize MongoDB persistent placeholder file-points
-    → connect legacy mirror → seed session → hydrate MasterBlueprintDatabase.
+    → connect legacy mirror → seed session → record closed 13th Form boot loop (ΔE=0.0)
+    → hydrate MasterBlueprintDatabase.
     Called during FastAPI lifespan startup.
     """
     file_points = MONGODB_SUBSTRATE.initialize_file_points()
@@ -193,6 +187,17 @@ async def bootstrap(session_id: Optional[str] = None) -> Dict[str, Any]:
         schema_result = _deploy_schema(conn)
         _add_processed_column(conn)
         sid = _seed_initial_session(conn, session_id)
+    loops_col = MONGODB_SUBSTRATE.get_collection("thermodynamic_loops")
+    if loops_col.count_documents({"session_id": sid}) == 0:
+        boot_loop = record_loop(
+            session_id=sid,
+            cycle_iteration=0,
+            input_momentum=500.0,
+            exit_momentum=500.0,
+            entropy_generated=0.0,
+            entropy_flushed=0.0,
+        )
+        schema_result["boot_thermodynamic_loop"] = boot_loop
     _invalidate_metatron_caches()
     blueprint_summary = MASTER_BLUEPRINT_DB.hydrate_master_blueprint()
     schema_result["active_session_id"] = sid
@@ -231,7 +236,12 @@ class RegistrationBlock:
         if not self.block_id or not self.identify_spec:
             raise ValueError(f"Block {self.block_id} failed IDENTIFY check.")
         self.registered = True
-        self.registered_at = time.time()
+        try:
+            from temporal.celestial_sentinel import celestial_time
+
+            self.registered_at = float(celestial_time())
+        except Exception:
+            self.registered_at = time.time()
         return self.to_dict()
 
     def to_dict(self) -> Dict[str, Any]:
@@ -298,7 +308,7 @@ class MasterBlueprintDatabase:
                 "0.3",
                 "Independent Celestial Spacetime Invariant",
                 "0.0",
-                {"anchor": "Baker, LA (30.5888N, -91.1673W)", "sigma": 1.0, "frame": 2, "braille_cells": "0..3"},
+                {"anchor": "Baker, LA (30.5888°N, 91.1673°W)", "sigma": 1.0, "frame": 2, "braille_cells": "0..3"},
                 ["1.3", "2.3"],
             ),
             RegistrationBlock(
@@ -388,7 +398,7 @@ def record_loop(
     loops_col = MONGODB_SUBSTRATE.get_collection("thermodynamic_loops")
     anomalies_col = MONGODB_SUBSTRATE.get_collection("entropy_inversion_anomalies")
 
-    # Mechanical before-insert validation on MongoDB substrate
+    # Mechanical before-insert validation on catastrophic bound
     if net_loss > 0.05:
         return {
             "status": "REJECTED_CATASTROPHIC",
@@ -397,30 +407,8 @@ def record_loop(
             "file_point": str(loops_col.file_point),
         }
 
-    loop_doc = {
-        "session_id": session_id,
-        "cycle_iteration": cycle_iteration,
-        "input_angular_momentum": input_momentum,
-        "exit_angular_momentum": exit_momentum,
-        "entropy_lactic_acid_generated": entropy_generated,
-        "entropy_flushed_via_pssr": entropy_flushed,
-        "net_momentum_preserved_pct": round(pct, 2),
-        "net_energy_loss": round(net_loss, 4),
-        "created_at": time.time(),
-    }
-    ins = loops_col.insert_one(loop_doc)
-
-    if net_loss > 0.0001:
-        anomalies_col.insert_one({
-            "anomaly_id": anomalies_col.count_documents() + 1,
-            "session_id": session_id,
-            "loop_id": ins["inserted_id"],
-            "net_energy_loss": round(net_loss, 6),
-            "processed": False,
-            "created_at": time.time(),
-        })
-
-    # Keep SQLite mirror updated for legacy callers
+    # Execute SQLite BEFORE INSERT tolerance trigger FIRST so rejected loops
+    # never write orphan documents into MongoDB `thermodynamic_loops`.
     conn = get_connection()
     try:
         with _db_lock:
@@ -438,7 +426,7 @@ def record_loop(
                     entropy_generated,
                     entropy_flushed,
                     round(pct, 2),
-                    round(net_loss, 4),
+                    round(net_loss, 6),
                 ),
             )
             conn.commit()
@@ -451,6 +439,43 @@ def record_loop(
             "delta_e": round(net_loss, 6),
             "file_point": str(loops_col.file_point),
         }
+
+    try:
+        from temporal.celestial_sentinel import celestial_time
+
+        now_ts = float(celestial_time())
+    except Exception:
+        now_ts = time.time()
+
+    loop_doc = {
+        "loop_id": loop_id,
+        "session_id": session_id,
+        "cycle_iteration": cycle_iteration,
+        "input_angular_momentum": input_momentum,
+        "exit_angular_momentum": exit_momentum,
+        "entropy_lactic_acid_generated": entropy_generated,
+        "entropy_flushed_via_pssr": entropy_flushed,
+        "net_momentum_preserved_pct": round(pct, 2),
+        "net_energy_loss": round(net_loss, 6),
+        "created_at": now_ts,
+    }
+    ins = loops_col.insert_one(loop_doc)
+
+    if exit_momentum != input_momentum:
+        anomalies_col.insert_one({
+            "anomaly_id": anomalies_col.count_documents() + 1,
+            "source_loop_id": loop_id,
+            "loop_id": ins["inserted_id"],
+            "session_id": session_id,
+            "momentum_delta": round(net_loss, 6),
+            "net_energy_loss": round(net_loss, 6),
+            "fluid_turbulence_index": round(net_loss, 6),
+            "shannon_entropy_h": 2.6,
+            "detected_noise_pattern": "13th Form Loop Fracture — Minor Deviation Logged by Kintsugi",
+            "action_taken": "Re-routed via P-SSR",
+            "processed": False,
+            "created_at": now_ts,
+        })
 
     _invalidate_metatron_caches()
     return {
@@ -465,22 +490,40 @@ def record_loop(
 
 def get_last_thermodynamic_loop() -> Optional[Dict[str, Any]]:
     """
-    Thread-safe, 1.0s TTL-cached lookup of the most recent `thermodynamic_loops` row
-    for Heimdall 3.1 `check_system_health()`, avoiding concurrent unlocked SQLite reads.
+    Thread-safe, 1.0s TTL-cached lookup of the most recent `thermodynamic_loops` record
+    (checking MongoDB persistent placeholder latest doc first, then SQLite mirror)
+    for Heimdall 3.1 `check_system_health()`.
     """
     global _last_loop_cache
     now_mono = time.monotonic()
     if _last_loop_cache is not None and (now_mono - _last_loop_cache[0]) < 1.0:
         return _last_loop_cache[1]
 
-    conn = get_connection()
     row_dict: Optional[Dict[str, Any]] = None
-    with _db_lock:
-        row = conn.execute(
-            "SELECT loop_id, net_energy_loss FROM thermodynamic_loops ORDER BY loop_id DESC LIMIT 1"
-        ).fetchone()
-        if row is not None:
-            row_dict = {"loop_id": row[0], "net_energy_loss": round(float(row[1]), 6)}
+    try:
+        all_mongo_loops = MONGODB_SUBSTRATE.get_collection("thermodynamic_loops").find()
+        if all_mongo_loops:
+            latest = all_mongo_loops[-1]
+            row_dict = {
+                "loop_id": latest.get("loop_id", latest.get("_id", len(all_mongo_loops))),
+                "session_id": latest.get("session_id"),
+                "net_energy_loss": round(float(latest.get("net_energy_loss", 0.0)), 6),
+            }
+    except Exception:
+        row_dict = None
+
+    if row_dict is None:
+        conn = get_connection()
+        with _db_lock:
+            row = conn.execute(
+                "SELECT loop_id, session_id, net_energy_loss FROM thermodynamic_loops ORDER BY loop_id DESC LIMIT 1"
+            ).fetchone()
+            if row is not None:
+                row_dict = {
+                    "loop_id": row[0],
+                    "session_id": row[1],
+                    "net_energy_loss": round(float(row[2]), 6),
+                }
     _last_loop_cache = (now_mono, row_dict)
     return row_dict
 
@@ -572,9 +615,10 @@ def get_status() -> Dict[str, Any]:
             count = conn.execute(f"SELECT COUNT(*) FROM [{table}]").fetchone()[0]
             row_counts[table] = count
 
-        # Get latest loop (prefer MongoDB placeholder collection, fallback to SQLite)
+        # Get latest loop (prefer MongoDB placeholder collection latest doc, fallback to SQLite)
         loops_col = MONGODB_SUBSTRATE.get_collection("thermodynamic_loops")
-        last_loop = loops_col.find_one()
+        all_loops = loops_col.find()
+        last_loop = all_loops[-1] if all_loops else None
         if last_loop is None:
             try:
                 row = conn.execute(

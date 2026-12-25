@@ -168,8 +168,8 @@ def test_zero_duplicate_fastapi_routes_and_celestial_headers(
     geo = resp.json()
     last_pt = geo.get("last_boot_point") or geo
     assert last_pt["nearest_grid_crosspoint_id"] == "XPT_X02_Y06"
-    assert last_pt["matrix_xy_16"] == [16171, 43905]
-    assert last_pt["matrix_xy_12"] == [1010, 2744]
+    assert last_pt["matrix_xy_16"] == [16167, 43855]
+    assert last_pt["matrix_xy_12"] == [1010, 2740]
 
 
 def test_unified_atlas_cit_ingest_search_and_kintsugi_isolation(

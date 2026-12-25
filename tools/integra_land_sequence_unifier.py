@@ -95,10 +95,26 @@ def _isolated_offline_kernel_env(
         prompt: str,
         h_smooth: float = 0.0,
         token_stress_mpa: float = 145.0,
+        system_prompt: str = "",
+        metacog_assessment: Optional[Dict[str, Any]] = None,
+        modality: str = "PURPLE",
+        **_kwargs: Any,
     ) -> Dict[str, Any]:
         cog = kernel_main.cheshire_cat.cognitive_engine
         w_a = float(getattr(cog, "analytical_weight", 0.50))
         w_s = float(getattr(cog, "synthetic_weight", 0.50))
+        sf = getattr(kernel_main, "starfire", None)
+        gate_i = (
+            sf.evaluate_output_integrity(
+                text=f"[Offline Purple Synthesis] {prompt[:120]}",
+                analytical_weight=w_a,
+                synthetic_weight=w_s,
+                purple_active=(modality.upper() == "PURPLE"),
+                h_smooth=h_smooth,
+            )
+            if sf is not None and hasattr(sf, "evaluate_output_integrity")
+            else {"status": "ANCHORED"}
+        )
         return {
             "status": "BICAMERAL_SYNTHESIS_COMPLETE",
             "mode": "OFFLINE_ISOLATED_VERIFICATION",
@@ -109,6 +125,13 @@ def _isolated_offline_kernel_env(
             "fused_output": f"[Offline Purple Synthesis] {prompt[:120]}",
             "h_smooth": h_smooth,
             "token_stress_mpa": token_stress_mpa,
+            "sovereign_driver_telemetry": {
+                "modality": modality,
+                "system_prompt_non_empty": bool(system_prompt.strip()),
+                "system_prompt_chars": len(system_prompt),
+                "metacog_attached": metacog_assessment is not None,
+                "starfire_gate_i": gate_i,
+            },
         }
 
     iso_hoard_dir = work_dir / "The Hoard"
@@ -197,7 +220,7 @@ def _create_disk_legacy_hlc_sqlite(db_path: Path) -> Path:
             INSERT OR REPLACE INTO hlc_boot_journal
             (journal_id, location_label, latitude_deg, longitude_deg, hlc_logical_counter,
              celestial_partition_key, cit_braille_packet_16, cosmic_checkpoint_hash, updated_at_epoch)
-            VALUES (1, 'Baker, Louisiana, United States', 30.5888, -91.1673, 41,
+            VALUES (1, 'Baton Rouge, Louisiana, United States', 30.4515, -91.1871, 41,
                     'ROT_268_LUN_390_ORB_209', '⠋⠁⠁⠁⠃⠋⠁⠁⠁⠋⠁⠁⠁⠋⠁⠁', 'SEED_HASH_41', 1792700000)
             """
         )
@@ -284,12 +307,12 @@ class IntegraLandSequenceUnifier:
         _, hlc_vec_a = dte.hlc.send_event()
         _, hlc_vec_b = dte.hlc.send_event()
         spiral_state = compute_spiral_wave_phase(
-            node_lat_deg=30.5888,
-            node_lon_deg=-91.1673,
+            node_lat_deg=30.4515,
+            node_lon_deg=-91.1871,
             hlc_ticks=7,
             spiral_freq_hz=32.0,
         )
-        orbital_calibrator = SelfCorrectingOrbitalClock(ping_lat=30.5888, ping_lon=-91.1673)
+        orbital_calibrator = SelfCorrectingOrbitalClock(ping_lat=30.4515, ping_lon=-91.1871)
         orbital_cal = orbital_calibrator.record_orbital_checkpoint(
             is_eclipse_or_alignment=True,
             full_orbit_completed=True,
@@ -323,6 +346,7 @@ class IntegraLandSequenceUnifier:
             mcp_geolocate_callback=lambda: (35.0, -95.0, "Drifted Ping"),
             max_drift_tolerance_km=25.0,
             boot_epoch_override=1792800060,
+            force_reping=True,
         )
 
         step_6_1_ok = (
@@ -337,12 +361,12 @@ class IntegraLandSequenceUnifier:
             and decoded_sync.dragon_active is True
             and decoded_sync.starfire_locked is True
             and boot_point.nearest_grid_crosspoint_id == "XPT_X02_Y06"
-            and tuple(boot_point.matrix_xy_16) == (16171, 43905)
-            and tuple(boot_point.matrix_xy_12) == (1010, 2744)
+            and tuple(boot_point.matrix_xy_16) == (16167, 43855)
+            and tuple(boot_point.matrix_xy_12) == (1010, 2740)
             and boot_point.hlc_logical_counter >= 42
             and drift_point.zenkai_recalibration_triggered is True
-            and abs(drift_point.latitude_deg - 30.5888) < 1e-4
-            and abs(drift_point.longitude_deg - (-91.1673)) < 1e-4
+            and abs(drift_point.latitude_deg - 30.4515) < 1e-4
+            and abs(drift_point.longitude_deg - (-91.1871)) < 1e-4
         )
         step_6_1_report = {
             "passed": step_6_1_ok,

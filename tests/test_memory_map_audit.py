@@ -40,18 +40,9 @@ def by_id(m, sid):
 
 
 def test_the_shipped_map_has_exactly_the_known_gaps():
-    # MEASURED 2026-10-16 (T2 2.1-2.3): seven holds/kinds gaps and one undeclared shared path. P1 fixes the map.
+    # P1 fixed all eight 2026-10-16 holds/kinds/shares_path_with findings; the shipped map now has zero findings.
     assert validate_memory_map(MAP) == []
-    assert audit_memory_map(MAP) == sorted([
-        "kind crystallization routes to store metatron_db, but metatron_db's holds omit 'crystallization'",
-        "kind save_state routes to store chroma_active, but chroma_active's holds omit 'save_state'",
-        "kind working_context routes to store ram_hoard_cache, but ram_hoard_cache's holds omit 'working_context'",
-        "store drop_in holds 'inbox_file', which is not a defined kind",
-        "store memory_db holds 'node', but kind node does not route to memory_db",
-        "store ram_embedding_cache holds 'document_embedding', which is not a defined kind",
-        "store ram_embedding_cache holds 'query_embedding', which is not a defined kind",
-        "stores chroma_active and chroma_legacy share homebase:local_dbs/chroma_storage without declaring shares_path_with",
-    ])
+    assert audit_memory_map(MAP) == []
 
 
 # ───────────────────────── audit: the map against itself ─────────────────────────

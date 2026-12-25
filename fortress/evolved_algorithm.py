@@ -594,6 +594,56 @@ def generate_trade_order(
             "allocation": div.get("allocation", 2000),
         })
 
+    elif strategy == StrategyType.WISDOM_BEAR_SPREAD:
+        upper_put = params.get("long_put_strike", round(state.spx_price * 0.95, 0))
+        lower_put = params.get("short_put_strike", round(state.spx_price * 0.90, 0))
+        debit_budget = params.get("debit_budget", 1200)
+        spread_width = max(5.0, float(upper_put) - float(lower_put))
+        contracts = max(1, int(float(debit_budget) / (spread_width * 5.0 * 0.40)))
+        order["legs"].extend([
+            {
+                "action": "BUY",
+                "instrument": params.get("underlying", "/MES"),
+                "type": "PUT",
+                "strike": upper_put,
+                "quantity": contracts,
+                "debit_budget": debit_budget,
+            },
+            {
+                "action": "SELL",
+                "instrument": params.get("underlying", "/MES"),
+                "type": "PUT",
+                "strike": lower_put,
+                "quantity": contracts,
+            },
+        ])
+
+    elif strategy in (StrategyType.WISDOM_PREMIUM_COMPOUND, StrategyType.PREMIUM_HARVEST):
+        delta_t = float(params.get("short_put_delta", 0.08))
+        width_pts = float(params.get("spread_width_pts", 50))
+        qty = max(1, int(params.get("contracts", 4)))
+        short_strike = find_strike_for_delta(
+            state.spx_price, delta_t, 90 / 365,
+            state.fed_funds_rate / 100, state.vix_level / 100, "put"
+        )
+        long_strike = round(short_strike - width_pts, 2)
+        order["legs"].extend([
+            {
+                "action": "SELL",
+                "instrument": params.get("underlying", "/MES"),
+                "type": "PUT",
+                "strike": short_strike,
+                "quantity": qty,
+            },
+            {
+                "action": "BUY",
+                "instrument": params.get("underlying", "/MES"),
+                "type": "PUT",
+                "strike": long_strike,
+                "quantity": qty,
+            },
+        ])
+
     return order
 
 

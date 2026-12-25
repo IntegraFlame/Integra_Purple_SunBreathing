@@ -15,6 +15,7 @@ Launch:
 import sys
 import time
 import json
+from typing import Any, Dict, List, Optional
 
 try:
     import urllib.request
@@ -43,25 +44,25 @@ try:
 except ImportError:
     HeimdallMonitor = None
 
-__all__ = ["HeimdallMonitor", "Heimdall31", "HeimdallSensor"]
+__all__ = ["HeimdallMonitor", "Heimdall31", "HeimdallSensor", "summarize_nine_lobes"]
 
 
 # --- 9-Lobe Configuration ---
 NINE_LOBES = [
-    {"name": "Cheshire Cat", "key": "cheshire_cat", "layer": 4},
-    {"name": "Y789NexusDual", "key": "cognitive_engine", "layer": 2},
-    {"name": "The Hoard", "key": "the_hoard", "layer": 3},
-    {"name": "Rodin Protocol", "key": "rodin", "layer": 3},
-    {"name": "Phoenix Forge", "key": "phoenix_forge", "layer": 6},
-    {"name": "Celestial Clock", "key": "celestial_clock", "layer": 7},
-    {"name": "Friday Fortress Bank", "key": "friday_fortress_bank", "layer": 5},
-    {"name": "Antigravity Runner", "key": "antigravity_runner", "layer": "R"},
-    {"name": "Thermodynamic Loop", "key": "thermal_core", "layer": 0},
+    {"name": "Cheshire Cat", "key": "cheshire_cat", "alt_keys": [], "layer": 4},
+    {"name": "Y789NexusDual", "key": "cognitive_engine", "alt_keys": [], "layer": 2},
+    {"name": "The Hoard", "key": "the_hoard", "alt_keys": [], "layer": 3},
+    {"name": "Rodin Protocol", "key": "rodin_protocol", "alt_keys": ["rodin", "rodin_supervisor"], "layer": 3},
+    {"name": "Phoenix Forge", "key": "phoenix_forge", "alt_keys": [], "layer": 6},
+    {"name": "Celestial Clock", "key": "celestial_clock", "alt_keys": ["celestial"], "layer": 7},
+    {"name": "Friday Fortress Bank", "key": "friday_fortress_bank", "alt_keys": ["bank"], "layer": 5},
+    {"name": "Antigravity Runner", "key": "antigravity_runner", "alt_keys": ["runner"], "layer": "R"},
+    {"name": "Thermodynamic Loop", "key": "thermodynamics", "alt_keys": ["thermal_core"], "layer": 0},
 ]
 
-HEALTH_URL = "http://localhost:8000/heimdall/health"
-METATRON_URL = "http://localhost:8000/metatron/status"
-CHESHIRE_URL = "http://localhost:8000/cheshire/status"
+HEALTH_URL = "http://127.0.0.1:8000/heimdall/health"
+METATRON_URL = "http://127.0.0.1:8000/metatron/status"
+CHESHIRE_URL = "http://127.0.0.1:8000/cheshire/status"
 POLL_INTERVAL = 0.5  # 2 Hz
 
 
@@ -70,13 +71,113 @@ def _fetch_json(url: str) -> dict:
     try:
         req = urllib.request.Request(url)
         with urllib.request.urlopen(req, timeout=2) as resp:
-            return json.loads(resp.read().decode())
+            return json.loads(resp.read().decode("utf-8"))
     except Exception:
         return {}
 
 
-def _build_table(health_data: dict, metatron_data: dict, cheshire_data: dict) -> Table:
+def _resolve_lobe_entry(diagnostics: Dict[str, Any], lobe: Dict[str, Any]) -> Dict[str, Any]:
+    """Resolves a lobe diagnostic dictionary across canonical and fallback keys."""
+    primary = diagnostics.get(lobe["key"])
+    if isinstance(primary, dict) and primary:
+        return primary
+    for alt in lobe.get("alt_keys", ()):
+        candidate = diagnostics.get(alt)
+        if isinstance(candidate, dict) and candidate:
+            return candidate
+    return {}
+
+
+def summarize_nine_lobes(
+    health_data: Optional[Dict[str, Any]],
+    metatron_data: Optional[Dict[str, Any]] = None,
+    cheshire_data: Optional[Dict[str, Any]] = None,
+) -> List[Dict[str, Any]]:
+    """
+    Normalizes `/heimdall/health` (`component_diagnostics` or legacy `components`),
+    `/metatron/status`, and `/cheshire/status` into 9 canonical lobe status rows.
+    """
+    health_data = health_data or {}
+    metatron_data = metatron_data or {}
+    cheshire_data = cheshire_data or {}
+
+    diagnostics = health_data.get("component_diagnostics") or health_data.get("components") or {}
+    thermo_diag = diagnostics.get("thermodynamics") or {}
+    global_h_smooth = health_data.get("current_h_smooth", health_data.get("h_smooth", 0.0))
+    rows: List[Dict[str, Any]] = []
+
+    for lobe in NINE_LOBES:
+        comp = _resolve_lobe_entry(diagnostics, lobe)
+        raw_status = str(comp.get("status", "")).upper()
+        legacy_active = bool(comp.get("is_active", comp.get("active", False)))
+
+        if raw_status == "HEALTHY" or legacy_active:
+            state = "ACTIVE"
+            status_markup = "[green]ACTIVE[/green]"
+        elif raw_status == "STANDBY":
+            state = "STANDBY"
+            status_markup = "[cyan]STANDBY[/cyan]"
+        elif raw_status in ("CRITICAL_HALT", "VASOVAGAL_SYNCOPE"):
+            state = "HALT"
+            status_markup = "[bold red]HALT[/bold red]"
+        elif raw_status:
+            state = raw_status
+            status_markup = f"[yellow]{raw_status}[/yellow]"
+        else:
+            state = "OFFLINE"
+            status_markup = "[red]OFFLINE[/red]"
+
+        h_val = global_h_smooth if lobe["key"] == "cheshire_cat" else None
+        h_text = f"{float(h_val):.4f}" if isinstance(h_val, (int, float)) else "—"
+
+        lat_ms = comp.get("latency_ms")
+        if lat_ms is None and isinstance(comp.get("impedance_latency_L_t"), (int, float)):
+            lat_ms = float(comp["impedance_latency_L_t"]) * 1000.0
+        latency_text = f"{float(lat_ms):.2f}" if isinstance(lat_ms, (int, float)) else "—"
+
+        delta_e_val = thermo_diag.get("delta_e_cycle", 0.0)
+        delta_e_text = f"{float(delta_e_val):.4f}" if isinstance(delta_e_val, (int, float)) else "0.0000"
+        if lobe["key"] == "thermodynamics":
+            me_enforcement = metatron_data.get("delta_e_enforcement") or thermo_diag.get("source", "UNKNOWN")
+            if me_enforcement in ("MECHANICAL", "METATRON_MECHANICAL", "PURPLE_MODALITY"):
+                delta_e_text = f"[green]{float(delta_e_val):.4f}[/green]"
+            else:
+                delta_e_text = "[yellow]THEORETICAL[/yellow]"
+
+        last_beat = (
+            comp.get("last_beat")
+            or comp.get("timestamp")
+            or comp.get("state")
+            or comp.get("swds_state")
+            or ("SEALED" if comp.get("loop_closure_sealed") else None)
+            or (cheshire_data.get("state") if lobe["key"] == "cheshire_cat" else None)
+            or "—"
+        )
+        last_beat_str = str(last_beat)[:22]
+
+        rows.append(
+            {
+                "layer": str(lobe["layer"]),
+                "name": lobe["name"],
+                "key": lobe["key"],
+                "state": state,
+                "is_online": state in ("ACTIVE", "STANDBY"),
+                "status_markup": status_markup,
+                "h_smooth": h_text,
+                "latency_ms": latency_text,
+                "delta_e": delta_e_text,
+                "last_beat": last_beat_str,
+            }
+        )
+    return rows
+
+
+def _build_table(health_data: dict, metatron_data: dict, cheshire_data: dict):
     """Build the 9-Lobe Health Matrix table."""
+    rows = summarize_nine_lobes(health_data, metatron_data, cheshire_data)
+    if not _RICH_AVAILABLE:
+        return rows
+
     table = Table(
         title="INTEGRA O/S — 9-LOBE SYSTEM HEALTH MATRIX",
         title_style="bold magenta",
@@ -91,41 +192,15 @@ def _build_table(health_data: dict, metatron_data: dict, cheshire_data: dict) ->
     table.add_column("Delta E", width=10, justify="right")
     table.add_column("Last Beat", width=22)
 
-    components = health_data.get("components", {})
-
-    for lobe in NINE_LOBES:
-        comp = components.get(lobe["key"], {})
-        is_active = comp.get("is_active", comp.get("active", False))
-        status_text = "[green]ACTIVE[/green]" if is_active else "[red]OFFLINE[/red]"
-        
-        h_smooth = health_data.get("h_smooth", 0.0) if lobe["key"] == "cheshire_cat" else "—"
-        if isinstance(h_smooth, (int, float)):
-            h_smooth = f"{h_smooth:.4f}"
-        
-        latency = comp.get("latency_ms", "—")
-        if isinstance(latency, (int, float)):
-            latency = f"{latency:.1f}"
-        
-        delta_e = "0.0000"
-        if lobe["key"] == "thermal_core":
-            me_enforcement = metatron_data.get("delta_e_enforcement", "UNKNOWN")
-            if me_enforcement == "MECHANICAL":
-                delta_e = "[green]0.0000[/green]"
-            else:
-                delta_e = "[yellow]THEORETICAL[/yellow]"
-        
-        last_beat = comp.get("last_beat", comp.get("timestamp", "—"))
-        if isinstance(last_beat, str) and len(last_beat) > 22:
-            last_beat = last_beat[:22]
-
+    for row in rows:
         table.add_row(
-            str(lobe["layer"]),
-            lobe["name"],
-            status_text,
-            str(h_smooth),
-            str(latency),
-            delta_e,
-            str(last_beat),
+            row["layer"],
+            row["name"],
+            row["status_markup"],
+            row["h_smooth"],
+            row["latency_ms"],
+            row["delta_e"],
+            row["last_beat"],
         )
 
     return table
@@ -160,8 +235,8 @@ def run_dashboard():
     console = Console()
     console.print(
         Panel(
-            "[bold magenta]INTEGRA O/S v8.2.4 — HEIMDALL 3.1 VISUAL MONITOR[/bold magenta]\n"
-            "[dim]9-Lobe System Health Matrix | Polling at 2 Hz | Ctrl+C to exit[/dim]",
+            "[bold magenta]INTEGRA O/S v8.2.2-PURPLE — HEIMDALL 3.1 VISUAL MONITOR[/bold magenta]\n"
+            "[dim]9-Lobe System Health Matrix | Polling 127.0.0.1:8000 at 2 Hz | Ctrl+C to exit[/dim]",
             border_style="bright_magenta",
         )
     )
@@ -199,9 +274,12 @@ def _run_basic_mode():
         try:
             health = _fetch_json(HEALTH_URL)
             metatron = _fetch_json(METATRON_URL)
+            diagnostics = health.get("component_diagnostics") or health.get("components") or {}
             print(f"[{time.strftime('%H:%M:%S')}] "
+                  f"Health: {health.get('system_health_status', '?')} | "
+                  f"H_smooth: {health.get('current_h_smooth', health.get('h_smooth', '?'))} | "
                   f"Metatron: {metatron.get('delta_e_enforcement', '?')} | "
-                  f"Components: {len(health.get('components', {}))} | "
+                  f"Components: {len(diagnostics)} | "
                   f"Anomalies: {metatron.get('unprocessed_anomalies', '?')}")
             time.sleep(2.0)
         except KeyboardInterrupt:

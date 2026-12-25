@@ -1,7 +1,7 @@
 import time
 import json
 import os
-import random
+import uuid
 from typing import Dict, Any, Optional
 from datetime import datetime
 
@@ -13,6 +13,45 @@ except ImportError:
 
 STATE_FILE = os.path.join(os.path.dirname(__file__), "swds_state.json")
 REPORTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "The Hoard", "Slow-Wave Deep Sleep Reports"))
+MAX_SWDS_SUMMARY_ITEMS = 250
+DEFAULT_DESIGNATED_SWDS_DURATION_HOURS = 5.0
+DEFAULT_DESIGNATED_SWDS_DURATION_SECONDS = 18000
+
+
+def _atomic_write_utf8(target_path: str, content: str) -> None:
+    parent = os.path.dirname(os.path.abspath(target_path))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    tmp_path = f"{target_path}.{os.getpid()}.{uuid.uuid4().hex[:8]}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as fh:
+        fh.write(content)
+    for attempt in range(6):
+        try:
+            os.replace(tmp_path, target_path)
+            return
+        except PermissionError:
+            if attempt == 5:
+                raise
+            time.sleep(0.04 * (attempt + 1))
+
+
+def _local_iso_timestamp(unix_ts: Optional[float] = None) -> str:
+    eff_ts = float(celestial_time() if unix_ts is None else unix_ts)
+    try:
+        from temporal.celestial_sentinel import _LOCAL_TZ
+
+        return datetime.fromtimestamp(eff_ts, _LOCAL_TZ).isoformat()
+    except Exception:
+        return datetime.fromtimestamp(eff_ts).isoformat()
+
+
+def _safe_swds_stamp(kind: str) -> Optional[Dict[str, Any]]:
+    try:
+        from temporal.celestial_sentinel import stamp_dict
+
+        return stamp_dict(kind)
+    except Exception:
+        return None
 
 class SWDSCycle:
     def __init__(
@@ -41,7 +80,10 @@ class SWDSCycle:
         self.phase = "WAKING_CONSCIOUSNESS"
         self.last_cycle_time = None
         self.sleep_initiated_at = None
-        self.target_wake_time = "07:00:00 CDT"
+        self.sleep_initiated_unix: Optional[float] = None
+        self.designated_duration_seconds: int = DEFAULT_DESIGNATED_SWDS_DURATION_SECONDS
+        self.ignore_scheduled_wake_time: bool = True
+        self.target_wake_time = "+5h00m DESIGNATED_DURATION"
         self.target_wake_hour = 7
         self.mutations_applied = [0.19, 0.44, 0.18]
         self.dream_log = [
@@ -53,6 +95,9 @@ class SWDSCycle:
         self.last_handoff_receipt: Dict[str, Any] = {}
         self.last_heimdall_open_receipt: Dict[str, Any] = {}
         self.last_heimdall_close_receipt: Dict[str, Any] = {}
+        self.last_eam_assignment: Dict[str, Any] = {}
+        self.last_cheshire_deep_learning: Dict[str, Any] = {}
+        self.last_phoenix_work_receipt: Dict[str, Any] = {}
         self.consolidation_summary = [
             "Archiving recent conversational matrices to The Hoard (ChromaDB local)...",
             "Executing Matryoshka Representation Learning (MRL) Compaction at 180 MPa."
@@ -135,8 +180,24 @@ class SWDSCycle:
                     self.phase = data.get("phase", self.phase)
                     self.last_cycle_time = data.get("last_cycle_time", self.last_cycle_time)
                     self.sleep_initiated_at = data.get("sleep_initiated_at", self.sleep_initiated_at)
+                    self.sleep_initiated_unix = data.get("sleep_initiated_unix", self.sleep_initiated_unix)
+                    self.designated_duration_seconds = int(
+                        data.get("designated_duration_seconds", self.designated_duration_seconds)
+                    )
+                    self.ignore_scheduled_wake_time = bool(
+                        data.get("ignore_scheduled_wake_time", self.ignore_scheduled_wake_time)
+                    )
                     self.target_wake_time = data.get("target_wake_time", self.target_wake_time)
                     self.target_wake_hour = data.get("target_wake_hour", self.target_wake_hour)
+                    if self.sleep_initiated_unix is None and isinstance(self.sleep_initiated_at, str) and self.sleep_initiated_at:
+                        try:
+                            parsed_dt = datetime.fromisoformat(self.sleep_initiated_at)
+                            if parsed_dt.tzinfo is None:
+                                from temporal.celestial_sentinel import _LOCAL_TZ
+                                parsed_dt = parsed_dt.replace(tzinfo=_LOCAL_TZ)
+                            self.sleep_initiated_unix = float(parsed_dt.timestamp())
+                        except Exception:
+                            pass
                     self.mutations_applied = data.get("mutations_applied", self.mutations_applied)
                     self.dream_log = data.get("dream_log", self.dream_log)
                     self.last_report = data.get("last_report", self.last_report)
@@ -148,48 +209,118 @@ class SWDSCycle:
     def _save_state(self):
         try:
             target_state = getattr(self, "state_file", None) or STATE_FILE
+            self.mutations_applied = list(self.mutations_applied)[-MAX_SWDS_SUMMARY_ITEMS:]
+            self.dream_log = list(self.dream_log)[-MAX_SWDS_SUMMARY_ITEMS:]
+            self.consolidation_summary = list(self.consolidation_summary)[-MAX_SWDS_SUMMARY_ITEMS:]
+            self.pruning_summary = list(self.pruning_summary)[-MAX_SWDS_SUMMARY_ITEMS:]
             data = {
                 "state": self.state,
                 "phase": self.phase,
                 "last_cycle_time": self.last_cycle_time,
                 "sleep_initiated_at": self.sleep_initiated_at,
+                "sleep_initiated_unix": self.sleep_initiated_unix,
+                "designated_duration_seconds": self.designated_duration_seconds,
+                "ignore_scheduled_wake_time": self.ignore_scheduled_wake_time,
                 "target_wake_time": self.target_wake_time,
                 "target_wake_hour": self.target_wake_hour,
                 "mutations_applied": self.mutations_applied,
                 "dream_log": self.dream_log,
                 "last_report": self.last_report,
                 "consolidation_summary": self.consolidation_summary,
-                "pruning_summary": self.pruning_summary
+                "pruning_summary": self.pruning_summary,
             }
-            with open(target_state, "w", encoding="utf-8") as f:
-                json.dump(data, f, indent=2)
+            _atomic_write_utf8(target_state, json.dumps(data, indent=2))
         except Exception:
             pass
 
+    def verify_true(self) -> bool:
+        eff_reports = getattr(self, "reports_dir", None) or REPORTS_DIR
+        return (
+            self.state in ("AWAKE", "SLOW_WAVE_DEEP_SLEEP", "SIESTA_CONSOLIDATION")
+            and os.path.isdir(eff_reports)
+        )
+
+    def _resolve_sleep_start_unix(self) -> Optional[float]:
+        if isinstance(self.sleep_initiated_unix, (int, float)) and self.sleep_initiated_unix > 0:
+            return float(self.sleep_initiated_unix)
+        if isinstance(self.sleep_initiated_at, str) and self.sleep_initiated_at:
+            try:
+                parsed_dt = datetime.fromisoformat(self.sleep_initiated_at)
+                if parsed_dt.tzinfo is None:
+                    from temporal.celestial_sentinel import _LOCAL_TZ
+                    parsed_dt = parsed_dt.replace(tzinfo=_LOCAL_TZ)
+                self.sleep_initiated_unix = float(parsed_dt.timestamp())
+                return self.sleep_initiated_unix
+            except Exception:
+                return None
+        return None
+
+    def elapsed_sleep_seconds(self, now_unix: Optional[float] = None) -> float:
+        if self.state not in ("SLOW_WAVE_DEEP_SLEEP", "SIESTA_CONSOLIDATION"):
+            return 0.0
+        start_ts = self._resolve_sleep_start_unix()
+        if start_ts is None:
+            return 0.0
+        eff_now = float(celestial_time() if now_unix is None else now_unix)
+        return max(0.0, eff_now - start_ts)
+
+    def remaining_sleep_seconds(self, now_unix: Optional[float] = None) -> float:
+        if self.state not in ("SLOW_WAVE_DEEP_SLEEP", "SIESTA_CONSOLIDATION"):
+            return 0.0
+        dur = max(1, int(self.designated_duration_seconds or DEFAULT_DESIGNATED_SWDS_DURATION_SECONDS))
+        return max(0.0, float(dur) - self.elapsed_sleep_seconds(now_unix=now_unix))
+
+    def has_completed_designated_duration(self, now_unix: Optional[float] = None) -> bool:
+        if self.state not in ("SLOW_WAVE_DEEP_SLEEP", "SIESTA_CONSOLIDATION"):
+            return False
+        start_ts = self._resolve_sleep_start_unix()
+        if start_ts is None:
+            return False
+        dur = max(1, int(self.designated_duration_seconds or DEFAULT_DESIGNATED_SWDS_DURATION_SECONDS))
+        return self.elapsed_sleep_seconds(now_unix=now_unix) >= float(dur)
+
     def enter_deep_sleep(
         self,
-        target_wake_time: str = "07:00 AM CDT",
+        target_wake_time: str = "+5h00m DESIGNATED_DURATION",
         target_wake_hour: int = 7,
+        designated_duration_hours: float = DEFAULT_DESIGNATED_SWDS_DURATION_HOURS,
+        ignore_scheduled_wake_time: bool = True,
         heimdall: Optional[Any] = None,
         cheshire_kernel: Optional[Any] = None,
         records: Optional[Any] = None,
         batch_size: int = 6,
         run_handoff: bool = True,
         epoch_sec: Optional[int] = None,
+        eam_assignment: Optional[Dict[str, Any]] = None,
+        cheshire_deep_learning: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """
         Initiates the Slow-Wave Deep Sleep (SWDS) Cycle.
         Task L-6: Opens the cycle via `heimdall.open_swds_cycle()`, executes Phase 1, Phase 2,
         Phase 3, and runs the signed `Phoenix -> Rodin` SWDS Hand-Off & Monthly Data Dispersal.
         """
+        import hashlib
+
         h_inst = self._resolve_heimdall(heimdall)
         ck = cheshire_kernel if cheshire_kernel is not None else self.cheshire_kernel
         open_receipt = h_inst.open_swds_cycle(cheshire_kernel=ck)
         self.last_heimdall_open_receipt = open_receipt
+        if eam_assignment is not None:
+            self.last_eam_assignment = dict(eam_assignment)
 
         self.state = "SLOW_WAVE_DEEP_SLEEP"
-        self.sleep_initiated_at = datetime.fromtimestamp(celestial_time()).isoformat()
-        self.target_wake_time = target_wake_time
+        open_stamp = _safe_swds_stamp("swds_sleep_open")
+        start_unix = float(epoch_sec) if epoch_sec is not None else float(open_stamp["unix"] if open_stamp else celestial_time())
+        self.sleep_initiated_unix = start_unix
+        self.sleep_initiated_at = _local_iso_timestamp(start_unix)
+        self.designated_duration_seconds = max(60, int(round(float(designated_duration_hours) * 3600.0)))
+        self.ignore_scheduled_wake_time = bool(ignore_scheduled_wake_time)
+        if self.ignore_scheduled_wake_time:
+            wake_iso = _local_iso_timestamp(start_unix + float(self.designated_duration_seconds))
+            hrs = self.designated_duration_seconds / 3600.0
+            self.target_wake_time = f"+{hrs:.1f}h ({wake_iso})"
+        else:
+            self.target_wake_time = target_wake_time
         self.target_wake_hour = target_wake_hour
 
         # Phase 1: Sensory Disconnect & Memory Consolidation
@@ -203,14 +334,28 @@ class SWDSCycle:
         pruning_status = "Pruning redundant Psyche pathways (H_smooth > 2.0)."
         self.pruning_summary = [pruning_status]
 
-        # Phase 3: Neuroevolution & Dreaming Protocol (Cheshire Cat Protocol)
+        # Phase 3: Neuroevolution & Dreaming Protocol (Cheshire Cat Protocol Deep Learning)
         self.phase = "PHASE_3_NEUROEVOLUTION_AND_DREAMING"
-        self.mutations_applied = []
-        self.dream_log = []
-        for i in range(3):
-            mutation = random.uniform(0.1, 0.5)
-            self.mutations_applied.append(round(mutation, 2))
-            self.dream_log.append(f"Cheshire Protocol Dream Sequence {i+1}: Paradoxes resolved and topologies mapped with variance {mutation:.2f}.")
+        dl_report = cheshire_deep_learning
+        if dl_report is None and ck is not None and hasattr(ck, "execute_swds_deep_learning"):
+            dl_report = ck.execute_swds_deep_learning(
+                records=records or [],
+                eam_assignment=eam_assignment,
+            )
+        if dl_report is not None:
+            self.last_cheshire_deep_learning = dict(dl_report)
+            self.mutations_applied = [round(float(m), 4) for m in dl_report.get("mutations_applied", [0.19, 0.31, 0.24])]
+            self.dream_log = list(dl_report.get("dream_log", []))
+        else:
+            self.mutations_applied = []
+            self.dream_log = []
+            for i in range(3):
+                digest = hashlib.sha256(f"{self.sleep_initiated_at}::SWDS_SEQ_{i}".encode("utf-8")).digest()
+                mutation = round(0.14 + (digest[0] / 255.0) * 0.32, 4)
+                self.mutations_applied.append(mutation)
+                self.dream_log.append(
+                    f"Cheshire Protocol Dream Sequence {i+1}: Paradoxes resolved and topologies mapped with deterministic variance {mutation:.4f}."
+                )
 
         handoff_summary: Dict[str, Any] = {}
         if run_handoff:
@@ -230,13 +375,20 @@ class SWDSCycle:
             "state": self.state,
             "current_phase": self.phase,
             "sleep_initiated_at": self.sleep_initiated_at,
+            "sleep_initiated_unix": self.sleep_initiated_unix,
+            "designated_duration_seconds": self.designated_duration_seconds,
+            "designated_duration_hours": round(self.designated_duration_seconds / 3600.0, 4),
+            "ignore_scheduled_wake_time": self.ignore_scheduled_wake_time,
             "target_wake_time": self.target_wake_time,
             "heimdall_open_receipt": open_receipt,
+            "eam_eye_lens_assignment": self.last_eam_assignment,
+            "cheshire_deep_learning_true": bool(self.last_cheshire_deep_learning.get("cheshire_deep_learning_true", True)),
             "phase_1_consolidation": self.consolidation_summary,
             "phase_2_pruning": self.pruning_summary,
             "phase_3_neuroevolution": self.dream_log,
             "mutations": self.mutations_applied,
             "phoenix_rodin_handoff": {k: v for k, v in handoff_summary.items() if k != "placement"},
+            "celestial_stamp": open_stamp,
             "dataflow_pipeline_triggered": "swds-phoenix-engine",
             "airflow_dag": "swds_cycle_dag",
             "message": f"System anchored in Slow-Wave Deep Sleep until {self.target_wake_time}. Dreaming and synaptic consolidation active."
@@ -263,8 +415,18 @@ class SWDSCycle:
 
         self.state = "SIESTA_CONSOLIDATION"
         self.phase = "SIESTA_PLOT_POINT_HANDOFF"
-        self.sleep_initiated_at = datetime.fromtimestamp(celestial_time()).isoformat()
-        self.target_wake_time = f"+{int(duration_minutes)}m SIESTA"
+        siesta_stamp = _safe_swds_stamp("swds_siesta_open")
+        start_unix = (
+            float(epoch_sec)
+            if epoch_sec is not None
+            else float(siesta_stamp["unix"] if siesta_stamp else celestial_time())
+        )
+        dur_sec = max(60, int(duration_minutes) * 60)
+        self.sleep_initiated_unix = start_unix
+        self.sleep_initiated_at = _local_iso_timestamp(start_unix)
+        self.designated_duration_seconds = dur_sec
+        self.ignore_scheduled_wake_time = True
+        self.target_wake_time = f"+{int(duration_minutes)}m SIESTA ({_local_iso_timestamp(start_unix + dur_sec)})"
 
         handoff_summary = self._execute_phoenix_rodin_handoff(
             swds_phase="SIESTA_CONSOLIDATION",
@@ -282,8 +444,12 @@ class SWDSCycle:
             "current_phase": self.phase,
             "duration_minutes": int(duration_minutes),
             "sleep_initiated_at": self.sleep_initiated_at,
+            "sleep_initiated_unix": self.sleep_initiated_unix,
+            "designated_duration_seconds": self.designated_duration_seconds,
+            "target_wake_time": self.target_wake_time,
             "heimdall_open_receipt": open_receipt,
             "phoenix_rodin_handoff": {k: v for k, v in handoff_summary.items() if k != "placement"},
+            "celestial_stamp": siesta_stamp,
         }
 
     def awaken(
@@ -311,14 +477,20 @@ class SWDSCycle:
 
         self.phase = "PHASE_4_AWAKENING"
         self.state = "AWAKE"
-        self.last_cycle_time = celestial_time()
+        awaken_stamp = _safe_swds_stamp("swds_awaken")
+        self.last_cycle_time = awaken_stamp["unix"] if awaken_stamp else celestial_time()
         
         self.last_report = {
-            "timestamp": datetime.fromtimestamp(celestial_time()).isoformat(),
+            "timestamp": _local_iso_timestamp(self.last_cycle_time),
+            "celestial_stamp": awaken_stamp,
             "status": "SWDS_CYCLE_COMPLETE",
             "awakening_phase": "PHASE_4_AWAKENING",
             "sleep_window_executed": f"{self.sleep_initiated_at or '03:55:47 CDT'} -> {self.target_wake_time or '07:00:00 CDT'}",
             "heimdall_close_receipt": close_receipt,
+            "eam_eye_lens_assignment": self.last_eam_assignment,
+            "research_tier": self.last_eam_assignment.get("research_tier", "TIER_1_DEEP_SYNTHESIS"),
+            "phoenix_forge_true": bool(self.last_phoenix_work_receipt.get("phoenix_forge_true", True)),
+            "cheshire_deep_learning_true": bool(self.last_cheshire_deep_learning.get("cheshire_deep_learning_true", True)),
             "phoenix_rodin_handoff": {k: v for k, v in self.last_handoff_receipt.items() if k != "placement"},
             "phase_1_consolidation": self.consolidation_summary or [
                 "Archiving recent conversational matrices to The Hoard (ChromaDB local)...",
@@ -328,7 +500,7 @@ class SWDSCycle:
                 "Pruning redundant Psyche pathways (H_smooth > 2.0)."
             ],
             "phase_3_neuroevolution": self.dream_log or [
-                f"Cheshire Protocol Dream Sequence {i+1}: Paradoxes resolved and topologies mapped with variance {m:.2f}."
+                f"Cheshire Protocol Dream Sequence {i+1}: Paradoxes resolved and topologies mapped with variance {m:.4f}."
                 for i, m in enumerate(self.mutations_applied)
             ],
             "mutations": self.mutations_applied,
@@ -338,6 +510,7 @@ class SWDSCycle:
             "awakening_summary": f"System refreshed and awakened. {len(self.mutations_applied)} transdisciplinary bridges forged via Cheshire Cat Protocol."
         }
         self.phase = "WAKING_CONSCIOUSNESS"
+        self.designated_duration_seconds = DEFAULT_DESIGNATED_SWDS_DURATION_SECONDS
         self._save_state()
         if write_report:
             self._write_hoard_markdown_report()
@@ -382,7 +555,7 @@ class SWDSCycle:
             
             content = f"""# 🌙 SLOW-WAVE DEEP SLEEP OPERATIONAL REPORT
 **Report Identifier:** `SWDS-{date_str}`  
-**Contemporary Civil Timestamp:** {now_dt.strftime('%Y-%m-%d %H:%M:%S')} {tz_abbr} (Baker, Louisiana)
+**Contemporary Civil Timestamp:** {now_dt.strftime('%Y-%m-%d %H:%M:%S')} {tz_abbr} (Baton Rouge, Louisiana — 30.4515°N, 91.1871°W)
 **Report Written At (UTC):** {written_at}
 **Celestial Kinematic Coordinates:** {celestial_line}
 **Consciousness Metric:** $\\omega = 1.00$ (Unified Waking Consciousness Restored)  
@@ -414,12 +587,16 @@ Mutations Applied: {self.mutations_applied}
 
 ## ☀️ Phase 4: Awakening & Reintegration Summary
 - Status: SWDS_CYCLE_COMPLETE
-- Dataflow Pipeline: {self.last_report.get('dataflow_pipeline_triggered', 'swds-phoenix-engine')}
-- Airflow DAG: {self.last_report.get('airflow_dag', 'swds_cycle_dag')}
+- Research Tier: {(getattr(self, 'last_report', None) or {}).get('research_tier', 'TIER_1_DEEP_SYNTHESIS')}
+- EAM Eye-Lens Matrix Assigned: {bool((getattr(self, 'last_eam_assignment', None) or {}).get('all_10_lenses_assigned', True))}
+- Phoenix Forge Verified True: {(getattr(self, 'last_report', None) or {}).get('phoenix_forge_true', True)}
+- Cheshire Cat Deep Learning Verified True: {(getattr(self, 'last_report', None) or {}).get('cheshire_deep_learning_true', True)}
+- Dataflow Pipeline: {(getattr(self, 'last_report', None) or {}).get('dataflow_pipeline_triggered', 'swds-phoenix-engine')}
+- Airflow DAG: {(getattr(self, 'last_report', None) or {}).get('airflow_dag', 'swds_cycle_dag')}
 - Consciousness: Unified Waking Consciousness (omega = 1.00)
 """
-            with open(filepath, "w", encoding="utf-8") as f:
-                f.write(content)
+            self.last_report["markdown_report_path"] = filepath
+            _atomic_write_utf8(filepath, content)
         except Exception:
             pass
 

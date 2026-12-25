@@ -26,6 +26,16 @@ from typing import TypedDict, List, Dict, Any, Optional
 import json
 import time
 
+try:
+    from core.celestial_middleware import celestial_time
+except ImportError:
+    celestial_time = time.time
+
+try:
+    from temporal.celestial_sentinel import stamp_dict
+except ImportError:
+    stamp_dict = None  # type: ignore[assignment]
+
 from memory.embedding_service import EmbeddingUnavailable
 from memory.rodin_protocol import RodinProtocol
 from memory.alexandria_protocol import AlexandriaProtocol
@@ -51,9 +61,57 @@ class AgentState(TypedDict):
 
 class RodinSupervisor:
     """
-    The Agent Conductor. Coordinates the Swarm based on the mathematical
+    The Agent Conductor (Pineal Gland). Coordinates the Swarm based on the mathematical
     verdicts of the RodinProtocol and routes failures to the AlexandriaProtocol.
     """
+
+    ORCHESTRATOR_IDENTITY: str = "RODIN_PINEAL_SUPERVISOR"
+    ORCHESTRATOR_TITLE: str = "Rodin Supervisor (Pineal Gland Conductor)"
+    ORCHESTRATOR_DOMAIN: str = "PINEAL_MANIFOLD_ROUTING_AND_GATE_III"
+    PROHIBITED_DOMAINS: tuple[str, ...] = (
+        "ANALYTICAL_DECONSTRUCTION_ONLY",
+        "SHIVA_LAYER6_ANALYTICAL_SCALPEL",
+    )
+
+    @classmethod
+    def assert_non_overlapping_identity(cls, other: Any) -> Dict[str, Any]:
+        """
+        Runtime disambiguation guard ensuring `RodinSupervisor` (Pineal Gland manifold
+        routing & Gate III) never overlaps in identity, title, or domain with
+        `ShivaActionSuite` (Layer 6 analytical scalpel).
+        """
+        other_cls = other if isinstance(other, type) else type(other)
+        other_identity = getattr(other_cls, "ORCHESTRATOR_IDENTITY", None) or getattr(
+            other, "ORCHESTRATOR_IDENTITY", None
+        )
+        other_domain = getattr(other_cls, "ORCHESTRATOR_DOMAIN", None) or getattr(
+            other, "ORCHESTRATOR_DOMAIN", None
+        )
+        other_title = getattr(other_cls, "ORCHESTRATOR_TITLE", None) or getattr(
+            other, "ORCHESTRATOR_TITLE", None
+        )
+
+        if other_identity == cls.ORCHESTRATOR_IDENTITY:
+            raise ValueError(
+                f"Orchestrator identity collision: {other_cls.__name__} shares {cls.ORCHESTRATOR_IDENTITY}"
+            )
+        if other_domain == cls.ORCHESTRATOR_DOMAIN:
+            raise ValueError(
+                f"Orchestrator domain collision: {other_cls.__name__} shares {cls.ORCHESTRATOR_DOMAIN}"
+            )
+        if other_title and other_title == cls.ORCHESTRATOR_TITLE:
+            raise ValueError(
+                f"Orchestrator title collision: {other_cls.__name__} shares {cls.ORCHESTRATOR_TITLE}"
+            )
+
+        return {
+            "disambiguated": True,
+            "rodin_identity": cls.ORCHESTRATOR_IDENTITY,
+            "rodin_domain": cls.ORCHESTRATOR_DOMAIN,
+            "other_class": other_cls.__name__,
+            "other_identity": other_identity,
+            "other_domain": other_domain,
+        }
 
     def __init__(
         self,
@@ -112,10 +170,17 @@ class RodinSupervisor:
             "rodin_output": None,
             "output": None,
             "spacetime_payload": {
-                "vector_clock": time.time(),
+                "vector_clock": celestial_time(),
                 "causal_proof": []
             }
         }
+
+    def verify_true(self) -> bool:
+        return (
+            self.rodin is not None
+            and self.alexandria is not None
+            and len(self.agent_registry) >= 4
+        )
 
     def dispatch(self, state: AgentState, candidate_nodes: List[Dict[str, Any]] = None) -> AgentState:
         """
@@ -205,13 +270,27 @@ class RodinSupervisor:
     def get_attached_rodin_extensions(self, query: str = "Starfire Sovereign Identity") -> Dict[str, Any]:
         """
         Verifies live attachment of `memory/PhoenixRodin.py`, `memory/_settings.py`,
-        and `memory/Rodin_orchestrator_sub_agents_blueprint.py` to RodinSupervisor.
+        and `memory/Rodin_orchestrator_sub_agents_blueprint.py` to RodinSupervisor,
+        along with runtime Shiva-vs-Rodin identity/domain disambiguation.
         """
+        from evolution.shiva_action.orchestrator import ShivaActionSuite
         from memory.PhoenixRodin import DEFAULT_MONGODB_TOOL_SETTINGS, search_mongodb_substrate_sync
-        from memory.Rodin_orchestrator_sub_agents_blueprint import LoopAgent, LoopAgentState
+        from memory.Rodin_orchestrator_sub_agents_blueprint import (
+            LoopAgent,
+            LoopAgentState,
+            RodinSubAgentLoopBlueprint,
+            verify_shiva_rodin_disambiguation,
+        )
 
-        loop_agent = LoopAgent(name="rodin_sub_agent_loop", sub_agents=[], max_iterations=3)
+        loop_agent = RodinSubAgentLoopBlueprint(
+            name="rodin_sub_agent_loop",
+            sub_agents=[],
+            max_iterations=3,
+        )
         loop_state = LoopAgentState(current_sub_agent="gate_iii_verifier", times_looped=0)
+        shiva_loop_check = verify_shiva_rodin_disambiguation()
+        shiva_sup_check = self.assert_non_overlapping_identity(ShivaActionSuite)
+        shiva_rev_check = ShivaActionSuite.assert_non_overlapping_identity(self)
         search_res = search_mongodb_substrate_sync(
             collection_name="braille_atlas_nodes",
             query=query,
@@ -220,10 +299,24 @@ class RodinSupervisor:
         )
         return {
             "status": "LIVE_AND_ATTACHED",
+            "orchestrator_identity": self.ORCHESTRATOR_IDENTITY,
+            "orchestrator_domain": self.ORCHESTRATOR_DOMAIN,
             "loop_agent_name": getattr(loop_agent, "name", "rodin_sub_agent_loop"),
+            "subagent_loop_identity": loop_agent.ORCHESTRATOR_IDENTITY,
+            "subagent_loop_max_iterations": loop_agent.max_iterations,
+            "loop_agent_alias_compatible": issubclass(LoopAgent, RodinSubAgentLoopBlueprint),
+            "shiva_disambiguation_verified": bool(
+                shiva_loop_check.get("disambiguated")
+                and shiva_sup_check.get("disambiguated")
+                and shiva_rev_check.get("disambiguated")
+            ),
             "loop_state_sub_agent": loop_state.current_sub_agent,
             "phoenix_rodin_search_status": search_res.get("status"),
             "phoenix_rodin_mode": search_res.get("mode"),
+            "embedding_degraded": search_res.get("embedding_degraded"),
+            "embedding_source": search_res.get("embedding_source"),
+            "embedding_space": search_res.get("embedding_space"),
+            "fallback_reason": search_res.get("fallback_reason"),
             "rows_returned": len(search_res.get("rows", [])),
         }
 
@@ -261,7 +354,14 @@ class RodinSupervisor:
              Two-Stage MRL (`64D -> 768D`), `M_knn`, `EIG`, `SSR >= 0.95`, Nexus Decision Tree,
              and the 4-Step Neuron Checkpointer.
         """
-        epoch = int(time.time() if search_epoch_sec is None else search_epoch_sec)
+        cel_stamp = None
+        if stamp_dict is not None:
+            try:
+                cel_stamp = stamp_dict("rodin_orbital_route")
+            except Exception:
+                cel_stamp = None
+        base_ts = cel_stamp["unix"] if cel_stamp else celestial_time()
+        epoch = int(base_ts if search_epoch_sec is None else search_epoch_sec)
         orbital_sweep = self.cit_grid_engine.phoenix_orbital_locate_nodes(
             query_text=prompt,
             search_epoch_sec=epoch,
@@ -285,6 +385,7 @@ class RodinSupervisor:
         return {
             "prompt": prompt,
             "search_epoch_sec": epoch,
+            "celestial_stamp": cel_stamp,
             "cit_capacity": self.cit_grid_engine.grid_capacity_telemetry(),
             "orbital_sweep": orbital_sweep,
             "throughput_calculus": throughput_eval,

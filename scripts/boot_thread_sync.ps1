@@ -11,7 +11,7 @@
          CIT 12x10 Crosspoints, Lexicon Project, Seed Package & Quarterly MongoDB Save State.
       4. Canonical File-Point connectivity (53/53) & strict Rodin Memory Map verification.
       5. Master Backend Land Unification To-Do Queue (docs/BACKEND_LAND_UNIFICATION_TODO.md)
-         and exact next-task briefing (Task L-7).
+         and exact next-task briefing (e.g. Pass A-2).
 
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Javon Jenkins\OneDrive\Desktop\Integra_Purple_SunBreathing\integra-homebase\scripts\boot_thread_sync.ps1"

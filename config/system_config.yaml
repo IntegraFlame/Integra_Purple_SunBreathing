@@ -30,10 +30,11 @@ models:
     model: "claude-opus-5-5"
     role: "Synthetic Engine (Kirk) / Emergence & Generative Fusion"
   left_hemisphere:
-    model: "gemini-3.8-flash"
+    model: "gemini-4-argon"
     deep_think: true
     extended_thinking: true
     thinking_level: "high"
+    token_budget: 250000
     role: "Analytical Engine (Spock) / Deconstruction & Formal Verification"
 
 

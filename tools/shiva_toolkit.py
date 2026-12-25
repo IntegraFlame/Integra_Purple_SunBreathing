@@ -10,8 +10,21 @@ NOTE: This toolkit provides the API-facing interface (CRA scoring, Lens metrics)
 """
 
 import time
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple
+
+try:
+    from core.celestial_middleware import celestial_time
+except ImportError:
+    celestial_time = time.time
+
+try:
+    from temporal.celestial_sentinel import stamp_dict
+except ImportError:
+    stamp_dict = None  # type: ignore[assignment]
+
 from evolution.shiva_action.orchestrator import ShivaActionSuite
+
+MAX_TOOLKIT_EXECUTION_HISTORY = 250
 
 class ShivaLenses:
     """
@@ -55,6 +68,12 @@ class ShivaActionToolkit:
         self.execution_history: List[Dict[str, Any]] = []
         self.suite = ShivaActionSuite()
 
+    def verify_true(self) -> bool:
+        return (
+            self.suite.verify_true()
+            and len(self.execution_history) <= MAX_TOOLKIT_EXECUTION_HISTORY
+        )
+
     def evaluate_cra_simplex(self, tool_or_persona: str) -> Dict[str, Any]:
         """
         CRA Simplex Equation: Score = W_y / C_c.
@@ -94,12 +113,13 @@ class ShivaActionToolkit:
         persona: Optional[str] = None,
         eam_active: bool = False,
         eam_profile: str = "standard",
+        per_eye_lenses: Optional[Dict[str, List[str]]] = None,
     ) -> Dict[str, Any]:
         """
         Executes a targeted Shiva Action pass.
         Delegates to the real 3-Eye ShivaActionSuite for actual analysis
-        (supporting both explicit lens lists and EAM autonomous per-eye lens assignment),
-        then wraps the result with CRA scoring and lens metadata.
+        (supporting explicit lens lists, per-eye lens maps, Tier 1 Research Triad,
+        and EAM autonomous per-eye lens assignment), then wraps with CRA scoring.
         """
         suite_result = self.suite.execute_suite(
             target_payload=target_payload,
@@ -107,6 +127,7 @@ class ShivaActionToolkit:
             lens_names=lenses,
             eam_active=eam_active,
             eam_profile=eam_profile,
+            per_eye_lenses=per_eye_lenses,
         )
 
         resolved_lenses = lenses if lenses is not None else suite_result.get("lenses_active", [])
@@ -122,8 +143,17 @@ class ShivaActionToolkit:
                 (suite_result.get("composite_cra") or {}).get("composite_cra_score", 1.0)
             )
 
+        cel_stamp = None
+        if stamp_dict is not None:
+            try:
+                cel_stamp = stamp_dict("shiva_toolkit_pass")
+            except Exception:
+                cel_stamp = None
+        now_ts = cel_stamp["unix"] if cel_stamp else celestial_time()
+
         result = {
-            "timestamp": time.time(),
+            "timestamp": now_ts,
+            "celestial_stamp": cel_stamp,
             "passes_requested": passes,
             "eam_active": eam_active,
             "eam_profile": eam_profile,
@@ -134,6 +164,8 @@ class ShivaActionToolkit:
             "status": suite_result.get("status", "COMPLETED")
         }
         self.execution_history.append(result)
+        if len(self.execution_history) > MAX_TOOLKIT_EXECUTION_HISTORY:
+            self.execution_history = self.execution_history[-MAX_TOOLKIT_EXECUTION_HISTORY:]
         return result
 
     def execute_sovereign_dst_pass(
@@ -158,28 +190,68 @@ class ShivaActionToolkit:
             eam_profile="sovereign_dst_matrix",
         )
 
+    def execute_tier1_research_triad(
+        self,
+        target_payload: Any,
+        passes: int = 3,
+    ) -> Dict[str, Any]:
+        """
+        Executes the Tier 1 Research Protocol Triad:
+          - Neji Eye (Chameleon Lens): CRA = 1.3333 >= 1.0
+          - Shikamaru Eye (Snake Lens): CRA = 1.1818 >= 1.0
+          - Itachi Eye (Spider Lens): CRA = 1.1538 >= 1.0
+        """
+        res = self.execute_analytical_pass(
+            target_payload=target_payload,
+            lenses=None,
+            passes=passes,
+            persona="TIER_1_RESEARCH_TRIAD",
+            eam_active=True,
+            eam_profile="tier1_research_triad",
+        )
+        res["research_tier"] = "TIER_1_DEEP_SYNTHESIS"
+        return res
+
     def execute_daily_planet(
         self,
         query: str,
         domain_focus: str = "news",
-        commit: bool = True
+        commit: bool = True,
+        hoard: Optional[Any] = None,
+        source_mode: str = "both",
     ) -> Dict[str, Any]:
         """
-        Executes the Daily Planet Protocol via Firecrawl Intelligence Engine.
+        Executes the Daily Planet Protocol news reporting & intelligence engine
+        (isolation, tandem, or both) with tone analysis and Hoard relational triple insertion.
         Simplex approved with W_y=0.70, C_c=0.60 -> Score=1.1667.
         """
+        dp = None
+        owns_hoard = hoard is None
         try:
             from tools.daily_planet import DailyPlanetProtocol
-            dp = DailyPlanetProtocol()
-            report = dp.execute_daily_planet_brief(query=query, domain_focus=domain_focus, commit=commit)
+            dp = DailyPlanetProtocol(hoard=hoard)
+            report = dp.execute_daily_planet_brief(
+                query=query,
+                domain_focus=domain_focus,
+                commit=commit,
+                source_mode=source_mode,
+                trigger_mode="USER_PROMPT",
+            )
             return {
                 "status": "DAILY_PLANET_COMPLETE",
                 "report_id": report.report_id,
                 "query": query,
                 "domain_focus": domain_focus,
+                "source_mode": report.source_mode,
                 "cra_simplex_score": report.cra_simplex_score,
+                "core_requested_data": list(report.core_requested_data),
+                "cited_sources": list(report.cited_sources),
+                "isolated_source_reports": [r.model_dump() for r in report.isolated_source_reports],
+                "tandem_synthesis": report.tandem_synthesis.model_dump() if report.tandem_synthesis else None,
+                "relational_triples_count": len(report.relational_triples),
                 "summary": report.summary,
                 "hoard_ccid": report.hoard_ccid,
+                "celestial_stamp": report.celestial_stamp,
                 "provenance_count": len(report.provenance_audit),
                 "dialectic_contradictions_count": len(report.dialectic_contradictions)
             }
@@ -189,6 +261,33 @@ class ShivaActionToolkit:
                 "error": str(e),
                 "query": query
             }
+        finally:
+            if owns_hoard and dp is not None and hasattr(dp.hoard, "close"):
+                try:
+                    dp.hoard.close()
+                except Exception:
+                    pass
+
+    def execute_alexandria_grounded_research(
+        self,
+        query: str,
+        sources: Tuple[str, ...] = ("google", "firecrawl", "hoard"),
+        commit: bool = True,
+        hoard: Optional[Any] = None,
+    ) -> Dict[str, Any]:
+        """
+        Executes Alexandria grounded web & Hoard DB research (Google Search + Firecrawl + Hoard DB)
+        and inserts extracted relational memory triples directly into The Hoard.
+        """
+        from memory.alexandria_protocol import AlexandriaProtocol
+
+        alex = AlexandriaProtocol(hoard=hoard)
+        return alex.establish_grounded_knowledge(
+            query=query,
+            sources=sources,
+            trigger_mode="USER_PROMPT",
+            insert_triples=commit,
+        )
 
     def execute_rebuttal_protocol(
         self,

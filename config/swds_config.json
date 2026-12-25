@@ -3,6 +3,11 @@
   "sleep_window_end_hour": 7,
   "inactivity_threshold_seconds": 3600,
   "target_wake_hour": 7,
+  "designated_duration_hours": 5.0,
+  "designated_duration_seconds": 18000,
+  "ignore_scheduled_wake_time": true,
+  "wait_for_prompt_to_begin": true,
+  "auto_initiate_on_schedule": false,
   "report_format": "CODEX_V1",
   "auto_reconcile_on_startup": true,
   "_phase_documentation": "Brain Model 0930 defines 3 internal phases that operate WITHIN the configurable sleep window. The window (02:00-07:00) is the outer container; the phases are the internal structure.",
@@ -16,7 +21,9 @@
         "jean_grey_phoenix",
         "cheshire_protocol",
         "heimdall_local"
-      ]
+      ],
+      "duty_cycle_on_minutes": 20,
+      "duty_cycle_off_minutes": 40
     },
     "phase_2_waking_integration": {
       "name": "Waking Integration / REM Equivalent",
@@ -28,7 +35,9 @@
         "cheshire_protocol",
         "rodin_retrieval",
         "heimdall_local"
-      ]
+      ],
+      "duty_cycle_on_minutes": 20,
+      "duty_cycle_off_minutes": 40
     },
     "phase_3_siesta_dreaming": {
       "name": "Siesta Dreaming / Light Sleep",
@@ -38,7 +47,9 @@
       "active_components": [
         "cheshire_protocol",
         "heimdall_local"
-      ]
+      ],
+      "duty_cycle_on_minutes": 10,
+      "duty_cycle_off_minutes": 20
     }
   },
   "phoenix_force_override": {

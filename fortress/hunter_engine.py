@@ -2,7 +2,7 @@
 INTEGRA O/S: FRIDAY FORTRESS - HUNTER ENGINE
 Module: fortress/hunter_engine.py
 Layer: 5/7 (Active Capital Overlay & IBKR Execution Protocol)
-Coordinates: 30.5888°N, -91.1673°W (Baker, Louisiana)
+Coordinates: 30.4515°N, 91.1871°W (Baton Rouge, Louisiana)
 Version: 8.2.2-PURPLE
 
 Architecture:
@@ -28,6 +28,18 @@ import os
 import time
 from statistics import NormalDist
 from typing import Dict, Any, List, Optional, Tuple, Union
+from zoneinfo import ZoneInfo
+
+try:
+    from temporal.celestial_sentinel import celestial_time
+except Exception:
+    try:
+        from ..temporal.celestial_sentinel import celestial_time
+    except Exception:
+        celestial_time = time.time
+
+_LOCAL_CENTRAL_TZ = ZoneInfo("America/Chicago")
+_BAKER_TZ = _LOCAL_CENTRAL_TZ  # Backward-compatible alias
 
 try:
     from temporal.crypto_validator import CryptoCheckpointValidator
@@ -756,7 +768,7 @@ class FridayFortressHunter:
 
         # 5. Unique Ticket Identifier
         spec = self.get_underlying_spec(underlying)
-        ts_now = time.time()
+        ts_now = float(celestial_time())
         ticket_id = f"TICKET_FORTRESS_{spec['symbol']}_{int(ts_now * 1000)}"
 
         # 6. IBKR Combo Order
@@ -777,7 +789,7 @@ class FridayFortressHunter:
             "ticket_id": ticket_id,
             "strategy": "FRIDAY_FORTRESS_BULL_PUT_SPREAD",
             "layer": "5/7 (Active Capital Overlay & IBKR Execution Protocol)",
-            "spatial_anchor": "Baker, Louisiana (30.5888°N, -91.1673°W)",
+            "spatial_anchor": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
             "temporal_coordinates": temporal_coords,
             "underlying": underlying,
             "spot_price": spot_price,
@@ -809,8 +821,8 @@ class FridayFortressHunter:
 
     def _build_temporal_coordinates(self, unix_epoch: float) -> Dict[str, Any]:
         """
-        Builds dual-clock temporal coordinates pairing Central Time (CDT)
-        anchored to Baker, Louisiana alongside ISO-8601 UTC and celestial kinematics.
+        Builds dual-clock temporal coordinates pairing Central Time (CST/CDT)
+        anchored to Baton Rouge, Louisiana alongside ISO-8601 UTC and celestial kinematics.
         Enforces Rule 7 of Integra O/S Constitution.
         """
         try:
@@ -820,23 +832,37 @@ class FridayFortressHunter:
                 from ..temporal.celestial_clock import DualTemporalEngine
             engine = DualTemporalEngine()
             dual = engine.get_dual_telemetry()
+            dig = dual.get("digital_clock") or {}
+            cel = dual.get("celestial_clock") or {}
+            eph = dual.get("true_geolocation_ephemeris") or {}
+            local_24h = dig.get("local_time_24h") or dig.get("central_time")
+            iso_utc = dig.get("iso_8601_utc") or dig.get("iso_utc")
+            if not local_24h or not iso_utc:
+                raise KeyError("digital_clock missing local_time_24h or iso_8601_utc")
+            part_3body = eph.get("celestial_partition_key_3body") or cel.get("celestial_partition_key_3body")
             return {
                 "unix_epoch": unix_epoch,
-                "central_time_cdt": dual["digital_clock"]["central_time"],
-                "utc_iso": dual["digital_clock"]["iso_utc"],
-                "spatial_anchor": "Baker, Louisiana (30.5888°N, -91.1673°W)",
-                "celestial_grid_bucket": dual["celestial_clock"].get("grid_bucket"),
+                "central_time_cdt": local_24h,
+                "local_time_24h": local_24h,
+                "timezone": dig.get("timezone", "America/Chicago"),
+                "utc_iso": iso_utc,
+                "spatial_anchor": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+                "celestial_grid_bucket": part_3body or cel.get("grid_bucket"),
+                "celestial_partition_key_3body": part_3body,
                 "status": "DUAL_CLOCK_SYNCHRONIZED",
             }
         except Exception:
             utc_dt = datetime.datetime.fromtimestamp(unix_epoch, tz=datetime.timezone.utc)
-            cdt_tz = datetime.timezone(datetime.timedelta(hours=-5))
-            cdt_dt = datetime.datetime.fromtimestamp(unix_epoch, tz=cdt_tz)
+            local_dt = datetime.datetime.fromtimestamp(unix_epoch, tz=_BAKER_TZ)
+            tz_abbr = local_dt.tzname() or "CST"
+            local_str = f"{local_dt.strftime('%Y-%m-%d %H:%M:%S')} {tz_abbr}"
             return {
                 "unix_epoch": unix_epoch,
-                "central_time_cdt": cdt_dt.strftime("%Y-%m-%d %H:%M:%S CDT"),
+                "central_time_cdt": local_str,
+                "local_time_24h": local_str,
+                "timezone": tz_abbr,
                 "utc_iso": utc_dt.isoformat(),
-                "spatial_anchor": "Baker, Louisiana (30.5888°N, -91.1673°W)",
+                "spatial_anchor": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
                 "status": "FALLBACK_CALCULATED",
             }
 
@@ -874,7 +900,7 @@ class FridayFortressHunter:
             "checkpoint_index": checkpoint["index"],
             "dual_key_verified": True,
             "algorithm": "SHA-256 (Key 1) + HMAC-SHA256 (Key 2)",
-            "signed_at": time.time(),
+            "signed_at": float(celestial_time()),
         }
 
         ticket_copy["signatures"] = signatures
@@ -1009,7 +1035,7 @@ class FridayFortressHunter:
             "weekly_yield_bps": self.DEFAULT_WEEKLY_YIELD_BPS,
             "supported_underlyings": list(self.UNDERLYINGS.keys()),
             "signed_tickets_count": self._signed_tickets_count,
-            "spatial_anchor": "Baker, Louisiana (30.5888°N, -91.1673°W)",
+            "spatial_anchor": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
             "validator_telemetry": validator_telemetry,
         }
 

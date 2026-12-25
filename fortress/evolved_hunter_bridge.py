@@ -3,8 +3,8 @@
 # Module: fortress/evolved_hunter_bridge.py
 # Layer: 5/7 (Active Capital Overlay & IBKR Execution Protocol)
 # Celestial Coordinate: [CEL-242.06° | Sacred Day 66, Moon 3, Day 10]
-# Anchor: Baker, Louisiana (30.5888°N, -91.1673°W)
-# Version: v8.2.2 Purple Epiphany — Brain Model 0930
+# Anchor: Baton Rouge, Louisiana (30.4515°N, 91.1871°W)
+# Version: v8.2.2 Purple Epiphany — Canonical Neuroanatomical Alignment
 #
 # PURPOSE:
 #   Wires the EvolvedStrategyRouter (12 production rules crystallized from
@@ -12,15 +12,15 @@
 #   execution engine for IBKR paper trading deployment on October 1, 2026.
 #
 #   The EvolvedStrategyRouter (Dorsal ACC / conflict resolution / TPSL gate)
-#   decides WHAT to trade. The FridayFortressHunter (Thalamus / execution)
+#   decides WHAT to trade. The FridayFortressHunter (Kernel Thalamus + PCC)
 #   decides HOW to trade it. This bridge connects the two.
 #
-# NEURO-SUBSTRATE MAPPING:
-#   Dorsal ACC (Cheshire Protocol)  → EvolvedStrategyRouter.route_strategy()
-#   Thalamus (Genesis Kernel)       → FridayFortressHunter.generate_trade_ticket()
-#   Hippocampus (Heimdall 3.1)      → Trade logging & prediction error tracking
-#   Pineal (Rodin Route Retrieval)  → Historical performance lookup
-#   PCC (Phoenix Engine)            → SWDS post-trade consolidation
+# NEURO-SUBSTRATE MAPPING (Canonical Pass A-4.5):
+#   Dorsal ACC (Cheshire Protocol)                                     → EvolvedStrategyRouter.route_strategy()
+#   Kernel (Thalamus {Y789NexusDualCognitiveEngine} + PCC, Posterior Cingulate Cortex) → Genesis Kernel & FridayFortressHunter.generate_trade_ticket()
+#   Hippocampus (Phoenix Engine + The Hoard + 16-Cell CIT Braille Memory) → MarketStateBuilder, trade logging & SWDS post-trade consolidation
+#   Pineal Gland (Rodin Supervisor + Rodin Route Retrieval)            → Historical performance & manifold lookup
+#   Autonomic Vagal Guard (Heimdall 3.1)                               → Prediction-error & entropy surveillance (P-SSR / UGL)
 #
 # CRITICAL: PAPER TRADING ONLY. No real capital without validation.
 # =============================================================================
@@ -30,6 +30,15 @@ import time
 import os
 from datetime import datetime, timezone, timedelta
 from typing import Dict, Any, Optional, List, Tuple
+from zoneinfo import ZoneInfo
+
+try:
+    from temporal.celestial_sentinel import celestial_time
+except Exception:
+    celestial_time = time.time
+
+_LOCAL_TZ = ZoneInfo("America/Chicago")
+MAX_TRADE_LOG = 500
 
 from fortress.evolved_algorithm import (
     EvolvedStrategyRouter,
@@ -58,7 +67,7 @@ class MarketStateBuilder:
     will interface with IBKR market data via the TWS API.
     """
 
-    CDT_TZ = timezone(timedelta(hours=-5))
+    CDT_TZ = _LOCAL_TZ
 
     def __init__(self, history_file: Optional[str] = None):
         default_hist = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trade_history.json")
@@ -102,7 +111,7 @@ class MarketStateBuilder:
         post_crisis_cooldown = self._calculate_post_crisis_cooldown()
 
         return MarketState(
-            timestamp=datetime.now(tz=self.CDT_TZ),
+            timestamp=datetime.fromtimestamp(float(celestial_time()), tz=self.CDT_TZ),
             spx_price=spx_price,
             vix_level=vix_level,
             fed_funds_rate=fed_funds_rate,
@@ -191,13 +200,13 @@ class EvolvedHunterBridge:
         # ACC (Strategy Decision Engine)
         self.router = EvolvedStrategyRouter(account_size=account_size)
 
-        # Thalamus (Execution Engine)
+        # Kernel (Thalamus + PCC Execution Engine)
         self.hunter = FridayFortressHunter(
             target_delta=target_delta,
             state_file_path=state_file_path,
         )
 
-        # Hippocampus (Market State Builder + History)
+        # Hippocampus (Phoenix Engine + The Hoard Market State Builder & History)
         self.state_builder = MarketStateBuilder(history_file=history_file)
 
         # Trade log (Hoard crystallization)
@@ -220,15 +229,15 @@ class EvolvedHunterBridge:
         """
         Execute one complete decision-to-execution cycle.
 
-        1. Build MarketState (Hippocampus predictive map)
+        1. Build MarketState (Hippocampus predictive map: Phoenix + Hoard + Braille)
         2. Route strategy (Dorsal ACC conflict resolution)
-        3. Generate trade ticket (Thalamus execution)
-        4. Log and return (PCC memory consolidation)
+        3. Generate trade ticket (Kernel Thalamus + PCC execution)
+        4. Log and return (Hippocampus Phoenix Engine & Hoard SWDS consolidation)
 
         Returns a comprehensive result dictionary with strategy decision,
         trade ticket, and telemetry.
         """
-        cycle_start = time.time()
+        cycle_start = float(celestial_time())
 
         # ── Step 1: Build Market State (Hippocampus) ──
         market_state = self.state_builder.build_from_params(
@@ -247,7 +256,7 @@ class EvolvedHunterBridge:
         # ── Step 3: Generate Trade Order (Optic Chiasm Decussation) ──
         order = generate_trade_order(strategy, params, market_state)
 
-        # ── Step 4: Execute via Hunter Engine (Thalamus) ──
+        # ── Step 4: Execute via Hunter Engine (Kernel Thalamus + PCC) ──
         # Map strategy to Hunter Engine execution
         trade_ticket = None
         hunter_error = None
@@ -279,7 +288,7 @@ class EvolvedHunterBridge:
             # Crisis alpha is a debit strategy (buying puts) that requires
             # a separate execution pathway
             trade_ticket = {
-                "ticket_id": f"CRISIS_ALPHA_{int(time.time() * 1000)}",
+                "ticket_id": f"CRISIS_ALPHA_{int(celestial_time() * 1000)}",
                 "strategy": "CRISIS_ALPHA_CAPTURE",
                 "action": "BUY_PUT",
                 "underlying": "/MES",
@@ -299,7 +308,7 @@ class EvolvedHunterBridge:
         elif strategy == StrategyType.WISDOM_BEAR_SPREAD:
             # Bear put spread (debit) → also manual for now
             trade_ticket = {
-                "ticket_id": f"BEAR_SPREAD_{int(time.time() * 1000)}",
+                "ticket_id": f"BEAR_SPREAD_{int(celestial_time() * 1000)}",
                 "strategy": "WISDOM_BEAR_SPREAD",
                 "action": "BUY_PUT_SPREAD",
                 "underlying": "/MES",
@@ -310,8 +319,8 @@ class EvolvedHunterBridge:
                 "rationale": params.get("rationale", ""),
             }
 
-        # ── Step 5: Log Trade (Hippocampus → Hoard) ──
-        cycle_end = time.time()
+        # ── Step 5: Log Trade (Hippocampus: Phoenix Engine → The Hoard + Braille) ──
+        cycle_end = float(celestial_time())
         cycle_result = {
             "cycle_timestamp": cycle_start,
             "cycle_duration_ms": round((cycle_end - cycle_start) * 1000, 2),
@@ -339,6 +348,8 @@ class EvolvedHunterBridge:
         }
 
         self.trade_log.append(cycle_result)
+        if len(self.trade_log) > MAX_TRADE_LOG:
+            del self.trade_log[:-MAX_TRADE_LOG]
         return cycle_result
 
     def get_strategy_dashboard(self) -> Dict[str, Any]:
@@ -369,11 +380,16 @@ class EvolvedHunterBridge:
         }
 
     def save_trade_log(self, path: Optional[str] = None) -> str:
-        """Persist trade log to disk (Hoard crystallization)."""
+        """Persist trade log atomically to disk (Hoard crystallization)."""
         save_path = path or self.history_file
         try:
-            with open(save_path, "w", encoding="utf-8") as f:
+            parent = os.path.dirname(os.path.abspath(save_path))
+            if parent:
+                os.makedirs(parent, exist_ok=True)
+            tmp_path = f"{save_path}.{os.getpid()}.tmp"
+            with open(tmp_path, "w", encoding="utf-8") as f:
                 json.dump(self.trade_log, f, indent=2, default=str)
+            os.replace(tmp_path, save_path)
             return save_path
         except Exception as e:
             return f"ERROR: {e}"

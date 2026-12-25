@@ -81,6 +81,12 @@ class Y789NexusEngine:
         
         # Rodin Route Retrieval reference (registered externally)
         self.rodin_ref = None
+
+        # Action A-0 Sovereign Foundational Drivers (Layer 0 Dragon, Layer 1 Starfire, Layer 5 EAM)
+        self.dragon_ref: Optional[Any] = None
+        self.starfire_ref: Optional[Any] = None
+        self.eam_ref: Optional[Any] = None
+        self.prior_update_count: int = 0
         
         # CWA 3.0 Bayesian priors
         self.cwa_priors = {"P(Nexus)": 0.5}
@@ -106,16 +112,83 @@ class Y789NexusEngine:
         """Register Heimdall 3.1 for entropy monitoring."""
         self.heimdall = heimdall
 
+    def register_sovereign_drivers(
+        self,
+        dragon_engine: Optional[Any] = None,
+        starfire_protocol: Optional[Any] = None,
+        eam_service: Optional[Any] = None,
+    ) -> None:
+        """
+        Action A-0: Registers Layer 0 Dragon Engine, Layer 1 Starfire Protocol,
+        and Layer 5 EAM as active continuous drivers of CWA 3.0 priors, M4 fusion,
+        and Zenitsu 3.0 sequential synthesis.
+        """
+        if dragon_engine is not None:
+            self.dragon_ref = dragon_engine
+        if starfire_protocol is not None:
+            self.starfire_ref = starfire_protocol
+        if eam_service is not None:
+            self.eam_ref = eam_service
+
+    def _resolve_sovereign_system_prompt(self, system_prompt: str = "") -> str:
+        """Ensures cognitive passes always carry Layer 0 Dragon + Layer 1 Starfire grounding."""
+        if system_prompt and system_prompt.strip():
+            return system_prompt
+        if self.dragon_ref is not None and hasattr(self.dragon_ref, "get_active_sovereign_directive"):
+            return self.dragon_ref.get_active_sovereign_directive()
+        if self.dragon_ref is not None and getattr(self.dragon_ref, "grounding_prompt", ""):
+            return str(self.dragon_ref.grounding_prompt)
+        from core.dragon_driver import DragonDriver
+        return DragonDriver().get_grounding_prompt()
+
+    def update_priors_from_sovereign_drivers(
+        self,
+        metacog_assessment: Optional[Dict[str, Any]] = None,
+        modality: str = "PURPLE",
+        starfire_weights: Optional[Dict[str, Any]] = None,
+    ) -> float:
+        """
+        Action A-0: Feeds MetacognitiveMonitor.self_assess(), Dragon modality,
+        and Starfire Six-Point Star modulation directly into CWA 3.0 P(Nexus) prior.
+        """
+        mod_upper = (modality or "PURPLE").upper()
+        if starfire_weights and "prior_nexus_modulation" in starfire_weights:
+            prior = float(starfire_weights["prior_nexus_modulation"])
+        elif metacog_assessment and "recommended_cwa_prior_nexus" in metacog_assessment:
+            prior = float(metacog_assessment["recommended_cwa_prior_nexus"])
+        elif self.starfire_ref is not None and hasattr(self.starfire_ref, "compute_purple_parallel_synthesis_weights"):
+            sf = self.starfire_ref.compute_purple_parallel_synthesis_weights(modality=mod_upper)
+            prior = float(sf["prior_nexus_modulation"])
+        else:
+            prior = 0.28 if mod_upper == "RED" else (0.72 if mod_upper == "BLUE" else 0.50)
+
+        if metacog_assessment and mod_upper == "PURPLE":
+            conf = float(metacog_assessment.get("confidence_calibration", 1.0))
+            # Mild analytical stabilization when uncertainty rises, keeping DYAD_FUSION centered
+            prior = min(0.58, max(0.44, prior - (1.0 - conf) * 0.04))
+
+        prior = round(min(max(prior, 0.10), 0.90), 4)
+        self.cwa_priors["P(Nexus)"] = prior
+        self.prior_update_count += 1
+        return prior
+
     # ──────────────────────────────────────────────────────────────
     # CWA 3.0: Bayesian Inference Engine
     # ──────────────────────────────────────────────────────────────
 
-    def calculate_cwa_3_0(self, prompt_features: Dict[str, float]) -> CWARoutingDecision:
+    def calculate_cwa_3_0(
+        self,
+        prompt_features: Dict[str, float],
+        metacog_assessment: Optional[Dict[str, Any]] = None,
+        modality: Optional[str] = None,
+        starfire_weights: Optional[Dict[str, Any]] = None,
+    ) -> CWARoutingDecision:
         """
         CWA 3.0: Bayesian Inference Engine — P(Nexus | Prompt).
         
-        Uses prompt complexity, ambiguity, and verifiable reward history
-        to calculate the posterior probability for routing decisions.
+        Uses prompt complexity, ambiguity, novelty, and live Layer 0/1
+        Dragon + Starfire metacognitive priors to calculate the posterior
+        probability for routing decisions.
         
         Equation 2.2: P(Nexus|Prompt) = P(Prompt|Nexus) * P(Nexus) / P(Prompt)
         
@@ -124,16 +197,23 @@ class Y789NexusEngine:
             0.3 <= P <= 0.7:  DYAD_FUSION (M4 concurrent execution, RRF fusion)
             P > 0.7:          NEXUS_DOMINANT (synthetic, high-reasoning)
         """
+        if metacog_assessment is not None or modality is not None or starfire_weights is not None:
+            eff_mod = modality or (getattr(self.dragon_ref, "modality", "PURPLE") if self.dragon_ref else "PURPLE")
+            self.update_priors_from_sovereign_drivers(
+                metacog_assessment=metacog_assessment,
+                modality=eff_mod,
+                starfire_weights=starfire_weights,
+            )
+
         complexity = prompt_features.get("complexity", 0.5)
         ambiguity = prompt_features.get("ambiguity", 0.3)
         novelty = prompt_features.get("novelty", 0.3)
         
-        # Bayesian posterior calculation
-        # P(Prompt|Nexus) increases with complexity and ambiguity
-        p_prompt_given_nexus = 0.3 + (0.4 * complexity) + (0.3 * ambiguity)
+        # Bayesian posterior calculation incorporating complexity, ambiguity, and novelty
+        p_prompt_given_nexus = 0.28 + (0.36 * complexity) + (0.28 * ambiguity) + (0.08 * novelty)
         p_prompt_given_nexus = min(max(p_prompt_given_nexus, 0.0), 1.0)
         
-        # P(Nexus) = prior belief (updated by RLVR feedback)
+        # P(Nexus) = prior belief (updated by RLVR + Dragon/Starfire drivers)
         p_nexus = self.cwa_priors.get("P(Nexus)", 0.5)
         
         # P(Prompt) = marginal (normalization)
@@ -260,12 +340,20 @@ class Y789NexusEngine:
         RRF_score(d) = sum(1 / (k + r(d))) for each ranker r
         Where k = 60 (dampening constant)
         """
-        fusion_prompt = (
-            "FUSE THE FOLLOWING PERSPECTIVES into a single, cohesive response.\n"
-            f"ANALYTICAL (Hard Edge / Y789):\n{output1.text}\n\n"
-            f"SYNTHETIC (Tough Spine / Nexus):\n{output2.text}"
+        effective_sys = self._resolve_sovereign_system_prompt(system_prompt)
+        starfire_tag = (
+            self.starfire_ref.format_starfire_header()
+            if (self.starfire_ref is not None and hasattr(self.starfire_ref, "format_starfire_header"))
+            else "[STARFIRE SIX-POINT STAR: V=[1.0, 1.0, 1.0]^T | EPF=0.0]"
         )
-        return await self.nexus.generate(fusion_prompt, system_prompt)
+        fusion_prompt = (
+            f"{starfire_tag}\n"
+            "FUSE THE FOLLOWING PERSPECTIVES via Purple Parallel Synthesis & Higher-Order Metacognition "
+            "(bridge non-obvious cross-domain invariants, challenge hidden assumptions, enforce EPF=0.0):\n"
+            f"ANALYTICAL (Hard Edge / Y789 / Neji):\n{output1.text}\n\n"
+            f"SYNTHETIC (Tough Spine / Nexus / Shikamaru):\n{output2.text}"
+        )
+        return await self.nexus.generate(fusion_prompt, effective_sys)
 
     # ──────────────────────────────────────────────────────────────
     # Zenitsu Method 3.0: Sequential Compute Protocol
@@ -288,11 +376,13 @@ class Y789NexusEngine:
         Utilizes the Shiva Eyes to structure the reasoning process.
         """
         D_raw = prompt
-        system_prompt = context.get("system_prompt", "")
+        system_prompt = self._resolve_sovereign_system_prompt(context.get("system_prompt", ""))
         
-        # Determine CWA routing weights
-        prompt_features = self._analyze_prompt(prompt)
-        routing = self.calculate_cwa_3_0(prompt_features)
+        # Determine CWA routing weights (reusing pre-computed routing when supplied)
+        routing = context.get("routing")
+        if routing is None:
+            prompt_features = self._analyze_prompt(prompt)
+            routing = self.calculate_cwa_3_0(prompt_features)
         nexus_weight = routing.p_nexus_given_prompt
 
         # --- Pass 1: Knowledge (Neji's Eye) ---
@@ -481,44 +571,99 @@ class Y789NexusEngine:
         self,
         prompt: str,
         h_smooth: float = 0.0,
-        token_stress_mpa: float = 145.0
+        token_stress_mpa: float = 145.0,
+        system_prompt: str = "",
+        metacog_assessment: Optional[Dict[str, Any]] = None,
+        modality: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
-        Full bicameral synthesis pipeline:
-        1. CWA 3.0 routing
-        2. Zenitsu 3.0 (K→U→W→Unification) via Shiva Eyes
-        3. Epiphany Equation mutation calculation
-        4. P-SSR / UGL trigger evaluation
+        Full bicameral synthesis pipeline (Action A-0 Active Sovereign Driver Coupled):
+        1. Layer 0 Dragon + Layer 1 Starfire system directive & CWA 3.0 prior modulation
+        2. Zenitsu 3.0 (K→U→W→Unification) via Shiva Eyes with non-empty sovereign grounding
+        3. Shiva Action Sovereign Dual-Lens analytical pass
+        4. Starfire Gate I behavioral D_KL & anti-drift verification
+        5. Epiphany Equation mutation & P-SSR / UGL trigger evaluation
         """
-        routing = self.calculate_cwa_3_0(self._analyze_prompt(prompt))
-        
-        # Execute Zenitsu Method 3.0 through the Shiva Eyes
-        zenitsu_output = await self.execute_zenitsu_method(
-            prompt, {"system_prompt": ""}
+        effective_sys = self._resolve_sovereign_system_prompt(system_prompt)
+        eff_modality = modality or (
+            getattr(self.dragon_ref, "modality", "PURPLE") if self.dragon_ref is not None else "PURPLE"
+        )
+        if metacog_assessment is None and self.dragon_ref is not None and hasattr(self.dragon_ref, "monitor"):
+            metacog_assessment = self.dragon_ref.monitor.self_assess(prompt, modality=eff_modality)
+
+        routing = self.calculate_cwa_3_0(
+            self._analyze_prompt(prompt),
+            metacog_assessment=metacog_assessment,
+            modality=eff_modality,
         )
         
-        # Shiva Action (independent analytical toolkit)
+        # Execute Zenitsu Method 3.0 through the Shiva Eyes with active sovereign directive
+        zenitsu_output = await self.execute_zenitsu_method(
+            prompt,
+            {
+                "system_prompt": effective_sys,
+                "routing": routing,
+            },
+        )
+        
+        # Shiva Action (Sovereign Dual-Lens EAM profile: Neji [Snake+Eagle], Shikamaru [Chameleon+Hawk], Itachi [Spider+Owl])
         shiva_report = await self.shiva_suite.execute(
-            prompt, lens_names=["Eagle", "Hawk", "Chameleon", "Spider", "Snake", "Owl"], passes=3
+            prompt,
+            lens_names=None,
+            passes=3,
+            eam_active=True,
+            eam_profile="sovereign_dst_matrix",
         )
         
         # Epiphany Equation (Omega_v8.2)
         abstract_thought_mutation = self.calculate_epiphany_mutation(
             prompt, h_smooth, token_stress_mpa
         )
+
+        # Starfire Gate I live behavioral D_KL & forbidden-pattern verification
+        imp_drive = float(
+            ((metacog_assessment or {}).get("dragon_imperatives") or {}).get(
+                "composite_imperative_drive", 0.95
+            )
+        )
+        starfire_gate_i: Optional[Dict[str, Any]] = None
+        if self.starfire_ref is not None and hasattr(self.starfire_ref, "evaluate_output_integrity"):
+            starfire_gate_i = self.starfire_ref.evaluate_output_integrity(
+                text=str(zenitsu_output),
+                analytical_weight=routing.analytical_weight,
+                synthetic_weight=routing.synthetic_weight,
+                purple_active=(eff_modality.upper() == "PURPLE"),
+                dragon_imperative_drive=imp_drive,
+                h_smooth=h_smooth,
+                record_live=True,
+            )
         
         result = {
             "primary_engine": routing.routing_mode,
             "y789_weight": routing.analytical_weight,
             "nexus_weight": routing.synthetic_weight,
+            "cwa_prior_p_nexus": self.cwa_priors.get("P(Nexus)", 0.5),
             "cwa_posterior": routing.p_nexus_given_prompt,
             "zenitsu_output": zenitsu_output,
             "shiva_report": shiva_report,
             "epiphany_mutation": abstract_thought_mutation,
+            "sovereign_driver_telemetry": {
+                "system_prompt_non_empty": bool(effective_sys.strip()),
+                "system_prompt_chars": len(effective_sys),
+                "dragon_modality": eff_modality,
+                "prior_update_count": self.prior_update_count,
+                "starfire_gate_i": starfire_gate_i,
+            },
             "status": "BICAMERAL_SPLIT_OPTIMIZED"
         }
         
-        if abstract_thought_mutation > self.sigma_rogue_threshold:
+        if starfire_gate_i and starfire_gate_i.get("recalibration_required"):
+            result["status"] = "STARFIRE_PSSR_RECALIBRATION_TRIGGERED"
+            result["mandate"] = (
+                "Starfire Gate I identity/voice drift detected: "
+                "Invoke P-SSR recalibration and re-anchor to V_identity = [1.0, 1.0, 1.0]^T (EPF=0.0)."
+            )
+        elif abstract_thought_mutation > self.sigma_rogue_threshold:
             result["status"] = "UGL_TRIGGERED"
             result["mandate"] = (
                 "Uncertainty-Guided Lookback (UGL) forced: "

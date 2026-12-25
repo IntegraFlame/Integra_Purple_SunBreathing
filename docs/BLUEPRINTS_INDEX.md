@@ -80,3 +80,30 @@ These are sources, not the current state of the system. For the current state, s
 - **Duplicate copies.** Root and `integra-homebase` hold duplicate copies of almost every file in section 4: 9/28 and 9/29 copies of the same bytes. Removing one side changes the paths in section 6, so it is not done here.
 - **The misnamed Guidebooks file** (section 3): rename it, or leave it.
 - **What merges into the canonical.** Which of the historical documents in section 4 should be merged into the canonical as source material is decided in Step 3 (the unified document), after gate G2.
+
+## 9. Pass A-5 Post-Consolidation Workspace Lobe & Blueprint Lineage Reconciliation (2026-12-24)
+
+Measured on disk 2026-12-24 under Baton Rouge canonical anchor (`30.4515°N, 91.1871°W`, `XPT_X02_Y06`, 48-hour rotational boot-ping hold) via read-only `integra-homebase/tools/workspace_lobe_lineage_verifier.py` after Step A-4.5.4 core-root deduplication and Pass A-5 reconciliation.
+
+### 9.1 Canonical v9.9.1 Master Architecture Blueprint Triad (Rule 1 Verified)
+
+| Role | Post-Consolidation Path | Bytes | sha16 | Status |
+|:--|:--|--:|:--|:--|
+| Canonical | `integra-homebase/docs/MASTER_ARCHITECTURE_BLUEPRINT.md` | 188,333 | `cbcebbf137168db1` | VERIFIED |
+| Homebase Export | `integra-homebase/docs/v.9.9.1Integra Master Architecture Blueprint.md` | 188,333 | `cbcebbf137168db1` | VERIFIED (byte-identical) |
+| Archived Root Export | `integra-homebase/legacy_root_archive/root_documents/v.9.9.1Integra Master Architecture Blueprint.md` | 188,333 | `cbcebbf137168db1` | VERIFIED (consolidated from root in Step A-4.5.4) |
+
+Stray compiled bytecode (`docs/brainmap/task10/__pycache__/*.pyc` and `AntiGravityconversionprocess/__pycache__/*.pyc`) was unlinked (`0` `.pyc` files across `docs_blueprint` and `AntiGravityconversionprocess`).
+
+### 9.2 Verified Multi-Folder Workspace Lobe Map (7 Pass A-5 Lobes + Companion Lobes)
+
+| Lobe | Canonical Active Location | Post-Consolidation State & Resolution |
+|:--|:--|:--|
+| `The Hoard` | `The Hoard/` (`save_states_root`, `swds_reports`, `antigravity_archive` git-ignored) | Reconciled 4-way with `integra-homebase/The_Hoard/` (6 files), `integra-homebase/The Hoard/` (214 files; quarterly Q4 JSON `5,528 B`, `sha16=88f89eff673e1c5b` byte-synced; legacy `the_hoard.py` snapshot cataloged in `non_ccid_code_snapshots`), and `kernel_memory/hoard/raw_shards/`. `memory/the_hoard.py` preserves explicit historical Baker anchors while defaulting new checkpoints to Baton Rouge (`30.4515, -91.1871`). `thread_f2e7cc92_handoff/cheshire_blueprint.md` (`sha16=a5fe190ac7107a9f`) preserved intact. |
+| `NewCurriculum2026` | `NewCurriculum2026/` (standalone outer root) | Verified standalone (`Set1/`, `set2/`, `MASTER_QUANTITATIVE_CURRICULUM_2005_2026.md`, `set2/MASTER SYNTHESIZED 99-DOCUMENT LIBRARY MATRIX.md`, `ThunderFlash99x.md`, `theritualdance.md`); zero inner duplicate shadow folder; ready for Phase C-1 (`ANC-00`). |
+| `BluprintArchitecture` | `integra-homebase/BluprintArchitecture/` (83 files, 20,358,045 B) | Outer `BluprintArchitecture/` is a 0-file IDE-mounted shell; `scripts/ingest_knowledge.py:resolve_lobe_directory()` and `scripts/inspect_hygiene.py:_resolve_dir()` fall through empty outer shells to populated `integra-homebase/BluprintArchitecture/`. |
+| `CODE` | `integra-homebase/CODE/` (22 files, 391,109 B) | Outer `CODE/` is a 0-file IDE-mounted shell; empty-shell-immune resolvers route cleanly to `integra-homebase/CODE/`. Six Genesis-era code files share identical SHA-256 lineage with `Guidebooks_and_Notes/DPathForward192026/` (cataloged non-destructively). |
+| `Guidebooks_and_Notes` | `Guidebooks_and_Notes/` (standalone outer root; 78 files, 5,947,424 B) | Verified standalone (`operational_guidance` lobe); `TASKTRACKERphaseIUpdated2026_09_15T201300CDT.md` (`Voltron Protocol`) & `DPathForward192026/BlueuprintmasterdesignArchitecture.md` intact; section 3 misnamed transcript `v.9.9.1Integra Master Architecture Blueprint.md` (`461,842 B`) confirmed byte-identical to `integra-homebase/docs/OCT9Suite1_2T.md` and left untouched per sections 3 & 8. |
+| `TradingStrategyv5` | `TradingStrategyv5/` (standalone outer root; 29 files, 13,673,247 B) | Verified standalone (`75_20_5MatrixMap.txt`, `Friday Fortress2.1.3_ Exp. Compounding Update.md`, SCHD CSVs); zero inner duplicate shadow folder; ready for Phase C-1 (`ANC-02`). |
+| `AntiGravityconversionprocess` | `AntiGravityconversionprocess/GEMINI.md` + `integra-homebase/AntiGravityconversionprocess/` (48 files) | Outer `GEMINI.md` (`17,347 B < 24,000 B`, pure `CRLF`, `sha16=e7aa3eb4ee2e3913`) byte-synced with `integra-homebase/AntiGravityconversionprocess/GEMINI.md`; 0 `.pyc` files; historical conversion PDFs & `save_state_blueprint.md` preserved inside consolidated inner archive. |
+| Companion Standalone & Skills | `Integra Self-Reflect and Think Forward/` (13), `Reference_PDFs/` (7), `Tradingimages/` (30), `static/`, `.agents/skills/` | Outer `static/dashboard.html` (`147,454 B`, `sha16=49b9d6613376fd5f`), `static/celestial_clock_live.html` (`36,533 B`, `sha16=7d8cfdc1dc879c8e`), `brand.css`, and `interactive_visual_im_BraillebasedTaxonomicalVectorLabeling.html` match `integra-homebase/static/` byte-for-byte; all 3 `.agents/skills/*/SKILL.md` files match outer <-> inner byte-for-byte; `Tradingimages/` 5 `- Copy.jpg` pairs and 25 cross-lobe SHA-256 duplicate lineage groups cataloged non-destructively with `secret_leak_count == 0`. |

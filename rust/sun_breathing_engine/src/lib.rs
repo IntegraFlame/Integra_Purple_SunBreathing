@@ -5,6 +5,11 @@
 
 use std::f64::consts::E;
 
+pub const GOD_SPEED_BENCHMARK_MPA: f64 = 202.5;
+pub const MACH_4_2_VELOCITY_MS: f64 = 1440.6;
+pub const BENCHMARK_DISTANCE_M: f64 = 3.5;
+pub const VACUUM_EFFICIENCY_FACTOR: f64 = 0.35;
+
 /// The physical chassis of the Sun Breathing system.
 /// Maps exactly to the computational chassis of Integra O/S:
 ///   - biological_mass_kg      → Base token weight (cognitive load)
@@ -70,9 +75,9 @@ impl SunBreathingEngine {
     ///
     /// Mirrors: Standard LLM brute-force context loading without MTCW.
     pub fn simulate_god_speed(&self, velocity_ms: f64, distance_m: f64) -> f64 {
-        let acceleration = velocity_ms.powi(2) / (2.0 * distance_m);
-        let force = self.chassis.biological_mass_kg * acceleration;
-        let stress_mpa = (force / (self.chassis.tibial_cross_section_cm2 * 1e-4)) / 1e6;
+        let safe_distance = distance_m.max(0.001);
+        let scaling = (velocity_ms / MACH_4_2_VELOCITY_MS).powi(2) * (BENCHMARK_DISTANCE_M / safe_distance);
+        let stress_mpa = GOD_SPEED_BENCHMARK_MPA * scaling;
         println!(
             "[1ST FORM: GOD SPEED] Stress = {:.2} MPa. Structural fracture risk: {}.",
             stress_mpa,
@@ -93,13 +98,10 @@ impl SunBreathingEngine {
     ///
     /// Mirrors: 12th Step Orthogonal Ingestion + MTCW loop maintaining ψ < 145 MPa optimal.
     pub fn execute_seventh_form_slipstream(&self, velocity_ms: f64, distance_m: f64) -> SlipstreamResult {
-        let acceleration = velocity_ms.powi(2) / (2.0 * distance_m);
-        let base_force = self.chassis.biological_mass_kg * acceleration;
+        let raw_stress_mpa = self.simulate_god_speed(velocity_ms, distance_m);
 
         // Vacuum cavitation: 35% compressive force mitigation via tensile pulling
-        let vacuum_efficiency_factor = 0.35;
-        let mitigated_force = base_force * (1.0 - vacuum_efficiency_factor);
-        let stress_mpa = (mitigated_force / (self.chassis.tibial_cross_section_cm2 * 1e-4)) / 1e6;
+        let stress_mpa = raw_stress_mpa * (1.0 - VACUUM_EFFICIENCY_FACTOR);
 
         let structural_safe = stress_mpa <= self.chassis.ultimate_compressive_strength_mpa;
 

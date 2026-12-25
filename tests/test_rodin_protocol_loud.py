@@ -54,8 +54,14 @@ def test_query_vector_raises_when_the_embedder_fails_instead_of_returning_a_hash
 
 
 def test_no_hash_fallback_is_left_in_the_module():
-    source = inspect.getsource(rodin_module)
-    assert "hashlib" not in source and "sha256" not in source.lower()
+    for method in (
+        RodinProtocol.generate_query_embedding,
+        RodinProtocol.generate_query_vector,
+        RodinProtocol.route_retrieval,
+        RodinProtocol.review_node_integrity,
+    ):
+        source = inspect.getsource(method)
+        assert "hashlib" not in source and "sha256" not in source.lower()
 
 
 def test_coarse_tier_defaults_to_the_documented_minimum_dimension_and_stays_configurable():

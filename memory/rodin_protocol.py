@@ -32,6 +32,11 @@ import math
 import time
 from typing import List, Dict, Any, Tuple, Optional, Union
 
+try:
+    from temporal.celestial_sentinel import celestial_time
+except Exception:  # pragma: no cover
+    celestial_time = time.time
+
 from memory.embedding_service import (
     EmbeddingResult,
     EmbeddingService,
@@ -218,7 +223,7 @@ class RodinProtocol:
 
         Returns True if ANY neighbor is stale (conservative approach).
         """
-        current_time = time.time()
+        current_time = float(celestial_time())
         for n in neighbors:
             timestamp = n.get("created_at", n.get("stale_timestamp", current_time))
             if isinstance(timestamp, (int, float)):
@@ -802,7 +807,7 @@ class RodinProtocol:
 
         tp_eng = self._throughput_engine or NEURAL_GRID_THROUGHPUT_ENGINE
         cit_eng = self._cit_grid_engine or PHOENIX_CELESTIAL_GRID_ENGINE
-        epoch_val = int(time.time() if search_epoch_sec is None else search_epoch_sec)
+        epoch_val = int(celestial_time() if search_epoch_sec is None else search_epoch_sec)
 
         tp_eval = tp_eng.evaluate_neural_grid_throughput(
             query_text=prompt,
@@ -936,6 +941,7 @@ class CompleteNeuralGridRouterV2:
     BRAILLE_BASE = 0x2800
     DIM_COARSE = 64
     DIM_FULL = 768
+    MAX_CHECKPOINT_CHAIN = 500
 
     def __init__(self, max_context_tokens: int = 200000, k_neighbors: int = 7, sigma: float = 0.50):
         self.max_context_tokens = max_context_tokens
@@ -945,28 +951,18 @@ class CompleteNeuralGridRouterV2:
         self.shadow_state_warm_cache: Dict[str, PlotPoint768D] = {}
         self.trigger_confidence_map: Dict[str, Dict[str, float]] = {}
         self.checkpoint_chain: List[CheckpointerSnapshot] = []
+        self._checkpoint_seq: int = 0
 
     @classmethod
     def encode_mrl_768d_and_64d(cls, text: str) -> Tuple[List[float], List[float]]:
-        raw_768 = [0.0] * cls.DIM_FULL
-        tokens = text.lower().replace("?", "").replace(".", "").replace(",", "").split() or [text]
-        shingles = tokens + [f"{tokens[i]}_{tokens[i + 1]}" for i in range(len(tokens) - 1)]
+        """
+        Delegates to `PhoenixCelestialGridEngine.unfold_mrl_768d_and_64d` (3-block
+        domain-separated SHA-512 bit unfolding) for bit-for-bit cross-engine parity
+        and zero periodic cloning across dimensions 0..767.
+        """
+        from memory.braille_atlas_engine import PhoenixCelestialGridEngine
 
-        for tok in shingles:
-            digest = hashlib.sha512(tok.encode("utf-8")).digest()
-            for i in range(cls.DIM_FULL):
-                w = 2.0 if i < cls.DIM_COARSE else 1.0
-                byte_val = digest[i % len(digest)]
-                bit = (byte_val >> (i % 8)) & 1
-                raw_768[i] += w if bit else -w
-
-        norm_768 = math.sqrt(sum(x * x for x in raw_768)) or 1.0
-        vec_768 = [x / norm_768 for x in raw_768]
-
-        slice_64 = vec_768[: cls.DIM_COARSE]
-        norm_64 = math.sqrt(sum(x * x for x in slice_64)) or 1.0
-        vec_64 = [x / norm_64 for x in slice_64]
-        return vec_64, vec_768
+        return PhoenixCelestialGridEngine.unfold_mrl_768d_and_64d(text)
 
     @classmethod
     def _encode_morton_braille_4(cls, y16: int, x16: int) -> str:
@@ -1109,9 +1105,10 @@ class CompleteNeuralGridRouterV2:
         ).encode("utf-8")
         digest = hashlib.sha256(state_payload).hexdigest()[:20]
 
+        self._checkpoint_seq += 1
         snap = CheckpointerSnapshot(
             thread_id=thread_id,
-            step_index=len(self.checkpoint_chain) + 1,
+            step_index=self._checkpoint_seq,
             plot_point_id=plot_point_id,
             sequence_stages_completed=["1_FREEZE", "2_SERIALIZE", "3_COMMIT", "4_RESUME"],
             serialized_state_sha256=digest,
@@ -1121,6 +1118,8 @@ class CompleteNeuralGridRouterV2:
             heaviside_halt_triggered=heaviside_halt,
         )
         self.checkpoint_chain.append(snap)
+        if len(self.checkpoint_chain) > self.MAX_CHECKPOINT_CHAIN:
+            del self.checkpoint_chain[:-self.MAX_CHECKPOINT_CHAIN]
         return snap
 
     def compute_knn_density(self, scored_768: List[Tuple[float, float, PlotPoint768D]]) -> float:
@@ -1472,7 +1471,7 @@ class MonthlyDataDispersalEngine:
             "compression_ratio": round(len(compressed_bytes) / max(1, len(raw_bytes)), 4),
             "compression_level": 9,
             "lexicon_sha256": lexicon_sha256,
-            "updated_at": time.time(),
+            "updated_at": float(celestial_time()),
         }
         _write_json_atomic(manifest_path, lex_manifest)
 
@@ -1490,7 +1489,7 @@ class MonthlyDataDispersalEngine:
             "raw_bytes": len(raw_bytes),
             "compressed_zlib_bytes": len(compressed_bytes),
             "lexicon_sha256": lexicon_sha256,
-            "created_at": time.time(),
+            "created_at": float(celestial_time()),
         }
         if sub is not None:
             sub.get_collection("lexicon_batches").update_one(

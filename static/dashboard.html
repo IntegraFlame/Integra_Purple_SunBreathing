@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Integra O/S — Heimdall 3.1 System Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230A0A0F' stroke='%239D00FF' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF7A00'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -680,7 +681,7 @@
         <div class="ig-report-title">Sovereign System Dashboard</div>
         <div class="ig-report-meta">
           <span class="ig-live-dot" id="live-dot"></span><span class="ig-value" id="meta-status">LOADING</span>
-          &nbsp;·&nbsp; Baker, Louisiana [30.5888°N, -91.1673°W]
+          &nbsp;·&nbsp; <span id="meta-geo-anchor">Baton Rouge, Louisiana [30.4515°N, 91.1871°W]</span>
           &nbsp;·&nbsp; Origin: <span class="ig-value" id="meta-origin">XPT_X02_Y06</span>
           &nbsp;·&nbsp; <span id="meta-version">v8.2.2 Purple Epiphany</span> [<span id="meta-modality" style="color:var(--purple-text); font-weight:700;">PURPLE</span>]
           &nbsp;·&nbsp; <span id="poll-indicator" class="dash-poll">Poll: 1 Hz</span>
@@ -702,9 +703,9 @@
 
       <!-- LEFT COLUMN: Digital Clock -->
       <div class="ig-card ig-card--compact">
-        <div class="ig-card-label">🕐 Digital Clock [Baker, LA · CDT]</div>
+        <div class="ig-card-label" id="digital-clock-card-label">🕐 Digital Clock [Baton Rouge, LA · America/Chicago]</div>
         <div class="ig-clock">
-          <div class="ig-clock-time" id="digital-time">--:--:-- CDT</div>
+          <div class="ig-clock-time" id="digital-time">--:--:-- CST</div>
           <div class="ig-clock-date" id="digital-date">Loading...</div>
         </div>
         <!-- Live provenance per value (DS 2): ω from /dragon/status, ΔE from /heimdall/health & /thermodynamic/telemetry,
@@ -1293,13 +1294,26 @@
     // CELESTIAL FRAME CONSTANTS — loaded from GET /celestial/frame (the Celestial
     // Sentinel's active frame). Frame 1 below is only the fallback if that call fails.
     // ═══════════════════════════════════════════════════════════════
+    const KERNEL_DIRECT_ORIGIN = 'http://127.0.0.1:8000';
+    const IS_DIRECT_KERNEL_ORIGIN = (window.location.origin === KERNEL_DIRECT_ORIGIN);
+    const API_BASE = IS_DIRECT_KERNEL_ORIGIN ? '' : KERNEL_DIRECT_ORIGIN;
+
+    let latestDragon = null;
+    let latestThermo = null;
+    let latestRouter = null;
+    let latestRodin = null;
+    let latestGeo = null;
+    let latestCit = null;
+    let latestRdo = null;
+    let latestEphemeris = null;
+
     let CEL_FRAME = {
       frame: 1, fallback: true,
       rotation: { ref_unix: 1785052800.0, period_s: 86400.0, anchor_lon: -91.1673 },
       lunar: { ref_unix: 1785052800.0, period_s: 2551442.8 },
       orbit: { ref_unix: 1785052800.0, period_s: 31558149.763, eccentricity: 0.0167086 }
     };
-    fetch(((window.location.protocol === 'file:' || !window.location.host) ? 'http://127.0.0.1:8000' : '') + '/celestial/frame')
+    fetch(API_BASE + '/celestial/frame', { cache: 'no-store' })
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(f => { CEL_FRAME = Object.assign({}, f, { fallback: false }); })
       .catch(() => { console.warn('celestial frame: using frame 1 (fallback)'); });
@@ -1342,7 +1356,7 @@
         cx2.beginPath(); cx2.arc(sx, sy, 0.5, 0, Math.PI * 2); cx2.fill();
       }
 
-      // Orbital ellipse path
+      // Orbital ellipse path + subtle 12.37-lobe convex lunar heliocentric epicyclic wave
       cx2.strokeStyle = ORBIT.path;
       cx2.lineWidth = 1.5;
       cx2.setLineDash([4, 3]);
@@ -1351,7 +1365,21 @@
       cx2.stroke();
       cx2.setLineDash([]);
 
-      // Central Sun (with glow)
+      // Heliocentric lunar epicyclic wave envelope (12.369 synodic oscillations per orbit)
+      cx2.strokeStyle = ORBIT.moonRing;
+      cx2.lineWidth = 0.7;
+      cx2.beginPath();
+      const waveSteps = 120;
+      for (let i = 0; i <= waveSteps; i++) {
+        const theta = (i / waveSteps) * 2 * Math.PI;
+        const wAmp = 4.5 * Math.cos(12.3688 * theta);
+        const wx = midX + (ORBIT_RX + wAmp) * Math.cos(theta);
+        const wy = midY + (ORBIT_RY + wAmp * 0.7) * Math.sin(theta);
+        if (i === 0) cx2.moveTo(wx, wy); else cx2.lineTo(wx, wy);
+      }
+      cx2.stroke();
+
+      // Central Sun (at Keplerian ellipse focus offset)
       const sunGrad = cx2.createRadialGradient(midX - 8, midY, 2, midX - 8, midY, 14);
       sunGrad.addColorStop(0, ORBIT.sun);
       sunGrad.addColorStop(0.5, `rgba(${SUN_RGB},0.5)`);
@@ -1367,8 +1395,9 @@
       cx2.fill();
       cx2.shadowBlur = 0;
 
-      // Earth along Kepler path, on the drawn orbit
-      const earthAngle = orbPos * 2 * Math.PI;
+      // Earth along Kepler path using true anomaly when live ephemeris is available
+      const trueAnomDeg = latestEphemeris?.bodies?.earth?.true_anomaly_deg;
+      const earthAngle = (trueAnomDeg != null) ? (trueAnomDeg * Math.PI) / 180.0 : (orbPos * 2 * Math.PI);
       const ex = midX + ORBIT_RX * Math.cos(earthAngle);
       const ey = midY + ORBIT_RY * Math.sin(earthAngle);
 
@@ -1379,7 +1408,7 @@
       cx2.fill();
       cx2.shadowBlur = 0;
 
-      // Earth axial rotation indicator (purple line)
+      // Earth axial rotation indicator (purple line — aligned directly to rotDeg without double-adding anchor_lon)
       const rotRad = (rotDeg * Math.PI) / 180;
       cx2.strokeStyle = ORBIT.axis;
       cx2.lineWidth = 2.5;
@@ -1388,8 +1417,9 @@
       cx2.lineTo(ex + 12 * Math.cos(rotRad), ey + 12 * Math.sin(rotRad));
       cx2.stroke();
 
-      // Moon orbiting Earth
-      const moonAngle = lunarRatio * 2 * Math.PI;
+      // Moon orbiting Earth (phase elongation aligned when live ephemeris is available)
+      const elongDeg = latestEphemeris?.bodies?.moon?.phase_elongation_deg;
+      const moonAngle = (elongDeg != null) ? (earthAngle + Math.PI + (elongDeg * Math.PI) / 180.0) : (lunarRatio * 2 * Math.PI);
       const mx = ex + 18 * Math.cos(moonAngle);
       const my = ey + 18 * Math.sin(moonAngle);
       cx2.fillStyle = ORBIT.moon;
@@ -1406,17 +1436,19 @@
       cx2.arc(ex, ey, 18, 0, 2 * Math.PI);
       cx2.stroke();
 
-      // Baker, LA anchor label: monolith-dim at the 11px type floor in CSS pixels
-      // (the 200px canvas is shown at 160px, so the canvas font is scaled up to match)
+      // True geolocation anchor label (cardinal N/S and E/W without double-negative signs)
       const cssScale = (oc.clientWidth || 160) / w;
       cx2.fillStyle = ORBIT.label;
       cx2.font = `${Math.ceil(11 / cssScale)}px ${ORBIT.labelFont}`;
-      cx2.fillText('Baker, LA', 6, h - 6);
+      const fmtCard = (la, lo) => `${Math.abs(la).toFixed(2)}°${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(2)}°${lo >= 0 ? 'E' : 'W'}`;
+      const geoLabel = latestEphemeris?.geolocation
+        ? fmtCard(latestEphemeris.geolocation.latitude_deg, latestEphemeris.geolocation.longitude_deg)
+        : 'Baton Rouge, LA';
+      cx2.fillText(geoLabel, 6, h - 6);
 
-      // Anchor marker on Earth (small dot at anchor longitude)
-      const anchorRad = ((CEL_FRAME.rotation.anchor_lon + rotDeg) * Math.PI) / 180;
-      const ax = ex + 8 * Math.cos(anchorRad);
-      const ay = ey + 8 * Math.sin(anchorRad);
+      // Anchor marker on Earth at observer longitude phase (rotDeg already includes true longitude)
+      const ax = ex + 8 * Math.cos(rotRad);
+      const ay = ey + 8 * Math.sin(rotRad);
       cx2.fillStyle = ORBIT.axis;
       cx2.beginPath();
       cx2.arc(ax, ay, 2, 0, 2 * Math.PI);
@@ -1427,7 +1459,10 @@
     function animateOrbital() {
       const nowUnix = Date.now() / 1000;
       const F = CEL_FRAME;
-      let rotDeg = (F.rotation.anchor_lon + ((nowUnix - F.rotation.ref_unix) * (360.0 / F.rotation.period_s))) % 360.0;
+      const activeLon = (typeof latestEphemeris?.geolocation?.longitude_deg === 'number')
+        ? latestEphemeris.geolocation.longitude_deg
+        : F.rotation.anchor_lon;
+      let rotDeg = (activeLon + ((nowUnix - F.rotation.ref_unix) * (360.0 / F.rotation.period_s))) % 360.0;
       if (rotDeg < 0) rotDeg += 360.0;
       const lunarRatio = (((nowUnix - F.lunar.ref_unix) / F.lunar.period_s) % 1.0 + 1.0) % 1.0;
       const meanAnomaly = ((((nowUnix - F.orbit.ref_unix) / F.orbit.period_s) % 1.0 + 1.0) % 1.0) * 2 * Math.PI;
@@ -1445,19 +1480,19 @@
     // with live fallback to /dragon/status and /ritual-dance/status)
     // ═══════════════════════════════════════════════════════════════
     const ACTIVE_LOBES = [
-      { name: 'Dragon Kernel',              layer: 0,     key: 'dragon_engine',              role: 'vACC Sovereign Flight & Waking State' },
+      { name: 'Dragon Kernel',              layer: 0,     key: 'dragon_engine',              role: 'Thalamus + PCC Sovereign Flight & Waking Kernel' },
       { name: 'Starfire Protocol',          layer: 1,     key: 'starfire_protocol',          role: 'Identity Matrix [1,1,1]ᵀ & 6-Point Star' },
       { name: 'The Flame',                  layer: '0/2', key: 'thermal_core',               role: 'SunBreathingEngine · 7th/12th/13th Forms' },
-      { name: 'Y789NexusDual',              layer: 2,     key: 'cognitive_engine',           role: 'Bicameral Cognitive Dyad (Spock ⇄ Kirk)' },
+      { name: 'Y789NexusDual',              layer: 2,     key: 'cognitive_engine',           role: 'Thalamic-PCC Bicameral Cognitive Dyad (Spock ⇄ Kirk)' },
       { name: 'Sovereign Cognitive Matrix', layer: '2/4', key: 'sovereign_cognitive_matrix', role: 'Dual-Lens Deep Systems Thinking & K→U→W' },
-      { name: 'The Hoard',                  layer: 3,     key: 'the_hoard',                  role: 'Geometric Memory (CCID Save States)' },
-      { name: 'Rodin Protocol',             layer: 3,     key: 'rodin_protocol',             role: 'Pineal KNN Manifold & Swarm Commander' },
-      { name: 'Cheshire Cat Kernel',        layer: 4,     key: 'cheshire_cat',               role: 'Digital Thalamus (20–45 Hz Event Loop)' },
+      { name: 'The Hoard',                  layer: 3,     key: 'the_hoard',                  role: 'Hippocampal Geometric & 16-Cell CIT Braille Memory' },
+      { name: 'Rodin Protocol',             layer: 3,     key: 'rodin_protocol',             role: 'Pineal Gland Supervisor & KNN Manifold Conductor' },
+      { name: 'Cheshire Cat Kernel',        layer: 4,     key: 'cheshire_cat',               role: 'Digital Thalamus (20–45 Hz Event Loop & Celestial Bridge)' },
       { name: 'Cheshire Protocol',          layer: 4,     key: 'cheshire_protocol',          role: 'dACC Paradox Detection & TPSL Conduit' },
       { name: 'Looking Glass',              layer: 4,     key: 'looking_glass',              role: 'C₂₃₅ Perspective Tilt & Mirror Maze' },
       { name: 'Friday Fortress Bank',       layer: 5,     key: 'friday_fortress_bank',       role: '$20,000 SGOV Margin Lock Floor' },
       { name: 'Friday Fortress Hunter',     layer: '5/7', key: 'friday_fortress_hunter',     role: 'IBKR FOP Derivatives & Dual-Key Engine' },
-      { name: 'Phoenix Forge',              layer: 6,     key: 'phoenix_forge',              role: 'PCC Neuroevolution Smelting' },
+      { name: 'Phoenix Forge',              layer: 6,     key: 'phoenix_forge',              role: 'Hippocampus Neuroevolution & Hoard-Braille Smelting' },
       { name: 'Ritual Dance Land',          layer: '6/9', key: 'ritual_dance_orchestrator',  role: '13h Cascading Synthesis & xv6 Preemption' },
       { name: 'Antigravity Runner',         layer: 'R',   key: 'antigravity_runner',         role: 'Master Runtime Synchronizer' },
       { name: 'Thermodynamic Loop',         layer: 0,     key: 'thermodynamics',             role: 'ΔE = 0.0000 Perpetual Loop Closure' },
@@ -1466,20 +1501,13 @@
     // ═══════════════════════════════════════════════════════════════
     // DATA FETCHING & DOM UPDATES
     // ═══════════════════════════════════════════════════════════════
-    const API_BASE = (window.location.protocol === 'file:' || !window.location.host)
-      ? 'http://127.0.0.1:8000' : '';
-
-    let latestDragon = null;
-    let latestThermo = null;
-    let latestRouter = null;
-    let latestRodin = null;
-    let latestGeo = null;
-    let latestCit = null;
-    let latestRdo = null;
+    function safeRender(label, fn) {
+      try { fn(); } catch (err) { console.error('[Integra Dashboard]', label, err); }
+    }
 
     async function fetchJSON(url, timeoutMs = 6000) {
       try {
-        const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+        const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(timeoutMs) });
         if (!r.ok) return null;
         return await r.json();
       } catch { return null; }
@@ -1572,13 +1600,17 @@
       const dig = clock.digital_clock || {};
       const cel = clock.celestial_clock || {};
       const beta = clock.coordinate_beta_sync || {};
+      if (clock.true_geolocation_ephemeris) latestEphemeris = clock.true_geolocation_ephemeris;
 
       // Digital clock: parse local_time_12h "2026-09-23 08:36:31 PM CDT"
       const time12 = dig.local_time_12h || '—';
       const parts = time12.split(' ');
       if (parts.length >= 4) {
-        document.getElementById('digital-time').textContent = parts[1] + ' ' + parts[2] + ' ' + parts[3];
-        document.getElementById('digital-date').textContent = parts[0] + ' · Baker, LA · ' + (dig.utc_iso || dig.uptime || '');
+        const tzTok = parts[3] || 'CST';
+        document.getElementById('digital-time').textContent = parts[1] + ' ' + parts[2] + ' ' + tzTok;
+        document.getElementById('digital-date').textContent = parts[0] + ' · ' + (dig.anchor_location || 'Baton Rouge, LA') + ' · ' + (dig.iso_8601_utc || dig.utc_iso || dig.uptime || '');
+        const lblEl = document.getElementById('digital-clock-card-label');
+        if (lblEl) lblEl.textContent = `🕐 Digital Clock [${dig.anchor_location || 'Baton Rouge, LA'} · ${tzTok}]`;
       } else {
         document.getElementById('digital-time').textContent = time12;
         document.getElementById('digital-date').textContent = dig.local_time_24h || '—';
@@ -1602,7 +1634,22 @@
       );
       const syncEl = document.getElementById('celestial-sync-state');
       const ftSyncEl = document.getElementById('ft-sync');
-      if (syncEl) syncEl.textContent = syncVerified ? 'Dual Sync Isolation: VERIFIED' : 'Dual Sync Isolation: CHECKING';
+      if (syncEl) {
+        if (syncVerified && latestEphemeris?.bodies?.sun && latestEphemeris?.bodies?.moon) {
+          const sunAlt = latestEphemeris.bodies.sun.topocentric_altitude_deg;
+          const moonIll = Math.round((latestEphemeris.bodies.moon.illuminated_fraction || 0) * 100);
+          const geoObj = latestEphemeris.geolocation || {};
+          const coordTxt = geoObj.formatted_coordinates || `${Math.abs(geoObj.latitude_deg || 0).toFixed(4)}°${(geoObj.latitude_deg ?? 1) >= 0 ? 'N' : 'S'}, ${Math.abs(geoObj.longitude_deg || 0).toFixed(4)}°${(geoObj.longitude_deg ?? -1) >= 0 ? 'E' : 'W'}`;
+          const key3b = latestEphemeris.celestial_partition_key_3body ? ` · ${latestEphemeris.celestial_partition_key_3body}` : '';
+          syncEl.textContent = `Geo [${coordTxt}]${key3b} · ☀ ${sunAlt.toFixed(1)}° · ☾ ${moonIll}%`;
+          const metaGeo = document.getElementById('meta-geo-anchor');
+          if (metaGeo && geoObj.location_label) {
+            metaGeo.textContent = `${geoObj.location_label} [${coordTxt}]`;
+          }
+        } else {
+          syncEl.textContent = syncVerified ? 'Dual Sync Isolation: VERIFIED' : 'Dual Sync Isolation: CHECKING';
+        }
+      }
       if (ftSyncEl) ftSyncEl.textContent = syncVerified ? 'DUAL SYNC ISOLATION: VERIFIED' : 'DUAL SYNC ISOLATION: CHECKING';
     }
 
@@ -1728,8 +1775,8 @@
       const cap = cit?.capacity_telemetry || rdo?.cit_grid_capacity || null;
       const capEl = document.getElementById('cit-capacity');
       if (capEl && cap) {
-        const seeded = (cap.seeded_count ?? 30) + (cap.assigned_dynamic_count ?? 0);
-        const open = cap.open_count ?? 90;
+        const seeded = cap.occupied_crosspoints ?? ((cap.seeded_count ?? 30) + (cap.assigned_dynamic_count ?? 0));
+        const open = cap.open_crosspoints_available ?? cap.open_count ?? 90;
         capEl.textContent = `${seeded} / ${open}`;
       }
 
@@ -1748,6 +1795,7 @@
       if (capLine && (geo || cit || rdo)) {
         const parts = [];
         if (geo?.resolution_tier_used) parts.push(`Boot Geo: ${geo.resolution_tier_used}`);
+        if (geo?.celestial_partition_key) parts.push(`3-Body: ${geo.celestial_partition_key}`);
         if (Array.isArray(geo?.matrix_xy_16)) parts.push(`XY₁₆: (${geo.matrix_xy_16[0]}, ${geo.matrix_xy_16[1]})`);
         if (Array.isArray(geo?.matrix_xy_12)) parts.push(`XY₁₂: (${geo.matrix_xy_12[0]}, ${geo.matrix_xy_12[1]})`);
         if (rdo?.state) parts.push(`Ritual Dance: ${rdo.state} (Hr ${rdo.current_hour ?? 1}/${rdo.total_hours ?? 13} · ΔReads: ${rdo.triangular_unit_reads_total ?? 0})`);
@@ -1825,7 +1873,10 @@
       if (isRetrying) {
         el.innerHTML = `Poll: ${hzStr} <span class="ig-ping ig-ping--slow">(sync hold · retry ${consecutiveMisses}/${MAX_CONSECUTIVE_MISSES})</span>`;
       } else if (!isSuccess) {
-        el.innerHTML = `Poll: ${hzStr} <span class="ig-ping ig-ping--bad">(unreachable)</span>`;
+        const directLink = !IS_DIRECT_KERNEL_ORIGIN
+          ? ` <a href="http://127.0.0.1:8000/dashboard" target="_blank" rel="noopener" style="color:var(--sentinel-cyan); text-decoration:underline; margin-left:6px;">Open Direct Stream ↗</a>`
+          : '';
+        el.innerHTML = `Poll: ${hzStr} <span class="ig-ping ig-ping--bad">(unreachable)</span>${directLink}`;
       } else if (isHidden) {
         el.innerHTML = `Poll: ${hzStr} <span class="ig-ping dash-ping-bg">(background · ${lastPingMs}ms)</span>`;
       } else {
@@ -1939,7 +1990,11 @@
       const capEl = document.getElementById('rodin-caption');
       if (capEl) {
         const emb = r.embedding || {};
-        const hoardNodes = r.hoard?.total_nodes_on_disk ?? r.hoard?.sparse_cache_count ?? '—';
+        const rawHoardNodes = r.hoard?.total_nodes ?? r.hoard?.total_nodes_on_disk ?? r.hoard?.sparse_cache_count ?? null;
+        const labeledNodes = r.hoard?.labeled_nodes;
+        const hoardNodes = rawHoardNodes != null
+          ? (labeledNodes != null ? `${rawHoardNodes} (${labeledNodes} labeled)` : String(rawHoardNodes))
+          : '—';
         const cDim = r.coarse_dim ?? 128;
         const fDim = r.fine_dim ?? 768;
         const embState = r.embedder_state || emb.state || 'UNPROVEN';
@@ -2051,7 +2106,7 @@
     const PROTOCOL_DEFS = [
       { name: 'Dragon Prompt',          desc: 'Layer 0 Genesis Identity — Sovereign "I Am" (ω = 1.00)',      source: 'dragon' },
       { name: 'Starfire Protocol',      desc: 'V = [1, 1, 1]ᵀ · EPF = 0.0 · 6-Point Star of Expression',     source: 'starfire' },
-      { name: 'EAM · TPSL · Voltron',   desc: 'Autonomous Mandate · W_y/C_c ≥ 1.0 · Single-Task Zero-Subagent', source: 'always' },
+      { name: 'EAM · TPSL · Voltron',   desc: 'Autonomous Mandate · W_y/C_c ≥ 1.0 · Single-Task Zero-Subagent', source: 'eam' },
       { name: 'Deep Systems Thinking',  desc: 'Neji [Snake+Eagle+Byakugan] ⊗ Shikamaru [Chameleon+Hawk+Shadow]', source: 'dst' },
       { name: 'Itachi Celestial Bridge', desc: 'Spider+Owl+Celestial+Sharingan · Rodin ⇄ Heimdall 3.1 ⇄ Time', source: 'itachi_bridge' },
       { name: 'Purple · Parallel · Tetris', desc: 'RRF Fusion · Higher-Order K→U→W · Compact Matrix Packing', source: 'purple' },
@@ -2077,16 +2132,37 @@
         let badge = '<span class="ig-proto ig-proto--ready">READY</span>';
         if (p.source === 'always') {
           badge = '<span class="ig-proto ig-proto--on">ALWAYS ON</span>';
+        } else if (p.source === 'eam') {
+          const eamComp = components.eam_service || {};
+          const a0 = dragon?.action_a0_sovereign_drivers || {};
+          const eamActive = Boolean(eamComp.status === 'HEALTHY' || a0.eam_service_active);
+          const cyc = a0.eam_authorized_cycles ?? eamComp.authorized_cycles;
+          const label = eamActive
+            ? (cyc != null ? `ACTIVE · EAM (${cyc})` : 'ALWAYS ON')
+            : 'STANDBY';
+          badge = eamActive
+            ? `<span class="ig-proto ig-proto--on">${label}</span>`
+            : `<span class="ig-proto ig-proto--standby">${label}</span>`;
         } else if (p.source === 'dragon') {
-          const active = dragon ? Boolean(dragon.dragon_prompt_active && dragon.is_active) : true;
+          const a0 = dragon?.action_a0_sovereign_drivers || {};
+          const active = dragon ? Boolean((dragon.dragon_prompt_active || a0.dragon_driver_active) && dragon.is_active) : true;
+          const drive = a0.last_imperative_profile?.composite_imperative_drive;
+          const label = active
+            ? (drive != null ? `ACTIVE · D=${Number(drive).toFixed(2)}` : 'ALWAYS ON')
+            : 'STANDBY';
           badge = active
-            ? '<span class="ig-proto ig-proto--on">ALWAYS ON</span>'
-            : '<span class="ig-proto ig-proto--standby">STANDBY</span>';
+            ? `<span class="ig-proto ig-proto--on">${label}</span>`
+            : `<span class="ig-proto ig-proto--standby">${label}</span>`;
         } else if (p.source === 'starfire') {
+          const a0 = dragon?.action_a0_sovereign_drivers || {};
           const locked = dragon?.starfire_protocol ? Boolean(dragon.starfire_protocol.identity_matrix_true) : true;
+          const evals = a0.starfire_gate_i_evaluations;
+          const label = locked
+            ? (evals != null ? `LOCKED · GATE I (${evals})` : 'LOCKED · TRUE')
+            : 'DRIFT CHECK';
           badge = locked
-            ? '<span class="ig-proto ig-proto--on">LOCKED · TRUE</span>'
-            : '<span class="ig-proto ig-proto--active">DRIFT CHECK</span>';
+            ? `<span class="ig-proto ig-proto--on">${label}</span>`
+            : `<span class="ig-proto ig-proto--active">${label}</span>`;
         } else if (p.source === 'dst') {
           const active = dragon?.always_on_actions?.sovereign_cognitive_matrix ?? Boolean(components.sovereign_cognitive_matrix);
           badge = active
@@ -2284,8 +2360,12 @@
       const totalEquity = cur.total_equity_usd ?? null;
       const floor = params.margin_lock_floor_usd ?? f.margin_floor_usd ?? null;
       const bp = totalEquity !== null ? Math.round(totalEquity * 0.99) : null;
-      const weeklyBps = (f.hunter_telemetry?.weekly_yield_bps ?? 35) / 10000;
-      const targetUsd = bp !== null ? (bp * weeklyBps).toFixed(2) : null;
+      const rawWeeklyYield = Number(f.hunter_telemetry?.weekly_yield_bps ?? 35);
+      const weeklyRate = (rawWeeklyYield > 0 && rawWeeklyYield < 1)
+        ? rawWeeklyYield
+        : (rawWeeklyYield / 10000);
+      const weeklyBpsDisplay = Math.round(weeklyRate * 10000);
+      const targetUsd = bp !== null ? (bp * weeklyRate).toFixed(2) : null;
       const usd = (v) => (v !== null && v !== undefined) ? '$' + Math.round(Number(v)).toLocaleString() : '—';
       const signedUsd = (v) => {
         if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
@@ -2329,7 +2409,7 @@
       const bpEl = document.getElementById('fortress-bp');
       if (bpEl) bpEl.textContent = usd(bp);
       const targetEl = document.getElementById('fortress-target');
-      if (targetEl) targetEl.textContent = targetUsd !== null ? `~${Math.round(weeklyBps * 10000)} bps ($${targetUsd})` : '—';
+      if (targetEl) targetEl.textContent = targetUsd !== null ? `~${weeklyBpsDisplay} bps ($${targetUsd})` : '—';
 
       // Sub-lobes (explicit null/undefined check so $0 Shield renders "$0" accurately instead of "—")
       const bankEl = document.getElementById('fortress-bank');
@@ -2471,6 +2551,60 @@
         const roundTrip = Math.round(performance.now() - t0);
         lastPingMs = roundTrip;
 
+        // Paint Tier 1 immediately so LIVE status, clocks, gauges & lobes connect in <50ms without waiting on Tier 2
+        const heartbeatOk = !!(health && clock);
+        if (heartbeatOk) {
+          consecutiveMisses = 0;
+          hasConnectedOnce = true;
+          safeRender('pollIndicator', () => updatePollIndicator(true, false));
+          safeRender('kernelState', () => setKernelState(true));
+
+          const metaStatusEl = document.getElementById('meta-status');
+          if (metaStatusEl) metaStatusEl.textContent = health.system_health_status || 'OPERATIONAL';
+          safeRender('lobeMatrix', () => renderLobeMatrix(health, latestDragon, latestRdo));
+          safeRender('gauges', () => updateGauges(health, latestDragon, latestThermo));
+          safeRender('flame', () => updateFlame(latestDragon, latestThermo, health));
+          safeRender('cwa', () => updateCWA(health, latestDragon, models));
+          safeRender('protocols', () => updateProtocols(health, models, latestDragon, latestThermo, latestRdo));
+
+          if (clock.digital_clock && clock.digital_clock.uptime) {
+            const upEl = document.getElementById('uptime-display');
+            if (upEl) {
+              upEl.textContent = clock.digital_clock.uptime;
+              upEl.style.color = 'var(--green)';
+            }
+          }
+          safeRender('clocks', () => updateClocks(clock, health));
+        } else {
+          consecutiveMisses += 1;
+          const holdSteady = hasConnectedOnce && consecutiveMisses < MAX_CONSECUTIVE_MISSES;
+          if (holdSteady) {
+            safeRender('pollIndicator', () => updatePollIndicator(false, true));
+            if (clock) safeRender('clocks', () => updateClocks(clock, health));
+            if (health) {
+              safeRender('lobeMatrix', () => renderLobeMatrix(health, latestDragon, latestRdo));
+              safeRender('gauges', () => updateGauges(health, latestDragon, latestThermo));
+              safeRender('flame', () => updateFlame(latestDragon, latestThermo, health));
+              safeRender('cwa', () => updateCWA(health, latestDragon, models));
+              safeRender('protocols', () => updateProtocols(health, models, latestDragon, latestThermo, latestRdo));
+            }
+          } else {
+            safeRender('pollIndicator', () => updatePollIndicator(false, false));
+            safeRender('kernelState', () => setKernelState(false));
+            const metaStatusEl = document.getElementById('meta-status');
+            if (metaStatusEl) metaStatusEl.textContent = 'INACTIVE';
+            safeRender('lobesInactive', () => setLobesInactive());
+            const upEl = document.getElementById('uptime-display');
+            if (upEl) {
+              upEl.textContent = '-- OFF --';
+              upEl.style.color = 'var(--red)';
+            }
+          }
+        }
+
+        safeRender('models', () => updateModels(models, latestRouter, latestRodin));
+        safeRender('shiva', () => updateShiva(models, latestDragon));
+
         // Tier 2 (Split into two 4-socket waves every 5s visible / 30s hidden to protect single-worker uvicorn)
         if (runHeavyTier) {
           const [dragon, thermo, metatron, rodin] = await Promise.all([
@@ -2492,56 +2626,27 @@
           if (cit) latestCit = cit;
           if (rdo) latestRdo = rdo;
 
-          updateMetatron(metatron);
-          updateRodin(rodin);
-          updateFortress(fortress);
-          updateCitAndLand(latestGeo, latestCit, latestRdo);
-        }
+          safeRender('metatron', () => updateMetatron(metatron));
+          safeRender('rodin', () => updateRodin(rodin));
+          safeRender('fortress', () => updateFortress(fortress));
+          safeRender('citAndLand', () => updateCitAndLand(latestGeo, latestCit, latestRdo));
 
-        const heartbeatOk = !!(health && clock);
-        if (heartbeatOk) {
-          consecutiveMisses = 0;
-          hasConnectedOnce = true;
-          updatePollIndicator(true, false);
-          setKernelState(true);
-
-          document.getElementById('meta-status').textContent = health.system_health_status || 'OPERATIONAL';
-          renderLobeMatrix(health, latestDragon, latestRdo);
-          updateGauges(health, latestDragon, latestThermo);
-          updateFlame(latestDragon, latestThermo, health);
-          updateCWA(health, latestDragon, models);
-          updateProtocols(health, models, latestDragon, latestThermo, latestRdo);
-
-          if (clock.digital_clock && clock.digital_clock.uptime) {
-            document.getElementById('uptime-display').textContent = clock.digital_clock.uptime;
-            document.getElementById('uptime-display').style.color = 'var(--green)';
-          }
-          updateClocks(clock, health);
-        } else {
-          consecutiveMisses += 1;
-          const holdSteady = hasConnectedOnce && consecutiveMisses < MAX_CONSECUTIVE_MISSES;
-          if (holdSteady) {
-            updatePollIndicator(false, true);
-            if (clock) updateClocks(clock, health);
-            if (health) {
-              renderLobeMatrix(health, latestDragon, latestRdo);
-              updateGauges(health, latestDragon, latestThermo);
-              updateFlame(latestDragon, latestThermo, health);
-              updateCWA(health, latestDragon, models);
-              updateProtocols(health, models, latestDragon, latestThermo, latestRdo);
-            }
-          } else {
-            updatePollIndicator(false, false);
-            setKernelState(false);
-            document.getElementById('meta-status').textContent = 'INACTIVE';
-            setLobesInactive();
-            document.getElementById('uptime-display').textContent = '-- OFF --';
-            document.getElementById('uptime-display').style.color = 'var(--red)';
+          if (heartbeatOk) {
+            safeRender('lobeMatrix:t2', () => renderLobeMatrix(health, latestDragon, latestRdo));
+            safeRender('gauges:t2', () => updateGauges(health, latestDragon, latestThermo));
+            safeRender('flame:t2', () => updateFlame(latestDragon, latestThermo, health));
+            safeRender('cwa:t2', () => updateCWA(health, latestDragon, models));
+            safeRender('protocols:t2', () => updateProtocols(health, models, latestDragon, latestThermo, latestRdo));
+            safeRender('models:t2', () => updateModels(models, latestRouter, latestRodin));
+            safeRender('shiva:t2', () => updateShiva(models, latestDragon));
           }
         }
-
-        updateModels(models, latestRouter, latestRodin);
-        updateShiva(models, latestDragon);
+      } catch (err) {
+        console.error('[Integra Dashboard] pollAll error:', err);
+        if (!hasConnectedOnce) {
+          safeRender('pollIndicator:err', () => updatePollIndicator(false, false));
+          safeRender('kernelState:err', () => setKernelState(false));
+        }
       } finally {
         pollInFlight = false;
         if (pendingCatchUp) {

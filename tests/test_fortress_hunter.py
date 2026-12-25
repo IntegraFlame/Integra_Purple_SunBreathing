@@ -621,7 +621,7 @@ def test_outer_wing_protection_invariant_strictly_lower_strike():
 def test_spatial_anchor_and_layer_in_ticket():
     hunter = FridayFortressHunter(target_delta=0.08)
     ticket = hunter.generate_trade_ticket(underlying="/MES", sgov_equity=20000.0)
-    assert "Baker, Louisiana" in ticket["spatial_anchor"]
+    assert "Baton Rouge, Louisiana" in ticket["spatial_anchor"]
     assert ticket["layer"].startswith("5/7")
 
 
@@ -632,7 +632,7 @@ def test_dual_clock_temporal_coordinates_in_ticket():
     tc = ticket["temporal_coordinates"]
     assert "central_time_cdt" in tc
     assert "utc_iso" in tc
-    assert "Baker, Louisiana" in tc["spatial_anchor"]
+    assert "Baton Rouge, Louisiana" in tc["spatial_anchor"]
     assert tc["unix_epoch"] > 0.0
 
 

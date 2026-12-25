@@ -24,11 +24,18 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Import the evolved algorithm and the simulation data
-from evolved_algorithm import (
-    EvolvedStrategyRouter, MarketState, VIXRegime,
-    FedDirection, StrategyType, black_scholes_put,
-    find_strike_for_delta, FRIDAY_FORTRESS_ASSETS
-)
+try:
+    from fortress.evolved_algorithm import (
+        EvolvedStrategyRouter, MarketState, VIXRegime,
+        FedDirection, StrategyType, black_scholes_put,
+        find_strike_for_delta, FRIDAY_FORTRESS_ASSETS
+    )
+except ImportError:
+    from evolved_algorithm import (
+        EvolvedStrategyRouter, MarketState, VIXRegime,
+        FedDirection, StrategyType, black_scholes_put,
+        find_strike_for_delta, FRIDAY_FORTRESS_ASSETS
+    )
 
 # =============================================================================
 # HISTORICAL DATA (same as original simulation)

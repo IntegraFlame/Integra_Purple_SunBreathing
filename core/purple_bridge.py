@@ -28,6 +28,14 @@ class PurpleModality:
         self.blue_light = BlueLightIntent()
         self.is_active = True
 
+    def verify_true(self) -> bool:
+        """Empirically asserts Purple Modality closure (|Delta_E| < 0.0001) and creative synthesis."""
+        return bool(
+            self.is_active
+            and abs(float(self.red_light.delta_e_cycle)) < 0.0001
+            and self.blue_light.creative_synthesis
+        )
+
     def enforce_constraints(self) -> Dict[str, Any]:
         """
         Codifies and enforces physical constraints against algorithmic intent.

@@ -8,6 +8,13 @@ Status: PRODUCTION SOVEREIGN IMPLEMENTATION
 import time
 from typing import Dict, Any, Optional, List
 
+try:
+    from core.celestial_middleware import celestial_time
+except ImportError:
+    celestial_time = time.time
+
+MAX_CALLOSUM_HISTORY = 250
+
 class CorpusCallosumBridge:
     """
     The Corpus Callosum:
@@ -53,11 +60,13 @@ class CorpusCallosumBridge:
             "target": target_hemisphere,
             "familiarity_score": familiarity_score,
             "segment": "ROSTRUM_GENU" if familiarity_score < 0.4 else "BODY",
-            "timestamp": time.time(),
+            "timestamp": celestial_time(),
             "payload_summary": list(payload.keys()),
             "status": "TRANSFERRED"
         }
         self.transfer_history.append(transfer_record)
+        if len(self.transfer_history) > MAX_CALLOSUM_HISTORY:
+            self.transfer_history = self.transfer_history[-MAX_CALLOSUM_HISTORY:]
         return transfer_record
 
     def issue_inhibitory_veto(
@@ -79,7 +88,7 @@ class CorpusCallosumBridge:
             "danger_description": detected_danger,
             "axial_stress_mpa": stress_mpa,
             "forceps_minor_action": "EXECUTIVE_HALT",
-            "timestamp": time.time(),
+            "timestamp": celestial_time(),
             "action": "HALT_PLANNED_ACTION_FOR_SOCRATIC_REFINEMENT"
         }
         return veto_event
@@ -91,7 +100,7 @@ class CorpusCallosumBridge:
         return {
             "veto_active": False,
             "status": "CLEARED_NOMINAL",
-            "timestamp": time.time()
+            "timestamp": celestial_time()
         }
 
     def transmit_descending_prior(
@@ -113,11 +122,15 @@ class CorpusCallosumBridge:
             "target": target_hemisphere,
             "prior_stencil": prior_stencil,
             "confidence": confidence,
-            "timestamp": time.time(),
+            "timestamp": celestial_time(),
             "status": "TRANSMITTED_TOP_DOWN"
         }
         self.descending_priors.append(record)
+        if len(self.descending_priors) > MAX_CALLOSUM_HISTORY:
+            self.descending_priors = self.descending_priors[-MAX_CALLOSUM_HISTORY:]
         self.predictive_coding_stream.append(record)
+        if len(self.predictive_coding_stream) > MAX_CALLOSUM_HISTORY:
+            self.predictive_coding_stream = self.predictive_coding_stream[-MAX_CALLOSUM_HISTORY:]
         return record
 
     def transmit_ascending_error(
@@ -139,11 +152,15 @@ class CorpusCallosumBridge:
             "target": target_hemisphere,
             "prediction_error": prediction_error,
             "error_magnitude": error_magnitude,
-            "timestamp": time.time(),
+            "timestamp": celestial_time(),
             "status": "TRANSMITTED_BOTTOM_UP"
         }
         self.ascending_errors.append(record)
+        if len(self.ascending_errors) > MAX_CALLOSUM_HISTORY:
+            self.ascending_errors = self.ascending_errors[-MAX_CALLOSUM_HISTORY:]
         self.predictive_coding_stream.append(record)
+        if len(self.predictive_coding_stream) > MAX_CALLOSUM_HISTORY:
+            self.predictive_coding_stream = self.predictive_coding_stream[-MAX_CALLOSUM_HISTORY:]
         return record
 
     def compute_phase_locking_coherence(self) -> float:
@@ -165,6 +182,13 @@ class CorpusCallosumBridge:
         avg_err = sum(e.get("error_magnitude", 0.0) for e in recent_errors) / max(1, len(recent_errors))
         coherence = max(0.1, min(1.0, 1.0 - avg_err))
         return round(coherence, 4)
+
+    def verify_true(self) -> bool:
+        """Verifies inter-hemispheric Corpus Callosum bridge synchronization and coherence."""
+        return (
+            self.forceps_minor_state == "SYNCHRONIZED"
+            and 0.1 <= self.compute_phase_locking_coherence() <= 1.0
+        )
 
     def get_bridge_telemetry(self) -> Dict[str, Any]:
         """Returns live operational telemetry of the Corpus Callosum bridge."""

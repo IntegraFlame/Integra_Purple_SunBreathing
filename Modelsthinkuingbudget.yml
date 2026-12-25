@@ -5,9 +5,10 @@ models:
   left_hemisphere:
     deep_think: true
     extended_thinking: true
-    model: "gemini-3.8-flash"
+    model: "gemini-4-argon"
     role: "Analytical Engine (Spock) / Deconstruction & Formal Verification"
     thinking_level: "high"
+    token_budget: 250000
   right_hemisphere:
     model: "claude-opus-5-5"
     role: "Synthetic Engine (Kirk) / Emergence & Generative Fusion"

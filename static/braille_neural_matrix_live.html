@@ -1366,11 +1366,13 @@ button.active, button.is-active, button.selected, button.is-selected, button[ari
     <!-- Preset Knowledge Nodes -->
     <div class="preset-chips-row">
       <span class="lumi-caption" style="white-space: nowrap; font-weight: 540;">Presets:</span>
-      <button class="lumi-chip" onclick="selectPreset(0)">Node A (NW Polar)</button>
-      <button class="lumi-chip" onclick="selectPreset(1)">Node B (NW Temp)</button>
-      <button class="lumi-chip" onclick="selectPreset(2)">Node C (NE Equat)</button>
-      <button class="lumi-chip" onclick="selectPreset(3)">Node D (SW Temp)</button>
-      <button class="lumi-chip" onclick="selectPreset(4)">Node E (SE Polar)</button>
+      <button class="lumi-chip" onclick="selectPreset(0)">Origin (Baton Rouge, LA)</button>
+      <button class="lumi-chip" onclick="selectPreset(1)">Local Ref (Baker, LA)</button>
+      <button class="lumi-chip" onclick="selectPreset(2)">Node A (NW Polar)</button>
+      <button class="lumi-chip" onclick="selectPreset(3)">Node B (NW Temp)</button>
+      <button class="lumi-chip" onclick="selectPreset(4)">Node C (NE Equat)</button>
+      <button class="lumi-chip" onclick="selectPreset(5)">Node D (SW Temp)</button>
+      <button class="lumi-chip" onclick="selectPreset(6)">Node E (SE Polar)</button>
     </div>
 
     <!-- Control Deck -->
@@ -1380,10 +1382,10 @@ button.active, button.is-active, button.selected, button.is-selected, button[ari
         <div class="control-item">
           <div class="control-header">
             <label class="lumi-body-m" for="lat-slider">Latitude (°)</label>
-            <span id="lat-val" class="lumi-code">74.25°</span>
+            <span id="lat-val" class="lumi-code">30.4515°</span>
           </div>
           <div class="lumi-slider-container">
-            <input type="range" id="lat-slider" class="lumi-slider" min="-90" max="90" step="0.25" value="74.25" style="--progress: 91.25%;">
+            <input type="range" id="lat-slider" class="lumi-slider" min="-90" max="90" step="0.0001" value="30.4515" style="--progress: 66.92%;">
           </div>
         </div>
 
@@ -1391,10 +1393,10 @@ button.active, button.is-active, button.selected, button.is-selected, button[ari
         <div class="control-item">
           <div class="control-header">
             <label class="lumi-body-m" for="lon-slider">Longitude (°)</label>
-            <span id="lon-val" class="lumi-code">42.80°</span>
+            <span id="lon-val" class="lumi-code">-91.1871°</span>
           </div>
           <div class="lumi-slider-container">
-            <input type="range" id="lon-slider" class="lumi-slider" min="-180" max="180" step="0.25" value="42.80" style="--progress: 61.88%;">
+            <input type="range" id="lon-slider" class="lumi-slider" min="-180" max="180" step="0.0001" value="-91.1871" style="--progress: 24.67%;">
           </div>
         </div>
       </div>
@@ -1449,6 +1451,8 @@ button.active, button.is-active, button.selected, button.is-selected, button[ari
 
     // --- State & Sample Preset Knowledge Nodes ---
     const PRESETS = [
+      { name: "Origin: Baton Rouge, LA Sovereign Seed (XPT_X02_Y06)", lat: 30.4515, lon: -91.1871, zone: "NW Temperate" },
+      { name: "Local Ref: Baker, LA (XPT_X02_Y06)", lat: 30.5888, lon: -91.1673, zone: "NW Temperate" },
       { name: "Node A: Core Mathematical Axioms", lat: 78.0, lon: -45.0, zone: "NW Polar" },
       { name: "Node B: Neural Architecture Blueprint", lat: 48.0, lon: -60.0, zone: "NW Temperate" },
       { name: "Node C: Cross-Domain Synthesis Engine", lat: 8.0, lon: 15.0, zone: "NE Equatorial" },
@@ -1457,11 +1461,11 @@ button.active, button.is-active, button.selected, button.is-selected, button[ari
     ];
 
     const state = {
-      lat: 74.25,
-      lon: 42.80,
+      lat: 30.4515,
+      lon: -91.1871,
       precision_cells: 3, // 1, 2, or 3
-      targetLat: 74.25,
-      targetLon: 42.80,
+      targetLat: 30.4515,
+      targetLon: -91.1871,
       isDragging: false
     };
 
@@ -1501,23 +1505,17 @@ button.active, button.is-active, button.selected, button.is-selected, button[ari
           const xBit = (matrixX >> shift) & 1;
           const yBit = (matrixY >> shift) & 1;
 
-          // 8-dot Braille standard mapping:
-          // Dot 1 (bit 0): X
-          // Dot 2 (bit 1): Y
-          // Dot 3 (bit 2): X
-          // Dot 4 (bit 3): Y
-          // Dot 5 (bit 4): X
-          // Dot 6 (bit 5): Y
-          // Dot 7 (bit 6): X
-          // Dot 8 (bit 7): Y
-          const dotIndexX = k * 2;
-          const dotIndexY = k * 2 + 1;
+          // Canonical CIT / Integra 8-dot Braille Morton mapping (per-byte MSB-to-dot0):
+          // Bits 0, 2, 4, 6 (odd dot positions 1, 3, 5, 7) = Latitude (Y)
+          // Bits 1, 3, 5, 7 (even dot positions 2, 4, 6, 8) = Longitude (X)
+          const dotIndexY = k * 2;
+          const dotIndexX = k * 2 + 1;
 
-          if (xBit) bitmask |= (1 << dotIndexX);
           if (yBit) bitmask |= (1 << dotIndexY);
+          if (xBit) bitmask |= (1 << dotIndexX);
 
-          cellDots[dotIndexX] = { isX: true, raised: xBit === 1 };
           cellDots[dotIndexY] = { isX: false, raised: yBit === 1 };
+          cellDots[dotIndexX] = { isX: true, raised: xBit === 1 };
         }
 
         const charCode = 0x2800 + bitmask;
@@ -1873,7 +1871,7 @@ button.active, button.is-active, button.selected, button.is-selected, button[ari
       if (badge) badge.textContent = atlas.fullBrailleStr;
 
       const kpiCoords = document.getElementById('kpi-coords');
-      if (kpiCoords) kpiCoords.textContent = `${state.lat >= 0 ? '+' : ''}${state.lat.toFixed(2)}°, ${state.lon >= 0 ? '+' : ''}${state.lon.toFixed(2)}°`;
+      if (kpiCoords) kpiCoords.textContent = `${Math.abs(state.lat).toFixed(4)}°${state.lat >= 0 ? 'N' : 'S'}, ${Math.abs(state.lon).toFixed(4)}°${state.lon >= 0 ? 'E' : 'W'}`;
 
       const kpiMatrix = document.getElementById('kpi-matrix');
       if (kpiMatrix) kpiMatrix.textContent = `${atlas.matrixX}, ${atlas.matrixY}`;
@@ -1886,10 +1884,10 @@ button.active, button.is-active, button.selected, button.is-selected, button[ari
 
       // 2. Control Value Readouts
       const latVal = document.getElementById('lat-val');
-      if (latVal) latVal.textContent = `${state.lat.toFixed(2)}°`;
+      if (latVal) latVal.textContent = `${Math.abs(state.lat).toFixed(4)}°${state.lat >= 0 ? 'N' : 'S'}`;
 
       const lonVal = document.getElementById('lon-val');
-      if (lonVal) lonVal.textContent = `${state.lon.toFixed(2)}°`;
+      if (lonVal) lonVal.textContent = `${Math.abs(state.lon).toFixed(4)}°${state.lon >= 0 ? 'E' : 'W'}`;
 
       const matrixRes = document.getElementById('matrix-res-tag');
       if (matrixRes) matrixRes.textContent = `Res: ${atlas.matrixMax} × ${atlas.matrixMax}`;
@@ -1977,9 +1975,27 @@ button.active, button.is-active, button.selected, button.is-selected, button[ari
       updateViz();
     });
 
-    // Initial Launch
+    // Initial Launch + Live Boot Geolocation Anamnesis Hydration
     setupCanvasInteractivity();
+    syncControlsFromState();
     updateViz();
+    (async function hydrateFromBootGeolocation() {
+      try {
+        const apiBase = (window.location.protocol === 'file:' || !window.location.host) ? 'http://127.0.0.1:8000' : '';
+        const resp = await fetch(apiBase + '/geolocation/boot-point');
+        if (resp.ok) {
+          const geo = await resp.json();
+          if (typeof geo.latitude_deg === 'number' && typeof geo.longitude_deg === 'number') {
+            state.lat = geo.latitude_deg;
+            state.lon = geo.longitude_deg;
+            state.targetLat = geo.latitude_deg;
+            state.targetLon = geo.longitude_deg;
+            syncControlsFromState();
+            updateViz();
+          }
+        }
+      } catch (_) {}
+    })();
     whenReady('THREE', initThreeGlobe, 'globe-zone');
 
     // --- Theme & Auto-Resize Mechanics ---

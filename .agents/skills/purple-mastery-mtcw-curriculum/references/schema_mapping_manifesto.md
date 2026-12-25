@@ -1,0 +1,17 @@
+# 5-Table Semantic Schema Mapping Manifesto (Phase C-1 MTCW -> Integra O/S)
+
+Target Platform: Integra O/S Local Sovereign Substrate (`TheHoard` v2.1 JSON/ChromaDB `integra_hoard__gemini-embedding-2-768-asym-v1` + MongoDB Persistent Placeholder Collections + SQLite `metatron_manifold.db`).
+
+## Universal Cleanliness & ML Best Practices Rules
+1. **NULL Standardization & Frequency Audit:** Convert `"NULL"`, `"None"`, `"N/A"`, and `""` in optional fields (`raw_mount_uri`, `incoming_natural_language_override`) to `null` and log per-field NULL ratios before ingestion.
+2. **Zero Fabricated Vectors (ADR-005):** Never write untagged pseudo-vectors to ChromaDB; use `EmbeddingService` (`embed_space="gemini-embedding-2-768-asym-v1"`) or explicit `embed_space=null` (`embedding_status="PENDING"`) until `embed_pending()`.
+3. **Strict Featurization Ordering:** Maintain Western/Eastern silo quarantine (`Phase 1`) before fitting Spherical Kohonen SOM prototypes or cross-silo collision weights (`Phase 2/4`).
+4. **Boot Anamnesis Protection:** `XPT_X02_Y06` (**Baton Rouge, LA `30.4515°N, 91.1871°W`**, `XY_16=(16167, 43855)`, `XY_12=(1010, 2740)`, `QUAD_⢱⣻⠤⣽` [`0xB1FB24FD`], WGS-84 $v_{\text{rot}} = 1,444.642\,\text{km/h}$, `48h` `TIER_2_HOARD_HLC_48H_ROTATIONAL_HOLD`) is immutable and never overwritten.
+5. **ChromaDB 4D Spatial-Temporal Metadata & Alexandria Triples:** Stamp every vector-ready record with 4D `where` filter keys (`celestial_partition_key` derived from deterministic 3-body `ROT_lmst_LUN_elong_ORB_trueAnom`, `grid_bucket`, `cit_crosspoint_id`, `latitudinal_zone`) and stage deterministic Alexandria `(subject, predicate, object)` `RelationalMemoryTriple` records (`CCID_TRIPLES_*`) alongside ADR-005 `HoardNode` v2.1 entries.
+
+## Table Summary
+1. **`the_hoard` (`HoardNode` v2.1 + Alexandria Triples):** Anchor `drop_in_unit_bundle` + `tetris_chunk_packet` + `action_a0_driver_context` (`ccid`, `payload` with `K1..U2.2` + `mtcw_stitch_tail_200` + `sovereign_driver_provenance` + `alexandria_relational_triples`, Baton Rouge `spacetime_anchor`, `chroma_4d_where`, `embedding_64d`, `embedding_768d`, `embed_space=null`, `outcome_label=blind_ssr_score`, `is_stale=false`, `created_at`, `sufficiency_score`, `metadata`, `celestial_stamp`).
+2. **`cit_crosspoints`:** Anchor `tetris_chunk_packet` mapped onto `12x10` (`120` pts when chunks `<= 72`) or `16x15` (`240` pts when chunks `> 72`, `60` seeded / `180` open; `XPT_X02_Y06` untouched), stamping round-trip verified MSB-to-dot0 `morton_32bit`, `braille_spatial_4`, Full-Entropy MRL `cit_braille_packet_16`, `cit_taxonomy_uri`, 3-body `celestial_partition_key`, `archetype` (`ISOLATED_NODE` if `|Z| > 3.0` else `KNOWLEDGE_DOCUMENT`), and lossless `compressed_payload_zlib_b64`.
+3. **`plot_points_state`:** Macro `10x12` Kohonen SOM lattice updated via deduplicated `UNION` on `designated_nodes`, merged `U1`/`U2.1` `relational_edges`, incremented `vector_clock_ticks`, and guarded `forge_read_locked` release.
+4. **`lexicon_batches`:** 1:1 batch audit per `SWDSHandoffBatch` appending lossless entities to `kernel_memory/hoard/lexicon/lexicon.jsonl` + `.zlib` with SHA-256 round-trip verification.
+5. **`seed_packages`:** Aggregated `Phase 7` output (`>= 900 s` 15-min multi-doc pacing -> `META_WISDOM`, `V_exit > V_input`, Tufte `LF=1.0`) containing `civil`/`sacred` cadence keys, Baton Rouge `celestial_seed` (`30.4515°N, 91.1871°W`, `QUAD_⢱⣻⠤⣽`), `starfire_identity_matrix`, `hoard_link`, `phoenix_link`, and zlib-compressed `sovereign_payload`.

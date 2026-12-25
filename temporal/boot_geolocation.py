@@ -7,17 +7,20 @@ Master Reference: Oct 23, 2026 Master File (`integra_os/core/boot_geolocation_an
 Purpose:
     1. Guarantees that on every boot sequence (cold start, warm reboot, offline sandbox,
        or cloud Citadel deployment), Integra O/S deterministically resolves and locks its
-       True Geolocation (`30.5888 N, -91.1673 W` — Baker, Louisiana, United States) via
-       the 4-Tier Failover Cascade:
+       True Geolocation (`30.4515°N, 91.1871°W` / `30.4515, -91.1871` — Baton Rouge, Louisiana, United States) via
+       the 4-Tier Failover Cascade + 48-Hour (`172,800 s`) Boot-Ping Rotational Hold:
+         - Hold Gate: Persisted pinged coordinate held for at least `48 hours` (`172,800 s` = `2.005476` sidereal rotations)
+           unless `force_reping=True` or an explicit host override changes coordinates (zero redundant API/token pings).
          - Tier 1: External MCP / Google Maps Geocoding callback hook
+         - Tier 3 (Explicit Host Override): Host Environment Metadata (`INTEGRA_HOST_LOCATION` / `HOST_GAZETTEER`) when explicitly provided
          - Tier 2: Persistent HLC Boot Journal (`load_hlc_state_from_db`)
-         - Tier 3: Host Environment Metadata (`INTEGRA_HOST_LOCATION` / `HOST_GAZETTEER`)
-         - Tier 4: Immutable Seed Anchor (`30.5888 N, -91.1673 W`)
+         - Tier 4: Immutable Seed Anchor (`30.4515°N, 91.1871°W` — Baton Rouge, LA)
     2. Locks the True Sovereign Node Origin onto the (X, Y) neural grid:
-         - `matrix_xy_16 = (16171, 43905)` on the 65,536 x 65,536 grid
-         - `matrix_xy_12 = (1010, 2744)` on the 4,096 x 4,096 grid
+         - `matrix_xy_16 = (16167, 43855)` on the 65,536 x 65,536 grid
+         - `matrix_xy_12 = (1010, 2740)` on the 4,096 x 4,096 grid
+         - 32-bit Morton Z-order: `0xB1FB24FD` -> `QUAD_⢱⣻⠤⣽`
          - Predetermined CIT Crosspoint: `XPT_X02_Y06` (`NW / Z4_N_TEMPERATE / M03`)
-         - Tangential Earth rotational speed: `1,441.362 km/h`, `sigma = 0.9988`,
+         - WGS-84 Tangential Earth rotational speed: `1,444.642 km/h`, `sigma = 0.9988`,
            `COSMIC_CHECKPOINT_TAG = "AUTUMNAL_EQUINOX_2026"`
     3. Eliminates transient `:memory:` SQLite and OneDrive `.sqlite` contradictions by
        persisting `hlc_boot_journal` directly into the MongoDB Persistent Placeholder
@@ -48,8 +51,8 @@ from memory.database.mongodb_substrate import (
 @dataclass
 class BootGeolocationPoint:
     boot_status: str                      # 'ONLINE'
-    resolution_tier_used: str             # Tier 1 (API), Tier 2 (HLC DB), Tier 3 (Host), Tier 4 (Seed)
-    location_label: str                   # e.g., 'Baker, Louisiana, United States'
+    resolution_tier_used: str             # Tier 1 (API), Tier 2 (HLC DB / 48h Hold), Tier 3 (Host), Tier 4 (Seed)
+    location_label: str                   # e.g., 'Baton Rouge, Louisiana, United States'
     latitude_deg: float                   # Resolved Latitude phi_boot
     longitude_deg: float                  # Resolved Longitude lambda_boot
     earth_rotational_speed_kmh: float     # Tangential rotational speed at phi_boot
@@ -71,6 +74,12 @@ class BootGeolocationPoint:
     cosmic_checkpoint_hash: str           # 24-char SHA-256 verification hash
     boot_timestamp_utc: str               # ISO-8601 UTC timestamp
     persistence_backend: str              # 'MONGODB_PERSISTENT_PLACEHOLDER' or 'MONGODB_LIVE_TRUE'
+    last_ping_epoch: int = 0              # Unix epoch of the authoritative boot ping
+    hold_expires_epoch: int = 0           # Unix epoch when the 48h rotational hold expires
+    hold_window_sec: int = 172_800        # Minimum hold window (48 hours = 172,800 s)
+    hold_active: bool = False             # True while coordinate is locked inside the 48h hold
+    hold_remaining_sec: int = 0           # Seconds remaining before an automatic re-ping is eligible
+    completed_sidereal_rotations_in_hold: float = 0.0  # Elapsed sidereal rotations since last_ping_epoch
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)
@@ -82,36 +91,41 @@ class BootGeolocationPoint:
 class IntegraBootGeolocationEngine:
     """
     Guarantees that Integra's geolocation function always finds and locks its
-    exact spatial-temporal point on every boot sequence:
-      - Tier 1: External MCP / Google Maps Geocoding hook (if configured)
+    exact spatial-temporal point on every boot sequence with a 48-hour (`172,800 s`)
+    rotational persistence hold:
+      - 48h Hold: Persisted Tier-2 HLC ping locked for >= 48 hours (`2.005476` sidereal rotations)
+      - Tier 1: External MCP / Google Maps Geocoding hook (if configured & hold expired or forced)
       - Tier 2: Persistent MongoDB HLC Boot Journal (`load_hlc_state_from_db`)
       - Tier 3: Host Environment Metadata (`INTEGRA_HOST_LOCATION` / `HOST_GAZETTEER`)
-      - Tier 4: Immutable Seed Anchor (`30.5888 N, -91.1673 W` — Baker, LA)
+      - Tier 4: Immutable Seed Anchor (`30.4515°N, 91.1871°W` — Baton Rouge, LA)
     """
 
     BRAILLE_BASE = 0x2800
     EARTH_RADIUS_KM = 6378.137
+    EARTH_WGS84_A_KM = 6378.137
+    EARTH_WGS84_E2 = 0.00669437999014
     EARTH_OMEGA_RAD_S = 7.2921159e-5
     SIDEREAL_DAY_SEC = 86164.0905
     SYNODIC_LUNAR_SEC = 2551442.8
     SIDEREAL_YEAR_SEC = 31558149.76
     ORBIT_ECCENTRICITY = 0.0167086
+    MIN_BOOT_PING_HOLD_SEC = 172_800  # 48 hours (~2.005476 sidereal rotations)
 
-    # Immutable Seed Coordinates: Baker, Louisiana, United States
-    SEED_LAT_DEG = 30.5888
-    SEED_LON_DEG = -91.1673
-    SEED_LABEL = "Baker, Louisiana, United States"
+    # Immutable Seed Coordinates: Baton Rouge, Louisiana, United States
+    SEED_LAT_DEG = 30.4515
+    SEED_LON_DEG = -91.1871
+    SEED_LABEL = "Baton Rouge, Louisiana, United States"
     COSMIC_CHECKPOINT_TAG = "AUTUMNAL_EQUINOX_2026"
     JOURNAL_DOC_ID = "HLC_BOOT_JOURNAL_1"
 
     # Internal Gazetteer for Tier-3 Host Location String Resolution
     HOST_GAZETTEER: Dict[str, Tuple[float, float]] = {
+        "baton rouge, louisiana, united states": (30.4515, -91.1871),
+        "baton rouge, la": (30.4515, -91.1871),
         "baker, louisiana, united states": (30.5888, -91.1673),
         "baker, la": (30.5888, -91.1673),
         "zachary, louisiana, united states": (30.6485, -91.1565),
         "zachary, la": (30.6485, -91.1565),
-        "baton rouge, louisiana, united states": (30.4515, -91.1871),
-        "baton rouge, la": (30.4515, -91.1871),
     }
 
     def __init__(
@@ -195,6 +209,56 @@ class IntegraBootGeolocationEngine:
             f_prime = 1.0 - self.ORBIT_ECCENTRICITY * math.cos(e_anom)
             e_anom -= f_val / f_prime
         return e_anom
+
+    @classmethod
+    def wgs84_rotational_speed_kmh(cls, lat_deg: float) -> float:
+        """Computes tangential Earth rotational speed (km/h) on the WGS-84 ellipsoid prime vertical N(phi)."""
+        phi_rad = math.radians(float(lat_deg))
+        sin_phi = math.sin(phi_rad)
+        n_radius_km = cls.EARTH_WGS84_A_KM / math.sqrt(1.0 - cls.EARTH_WGS84_E2 * (sin_phi ** 2))
+        return cls.EARTH_OMEGA_RAD_S * n_radius_km * math.cos(phi_rad) * 3600.0
+
+    @classmethod
+    def compute_3body_partition_key(cls, epoch_sec: float, lat_deg: float, lon_deg: float) -> str:
+        """
+        Derives the canonical 3-Body Ephemeris partition key (`ROT_xxx_LUN_xxx_ORB_xxx`) from
+        Local Mean Sidereal Time (`LMST`), geocentric Sun-Moon ecliptic elongation ratio, and
+        Keplerian solar/Earth true anomaly (`nu`) in Celestial Sentinel active Frame 2.
+        """
+        from temporal.celestial_clock import CelestialClockArchitecture
+        from temporal.celestial_sentinel import get_sentinel
+
+        sentinel = get_sentinel()
+        engine = CelestialClockArchitecture(frame=sentinel.active_frame)
+        eph = engine.compute_true_geolocation_ephemeris(
+            at=float(epoch_sec),
+            frame=sentinel.active_frame,
+            lat_deg=float(lat_deg),
+            lon_deg=float(lon_deg),
+        )
+        return str(eph["celestial_partition_key_3body"])
+
+    @classmethod
+    def _resolve_host_location_string(cls, raw_loc: str) -> Optional[Tuple[float, float, str]]:
+        """Resolves either a HOST_GAZETTEER locality name or an explicit 'lat, lon[, label]' string."""
+        cleaned = (raw_loc or "").strip()
+        if not cleaned:
+            return None
+        key = cleaned.lower()
+        if key in cls.HOST_GAZETTEER:
+            la, lo = cls.HOST_GAZETTEER[key]
+            return float(la), float(lo), cleaned
+        parts = [p.strip() for p in cleaned.split(",")]
+        if len(parts) >= 2:
+            try:
+                la = float(parts[0])
+                lo = float(parts[1])
+                if -90.0 <= la <= 90.0 and -180.0 <= lo <= 180.0:
+                    lbl = ", ".join(parts[2:]).strip() if len(parts) > 2 else f"Host ({la:.4f}, {lo:.4f})"
+                    return la, lo, (lbl or f"Host ({la:.4f}, {lo:.4f})")
+            except ValueError:
+                return None
+        return None
 
     @staticmethod
     def classify_zone_and_hemisphere(x16: int, y16: int, x_idx: int) -> Tuple[str, str, str]:
@@ -281,12 +345,16 @@ class IntegraBootGeolocationEngine:
                     pass
 
     def load_hlc_state_from_db(self) -> Optional[Dict[str, Any]]:
-        """Reads the last saved geolocation and HLC state from the MongoDB `hlc_boot_journal` collection."""
+        """Reads the last saved geolocation, HLC, and 48h hold state from the MongoDB `hlc_boot_journal` collection."""
         doc = self._journal_col.find_one({"_id": self.JOURNAL_DOC_ID})
         if doc is None:
             doc = self._journal_col.find_one({"journal_id": 1})
         if not doc:
             return None
+        updated_epoch = int(doc["updated_at_epoch"])
+        last_ping = int(doc.get("last_ping_epoch", updated_epoch))
+        hold_win = int(doc.get("hold_window_sec", self.MIN_BOOT_PING_HOLD_SEC))
+        hold_exp = int(doc.get("hold_expires_epoch", last_ping + hold_win))
         return {
             "location_label": str(doc["location_label"]),
             "latitude_deg": float(doc["latitude_deg"]),
@@ -295,12 +363,15 @@ class IntegraBootGeolocationEngine:
             "celestial_partition_key": str(doc["celestial_partition_key"]),
             "cit_braille_packet_16": str(doc["cit_braille_packet_16"]),
             "cosmic_checkpoint_hash": str(doc["cosmic_checkpoint_hash"]),
-            "updated_at_epoch": int(doc["updated_at_epoch"]),
+            "updated_at_epoch": updated_epoch,
+            "last_ping_epoch": last_ping,
+            "hold_expires_epoch": hold_exp,
+            "hold_window_sec": hold_win,
             "nearest_grid_crosspoint_id": str(doc.get("nearest_grid_crosspoint_id", "XPT_X02_Y06")),
         }
 
     def save_hlc_state_to_db(self, point: BootGeolocationPoint, epoch_sec: int) -> Dict[str, Any]:
-        """Commits the active geolocation point and HLC counter to the MongoDB `hlc_boot_journal` collection."""
+        """Commits the active geolocation point, HLC counter, and 48h hold metadata to `hlc_boot_journal`."""
         payload = {
             "_id": self.JOURNAL_DOC_ID,
             "journal_id": 1,
@@ -320,6 +391,12 @@ class IntegraBootGeolocationEngine:
             "cosmic_checkpoint_tag": point.cosmic_checkpoint_tag,
             "cosmic_checkpoint_hash": point.cosmic_checkpoint_hash,
             "updated_at_epoch": int(epoch_sec),
+            "last_ping_epoch": int(point.last_ping_epoch),
+            "hold_expires_epoch": int(point.hold_expires_epoch),
+            "hold_window_sec": int(point.hold_window_sec),
+            "hold_active": bool(point.hold_active),
+            "hold_remaining_sec": int(point.hold_remaining_sec),
+            "completed_sidereal_rotations_in_hold": float(point.completed_sidereal_rotations_in_hold),
             "boot_timestamp_utc": point.boot_timestamp_utc,
         }
         return self._journal_col.update_one({"_id": self.JOURNAL_DOC_ID}, {"$set": payload}, upsert=True)
@@ -336,14 +413,21 @@ class IntegraBootGeolocationEngine:
         max_drift_tolerance_km: float = 25.0,
         boot_epoch_override: Optional[int] = None,
         persist: bool = True,
+        force_reping: bool = False,
+        min_hold_window_sec: int = MIN_BOOT_PING_HOLD_SEC,
     ) -> BootGeolocationPoint:
         """
         Executes on every system boot (`[BOOT_SEQUENCE]`) to guarantee the True Geolocation
         and Sovereign Node Origin (`XPT_X02_Y06`) are always found, verified, and locked:
-          1. Queries Tier 1 (MCP / Google Maps Callback) if provided.
-          2. Falls back to Tier 2 (MongoDB `hlc_boot_journal` in The Hoard / local_dbs).
-          3. Falls back to Tier 3 (Host Environment Injected Location String / `HOST_GAZETTEER`).
-          4. Falls back to Tier 4 (Immutable Baker, LA Seed: `30.5888 N, -91.1673 W`).
+          0. 48-Hour Rotational Hold Gate: If `hlc_boot_journal` holds an authoritative ping
+             within `min_hold_window_sec` (default `172,800 s` = `48 hours` = `2.005476` sidereal
+             rotations) and `force_reping=False` with no explicit host override change, locks
+             directly to that pinged coordinate (`TIER_2_HOARD_HLC_48H_ROTATIONAL_HOLD`) without
+             invoking external Tier-1 / Google Maps API callbacks.
+          1. Queries Tier 1 (MCP / Google Maps Callback) if provided and eligible.
+          2. Honors Tier 3 (Explicit Host Override via `host_injected_location` or `INTEGRA_HOST_LOCATION`).
+          3. Falls back to Tier 2 (MongoDB `hlc_boot_journal` in The Hoard / local_dbs).
+          4. Falls back to Tier 4 (Immutable Baton Rouge, LA Seed: `30.4515°N, 91.1871°W`).
           5. Audits Haversine drift against the seed anchor (`> 25.0 km` -> Zenkai snap-back),
              computes the 4D Celestial partition key and 16-Cell Braille stamp, and saves state
              when `persist=True`.
@@ -360,8 +444,52 @@ class IntegraBootGeolocationEngine:
         resolved_label: str = self.SEED_LABEL
         tier_used: str = ""
 
-        # TIER 1: Live MCP / Google Maps Geocoding Hook
-        if mcp_geolocate_callback is not None:
+        hold_window = max(0, int(min_hold_window_sec))
+        explicit_arg_parsed = (
+            self._resolve_host_location_string(host_injected_location)
+            if (host_injected_location and host_injected_location.strip())
+            else None
+        )
+        env_loc_raw = os.environ.get("INTEGRA_HOST_LOCATION", "").strip()
+        env_host_parsed = self._resolve_host_location_string(env_loc_raw) if env_loc_raw else None
+        env_override_changed = bool(
+            env_host_parsed is not None
+            and (
+                journal_state is None
+                or abs(env_host_parsed[0] - journal_state["latitude_deg"]) > 1e-4
+                or abs(env_host_parsed[1] - journal_state["longitude_deg"]) > 1e-4
+            )
+        )
+
+        # 48-HOUR ROTATIONAL HOLD GATE (prevents redundant external API/token pings across 2 full Earth rotations)
+        engaged_48h_hold = False
+        active_ping_epoch = epoch_sec
+        hold_remaining_sec = hold_window
+        completed_sidereal_rotations = 0.0
+        hold_active = bool(hold_window > 0)
+
+        if (
+            journal_state is not None
+            and hold_window > 0
+            and not force_reping
+            and explicit_arg_parsed is None
+            and not env_override_changed
+        ):
+            prev_ping_epoch = int(journal_state.get("last_ping_epoch", journal_state.get("updated_at_epoch", 0)))
+            elapsed_since_ping = epoch_sec - prev_ping_epoch
+            if 0 <= elapsed_since_ping < hold_window:
+                resolved_lat = journal_state["latitude_deg"]
+                resolved_lon = journal_state["longitude_deg"]
+                resolved_label = journal_state["location_label"]
+                tier_used = "TIER_2_HOARD_HLC_48H_ROTATIONAL_HOLD"
+                engaged_48h_hold = True
+                active_ping_epoch = prev_ping_epoch
+                hold_remaining_sec = max(0, hold_window - elapsed_since_ping)
+                completed_sidereal_rotations = round(elapsed_since_ping / self.SIDEREAL_DAY_SEC, 6)
+                hold_active = True
+
+        # TIER 1: Live MCP / Google Maps Geocoding Hook (skipped while 48h hold is active)
+        if not engaged_48h_hold and mcp_geolocate_callback is not None:
             try:
                 lat, lon, label = mcp_geolocate_callback()
                 if -90.0 <= float(lat) <= 90.0 and -180.0 <= float(lon) <= 180.0:
@@ -370,27 +498,29 @@ class IntegraBootGeolocationEngine:
             except Exception:
                 resolved_lat = None
 
-        # TIER 2: Persistent HLC Boot Journal in MongoDB Substrate
+        # TIER 3 (Explicit Host Override): If host_injected_location or INTEGRA_HOST_LOCATION is explicitly set,
+        # honor it ahead of a cached Tier-2 HLC journal so explicit host relocations take effect cleanly.
+        if resolved_lat is None:
+            parsed_host = explicit_arg_parsed if explicit_arg_parsed is not None else env_host_parsed
+            if parsed_host is not None:
+                resolved_lat, resolved_lon, resolved_label = parsed_host
+                tier_used = "TIER_3_HOST_ENVIRONMENT_METADATA"
+
+        # TIER 2: Persistent HLC Boot Journal in MongoDB Substrate (expired hold or hold_window=0)
         if resolved_lat is None and journal_state is not None:
             resolved_lat = journal_state["latitude_deg"]
             resolved_lon = journal_state["longitude_deg"]
             resolved_label = journal_state["location_label"]
             tier_used = "TIER_2_HOARD_HLC_BOOT_JOURNAL"
 
-        # TIER 3: Host Environment Injected Location Metadata
-        if resolved_lat is None:
-            env_loc = (host_injected_location or os.environ.get("INTEGRA_HOST_LOCATION", "")).strip()
-            if env_loc and env_loc.lower() in self.HOST_GAZETTEER:
-                resolved_lat, resolved_lon = self.HOST_GAZETTEER[env_loc.lower()]
-                resolved_label = env_loc
-                tier_used = "TIER_3_HOST_ENVIRONMENT_METADATA"
-
-        # TIER 4: Immutable Seed Anchor Fallback (Baker, Louisiana)
+        # TIER 4: Immutable Seed Anchor Fallback (Baton Rouge, Louisiana)
         if resolved_lat is None or resolved_lon is None:
             resolved_lat = self.SEED_LAT_DEG
             resolved_lon = self.SEED_LON_DEG
             resolved_label = self.SEED_LABEL
             tier_used = "TIER_4_IMMUTABLE_SEED_ANCHOR"
+
+        hold_expires_epoch = active_ping_epoch + hold_window
 
         # Drift Audit & Autonomous Zenkai Recalibration
         drift_km = self.haversine_km(
@@ -404,27 +534,11 @@ class IntegraBootGeolocationEngine:
             drift_km = 0.0
             zenkai_recalibrated = True
 
-        # Compute Tangential Earth Rotational Speed at Boot Latitude
-        v_rot_kmh = (
-            self.EARTH_OMEGA_RAD_S
-            * self.EARTH_RADIUS_KM
-            * math.cos(math.radians(resolved_lat))
-            * 3600.0
-        )
+        # Compute Tangential Earth Rotational Speed at Boot Latitude on WGS-84 Ellipsoid
+        v_rot_kmh = self.wgs84_rotational_speed_kmh(resolved_lat)
 
-        # Compute 4D Celestial Spacetime Partition Key (T -> S)
-        rot_deg = (resolved_lon + ((epoch_sec % self.SIDEREAL_DAY_SEC) / self.SIDEREAL_DAY_SEC) * 360.0) % 360.0
-        ref_epoch = 1735689600  # 2025-01-01T00:00:00Z
-        phi_lunar = ((epoch_sec - ref_epoch) % self.SYNODIC_LUNAR_SEC) / self.SYNODIC_LUNAR_SEC
-        mean_anom = (2.0 * math.pi * ((epoch_sec - ref_epoch) % self.SIDEREAL_YEAR_SEC)) / self.SIDEREAL_YEAR_SEC
-        ecc_anom = self._solve_kepler(mean_anom)
-        true_anom_deg = math.degrees(
-            2.0 * math.atan2(
-                math.sqrt(1.0 + self.ORBIT_ECCENTRICITY) * math.sin(ecc_anom / 2.0),
-                math.sqrt(1.0 - self.ORBIT_ECCENTRICITY) * math.cos(ecc_anom / 2.0),
-            )
-        ) % 360.0
-        partition_key = f"ROT_{int(rot_deg):03d}_LUN_{int(phi_lunar * 1000):03d}_ORB_{int(true_anom_deg):03d}"
+        # Compute 4D 3-Body Ephemeris Celestial Spacetime Partition Key (LMST + Elongation + True Anomaly)
+        partition_key = self.compute_3body_partition_key(epoch_sec, resolved_lat, resolved_lon)
 
         # Lock onto (X, Y) Matrix Coordinates & Nearest Predetermined Crosspoint
         nx = min(0.999999, max(0.0, (resolved_lon + 180.0) / 360.0))
@@ -478,6 +592,12 @@ class IntegraBootGeolocationEngine:
             cosmic_checkpoint_hash=cosmic_hash,
             boot_timestamp_utc=utc_iso,
             persistence_backend=backend_label,
+            last_ping_epoch=active_ping_epoch,
+            hold_expires_epoch=hold_expires_epoch,
+            hold_window_sec=hold_window,
+            hold_active=hold_active,
+            hold_remaining_sec=hold_remaining_sec,
+            completed_sidereal_rotations_in_hold=completed_sidereal_rotations,
         )
 
         if persist:

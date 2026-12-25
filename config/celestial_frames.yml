@@ -25,3 +25,13 @@ frames:
     sources: "New moon and perihelion: USNO Astronomical Applications API 4.0.1 (cross-checked with NASA GSFC Phases of the Moon 2001-2100 and F. Espenak, Earth at Perihelion and Aphelion 2001-2100). Orbit period: least-squares fit over the 100 perihelia 2001-2100. Lunar period confirmed within 0.4 s by a fit over 1,237 new moons."
     meaning: "rotation = Baker's local mean-solar hour angle (0 at local mean noon); lunar = fraction of the lunation since a new moon; orbit = eccentric anomaly / 2 pi since perihelion"
     verified: "Moon within 0.81 d at the 136 new moons 2026-2036; orbit within 1.32 d at the 11 perihelia 2026-2036 (docs/brainmap/Task01_REPORT.md, step 1.3)"
+  - id: 3
+    name: baton_rouge_almanac_48h
+    status: staged
+    rotation: {ref_unix: 1784116800.0, ref_utc: "2026-07-15T12:00:00Z", period_s: 86400.0, anchor_lon: -91.1871}
+    lunar: {ref_unix: 1784022180.0, ref_utc: "2026-07-14T09:43:00Z", period_s: 2551442.8}
+    orbit: {ref_unix: 1767460500.0, ref_utc: "2026-01-03T17:15:00Z", period_s: 31558310.6, eccentricity: 0.0167086}
+    sigma: 1.0
+    sources: "USNO/NASA/Espenak almanac references identical to Frame 2 anchored to Baton Rouge, Louisiana (-91.1871 deg) with 48-hour (172,800 s / 2.005476 sidereal rotations) minimum boot-ping persistence hold."
+    meaning: "rotation = Baton Rouge's local mean-solar hour angle (0 at local mean noon); lunar = fraction of the lunation since a new moon; orbit = eccentric anomaly / 2 pi since perihelion"
+    verified: "Staged append-only under Pass A-4.5 Step 1; active_frame stays 2 until EOD SWDS switchover gate (TODO_EOD_SWDS_FRAME2_TRUE_ANOMALY_SWITCH)."

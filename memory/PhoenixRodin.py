@@ -195,6 +195,124 @@ def _cosine_similarity(vec_a: list[float], vec_b: list[float]) -> float:
   return dot / (norm_a * norm_b)
 
 
+def _get_field_value(doc: dict[str, Any], dotted_key: str) -> tuple[bool, Any]:
+  """Resolves top-level or dotted field path inside a document."""
+  cur: Any = doc
+  for part in dotted_key.split("."):
+    if isinstance(cur, dict) and part in cur:
+      cur = cur[part]
+    else:
+      return False, None
+  return True, cur
+
+
+def _matches_mql_filter(doc: dict[str, Any], filter_spec: Any) -> bool:
+  """Evaluates allowlisted MQL filter operators against an in-memory document."""
+  if not filter_spec:
+    return True
+  if not isinstance(filter_spec, dict):
+    return True
+
+  for key, cond in filter_spec.items():
+    if key == "$and":
+      if not all(_matches_mql_filter(doc, sub) for sub in (cond or [])):
+        return False
+    elif key == "$or":
+      if not any(_matches_mql_filter(doc, sub) for sub in (cond or [])):
+        return False
+    elif key == "$nor":
+      if any(_matches_mql_filter(doc, sub) for sub in (cond or [])):
+        return False
+    else:
+      exists, val = _get_field_value(doc, key)
+      if isinstance(cond, dict) and any(k.startswith("$") for k in cond):
+        for op, expected in cond.items():
+          if op == "$eq" and not (exists and val == expected):
+            return False
+          elif op == "$ne" and (exists and val == expected):
+            return False
+          elif op == "$gt" and not (exists and val is not None and val > expected):
+            return False
+          elif op == "$gte" and not (exists and val is not None and val >= expected):
+            return False
+          elif op == "$lt" and not (exists and val is not None and val < expected):
+            return False
+          elif op == "$lte" and not (exists and val is not None and val <= expected):
+            return False
+          elif op == "$in":
+            seq = expected if isinstance(expected, (list, tuple, set)) else []
+            if not exists:
+              return False
+            if isinstance(val, list):
+              if not any(item in seq for item in val):
+                return False
+            elif val not in seq:
+              return False
+          elif op == "$nin":
+            seq = expected if isinstance(expected, (list, tuple, set)) else []
+            if exists:
+              if isinstance(val, list) and any(item in seq for item in val):
+                return False
+              if not isinstance(val, list) and val in seq:
+                return False
+          elif op == "$exists":
+            if bool(expected) != exists:
+              return False
+          elif op == "$not":
+            if _matches_mql_filter(doc, {key: expected}):
+              return False
+      else:
+        if not exists:
+          return False
+        if isinstance(val, list) and not isinstance(cond, list):
+          if cond not in val:
+            return False
+        elif val != cond:
+          return False
+  return True
+
+
+def _text_match_score(doc: dict[str, Any], query_text: str, text_paths: str | list[str]) -> float:
+  """Computes normalized lexical overlap score for placeholder `$search` arm."""
+  q_tokens = [t for t in query_text.lower().split() if t]
+  if not q_tokens:
+    return 0.0
+  paths = [text_paths] if isinstance(text_paths, str) else list(text_paths or [])
+  corpus_parts: list[str] = []
+  for p in paths:
+    exists, val = _get_field_value(doc, p)
+    if exists and val is not None:
+      corpus_parts.append(str(val).lower())
+  if not corpus_parts:
+    return 0.0
+  joined = " ".join(corpus_parts)
+  hits = sum(1 for tok in q_tokens if tok in joined)
+  if hits == 0:
+    return 0.0
+  exact_phrase_bonus = 0.25 if query_text.lower().strip() in joined else 0.0
+  return (hits / len(q_tokens)) + exact_phrase_bonus
+
+
+def _apply_projection(
+    rows: list[dict[str, Any]],
+    projection: dict[str, Any] | None,
+    embedding_path: str,
+) -> list[dict[str, Any]]:
+  if not projection:
+    for r in rows:
+      r.pop(embedding_path, None)
+    return rows
+  include_keys = [k for k, v in projection.items() if v]
+  exclude_keys = [k for k, v in projection.items() if not v]
+  if include_keys:
+    keep = set(include_keys) | {"_id", _SEARCH_SCORE_ALIAS}
+    return [{k: v for k, v in r.items() if k in keep} for r in rows]
+  for r in rows:
+    for ek in exclude_keys:
+      r.pop(ek, None)
+  return rows
+
+
 def _aggregate_documents(
     client: Any,  # pymongo.MongoClient or None/MONGODB_SUBSTRATE
     database_name: str,
@@ -217,36 +335,220 @@ def _aggregate_documents(
   substrate = client if hasattr(client, "get_collection") else MONGODB_SUBSTRATE
   col = substrate.get_collection(collection_name)
   docs = col.find()
-  query_vector: list[float] = []
-  embedding_path = "embedding_768d"
+
   limit = 10
+  projection: dict[str, Any] | None = None
+  embedding_path = "embedding_768d"
+  rank_fusion_stage: dict[str, Any] | None = None
+  vector_search_stage: dict[str, Any] | None = None
+
   for stage in pipeline:
-    if "$vectorSearch" in stage:
-      vs = stage["$vectorSearch"]
-      query_vector = vs.get("queryVector") or []
-      embedding_path = vs.get("path", "embedding_768d")
-      limit = int(vs.get("limit", 10))
+    if "$rankFusion" in stage:
+      rank_fusion_stage = stage["$rankFusion"]
+    elif "$vectorSearch" in stage:
+      vector_search_stage = stage["$vectorSearch"]
+      embedding_path = vector_search_stage.get("path", "embedding_768d")
+      limit = int(vector_search_stage.get("limit", limit))
     elif "$limit" in stage:
       limit = int(stage["$limit"])
+    elif "$project" in stage and isinstance(stage["$project"], dict):
+      projection = stage["$project"]
 
+  if rank_fusion_stage is not None:
+    sub_pipes = (rank_fusion_stage.get("input") or {}).get("pipelines") or {}
+    weights = ((rank_fusion_stage.get("combination") or {}).get("weights")) or {}
+    w_vec = float(weights.get(_VECTOR_PIPELINE_NAME, 1.0))
+    w_txt = float(weights.get(_FULL_TEXT_PIPELINE_NAME, 1.0))
+
+    vec_arm = (sub_pipes.get(_VECTOR_PIPELINE_NAME) or [{}])[0].get("$vectorSearch", {})
+    query_vector = vec_arm.get("queryVector") or []
+    embedding_path = vec_arm.get("path", "embedding_768d")
+    arm_limit = int(vec_arm.get("limit", limit))
+    vec_filter = vec_arm.get("filter")
+
+    txt_stages = sub_pipes.get(_FULL_TEXT_PIPELINE_NAME) or []
+    query_text = ""
+    text_paths: str | list[str] = ""
+    txt_filter: Any = None
+    for ts in txt_stages:
+      if "$search" in ts:
+        t_cfg = (ts["$search"] or {}).get("text") or {}
+        query_text = str(t_cfg.get("query", ""))
+        text_paths = t_cfg.get("path", "")
+      elif "$match" in ts:
+        txt_filter = ts["$match"]
+
+    vec_candidates: list[tuple[int, float]] = []
+    txt_candidates: list[tuple[int, float]] = []
+    safe_docs = [{key: _json_safe(value) for key, value in doc.items()} for doc in docs]
+
+    for idx, row in enumerate(safe_docs):
+      if _matches_mql_filter(row, vec_filter):
+        dvec = row.get(embedding_path)
+        if isinstance(dvec, list) and query_vector:
+          vec_candidates.append((idx, _cosine_similarity(query_vector, dvec)))
+      if _matches_mql_filter(row, txt_filter):
+        tscore = _text_match_score(row, query_text, text_paths)
+        if tscore > 0.0:
+          txt_candidates.append((idx, tscore))
+
+    vec_candidates.sort(key=lambda x: x[1], reverse=True)
+    txt_candidates.sort(key=lambda x: x[1], reverse=True)
+    vec_ranked = vec_candidates[:arm_limit]
+    txt_ranked = txt_candidates[:arm_limit]
+
+    k_rrf = 60.0
+    fused_scores: dict[int, float] = {}
+    for rank_i, (doc_idx, _) in enumerate(vec_ranked, start=1):
+      fused_scores[doc_idx] = fused_scores.get(doc_idx, 0.0) + (w_vec / (k_rrf + rank_i))
+    for rank_i, (doc_idx, _) in enumerate(txt_ranked, start=1):
+      fused_scores[doc_idx] = fused_scores.get(doc_idx, 0.0) + (w_txt / (k_rrf + rank_i))
+
+    ordered_indices = sorted(fused_scores.keys(), key=lambda i: fused_scores[i], reverse=True)[:limit]
+    out_rows: list[dict[str, Any]] = []
+    for doc_idx in ordered_indices:
+      r_copy = dict(safe_docs[doc_idx])
+      r_copy[_SEARCH_SCORE_ALIAS] = round(fused_scores[doc_idx], 6)
+      out_rows.append(r_copy)
+    return {
+        "status": "SUCCESS",
+        "rows": _apply_projection(out_rows, projection, embedding_path),
+        "mode": "PERSISTENT_PLACEHOLDER_UNTIL_MONGODB_TRUE",
+    }
+
+  query_vector = (vector_search_stage or {}).get("queryVector") or []
+  vs_filter = (vector_search_stage or {}).get("filter")
   scored_rows: list[dict[str, Any]] = []
   for doc in docs:
     row = {key: _json_safe(value) for key, value in doc.items()}
+    if not _matches_mql_filter(row, vs_filter):
+      continue
     doc_vec = row.get(embedding_path)
     if isinstance(doc_vec, list) and query_vector:
       score = _cosine_similarity(query_vector, doc_vec)
     else:
-      score = 0.5
+      score = 0.0
     row[_SEARCH_SCORE_ALIAS] = round(float(score), 6)
-    row.pop(embedding_path, None)
     scored_rows.append(row)
 
   scored_rows.sort(key=lambda r: r.get(_SEARCH_SCORE_ALIAS, 0.0), reverse=True)
   return {
       "status": "SUCCESS",
-      "rows": scored_rows[:limit],
+      "rows": _apply_projection(scored_rows[:limit], projection, embedding_path),
       "mode": "PERSISTENT_PLACEHOLDER_UNTIL_MONGODB_TRUE",
   }
+
+
+def _embed_query_sync_with_provenance(
+    query: str,
+    dim: int = 768,
+    embedder: Any = None,
+) -> tuple[list[float], dict[str, Any]]:
+  """
+  Routes query embedding through `EmbeddingService` (`gemini-embedding-2`) first.
+  Whenever the live model is unavailable or offline, falls back to `_deterministic_embed`
+  LOUDLY with explicit `embedding_degraded=True` and `fallback_reason`.
+  """
+  reason: str = "EMBEDDING_SERVICE_UNAVAILABLE"
+  try:
+    from memory.embedding_service import (  # pylint: disable=import-outside-toplevel
+        EmbeddingUnavailable,
+        get_default_embedding_service,
+    )
+
+    service = embedder if embedder is not None else get_default_embedding_service()
+    if getattr(getattr(service, "space", None), "dim", dim) == dim:
+      res = service.embed_query(query)
+      if res and getattr(res, "vector", None):
+        return (
+            [float(v) for v in res.vector],
+            {
+                "embedding_degraded": False,
+                "embedding_source": "EMBEDDING_SERVICE_LIVE",
+                "embedding_space": getattr(getattr(res, "space", None), "id", f"gemini-embedding-2|{dim}"),
+                "fallback_reason": None,
+            },
+        )
+      reason = "EMBEDDING_SERVICE_EMPTY_VECTOR"
+    else:
+      reason = f"EMBEDDING_SERVICE_DIM_MISMATCH:{getattr(getattr(service, 'space', None), 'dim', None)}!={dim}"
+  except Exception as exc:  # noqa: BLE001
+    code = getattr(exc, "code", None)
+    reason = f"EMBEDDING_UNAVAILABLE:{code}" if code else f"EMBEDDING_ERROR:{type(exc).__name__}"
+
+  return (
+      _deterministic_embed(query, dim=dim),
+      {
+          "embedding_degraded": True,
+          "embedding_source": "DETERMINISTIC_SHA256_FALLBACK",
+          "embedding_space": f"deterministic-sha256|{dim}",
+          "fallback_reason": reason,
+      },
+  )
+
+
+async def _embed_query_with_provenance(
+    query: str,
+    model_name: str,
+    output_dimensionality: int | None = None,
+    genai_client: Client | None = None,
+    embedder: Any = None,
+) -> tuple[list[float], dict[str, Any]]:
+  """
+  Async query embedder prioritizing Integra's `EmbeddingService` (when `genai_client` is None)
+  or explicit `genai_client`, surfacing loud `embedding_degraded` provenance on offline fallback.
+  """
+  dim = output_dimensionality or 768
+  if genai_client is None:
+    return await asyncio.to_thread(
+        _embed_query_sync_with_provenance, query, dim, embedder
+    )
+
+  if genai_types is None:
+    return (
+        _deterministic_embed(query, dim=dim),
+        {
+            "embedding_degraded": True,
+            "embedding_source": "DETERMINISTIC_SHA256_FALLBACK",
+            "embedding_space": f"deterministic-sha256|{dim}",
+            "fallback_reason": "GENAI_TYPES_UNAVAILABLE",
+        },
+    )
+
+  try:
+    config = genai_types.EmbedContentConfig()
+    if output_dimensionality:
+      config.output_dimensionality = output_dimensionality
+    contents: list[Any] = [query]
+    response = await genai_client.aio.models.embed_content(
+        model=model_name,
+        contents=contents,
+        config=config,
+    )
+    values = response.embeddings[0].values if response.embeddings else None
+    if values:
+      return (
+          [float(v) for v in values],
+          {
+              "embedding_degraded": False,
+              "embedding_source": "GENAI_CLIENT_LIVE",
+              "embedding_space": f"{model_name}|{len(values)}",
+              "fallback_reason": None,
+          },
+      )
+    fallback_reason = "GENAI_CLIENT_EMPTY_EMBEDDING"
+  except Exception as exc:  # noqa: BLE001
+    fallback_reason = f"GENAI_CLIENT_ERROR:{type(exc).__name__}"
+
+  return (
+      _deterministic_embed(query, dim=dim),
+      {
+          "embedding_degraded": True,
+          "embedding_source": "DETERMINISTIC_SHA256_FALLBACK",
+          "embedding_space": f"deterministic-sha256|{dim}",
+          "fallback_reason": fallback_reason,
+      },
+  )
 
 
 async def _embed_query(
@@ -254,31 +556,17 @@ async def _embed_query(
     model_name: str,
     output_dimensionality: int | None = None,
     genai_client: Client | None = None,
+    embedder: Any = None,
 ) -> list[float]:
-  """Embeds query text into a vector using Vertex AI or deterministic fallback when offline."""
-  dim = output_dimensionality or 768
-  if genai_client is None and genai_types is None:
-    return _deterministic_embed(query, dim=dim)
-  try:
-    from google.genai import Client  # pylint: disable=import-outside-toplevel
-
-    if genai_types is None:
-      return _deterministic_embed(query, dim=dim)
-    config = genai_types.EmbedContentConfig()
-    if output_dimensionality:
-      config.output_dimensionality = output_dimensionality
-    contents: list[Any] = [query]
-    response = await (genai_client or Client()).aio.models.embed_content(
-        model=model_name,
-        contents=contents,
-        config=config,
-    )
-    values = response.embeddings[0].values if response.embeddings else None
-    if not values:
-      return _deterministic_embed(query, dim=dim)
-    return [float(v) for v in values]
-  except Exception:
-    return _deterministic_embed(query, dim=dim)
+  """Backward-compatible vector accessor delegating to `_embed_query_with_provenance`."""
+  vec, _ = await _embed_query_with_provenance(
+      query=query,
+      model_name=model_name,
+      output_dimensionality=output_dimensionality,
+      genai_client=genai_client,
+      embedder=embedder,
+  )
+  return vec
 
 
 async def vector_search(
@@ -296,6 +584,7 @@ async def vector_search(
     index_name: str | None = None,
     embedding_field: str | None = None,
     output_fields: list[str] | None = None,
+    embedder: Any = None,
 ) -> dict[str, Any]:
   """Runs an Atlas Vector Search query against a MongoDB collection.
 
@@ -349,13 +638,14 @@ async def vector_search(
   """
   try:
     _check_filter(filter)
-    query_embedding = await _embed_query(
+    query_embedding, embed_prov = await _embed_query_with_provenance(
         query=query,
         model_name=settings.vertex_ai_embedding_model_name,
         output_dimensionality=(
             settings.vertex_ai_embedding_output_dimensionality
         ),
         genai_client=genai_client,
+        embedder=embedder,
     )
     resolved_index_name = index_name or settings.default_vector_index_name
     resolved_embedding_field = (
@@ -382,7 +672,7 @@ async def vector_search(
         ),
     ]
 
-    return await asyncio.to_thread(
+    result = await asyncio.to_thread(
         _aggregate_documents,
         client,
         database_name,
@@ -390,6 +680,8 @@ async def vector_search(
         pipeline,
         settings.timeout_ms,
     )
+    result.update(embed_prov)
+    return result
   except Exception as ex:
     logger.exception("MongoDB vector search failed")
     return {
@@ -417,6 +709,7 @@ async def hybrid_search(
     vector_weight: float | None = None,
     text_weight: float | None = None,
     output_fields: list[str] | None = None,
+    embedder: Any = None,
 ) -> dict[str, Any]:
   """Runs a hybrid (full-text + vector) search against a MongoDB collection.
 
@@ -483,13 +776,14 @@ async def hybrid_search(
   """
   try:
     _check_filter(filter)
-    query_embedding = await _embed_query(
+    query_embedding, embed_prov = await _embed_query_with_provenance(
         query=query,
         model_name=settings.vertex_ai_embedding_model_name,
         output_dimensionality=(
             settings.vertex_ai_embedding_output_dimensionality
         ),
         genai_client=genai_client,
+        embedder=embedder,
     )
     resolved_vector_index_name = (
         vector_index_name or settings.default_vector_index_name
@@ -561,7 +855,7 @@ async def hybrid_search(
         *_build_result_stages(resolved_embedding_field, output_fields, "score"),
     ]
 
-    return await asyncio.to_thread(
+    result = await asyncio.to_thread(
         _aggregate_documents,
         client,
         database_name,
@@ -569,6 +863,8 @@ async def hybrid_search(
         pipeline,
         settings.timeout_ms,
     )
+    result.update(embed_prov)
+    return result
   except Exception as ex:
     logger.exception("MongoDB hybrid search failed")
     return {
@@ -582,27 +878,38 @@ def search_mongodb_substrate_sync(
     query: str,
     limit: int = 10,
     settings: MongoDbToolSettings | None = None,
+    embedder: Any = None,
+    filter: dict[str, Any] | None = None,
+    client: Any = None,
 ) -> dict[str, Any]:
-  """Synchronous bridge for RodinSupervisor and PhoenixForge to query MONGODB_SUBSTRATE."""
+  """
+  Synchronous bridge for RodinSupervisor and PhoenixForge to query MONGODB_SUBSTRATE.
+  Routes through `EmbeddingService` first and reports loud `embedding_degraded` provenance
+  whenever offline deterministic fallback is used.
+  """
   cfg = settings or DEFAULT_MONGODB_TOOL_SETTINGS
-  query_vec = _deterministic_embed(
-      query, dim=cfg.vertex_ai_embedding_output_dimensionality or 768
+  if filter is not None:
+    _check_filter(filter)
+  dim = cfg.vertex_ai_embedding_output_dimensionality or 768
+  query_vec, embed_prov = _embed_query_sync_with_provenance(
+      query=query, dim=dim, embedder=embedder
   )
-  pipeline: list[dict[str, Any]] = [
-      {
-          "$vectorSearch": {
-              "index": cfg.default_vector_index_name,
-              "path": cfg.default_embedding_field,
-              "queryVector": query_vec,
-              "numCandidates": max(limit * 10, cfg.default_num_candidates),
-              "limit": limit,
-          }
-      }
-  ]
-  return _aggregate_documents(
-      client=MONGODB_SUBSTRATE,
+  vs_stage: dict[str, Any] = {
+      "index": cfg.default_vector_index_name,
+      "path": cfg.default_embedding_field,
+      "queryVector": query_vec,
+      "numCandidates": max(limit * 10, cfg.default_num_candidates),
+      "limit": limit,
+  }
+  if filter:
+    vs_stage["filter"] = filter
+  pipeline: list[dict[str, Any]] = [{"$vectorSearch": vs_stage}]
+  result = _aggregate_documents(
+      client=client if client is not None else MONGODB_SUBSTRATE,
       database_name=cfg.database_name,
       collection_name=collection_name,
       pipeline=pipeline,
       timeout_ms=cfg.timeout_ms,
-  )
+  )
+  result.update(embed_prov)
+  return result

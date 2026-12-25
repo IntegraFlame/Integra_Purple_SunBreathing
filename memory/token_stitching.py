@@ -5,9 +5,18 @@ Layer: 3 (Lossless Multi-Turn Token Assembly & Astronomical Memory Sharding)
 Status: PRODUCTION SOVEREIGN IMPLEMENTATION
 """
 
+import re
 import time
 import hashlib
 from typing import Dict, Any, List, Optional
+
+try:
+    from temporal.celestial_sentinel import celestial_time
+except Exception:  # pragma: no cover
+    celestial_time = time.time
+
+MAX_CHUNKS_BUFFERED = 4096
+MAX_SEASONAL_SHARDS = 2000
 
 class TokenStitchingEngine:
     """
@@ -24,24 +33,32 @@ class TokenStitchingEngine:
     @property
     def is_active(self) -> bool:
         """Indicates whether Token Stitching Engine is active."""
-        return True
+        return self.max_tokens > 0 and bool(self.continuation_tag)
+
+    def verify_true(self) -> bool:
+        """Empirical structural verification of TokenStitchingEngine."""
+        return self.is_active and self.current_stage >= 1
 
     def verify_status(self) -> Dict[str, Any]:
         """Verifies Token Stitching Engine status."""
+        active = self.verify_true()
         return {
             "module": "TOKEN_STITCHING_ENGINE",
             "layer": 3,
-            "is_active": True,
+            "is_active": active,
             "max_tokens": self.max_tokens,
             "buffered_chunks_count": len(self.chunk_storage),
+            "max_chunks_buffered": MAX_CHUNKS_BUFFERED,
             "current_stage": self.current_stage,
-            "all_systems_true": True
+            "all_systems_true": active
         }
 
 
     def append_chunk(self, chunk: str) -> Dict[str, Any]:
         """Appends a raw sequential chunk to the streaming buffer."""
         self.chunk_storage.append(chunk)
+        if len(self.chunk_storage) > MAX_CHUNKS_BUFFERED:
+            self.chunk_storage = self.chunk_storage[-MAX_CHUNKS_BUFFERED:]
         return {
             "chunk_index": len(self.chunk_storage),
             "chars_stored": len(chunk),
@@ -55,9 +72,11 @@ class TokenStitchingEngine:
         return tag
 
     def finalize_stitched_document(self) -> str:
-        """Stitches all buffered chunks, strips boundary tags, and returns unified document."""
+        """Stitches all buffered chunks, strips numbered continuation boundary tags, and returns unified document."""
         raw_combined = "".join(self.chunk_storage)
-        clean_text = raw_combined.replace(self.continuation_tag, "")
+        pattern = rf"{re.escape(self.continuation_tag)}\d+"
+        clean_text = re.sub(pattern, "", raw_combined)
+        clean_text = clean_text.replace(self.continuation_tag, "")
         return clean_text
 
 class SeasonalPatternMatcher:
@@ -75,11 +94,18 @@ class SeasonalPatternMatcher:
             "hash_checksum": checksum,
             "4d_vector": vector_4d,
             "sovereign_orbit_id": orbit_id,
-            "timestamp": time.time(),
+            "timestamp": celestial_time(),
             "status": "INGESTED"
         }
         self.database.append(shard)
+        if len(self.database) > MAX_SEASONAL_SHARDS:
+            del self.database[:-MAX_SEASONAL_SHARDS]
         return shard
+
+    @staticmethod
+    def _circular_diff(a: float, b: float, period: float) -> float:
+        raw = abs((float(a) - float(b)) % period)
+        return min(raw, period - raw)
 
     def query_concurrent_seasonal_shards(
         self,
@@ -90,9 +116,21 @@ class SeasonalPatternMatcher:
         matches = []
         for s in self.database:
             v = s.get("4d_vector", {})
-            d_rot = abs(v.get("earth_rotation_deg", 0.0) - target_vector.get("earth_rotation_deg", 0.0))
-            d_lun = abs(v.get("lunar_cycle_ratio", 0.0) - target_vector.get("lunar_cycle_ratio", 0.0))
-            d_orb = abs(v.get("orbital_trajectory_pos", 0.0) - target_vector.get("orbital_trajectory_pos", 0.0))
+            d_rot = self._circular_diff(
+                v.get("earth_rotation_deg", 0.0),
+                target_vector.get("earth_rotation_deg", 0.0),
+                360.0,
+            )
+            d_lun = self._circular_diff(
+                v.get("lunar_cycle_ratio", 0.0),
+                target_vector.get("lunar_cycle_ratio", 0.0),
+                1.0,
+            )
+            d_orb = self._circular_diff(
+                v.get("orbital_trajectory_pos", 0.0),
+                target_vector.get("orbital_trajectory_pos", 0.0),
+                1.0,
+            )
             if d_rot <= tol["earth_rot"] and d_lun <= tol["lunar"] and d_orb <= tol["orbit"]:
                 matches.append(s)
         return matches

@@ -37,6 +37,7 @@ from typing import Dict, Any, List, Optional, Tuple
 GENESIS_HASH = "0" * 64  # 64-char zero hash = chain genesis anchor
 HASH_ALGORITHM = "sha256"
 HMAC_ALGORITHM = "sha256"
+MAX_VERIFICATION_LOG = 500
 
 
 class CryptoCheckpointValidator:
@@ -198,6 +199,8 @@ class CryptoCheckpointValidator:
             "fully_valid": chain_valid and hmac_valid and thermo_valid,
         }
         self._verification_log.append(result)
+        if len(self._verification_log) > MAX_VERIFICATION_LOG:
+            del self._verification_log[:-MAX_VERIFICATION_LOG]
         return result
 
     # ─────────────────────────────────────────────
@@ -362,6 +365,14 @@ class CryptoCheckpointValidator:
     # ─────────────────────────────────────────────
     #  TELEMETRY
     # ─────────────────────────────────────────────
+
+    def verify_true(self) -> bool:
+        """Asserts SHA-256 chain integrity and bounded verification log."""
+        chain_check = self.verify_full_chain()
+        return bool(
+            chain_check.get("all_valid", False)
+            and len(self._verification_log) <= MAX_VERIFICATION_LOG
+        )
 
     def get_telemetry(self) -> Dict[str, Any]:
         """Returns cryptographic chain health for dashboard display."""

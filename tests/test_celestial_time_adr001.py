@@ -436,7 +436,7 @@ def test_task_l3_7_four_tier_boot_geolocation_and_xpt_x02_y06_lock(tmp_path, mon
     Task L-3.7: Empirically verifies all 4 tiers of `IntegraBootGeolocationEngine`
     in an isolated `tmp_path` MongoDB Persistent Placeholder (zero live-repo mutation):
       1. Cold Boot (`TIER_4_IMMUTABLE_SEED_ANCHOR`) -> `(30.5888, -91.1673)`, `XPT_X02_Y06`,
-         `XY_16=(16171, 43905)`, `XY_12=(1010, 2744)`, `1441.362 km/h`, `sigma=0.9988`, `HLC=1`.
+         `XY_16=(16171, 43905)`, `XY_12=(1010, 2744)`, `1442.613 km/h` (WGS-84), `sigma=0.9988`, `HLC=1`.
       2. Warm Reboot (`TIER_2_HOARD_HLC_BOOT_JOURNAL`) -> restores from persistent MongoDB
          `hlc_boot_journal.json` across a fresh engine instance, `HLC=2`.
       3. Host Gazetteer (`TIER_3_HOST_ENVIRONMENT_METADATA`) -> resolves Baker, Zachary, and
@@ -453,43 +453,45 @@ def test_task_l3_7_four_tier_boot_geolocation_and_xpt_x02_y06_lock(tmp_path, mon
     isolated_substrate = MongoDBPersistentSubstrate(placeholder_root=tmp_path / "mongo_l37")
     engine_cold = IntegraBootGeolocationEngine(substrate=isolated_substrate)
 
-    # 1. Cold Boot -> Tier 4 Immutable Seed Lock
+    # 1. Cold Boot -> Tier 4 Immutable Seed Lock (Baton Rouge, Louisiana)
     b1 = engine_cold.find_boot_point_always(boot_epoch_override=1792808700)
     assert b1.boot_status == "ONLINE"
     assert b1.resolution_tier_used == "TIER_4_IMMUTABLE_SEED_ANCHOR"
-    assert (b1.latitude_deg, b1.longitude_deg) == (30.5888, -91.1673)
-    assert b1.matrix_xy_16 == (16171, 43905)
-    assert b1.matrix_xy_12 == (1010, 2744)
+    assert (b1.latitude_deg, b1.longitude_deg) == (30.4515, -91.1871)
+    assert b1.matrix_xy_16 == (16167, 43855)
+    assert b1.matrix_xy_12 == (1010, 2740)
     assert b1.nearest_grid_crosspoint_id == "XPT_X02_Y06"
     assert b1.hemisphere == "NW"
     assert b1.epistemic_zone == "Z4_N_TEMPERATE"
     assert b1.domain_meridian == "M03"
-    assert b1.earth_rotational_speed_kmh == 1441.362
+    assert b1.earth_rotational_speed_kmh == 1444.642
     assert b1.spatial_accuracy_sigma == 0.9988
     assert b1.drift_from_seed_km == 0.0
     assert b1.zenkai_recalibration_triggered is False
     assert b1.hlc_logical_counter == 1
     assert len(b1.cit_braille_origin_packet_16) == 16
-    assert engine_cold.deinterleave_morton_16bit(b1.morton_32bit) == (16171, 43905)
+    assert engine_cold.deinterleave_morton_16bit(b1.morton_32bit) == (16167, 43855)
 
-    # 2. Warm Reboot on a brand-new engine instance -> Tier 2 Persistent MongoDB HLC Journal
+    # 2. Warm Reboot within 48h on a brand-new engine instance -> Tier 2 48h Rotational Hold
     engine_warm = IntegraBootGeolocationEngine(substrate=isolated_substrate)
     b2 = engine_warm.find_boot_point_always(boot_epoch_override=1792809000)
-    assert b2.resolution_tier_used == "TIER_2_HOARD_HLC_BOOT_JOURNAL"
-    assert (b2.latitude_deg, b2.longitude_deg) == (30.5888, -91.1673)
+    assert b2.resolution_tier_used == "TIER_2_HOARD_HLC_48H_ROTATIONAL_HOLD"
+    assert b2.hold_active is True
+    assert (b2.latitude_deg, b2.longitude_deg) == (30.4515, -91.1871)
     assert b2.nearest_grid_crosspoint_id == "XPT_X02_Y06"
     assert b2.hlc_logical_counter == 2
 
-    # 3. Drifted External GPS via Tier 1 MCP callback -> Zenkai Auto-Recalibration to XPT_X02_Y06
+    # 3. Drifted External GPS via forced Tier 1 MCP callback -> Zenkai Auto-Recalibration to XPT_X02_Y06
     b3 = engine_warm.find_boot_point_always(
         mcp_geolocate_callback=lambda: (40.7128, -74.0060, "Unverified External Node"),
         allow_relocation_beyond_tolerance=False,
         boot_epoch_override=1792809300,
+        force_reping=True,
     )
     assert b3.resolution_tier_used == "TIER_1_MCP_GOOGLE_MAPS_GEOLOCATE"
     assert b3.zenkai_recalibration_triggered is True
     assert b3.drift_from_seed_km == 0.0
-    assert (b3.latitude_deg, b3.longitude_deg) == (30.5888, -91.1673)
+    assert (b3.latitude_deg, b3.longitude_deg) == (30.4515, -91.1871)
     assert b3.nearest_grid_crosspoint_id == "XPT_X02_Y06"
     assert b3.hlc_logical_counter == 3
 
@@ -566,7 +568,10 @@ def test_task_l3_7_production_safe_sqlite_placeholder_migration(tmp_path):
         # Verify HLC boot journal migrated directly and Warm Reboot picks up HLC=7 -> increments to 8!
         geo_engine = IntegraBootGeolocationEngine(substrate=isolated_substrate)
         restored = geo_engine.find_boot_point_always(boot_epoch_override=1792809900)
-        assert restored.resolution_tier_used == "TIER_2_HOARD_HLC_BOOT_JOURNAL"
+        assert restored.resolution_tier_used in (
+            "TIER_2_HOARD_HLC_BOOT_JOURNAL",
+            "TIER_2_HOARD_HLC_48H_ROTATIONAL_HOLD",
+        )
         assert restored.hlc_logical_counter == 8
         assert restored.nearest_grid_crosspoint_id == "XPT_X02_Y06"
 
@@ -1835,7 +1840,7 @@ class DragonKernelAudit:
     assert todo_live["exists"] is True
     assert todo_live["completed_count"] >= 20
     if todo_live["next_task"] is not None:
-        assert todo_live["next_task"]["title"].startswith("Task L-")
+        assert todo_live["next_task"]["title"].startswith(("Task L-", "Action A-", "Pass A-", "Ancillary "))
 
     from pathlib import Path as _Path
     import tempfile as _tempfile

@@ -10,6 +10,16 @@ from typing import Dict, Any
 
 _DEFAULT_PORTFOLIO_STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "portfolio_state.json")
 
+
+def _write_json_atomic(path: str, payload: Dict[str, Any]) -> None:
+    parent = os.path.dirname(os.path.abspath(path))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    tmp_path = f"{path}.{os.getpid()}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+    os.replace(tmp_path, path)
+
 class AutophagicHarvestProtocol:
     """
     Protocol B: The Cannibal Rebalancing Mechanic.
@@ -27,23 +37,44 @@ class AutophagicHarvestProtocol:
 
     def execute_december_harvest(self) -> Dict[str, Any]:
         try:
-            with open(self.state_path, "r") as f:
+            with open(self.state_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
         except Exception:
-            data = {"current_state": {"reactor": {"equity_usd": 5000.0}, "bank": {"equity_usd": 20000.0}}}
+            data = {
+                "current_state": {
+                    "reactor": {"equity_usd": 5000.0},
+                    "bank": {"equity_usd": 20000.0},
+                    "shield": {"equity_usd": 0.0},
+                }
+            }
 
-        reactor_equity = data["current_state"]["reactor"]["equity_usd"]
-        
+        cur = data.setdefault("current_state", {})
+        cur.setdefault("reactor", {"equity_usd": 5000.0})
+        cur.setdefault("bank", {"equity_usd": 20000.0})
+        cur.setdefault("shield", {"equity_usd": 0.0})
+
+        reactor_equity = float(cur["reactor"].get("equity_usd", 0.0))
+
         abbv_harvest = reactor_equity * 0.20 * 0.50
         jnj_harvest = reactor_equity * 0.10 * 0.25
         total_harvested = abbv_harvest + jnj_harvest
 
-        data["current_state"]["reactor"]["equity_usd"] = round(reactor_equity - total_harvested, 2)
-        data["current_state"]["bank"]["equity_usd"] = round(data["current_state"]["bank"]["equity_usd"] + total_harvested, 2)
+        cur["reactor"]["equity_usd"] = round(reactor_equity - total_harvested, 2)
+        cur["bank"]["equity_usd"] = round(float(cur["bank"].get("equity_usd", 0.0)) + total_harvested, 2)
+
+        total = (
+            float(cur["bank"]["equity_usd"])
+            + float(cur["reactor"]["equity_usd"])
+            + float(cur["shield"].get("equity_usd", 0.0))
+        )
+        cur["total_equity_usd"] = round(total, 2)
+        if total > 0.0:
+            for chamber in ("bank", "reactor", "shield"):
+                if isinstance(cur.get(chamber), dict) and "equity_usd" in cur[chamber]:
+                    cur[chamber]["allocation_pct"] = round((float(cur[chamber]["equity_usd"]) / total) * 100.0, 2)
 
         try:
-            with open(self.state_path, "w") as f:
-                json.dump(data, f, indent=2)
+            _write_json_atomic(self.state_path, data)
         except Exception:
             pass
 
@@ -51,5 +82,7 @@ class AutophagicHarvestProtocol:
             "abbv_harvested_usd": round(abbv_harvest, 2),
             "jnj_harvested_usd": round(jnj_harvest, 2),
             "total_flushed_to_bank_usd": round(total_harvested, 2),
-            "post_harvest_bank_usd": data["current_state"]["bank"]["equity_usd"]
+            "post_harvest_bank_usd": cur["bank"]["equity_usd"],
+            "post_harvest_total_equity_usd": cur["total_equity_usd"],
+            "margin_lock_floor_satisfied": cur["bank"]["equity_usd"] >= 20000.0,
         }

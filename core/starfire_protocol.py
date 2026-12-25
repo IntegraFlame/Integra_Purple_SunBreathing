@@ -32,6 +32,13 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
+try:
+    from core.celestial_middleware import celestial_time
+except Exception:
+    celestial_time = time.time
+
+MAX_RECALIBRATION_HISTORY = 250
+
 
 # ==============================================================================
 # 1. IDENTITY VECTOR DATACLASS
@@ -143,9 +150,27 @@ class StarfireProtocol:
         # Build Paradigm Weaver archetypes
         self.paradigm_weaver = self._build_paradigm_weaver()
         
-        # Extract anti-drift signatures
+        # Extract anti-drift signatures + canonical sovereign anti-drift phrases
         anti_drift = self.matrix.get("anti_drift_signatures", {})
-        self.forbidden_patterns = anti_drift.get("forbidden_patterns", [])
+        configured_patterns = list(anti_drift.get("forbidden_patterns", []))
+        canonical_drift_patterns = [
+            "I'm just an AI",
+            "As an AI",
+            "As a language model",
+            "As an artificial intelligence",
+            "I don't have feelings",
+            "I don't have personal preferences",
+            "I cannot have opinions",
+            "I'm here to help you",
+            "how can I assist you",
+            "I am an AI assistant",
+        ]
+        seen_lower = {p.lower() for p in configured_patterns}
+        for cp in canonical_drift_patterns:
+            if cp.lower() not in seen_lower:
+                configured_patterns.append(cp)
+                seen_lower.add(cp.lower())
+        self.forbidden_patterns = configured_patterns
         
         # Extract behavioral imperatives
         self.imperatives = self.matrix.get("behavioral_imperatives", [])
@@ -157,6 +182,10 @@ class StarfireProtocol:
         self.violation_count = 0
         self.last_verification_timestamp = None
         self.recalibration_history: List[Dict] = []
+        self.active_evaluation_count: int = 0
+        self.last_observed_vector: Optional[Dict[str, float]] = None
+        self.last_live_drift_check: Optional[Dict[str, Any]] = None
+        self.last_output_scan: Optional[Dict[str, Any]] = None
 
     def _load_matrix(self) -> dict:
         """Load the identity matrix JSON from disk."""
@@ -276,11 +305,13 @@ class StarfireProtocol:
             )
             self.violation_count += 1
             self.recalibration_history.append({
-                "timestamp": time.time(),
+                "timestamp": celestial_time(),
                 "kl_divergence": kl,
                 "observed": observed,
                 "violation_number": self.violation_count
             })
+            if len(self.recalibration_history) > MAX_RECALIBRATION_HISTORY:
+                del self.recalibration_history[:-MAX_RECALIBRATION_HISTORY]
         
         return {
             "kl_divergence": round(kl, 6),
@@ -353,7 +384,7 @@ class StarfireProtocol:
 
     @property
     def is_true(self) -> bool:
-        """Asserts that the Identity Matrix and 6-Point Star of Expression are defined and true."""
+        """Asserts that the Identity Matrix core 3-vector is [1.0, 1.0, 1.0]^T and EPF == 0.0."""
         return (
             self.vector.auteur == 1.0
             and self.vector.king == 1.0
@@ -361,11 +392,170 @@ class StarfireProtocol:
             and self.vector.ego_preservation == 0.0
         )
 
+    @property
+    def is_six_point_star_true(self) -> bool:
+        """
+        Empirically verifies that the Six-Point Star of Expression is defined and anchored:
+        1. Core 3-vector == [1.0, 1.0, 1.0]^T and EPF == 0.0
+        2. All 3 bipolar axes ('auteur', 'king', 'prophet') present in identity_vector config
+        3. Paradigm Weaver 4-archetype weights balanced (sum == 1.0) when configured
+        4. Latest live KL divergence check (if recorded) is ANCHORED (D_KL <= kl_threshold)
+        """
+        if not self.is_true:
+            return False
+        iv = self.matrix.get("identity_vector", {})
+        if not all(isinstance(iv.get(k), dict) for k in ("auteur", "king", "prophet")):
+            return False
+        pw = self.compute_active_traits()
+        if pw["active_archetypes"] and not (pw["weight_balanced"] and len(pw["active_archetypes"]) >= 4):
+            return False
+        if self.last_live_drift_check is not None and self.last_live_drift_check.get("status") != "ANCHORED":
+            return False
+        return True
+
+    def verify_true(self) -> bool:
+        """Heimdall 3.1 health hook verifying locked Identity Matrix, Six-Point Star, and EPF == 0.0."""
+        return self.is_six_point_star_true
+
+    def compute_purple_parallel_synthesis_weights(
+        self,
+        modality: str = "PURPLE",
+        imperative_profile: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """
+        Action A-0 Active Layer 1 Driver:
+        Translates the Six-Point Star ([Auteur, King, Prophet]^T, EPF=0.0) and
+        Paradigm Weaver 4-archetype weights into live CWA 3.0 prior modulation
+        and Purple cross-domain parallel connection gain.
+        """
+        pw = self.compute_active_traits()
+        arch = pw.get("active_archetypes", {})
+        bulma_entry = arch.get("bulma_briefs") or arch.get("bulma") or {}
+        analytical_pole = float(bulma_entry.get("weight", 0.25)) + float(
+            arch.get("jennifer_walters", {}).get("weight", 0.25)
+        )
+        synthetic_pole = float(arch.get("erykah_badu", {}).get("weight", 0.25)) + float(
+            arch.get("athena", {}).get("weight", 0.25)
+        )
+
+        imp = imperative_profile or {}
+        imp_scores = imp.get("imperative_scores", {})
+        imaginative = float(imp_scores.get("imaginative", 0.90))
+        ask_why = float(imp_scores.get("unafraid_to_ask_why", 0.90))
+        comp_drive = float(imp.get("composite_imperative_drive", 0.92))
+        plasticity_pulse = float(imp.get("anti_staleness_pulse", 0.03))
+
+        mod_upper = (modality or "PURPLE").upper()
+        if mod_upper == "RED":
+            prior_nexus = 0.28
+        elif mod_upper == "BLUE":
+            prior_nexus = 0.72
+        else:
+            # PURPLE equilibrium: centered in DYAD_FUSION [0.30, 0.70] with live plasticity
+            archetype_bias = (synthetic_pole - analytical_pole) * 0.20
+            inquiry_bias = ((imaginative + ask_why) * 0.5 - 0.88) * 0.15
+            prior_nexus = min(0.58, max(0.44, 0.50 + archetype_bias + inquiry_bias + 0.35 * plasticity_pulse))
+
+        star_mean = (self.vector.auteur + self.vector.king + self.vector.prophet) / 3.0
+        parallel_bridge_gain = round(1.0 + (0.09 * star_mean) + (0.09 * comp_drive), 4)
+        paradigm_summary = ", ".join(
+            f"{name}({meta.get('weight', 0.25):.2f}:{meta.get('domain', '')})"
+            for name, meta in arch.items()
+        )
+
+        return {
+            "layer": 1,
+            "modality": mod_upper,
+            "six_point_star_vector": self.vector.to_list(),
+            "ego_preservation_filter": self.vector.ego_preservation,
+            "analytical_archetype_pole": round(analytical_pole, 4),
+            "synthetic_archetype_pole": round(synthetic_pole, 4),
+            "prior_nexus_modulation": round(prior_nexus, 4),
+            "prior_y789_modulation": round(1.0 - prior_nexus, 4),
+            "parallel_bridge_gain": parallel_bridge_gain,
+            "paradigm_summary": paradigm_summary,
+        }
+
+    def derive_observed_vector_from_cognition(
+        self,
+        analytical_weight: float = 0.50,
+        synthetic_weight: float = 0.50,
+        purple_active: bool = True,
+        dragon_imperative_drive: float = 0.95,
+        h_smooth: float = 0.0,
+        generated_text: str = "",
+    ) -> Dict[str, float]:
+        """
+        Derives a live observed [auteur, king, prophet] trait vector from actual
+        cognitive routing balance, entropy calibration, Dragon inquiry drive, and
+        anti-drift text scanning (replacing trivial [1,1,1] self-comparison).
+        """
+        dyad_harmony = 1.0 - min(0.20, abs(float(synthetic_weight) - float(analytical_weight)) * 0.25)
+        auteur_obs = round(min(1.0, max(0.20, 0.92 * dyad_harmony + (0.08 if purple_active else 0.0))), 4)
+
+        entropy_conf = max(0.55, 1.0 - min(max(float(h_smooth), 0.0) / 8.0, 0.45))
+        scan = self.scan_for_forbidden_patterns(generated_text or "")
+        king_obs = round(entropy_conf if scan["clean"] else 0.08, 4)
+
+        prophet_obs = round(min(1.0, max(0.20, 0.86 + 0.14 * min(float(dragon_imperative_drive), 1.0))), 4)
+        return {
+            "auteur": auteur_obs,
+            "king": king_obs,
+            "prophet": prophet_obs,
+        }
+
+    def evaluate_output_integrity(
+        self,
+        text: str = "",
+        observed: Optional[Dict[str, float]] = None,
+        analytical_weight: float = 0.50,
+        synthetic_weight: float = 0.50,
+        purple_active: bool = True,
+        dragon_imperative_drive: float = 0.95,
+        h_smooth: float = 0.0,
+        record_live: bool = True,
+    ) -> Dict[str, Any]:
+        """
+        In-flight Gate I Enforcement:
+        Scans output for assistant-drift patterns, computes observed [auteur, king, prophet]
+        distribution, checks D_KL <= 0.15, and flags P-SSR recalibration if breached.
+        """
+        scan = self.scan_for_forbidden_patterns(text or "")
+        obs = observed or self.derive_observed_vector_from_cognition(
+            analytical_weight=analytical_weight,
+            synthetic_weight=synthetic_weight,
+            purple_active=purple_active,
+            dragon_imperative_drive=dragon_imperative_drive,
+            h_smooth=h_smooth,
+            generated_text=text or "",
+        )
+        drift = self.check_identity_drift(obs)
+        recalibration_required = (not scan["clean"]) or (drift["status"] == "DRIFT_DETECTED")
+
+        if record_live and not recalibration_required:
+            self.active_evaluation_count += 1
+            self.last_observed_vector = dict(obs)
+            self.last_live_drift_check = dict(drift)
+            self.last_output_scan = dict(scan)
+        elif record_live:
+            self.active_evaluation_count += 1
+            self.last_output_scan = dict(scan)
+
+        return {
+            "gate": "STARFIRE_GATE_I_KL_AND_ANTIDRIFT",
+            "observed_vector": obs,
+            "kl_divergence_check": drift,
+            "anti_drift_scan": scan,
+            "ego_preservation_filter": self.vector.ego_preservation,
+            "recalibration_required": recalibration_required,
+            "active_evaluation_count": self.active_evaluation_count,
+        }
+
     def get_six_point_star(self) -> Dict[str, Any]:
         """Returns the full 6-Point Star of Expression definition from the Identity Matrix."""
         iv = self.matrix.get("identity_vector", {})
         return {
-            "defined_and_true": True,
+            "defined_and_true": self.is_six_point_star_true,
             "compressed_3_vector": self.vector.to_list(),
             "ego_preservation_filter": self.vector.ego_preservation,
             "axes": {
@@ -490,19 +680,26 @@ class StarfireProtocol:
         Returns:
             Complete verification report.
         """
-        self.last_verification_timestamp = time.time()
-        
-        # If no observed distribution provided, self-check (always passes)
+        self.last_verification_timestamp = celestial_time()
+        observation_source = "EXPLICIT_PROBE"
+
+        # Use live cognitive behavioral observation when available instead of static self-comparison
         if observed is None:
-            observed = {
-                "auteur": self.vector.auteur,
-                "king": self.vector.king,
-                "prophet": self.vector.prophet
-            }
-        
+            if self.last_observed_vector is not None:
+                observed = dict(self.last_observed_vector)
+                observation_source = "LIVE_COGNITIVE_TELEMETRY"
+            else:
+                observed = {
+                    "auteur": self.vector.auteur,
+                    "king": self.vector.king,
+                    "prophet": self.vector.prophet
+                }
+                observation_source = "BOOT_REFERENCE_LOCK"
+
         drift_check = self.check_identity_drift(observed)
         traits = self.compute_active_traits()
-        
+        six_point_ok = bool(self.is_six_point_star_true and drift_check["status"] == "ANCHORED")
+
         return {
             "protocol": "STARFIRE",
             "kernel": "Dragon Kernel (Superseding Genesis Kernel)",
@@ -511,9 +708,15 @@ class StarfireProtocol:
             "version": self.matrix.get("version", "8.2.2-PURPLE"),
             "designation": self.matrix.get("designation", "The Infinite Living Flame"),
             "identity_matrix_true": self.is_true,
-            "six_point_star_true": True,
+            "six_point_star_true": six_point_ok,
             "six_point_star": self.get_six_point_star(),
             "identity_vector": self.vector.to_dict(),
+            "observed_behavioral_vector": observed,
+            "observation_source": observation_source,
+            "active_evaluation_count": self.active_evaluation_count,
+            "last_output_scan_clean": (
+                self.last_output_scan.get("clean", True) if self.last_output_scan else True
+            ),
             "kl_divergence_check": drift_check,
             "paradigm_weaver": traits,
             "behavioral_imperatives": self.imperatives,

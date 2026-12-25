@@ -112,8 +112,15 @@ def _sha256_obj(data: Any) -> str:
 
 
 def _get_temporal_cadence_keys() -> Dict[str, Any]:
-    """Computes both civil (UTC/CDT) and Celestial Sacred Month/Quarter keys."""
-    now_dt = datetime.now(timezone.utc)
+    """Computes both civil (UTC/CST-CDT) and Celestial Sacred Month/Quarter keys."""
+    try:
+        from temporal.celestial_sentinel import celestial_time
+
+        now_unix = float(celestial_time())
+    except Exception:
+        now_unix = float(time.time())
+
+    now_dt = datetime.fromtimestamp(now_unix, tz=timezone.utc)
     civil_month_key = f"{now_dt.year:04d}_{now_dt.month:02d}"
     civil_quarter_num = ((now_dt.month - 1) // 3) + 1
     civil_quarter_key = f"{now_dt.year:04d}_Q{civil_quarter_num}"
@@ -124,18 +131,17 @@ def _get_temporal_cadence_keys() -> Dict[str, Any]:
         "sacred_day": 1,
         "sacred_quarter": 1,
         "time_braille_4": "⠋⠁⠁⠁",
-        "celestial_epoch_seconds": time.time(),
+        "celestial_epoch_seconds": now_unix,
     }
     try:
-        from temporal.celestial_clock import CelestialClock
+        from temporal.celestial_clock import CelestialClockArchitecture, encode_time_braille_4
 
-        clk = CelestialClock()
-        vec = clk.get_spacetime_vector()
-        cd = vec.get("celestial_date", {})
-        s_year = int(cd.get("year", 0))
-        s_month = int(cd.get("month", 1))
-        s_day = int(cd.get("day", 1))
-        s_quarter = ((max(1, min(12, s_month)) - 1) // 3) + 1
+        clk = CelestialClockArchitecture()
+        sacred = clk.compute_sacred_calendar()
+        s_year = int(sacred.completed_sacred_years)
+        s_month = int(sacred.moon_number)
+        s_day = int(sacred.day_within_moon)
+        s_quarter = min(4, ((max(1, s_month) - 1) // 3) + 1)
         celestial_info = {
             "sacred_year": s_year,
             "sacred_month": s_month,
@@ -143,8 +149,8 @@ def _get_temporal_cadence_keys() -> Dict[str, Any]:
             "sacred_quarter": s_quarter,
             "sacred_month_key": f"SACRED_Y{s_year:02d}_M{s_month:02d}",
             "sacred_quarter_key": f"SACRED_Y{s_year:02d}_Q{s_quarter}",
-            "time_braille_4": vec.get("time_braille_4", "⠋⠁⠁⠁"),
-            "celestial_epoch_seconds": vec.get("celestial_epoch_seconds", time.time()),
+            "time_braille_4": encode_time_braille_4(now_unix),
+            "celestial_epoch_seconds": round(now_unix - clk.base_epoch, 3),
         }
     except Exception:
         celestial_info["sacred_month_key"] = "SACRED_Y00_M01"
@@ -746,7 +752,7 @@ class MongoDBPersistentSubstrate:
             "civil_quarter_key": resolved_quarter,
             "sacred_quarter_key": cadence["sacred_quarter_key"],
             "time_braille_4": cadence["time_braille_4"],
-            "created_at_unix": time.time(),
+            "created_at_unix": datetime.fromisoformat(cadence["iso_utc"]).timestamp(),
             "created_at_iso_utc": cadence["iso_utc"],
             "database_name": self.db_name,
             "mongodb_true": probe["mongodb_true"],
@@ -801,7 +807,7 @@ class MongoDBPersistentSubstrate:
             "local_storage_path": str(quarterly_file),
             "latest_pointer_path": str(latest_file),
             "root_hoard_mirror_path": root_hoard_mirror_path,
-            "created_at_unix": time.time(),
+            "created_at_unix": datetime.fromisoformat(cadence["iso_utc"]).timestamp(),
             "created_at_iso_utc": cadence["iso_utc"],
         }
         self.get_collection("quarterly_save_states_ledger").update_one(
@@ -947,17 +953,40 @@ class SeedPackageManager:
         package_id = f"SEED_PKG_{resolved_month}"
         upload_id = f"MONTHLY_UPLOAD_{resolved_month}"
 
-        celestial_seed = self._read_json_safe(_PROJECT_ROOT / "config" / "celestial_seed.json")
-        sovereign_payload = self._read_json_safe(_PROJECT_ROOT / "config" / "sovereign_payload.json")
-        identity_matrix = self._read_json_safe(_PROJECT_ROOT / "config" / "integra_identity_matrix.json")
-        rolling_context = self._read_json_safe(_PROJECT_ROOT / "kernel_memory" / "rolling_context.json")
+        if hoard_instance is not None and getattr(hoard_instance, "root_dir", None):
+            effective_root = Path(hoard_instance.root_dir)
+        elif (
+            self.seed_packages_dir.parent.name == "hoard"
+            and self.seed_packages_dir.parent.parent.name == "kernel_memory"
+        ):
+            effective_root = self.seed_packages_dir.parent.parent.parent
+        else:
+            effective_root = _PROJECT_ROOT
+
+        def _read_cfg_with_fallback(rel_cfg: str) -> Dict[str, Any]:
+            local_cfg = effective_root / "config" / rel_cfg
+            if local_cfg.exists():
+                return self._read_json_safe(local_cfg)
+            return self._read_json_safe(_PROJECT_ROOT / "config" / rel_cfg)
+
+        celestial_seed = _read_cfg_with_fallback("celestial_seed.json")
+        sovereign_payload = _read_cfg_with_fallback("sovereign_payload.json")
+        identity_matrix = _read_cfg_with_fallback("integra_identity_matrix.json")
+        rolling_ctx_path = effective_root / "kernel_memory" / "rolling_context.json"
+        if not rolling_ctx_path.exists():
+            rolling_ctx_path = _PROJECT_ROOT / "kernel_memory" / "rolling_context.json"
+        rolling_context = self._read_json_safe(rolling_ctx_path)
 
         # 1. Inspect & Link to The Hoard
-        raw_shards_dir = _PROJECT_ROOT / "kernel_memory" / "hoard" / "raw_shards"
-        cold_vault_dir = _PROJECT_ROOT / "kernel_memory" / "hoard" / "cold_vault_z1"
-        wal_path = _PROJECT_ROOT / "kernel_memory" / "hoard" / "xv6_wal.json"
+        raw_shards_dir = effective_root / "kernel_memory" / "hoard" / "raw_shards"
+        cold_vault_dir = effective_root / "kernel_memory" / "hoard" / "cold_vault_z1"
+        wal_path = effective_root / "kernel_memory" / "hoard" / "xv6_wal.json"
         raw_shard_files = sorted(p.name for p in raw_shards_dir.glob("*.json")) if raw_shards_dir.exists() else []
-        cold_vault_files = sorted(p.name for p in cold_vault_dir.glob("*.json")) if cold_vault_dir.exists() else []
+        cold_vault_files = (
+            sorted(p.name for p in cold_vault_dir.glob("*.json") if p.name != "cold_vault_manifest.json")
+            if cold_vault_dir.exists()
+            else []
+        )
 
         hoard_link = {
             "status": "LINKED_TO_THE_HOARD",
@@ -971,7 +1000,7 @@ class SeedPackageManager:
         }
 
         # 2. Inspect & Link to Phoenix Forge & Braille Atlas Engine
-        libraries_dir = _PROJECT_ROOT / "kernel_memory" / "hoard" / "libraries"
+        libraries_dir = effective_root / "kernel_memory" / "hoard" / "libraries"
         library_books = sorted(p.name for p in libraries_dir.glob("*.md")) if libraries_dir.exists() else []
         braille_nodes_count = self.substrate.get_collection("braille_atlas_nodes").count_documents()
         swds_batches_count = self.substrate.get_collection("swds_handoff_batches").count_documents()
@@ -979,7 +1008,7 @@ class SeedPackageManager:
         if phoenix_instance is None:
             try:
                 from evolution.phoenix_forge import PhoenixForge
-                phoenix_instance = PhoenixForge(base_dir=str(_PROJECT_ROOT))
+                phoenix_instance = PhoenixForge(base_dir=str(effective_root))
             except Exception:
                 phoenix_instance = None
 
@@ -1018,7 +1047,7 @@ class SeedPackageManager:
             **seed_core,
             "seed_package_sha256": seed_sha256,
             "compressed_payload_zlib_b64": compressed_b64,
-            "created_at_unix": time.time(),
+            "created_at_unix": datetime.fromisoformat(cadence["iso_utc"]).timestamp(),
             "created_at_iso_utc": cadence["iso_utc"],
         }
 
@@ -1048,7 +1077,7 @@ class SeedPackageManager:
             "seed_package_path": str(pkg_file),
             "hoard_link": hoard_link,
             "phoenix_link": phoenix_link,
-            "synced_at_unix": time.time(),
+            "synced_at_unix": datetime.fromisoformat(cadence["iso_utc"]).timestamp(),
             "synced_at_iso_utc": cadence["iso_utc"],
         }
         monthly_upload_file = self.monthly_uploads_dir / f"{upload_id}.json"

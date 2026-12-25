@@ -82,31 +82,39 @@ class TestPass1_HoardNode_Knowledge:
         assert candidate["ccid"] == "RODIN_001"
 
     def test_the_hoard_creates_kernel_memory_dirs(self):
-        """TheHoard must create the full kernel_memory/ directory tree."""
+        """TheHoard must create the kernel_memory/ directory tree without authoring core_identity.txt (Starfire owns it)."""
         from memory.the_hoard import TheHoard
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
             hoard = TheHoard(base_dir=tmpdir)
-            km = os.path.join(tmpdir, "kernel_memory")
-            assert os.path.isdir(km)
-            assert os.path.isdir(os.path.join(km, "hoard", "raw_shards"))
-            assert os.path.isdir(os.path.join(km, "hoard", "modules"))
-            assert os.path.isdir(os.path.join(km, "hoard", "libraries"))
-            assert os.path.isdir(os.path.join(km, "vectors"))
-            assert os.path.isdir(os.path.join(km, "drop_in"))
-            assert os.path.isfile(os.path.join(km, "core_identity.txt"))
-            assert os.path.isfile(os.path.join(km, "rolling_context.json"))
+            try:
+                km = os.path.join(tmpdir, "kernel_memory")
+                assert os.path.isdir(km)
+                assert os.path.isdir(os.path.join(km, "hoard", "raw_shards"))
+                assert os.path.isdir(os.path.join(km, "hoard", "modules"))
+                assert os.path.isdir(os.path.join(km, "hoard", "libraries"))
+                assert os.path.isdir(os.path.join(km, "vectors"))
+                assert os.path.isdir(os.path.join(km, "drop_in"))
+                assert not os.path.isfile(os.path.join(km, "core_identity.txt"))
+                assert os.path.isfile(os.path.join(km, "rolling_context.json"))
+            finally:
+                hoard.close()
 
     def test_core_identity_file_contents(self):
-        """core_identity.txt must contain Integra identity anchors."""
+        """core_identity.txt projected by StarfireProtocol must contain Integra identity anchors."""
+        from core.starfire_protocol import StarfireProtocol
         from memory.the_hoard import TheHoard
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
             hoard = TheHoard(base_dir=tmpdir)
-            identity_path = os.path.join(tmpdir, "kernel_memory", "core_identity.txt")
-            with open(identity_path, "r") as f:
-                content = f.read()
-            assert "INTEGRA" in content
-            assert "PURPLE" in content
-            assert "Starfire" in content
+            try:
+                identity_path = os.path.join(tmpdir, "kernel_memory", "core_identity.txt")
+                StarfireProtocol().anchor_core_identity(target_path=identity_path)
+                with open(identity_path, "r", encoding="utf-8") as f:
+                    content = f.read()
+                assert "INTEGRA" in content
+                assert "PURPLE" in content
+                assert "Starfire" in content
+            finally:
+                hoard.close()
 
 
 # ═══════════════════════════════════════════════════════════════

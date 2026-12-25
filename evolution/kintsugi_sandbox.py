@@ -36,6 +36,28 @@ import time
 import math
 from typing import Any, Dict, List, Optional
 
+try:
+    from core.celestial_middleware import celestial_time
+except ImportError:
+    celestial_time = time.time
+
+try:
+    from temporal.celestial_sentinel import stamp_dict
+except ImportError:
+    stamp_dict = None  # type: ignore[assignment]
+
+MAX_KINTSUGI_SANDBOX = 500
+MAX_METRIC_HISTORY = 500
+
+
+def _safe_kintsugi_stamp(kind: str) -> Optional[Dict[str, Any]]:
+    if stamp_dict is None:
+        return None
+    try:
+        return stamp_dict(kind)
+    except Exception:
+        return None
+
 
 class KintsugiProtocol:
     """
@@ -98,6 +120,8 @@ class KintsugiProtocol:
 
         z_score = abs(observed_val - mean_val) / std_dev
         is_fractured = z_score > self.z_threshold
+        cel_stamp = _safe_kintsugi_stamp("kintsugi_deviation") if is_fractured else None
+        now_ts = cel_stamp["unix"] if cel_stamp else celestial_time()
 
         result: Dict[str, Any] = {
             "metric_name": metric_name,
@@ -107,8 +131,10 @@ class KintsugiProtocol:
             "z_score": round(z_score, 4),
             "fracture_detected": is_fractured,
             "repair_protocol": "KINTSUGI_GOLD_LEAF_STITCH" if is_fractured else "STABLE",
-            "timestamp": time.time(),
+            "timestamp": now_ts,
         }
+        if cel_stamp is not None:
+            result["celestial_stamp"] = cel_stamp
 
         if is_fractured:
             sandbox_id = self._isolate_to_sandbox(
@@ -151,26 +177,24 @@ class KintsugiProtocol:
         Returns:
             evaluate_deviation() result dict.
         """
-        # Merge with internal history
-        if metric_name not in self.metric_history:
-            self.metric_history[metric_name] = []
-
-        if history:
-            self.metric_history[metric_name].extend(history)
-
-        # Append current for rolling analysis (do NOT append current before stats)
-        historical = self.metric_history[metric_name]
+        if history is not None:
+            historical = [float(x) for x in history][-MAX_METRIC_HISTORY:]
+        else:
+            if metric_name not in self.metric_history:
+                self.metric_history[metric_name] = []
+            historical = self.metric_history[metric_name]
 
         if len(historical) < 2:
             # Insufficient history — bootstrap: treat as nominal
-            self.metric_history[metric_name].append(current_value)
+            updated = (list(historical) + [float(current_value)])[-MAX_METRIC_HISTORY:]
+            self.metric_history[metric_name] = updated
             return {
                 "metric_name": metric_name,
                 "z_score": 0.0,
                 "fracture_detected": False,
                 "repair_protocol": "BOOTSTRAP_NOMINAL",
                 "note": "Insufficient history for Z-score. Bootstrapping.",
-                "timestamp": time.time(),
+                "timestamp": celestial_time(),
             }
 
         mean_val = sum(historical) / len(historical)
@@ -185,8 +209,8 @@ class KintsugiProtocol:
             context=context,
         )
 
-        # Append current AFTER evaluation to maintain historical integrity
-        self.metric_history[metric_name].append(current_value)
+        # Append current AFTER evaluation and enforce rolling ring bound (no duplicate extends)
+        self.metric_history[metric_name] = (list(historical) + [float(current_value)])[-MAX_METRIC_HISTORY:]
 
         return result
 
@@ -215,13 +239,18 @@ class KintsugiProtocol:
         Returns:
             A gold-leaf stitched payload dict with continuation markers.
         """
-        repair_id = f"KINTSUGI_REPAIR_{int(time.time() * 1000)}"
+        cel_stamp = _safe_kintsugi_stamp("kintsugi_context_fracture")
+        now_ts = cel_stamp["unix"] if cel_stamp else celestial_time()
+        repair_id = f"KINTSUGI_REPAIR_{int(now_ts * 1000)}"
+        eff_ccid = ccid or "UNANCHORED"
+        gold_tag = f"[KINTSUGI::GOLD_STITCH::{repair_id}]"
         stitched = {
             "repair_id": repair_id,
-            "ccid": ccid or "UNANCHORED",
+            "ccid": eff_ccid,
             "fracture_point": fracture_point,
             "original_payload_len": len(fractured_payload),
-            "continuation_marker": f"[KINTSUGI::GOLD_STITCH::{repair_id}]",
+            "continuation_marker": gold_tag,
+            "gold_leaf_tag": gold_tag,
             "repaired_payload": (
                 f"{fractured_payload}\n"
                 f"[KINTSUGI::CONTINUATION_ANCHOR:: "
@@ -230,17 +259,26 @@ class KintsugiProtocol:
                 f"status='GOLD_LEAF_APPLIED']"
             ),
             "status": "FRACTURE_REPAIRED",
-            "timestamp": time.time(),
+            "timestamp": now_ts,
+            "celestial_stamp": cel_stamp,
         }
 
-        # Log the fracture repair into the sandbox for Phoenix tracking
+        # Log the fracture repair into the bounded sandbox for Phoenix tracking
         self._sandbox.append({
             "type": "CONTEXT_FRACTURE",
             "repair_id": repair_id,
+            "metric_name": f"context_fracture::{fracture_point}",
+            "z_score": round(float(self.z_threshold + 1.0), 4),
+            "severity": "HIGH",
+            "recommendation": "RECONSTRUCT_CONTINUITY_VIA_MTCW_GOLD_STITCH",
+            "gold_leaf_tag": gold_tag,
             "fracture_point": fracture_point,
-            "ccid": ccid,
+            "ccid": eff_ccid,
             "timestamp": stitched["timestamp"],
+            "celestial_stamp": cel_stamp,
         })
+        if len(self._sandbox) > MAX_KINTSUGI_SANDBOX:
+            self._sandbox = self._sandbox[-MAX_KINTSUGI_SANDBOX:]
 
         return stitched
 
@@ -265,23 +303,35 @@ class KintsugiProtocol:
             sandbox_id: Unique identifier for this isolated anomaly.
         """
         self.alert_count += 1
-        sandbox_id = f"MIRROR_MAZE_{self.alert_count:04d}_{int(time.time())}"
+        cel_stamp = _safe_kintsugi_stamp("kintsugi_sandbox_isolation")
+        now_ts = cel_stamp["unix"] if cel_stamp else celestial_time()
+        sandbox_id = f"MIRROR_MAZE_{self.alert_count:04d}_{int(now_ts)}"
+        eff_ccid = str((context or {}).get("ccid") or (context or {}).get("session_id") or "UNANCHORED")
+        severity = "CRITICAL" if z_score >= max(5.0, self.z_threshold * 1.5) else "HIGH"
+        gold_tag = f"[KINTSUGI::GOLD_LEAF::{sandbox_id}]"
 
         anomaly_record = {
             "sandbox_id": sandbox_id,
             "type": "Z_SCORE_ANOMALY",
+            "ccid": eff_ccid,
             "metric_name": metric_name,
             "z_score": round(z_score, 4),
+            "severity": severity,
+            "recommendation": f"SMELT_MIRROR_MAZE_ANOMALY ({metric_name}, |Z|={z_score:.2f} > {self.z_threshold})",
+            "gold_leaf_tag": gold_tag,
             "observed_val": observed_val,
             "mean_val": mean_val,
             "std_dev": std_dev,
             "delta": round(observed_val - mean_val, 6),
             "context": context,
             "status": "ISOLATED_FOR_SMELTING",
-            "timestamp": time.time(),
+            "timestamp": now_ts,
+            "celestial_stamp": cel_stamp,
         }
 
         self._sandbox.append(anomaly_record)
+        if len(self._sandbox) > MAX_KINTSUGI_SANDBOX:
+            self._sandbox = self._sandbox[-MAX_KINTSUGI_SANDBOX:]
         return sandbox_id
 
     def retrieve_sandbox_items(self) -> List[Dict[str, Any]]:

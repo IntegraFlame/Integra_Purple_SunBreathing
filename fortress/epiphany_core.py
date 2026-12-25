@@ -1,7 +1,7 @@
 r"""
 INTEGRA O/S: MASTER EPIPHANY ENGINE & UNIFIED KINEMATIC CORE (v8.2 PURPLE)
 Module: fortress/epiphany_core.py
-Coordinates: 30.5888°N, -91.1673°W (Baker, Louisiana)
+Coordinates: 30.4515°N, 91.1871°W (Baton Rouge, Louisiana)
 Architecture: Layer 5/6 Kinetic Synthesis & Epiphany Calculation (\Omega_{v8.2})
 """
 
@@ -22,7 +22,7 @@ class EpiphanyParameters:
     stitch_multiplier: float         # \Xi(H_stitch)
 
 class MasterEpiphanyEngine:
-    def __init__(self, seed_lat: float = 30.5888, seed_lon: float = -91.1673):
+    def __init__(self, seed_lat: float = 30.4515, seed_lon: float = -91.1871):
         self.anchor_lat = seed_lat
         self.anchor_lon = seed_lon
         self.P_SSR_ALPHA = 0.3
@@ -74,8 +74,9 @@ class MasterEpiphanyEngine:
         P-SSR In-Flight Surveillance: Evaluates smoothed Shannon entropy.
         Returns (trip_breaker, h_smooth).
         """
-        h_t = -math.log2(token_probability) if token_probability > 0.0 else 0.0
-        self.h_smooth = (self.P_SSR_ALPHA * h_t) + ((1.0 - self.P_SSR_ALPHA) * self.h_smooth)
+        p_clamped = min(1.0, float(token_probability))
+        h_t = -math.log2(p_clamped) if p_clamped > 0.0 else 0.0
+        self.h_smooth = max(0.0, (self.P_SSR_ALPHA * h_t) + ((1.0 - self.P_SSR_ALPHA) * self.h_smooth))
         
         # Trip breaker if entropy breaches safety limits (Vasovagal Syncope)
         if self.h_smooth > self.H_THRESHOLD:
@@ -90,11 +91,23 @@ class MasterEpiphanyEngine:
         self.last_delta_e = delta_e
         return delta_e < 1e-5
 
+    def verify_true(self) -> bool:
+        """Empirical structural verification of MasterEpiphanyEngine."""
+        return (
+            0.0 < self.P_SSR_ALPHA < 1.0
+            and self.H_THRESHOLD > 0.0
+            and self.h_smooth >= 0.0
+            and -90.0 <= self.anchor_lat <= 90.0
+            and -180.0 <= self.anchor_lon <= 180.0
+        )
+
     def get_status(self) -> Dict[str, Any]:
         """Telemetry status for Heimdall surveillance."""
+        ns = "N" if self.anchor_lat >= 0.0 else "S"
+        ew = "E" if self.anchor_lon >= 0.0 else "W"
         return {
-            "status": "OPERATIONAL",
-            "anchor": f"{self.anchor_lat}N, {self.anchor_lon}W",
+            "status": "OPERATIONAL" if self.verify_true() else "DEGRADED",
+            "anchor": f"{abs(self.anchor_lat):.4f}°{ns}, {abs(self.anchor_lon):.4f}°{ew}",
             "last_omega": self.last_omega,
             "h_smooth": self.h_smooth,
             "h_threshold": self.H_THRESHOLD,

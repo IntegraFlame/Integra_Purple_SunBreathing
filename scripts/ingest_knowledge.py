@@ -45,6 +45,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 HOMEBASE_DIR = SCRIPT_DIR.parent
 sys.path.insert(0, str(HOMEBASE_DIR))
 
+from core.celestial_middleware import celestial_time
 from memory.embedding_service import (
     EmbeddingUnavailable,
     approx_tokens,
@@ -53,9 +54,40 @@ from memory.embedding_service import (
 )
 from memory.the_hoard import TheHoard, HoardNode
 from temporal.celestial_clock import DualTemporalEngine
+from temporal.celestial_sentinel import get_sentinel, stamp_dict
 
 # Root directory of the entire Integra_Purple_SunBreathing workspace
 WORKSPACE_ROOT = HOMEBASE_DIR.parent
+
+
+def _dir_has_files(path: Path) -> bool:
+    """Returns True iff `path` is a directory containing at least one file recursively."""
+    return path.is_dir() and any(p.is_file() for p in path.rglob("*"))
+
+
+def resolve_lobe_directory(
+    root: Path,
+    dir_name: str,
+    allow_homebase_fallback: bool = True,
+) -> Tuple[Path, Path]:
+    """
+    Resolves `dir_name` under `root` first (e.g. standalone `Guidebooks_and_Notes` or
+    `Integra Self-Reflect and Think Forward`), falling through empty 0-file IDE-mounted
+    outer shells (e.g. `BluprintArchitecture`, `CODE`) to `root / "integra-homebase" / dir_name`
+    or `HOMEBASE_DIR / dir_name` (when `allow_homebase_fallback` is True).
+    Preserves strict `tmp_path` isolation when `allow_homebase_fallback` is False.
+    """
+    direct = root / dir_name
+    if _dir_has_files(direct):
+        return direct, root
+    nested_hb = root / "integra-homebase" / dir_name
+    if _dir_has_files(nested_hb) or (nested_hb.exists() and not direct.exists()):
+        return nested_hb, root / "integra-homebase"
+    if allow_homebase_fallback:
+        hb_candidate = HOMEBASE_DIR / dir_name
+        if _dir_has_files(hb_candidate) or (hb_candidate.exists() and not direct.exists()):
+            return hb_candidate, HOMEBASE_DIR
+    return direct, root
 
 # 4 In-Place Lobes definition
 LOBE_CONFIG = {
@@ -116,6 +148,7 @@ def perform_safe_hygiene(
     3. Exact identical .txt duplicates where a corresponding .md exists.
     """
     root = Path(workspace_root) if workspace_root else WORKSPACE_ROOT
+    allow_hb = workspace_root is None
     lobes = lobe_config if lobe_config is not None else LOBE_CONFIG
     results = {
         "dry_run": dry_run,
@@ -131,8 +164,10 @@ def perform_safe_hygiene(
             path.unlink()
 
     # 1. Check duplicate .m4a
-    m4a_target = root / "Integra Self-Reflect and Think Forward" / "The_neuro-evolutionary_architecture_of_Integra_OS.m4a"
-    m4a_canonical = root / "Audio_Lectures" / "The_neuro-evolutionary_architecture_of_Integra_OS.m4a"
+    reflect_dir, reflect_owner = resolve_lobe_directory(root, "Integra Self-Reflect and Think Forward", allow_hb)
+    audio_dir, _ = resolve_lobe_directory(root, "Audio_Lectures", allow_hb)
+    m4a_target = reflect_dir / "The_neuro-evolutionary_architecture_of_Integra_OS.m4a"
+    m4a_canonical = audio_dir / "The_neuro-evolutionary_architecture_of_Integra_OS.m4a"
 
     if m4a_target.exists() and m4a_canonical.exists():
         size_target = m4a_target.stat().st_size
@@ -140,7 +175,7 @@ def perform_safe_hygiene(
         if size_target == size_canon and size_target > 10_000_000:  # ~85.75 MB
             try:
                 remove(m4a_target)
-                results["removed_m4a_duplicate"] = str(m4a_target.relative_to(root))
+                results["removed_m4a_duplicate"] = str(m4a_target.relative_to(reflect_owner))
                 results["bytes_freed"] += size_target
                 print(f"[HYGIENE] {verb} duplicate audio: {results['removed_m4a_duplicate']} ({size_target:,} bytes)")
             except Exception as e:
@@ -148,13 +183,13 @@ def perform_safe_hygiene(
 
     # 2. Check 0-byte files in the lobes
     for lobe_dir_name in lobes.keys():
-        lobe_path = root / lobe_dir_name
+        lobe_path, lobe_owner = resolve_lobe_directory(root, lobe_dir_name, allow_hb)
         if not lobe_path.exists():
             continue
         for item in lobe_path.rglob("*"):
             if item.is_file() and item.stat().st_size == 0:
                 try:
-                    rel_name = str(item.relative_to(root))
+                    rel_name = str(item.relative_to(lobe_owner))
                     remove(item)
                     results["removed_zero_byte_files"].append(rel_name)
                     print(f"[HYGIENE] {verb} 0-byte dummy file: {rel_name}")
@@ -163,7 +198,7 @@ def perform_safe_hygiene(
 
     # 3. Check identical .txt duplicates where .md exists in the same folder
     for lobe_dir_name in lobes.keys():
-        lobe_path = root / lobe_dir_name
+        lobe_path, lobe_owner = resolve_lobe_directory(root, lobe_dir_name, allow_hb)
         if not lobe_path.exists():
             continue
         for txt_file in list(lobe_path.rglob("*.txt")):
@@ -176,7 +211,7 @@ def perform_safe_hygiene(
                 if txt_hash == md_hash:
                     size = txt_file.stat().st_size
                     try:
-                        rel_name = str(txt_file.relative_to(root))
+                        rel_name = str(txt_file.relative_to(lobe_owner))
                         remove(txt_file)
                         results["removed_txt_duplicates"].append(rel_name)
                         results["bytes_freed"] += size
@@ -191,7 +226,7 @@ def perform_safe_hygiene(
             if compute_file_hash(typo_file) == compute_file_hash(correct_file):
                 size = typo_file.stat().st_size
                 remove(typo_file)
-                results["removed_txt_duplicates"].append(str(typo_file.relative_to(root)))
+                results["removed_txt_duplicates"].append(str(typo_file.relative_to(lobe_owner)))
                 results["bytes_freed"] += size
                 print(f"[HYGIENE] {verb} typo duplicate: {typo_file.name}")
 
@@ -279,9 +314,12 @@ class MultiLobeIngestionEngine:
     ):
         self.hoard = hoard or TheHoard()
         self.embedder = embedder
+        self._allow_homebase_fallback: bool = workspace_root is None
         self.workspace_root = Path(workspace_root) if workspace_root else WORKSPACE_ROOT
         self.lobe_config = lobe_config if lobe_config is not None else LOBE_CONFIG
+        self.sentinel = get_sentinel()
         self.clock = DualTemporalEngine()
+        self.clock.set_frame(self.sentinel.active_frame)
         self._sleep = time.sleep
         self.stats = self._fresh_stats()
 
@@ -297,6 +335,27 @@ class MultiLobeIngestionEngine:
             "chroma_persisted": 0
         }
 
+    def build_anchor_4d(self) -> Dict[str, Any]:
+        """Builds a Frame-2 Celestial + Baton Rouge, LA 4D spacetime anchor with verified DualTemporalEngine keys."""
+        dual = self.clock.get_dual_telemetry()
+        cel = dual.get("celestial_clock", {})
+        dig = dual.get("digital_clock", {})
+        c_stamp = stamp_dict("knowledge_ingestion")
+        return {
+            "x": 30.4515,
+            "y": -91.1871,
+            "z": 0.0,
+            "t": dig.get("unix_timestamp", c_stamp["unix"]),
+            "anchor": "Baton Rouge, Louisiana",
+            "civil_time": dig.get("local_time_24h", c_stamp["civil"]),
+            "utc_iso": dig.get("iso_8601_utc", dig.get("utc_iso", c_stamp["utc"])),
+            "frame": cel.get("frame", c_stamp["frame"]),
+            "grid_bucket": cel.get("grid_bucket", c_stamp["grid"]),
+            "earth_rotation_deg": cel.get("earth_rotation_deg", c_stamp["rot_deg"]),
+            "lunar_cycle_ratio": cel.get("lunar_cycle_ratio", c_stamp["lun"]),
+            "orbital_trajectory_pos": cel.get("orbital_trajectory_pos", c_stamp["orb"]),
+        }
+
     def _scan(self, limit_files: Optional[int]) -> List[Dict[str, Any]]:
         """Passes 1-2: walk the lobes in place, chunk, drop exact duplicate chunks, name every chunk."""
         pending: List[Dict[str, Any]] = []
@@ -305,7 +364,9 @@ class MultiLobeIngestionEngine:
         files_taken = 0
 
         for lobe_dir_name, config in self.lobe_config.items():
-            lobe_path = self.workspace_root / lobe_dir_name
+            lobe_path, lobe_owner = resolve_lobe_directory(
+                self.workspace_root, lobe_dir_name, self._allow_homebase_fallback
+            )
             lobe_tag = config["lobe"]
             self.stats["by_lobe"][lobe_tag] = {"files": 0, "chunks": 0, "chars": 0}
 
@@ -325,7 +386,7 @@ class MultiLobeIngestionEngine:
                     break
 
                 self.stats["files_scanned"] += 1
-                rel_path = file_path.relative_to(self.workspace_root)
+                rel_path = file_path.relative_to(lobe_owner)
 
                 try:
                     with open(file_path, "r", encoding="utf-8", errors="replace") as f:
@@ -435,7 +496,7 @@ class MultiLobeIngestionEngine:
         pausing `pause_s` seconds between batches (pacing: a rate limit is a certainty on a free key).
         clean_first=True runs the hygiene step as a dry run; apply_hygiene=True lets it delete.
         """
-        t0 = time.time()
+        t0 = celestial_time()
         self.stats = self._fresh_stats()
         print("=== INTEGRA O/S: 12TH STEP ORTHOGONAL INGESTION PIPELINE ===")
 
@@ -472,7 +533,7 @@ class MultiLobeIngestionEngine:
         }
         if not apply:
             print("\n--- PLAN ONLY: nothing was embedded or written. Re-run with --apply to embed (paid API calls). ---")
-            result["elapsed_seconds"] = round(time.time() - t0, 2)
+            result["elapsed_seconds"] = round(celestial_time() - t0, 2)
             return result
 
         if self.hoard.config_error:
@@ -481,15 +542,7 @@ class MultiLobeIngestionEngine:
         if service.space != self.hoard.space:
             raise ValueError(f"embedder space {service.space.id} differs from the Hoard's {self.hoard.space.id}")
 
-        celestial_stamp = self.clock.get_dual_telemetry()
-        anchor_4d = {
-            "x": 30.5888,
-            "y": -91.1673,
-            "z": 0.0,
-            "t": celestial_stamp.get("digital_clock", {}).get("unix_epoch", time.time()),
-            "anchor": "Baker, Louisiana",
-            "civil_time": celestial_stamp.get("digital_clock", {}).get("iso_local", "")
-        }
+        anchor_4d = self.build_anchor_4d()
 
         print(f"\n--- PHASE 3-4: EMBED {len(todo)} CHUNKS AND INDEX (space {self.hoard.space.id}) ---")
         persisted = 0
@@ -505,6 +558,7 @@ class MultiLobeIngestionEngine:
                 result["error"] = {"code": exc.code, "detail": exc.detail}
                 break
             nodes: List[Tuple[HoardNode, str]] = []
+            c_stamp = stamp_dict("lobe_chunk_ingest")
             for it, res in zip(batch, results):
                 node = HoardNode(
                     ccid=it["ccid"],
@@ -514,9 +568,10 @@ class MultiLobeIngestionEngine:
                     embedding_768d=list(res.vector),
                     outcome_label=1.0,
                     is_stale=False,
-                    created_at=time.time(),
+                    created_at=c_stamp["unix"],
                     metadata=it["meta"],
                     embed_space=res.space.id,
+                    celestial_stamp=c_stamp,
                 )
                 nodes.append((node, it["text"]))
             try:
@@ -533,7 +588,7 @@ class MultiLobeIngestionEngine:
         self.stats["chroma_persisted"] = persisted
         result["status"] = status
         result["chroma_chunks_persisted"] = persisted
-        result["elapsed_seconds"] = round(time.time() - t0, 2)
+        result["elapsed_seconds"] = round(celestial_time() - t0, 2)
 
         print(f"\n=== INGESTION SUMMARY ({result['elapsed_seconds']}s) — {status} ===")
         print(f"Files Scanned:    {self.stats['files_scanned']}")

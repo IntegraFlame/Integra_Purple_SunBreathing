@@ -67,6 +67,45 @@ def _new_celestial_stamp(kind: str) -> Optional[Dict[str, Any]]:
         return None
     return stamp_dict(kind)
 
+
+def _resolve_save_state_spacetime_anchor(
+    data: Dict[str, Any],
+    celestial_stamp: Dict[str, Any],
+    fallback_t: float,
+) -> Dict[str, Any]:
+    """
+    Resolves the 4D spacetime anchor for a synced or hydrated save state:
+      - Preserves explicit coordinates in `data["spacetime_anchor"]` when provided.
+      - Preserves immutable historical Frame 1/2 Baker, LA coordinates (`30.5888, -91.1673`)
+        when an older save state explicitly carries `"Baker"` in its anchor label.
+      - Defaults all unstamped / current save states to canonical Baton Rouge, LA
+        (`30.4515, -91.1871`, Pass A-4.5 / GEMINI.md §7.1).
+    """
+    raw_anchor = data.get("spacetime_anchor") if isinstance(data.get("spacetime_anchor"), dict) else {}
+    c_stamp = celestial_stamp if isinstance(celestial_stamp, dict) else {}
+    anchor_label = str(
+        raw_anchor.get("anchor")
+        or c_stamp.get("anchor")
+        or "Baton Rouge, Louisiana"
+    )
+    if "x" in raw_anchor and "y" in raw_anchor:
+        lat_x = float(raw_anchor["x"])
+        lon_y = float(raw_anchor["y"])
+    elif "baker" in anchor_label.lower():
+        lat_x = 30.5888
+        lon_y = -91.1673
+    else:
+        lat_x = 30.4515
+        lon_y = -91.1871
+    return {
+        "x": lat_x,
+        "y": lon_y,
+        "z": float(raw_anchor.get("z", 0.0)),
+        "t": raw_anchor.get("t", c_stamp.get("unix_epoch", fallback_t)),
+        "anchor": anchor_label,
+        "civil_time": str(raw_anchor.get("civil_time") or c_stamp.get("civil_time_utc", "")),
+    }
+
 HOARD_VECTOR_DIM = 768  # the schema fields are named embedding_768d; another dimension needs a schema change
 
 LEGACY_COLLECTION = "integra_hoard"
@@ -368,8 +407,10 @@ class TheHoard:
         # Determine root project directory and kernel_memory base
         if base_dir:
             self.root_dir = base_dir
+            self._is_default_root = False
         else:
             self.root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+            self._is_default_root = True
 
         # The embedding space this Hoard indexes. An explicit embedder fixes it; otherwise the environment decides.
         self.embedder = embedder
@@ -467,6 +508,140 @@ class TheHoard:
         """False when ChromaDB is missing or failed to start; Rodin then reports degraded retrieval."""
         return self._chroma_collection is not None
 
+    @staticmethod
+    def _is_chroma_metadata_value(val: Any) -> bool:
+        """Accepts Chroma scalar values and non-empty homogeneous scalar arrays (Chroma 1.5+)."""
+        if isinstance(val, (str, int, float, bool)):
+            return True
+        if isinstance(val, list) and len(val) > 0:
+            first_t = type(val[0])
+            if first_t in (str, int, float, bool):
+                return all(type(x) is first_t for x in val)
+        return False
+
+    @classmethod
+    def _extract_chroma_node_metadata(cls, node: 'HoardNode') -> Dict[str, Any]:
+        """Builds 4D Celestial & CIT ChromaDB metadata while preserving all core schema v2.1 keys."""
+        meta: Dict[str, Any] = {}
+        if isinstance(node.metadata, dict):
+            for k, v in node.metadata.items():
+                if cls._is_chroma_metadata_value(v):
+                    meta[k] = v
+
+        anchor = node.spacetime_anchor if isinstance(node.spacetime_anchor, dict) else {}
+        cstamp = node.celestial_stamp if isinstance(node.celestial_stamp, dict) else {}
+
+        cel_key = meta.get("celestial_partition_key") or anchor.get("celestial_partition_key") or cstamp.get("celestial_partition_key")
+        if isinstance(cel_key, str) and cel_key:
+            meta["celestial_partition_key"] = cel_key
+
+        grid_bucket = meta.get("grid_bucket") or anchor.get("grid_bucket") or cstamp.get("grid")
+        if isinstance(grid_bucket, str) and grid_bucket:
+            meta["grid_bucket"] = grid_bucket
+
+        cel_frame = meta.get("celestial_frame")
+        if cel_frame is None:
+            cel_frame = anchor.get("frame", cstamp.get("frame"))
+        if isinstance(cel_frame, int) and not isinstance(cel_frame, bool):
+            meta["celestial_frame"] = cel_frame
+
+        for field_name in ("cit_crosspoint_id", "latitudinal_zone", "hemisphere", "domain_meridian"):
+            val = meta.get(field_name) or anchor.get(field_name)
+            if isinstance(val, str) and val:
+                meta[field_name] = val
+
+        meta.update({
+            "outcome_label": node.outcome_label,
+            "is_stale": node.is_stale,
+            "created_at": node.created_at,
+            "sufficiency_score": node.sufficiency_score,
+            "embed_space": node.embed_space,
+        })
+        return meta
+
+    @staticmethod
+    def build_celestial_chroma_where(
+        *,
+        embed_space: Optional[str] = None,
+        celestial_partition_key: Optional[Union[str, List[str]]] = None,
+        exclude_partition_keys: Optional[List[str]] = None,
+        grid_bucket: Optional[Union[str, List[str]]] = None,
+        cit_crosspoint_id: Optional[Union[str, List[str]]] = None,
+        latitudinal_zone: Optional[Union[str, List[str]]] = None,
+        exclude_latitudinal_zones: Optional[List[str]] = None,
+        hemisphere: Optional[Union[str, List[str]]] = None,
+        domain_meridian: Optional[Union[str, List[str]]] = None,
+        celestial_frame: Optional[int] = None,
+        created_at_gte: Optional[float] = None,
+        created_at_lte: Optional[float] = None,
+        min_outcome_label: Optional[float] = None,
+        is_stale: Optional[bool] = None,
+        array_contains: Optional[Dict[str, Union[str, int, float, bool]]] = None,
+        array_not_contains: Optional[Dict[str, Union[str, int, float, bool]]] = None,
+        any_of: Optional[List[Dict[str, Any]]] = None,
+        extra_clauses: Optional[List[Dict[str, Any]]] = None,
+    ) -> Optional[Dict[str, Any]]:
+        """
+        Constructs a ChromaDB-compliant 4D Celestial & CIT metadata `where` filter supporting
+        `$and`, `$or`, `$eq`, `$in`, `$nin`, `$gte`, `$lte`, `$contains`, and `$not_contains`.
+        """
+        clauses: List[Dict[str, Any]] = []
+
+        def _add_eq_or_in(field_name: str, val: Optional[Union[str, List[str]]]) -> None:
+            if val is None:
+                return
+            if isinstance(val, (list, tuple, set)):
+                vals = [str(x) for x in val]
+                if vals:
+                    clauses.append({field_name: {"$in": vals}})
+            else:
+                clauses.append({field_name: {"$eq": str(val)}})
+
+        if embed_space is not None:
+            clauses.append({"embed_space": {"$eq": str(embed_space)}})
+        _add_eq_or_in("celestial_partition_key", celestial_partition_key)
+        if exclude_partition_keys:
+            clauses.append({"celestial_partition_key": {"$nin": [str(x) for x in exclude_partition_keys]}})
+        _add_eq_or_in("grid_bucket", grid_bucket)
+        _add_eq_or_in("cit_crosspoint_id", cit_crosspoint_id)
+        _add_eq_or_in("latitudinal_zone", latitudinal_zone)
+        if exclude_latitudinal_zones:
+            clauses.append({"latitudinal_zone": {"$nin": [str(x) for x in exclude_latitudinal_zones]}})
+        _add_eq_or_in("hemisphere", hemisphere)
+        _add_eq_or_in("domain_meridian", domain_meridian)
+        if celestial_frame is not None:
+            clauses.append({"celestial_frame": {"$eq": int(celestial_frame)}})
+        if created_at_gte is not None:
+            clauses.append({"created_at": {"$gte": float(created_at_gte)}})
+        if created_at_lte is not None:
+            clauses.append({"created_at": {"$lte": float(created_at_lte)}})
+        if min_outcome_label is not None:
+            clauses.append({"outcome_label": {"$gte": float(min_outcome_label)}})
+        if is_stale is not None:
+            clauses.append({"is_stale": {"$eq": bool(is_stale)}})
+        if array_contains:
+            for k, scalar in array_contains.items():
+                clauses.append({str(k): {"$contains": scalar}})
+        if array_not_contains:
+            for k, scalar in array_not_contains.items():
+                clauses.append({str(k): {"$not_contains": scalar}})
+        if any_of:
+            valid_or = [c for c in any_of if isinstance(c, dict) and c]
+            if len(valid_or) == 1:
+                clauses.append(valid_or[0])
+            elif len(valid_or) >= 2:
+                clauses.append({"$or": valid_or})
+        if extra_clauses:
+            for c in extra_clauses:
+                if isinstance(c, dict) and c:
+                    clauses.append(c)
+
+        if not clauses:
+            return None
+        if len(clauses) == 1:
+            return clauses[0]
+        return {"$and": clauses}
+
     def chroma_upsert(self, node: 'HoardNode') -> bool:
         """
         Upsert a HoardNode into the active space's ChromaDB collection.
@@ -481,13 +656,7 @@ class TheHoard:
                 ids=[node.ccid],
                 embeddings=[node.embedding_768d],
                 documents=[json.dumps(node.payload) if not isinstance(node.payload, str) else node.payload],
-                metadatas=[{
-                    "outcome_label": node.outcome_label,
-                    "is_stale": node.is_stale,
-                    "created_at": node.created_at,
-                    "sufficiency_score": node.sufficiency_score,
-                    "embed_space": node.embed_space,
-                }]
+                metadatas=[self._extract_chroma_node_metadata(node)]
             )
             return True
         except Exception as e:
@@ -498,7 +667,7 @@ class TheHoard:
         """
         Batch upsert of (node, document text) pairs into the active collection (the 12th Step ingestion uses it).
         Only trusted nodes are indexed (a non-zero vector in the active space); the number indexed is returned.
-        The node's simple metadata (lobe, source file, chunk position, ...) is stored with the row.
+        The node's simple metadata (lobe, source file, chunk position, 4D celestial/CIT coords, ...) is stored with the row.
         A ChromaDB failure raises RuntimeError: a bulk load that loses rows must not look like a success.
         """
         if self._chroma_collection is None or self.config_error:
@@ -506,17 +675,7 @@ class TheHoard:
         rows = [(n, d) for n, d in items if n.has_vector and n.embed_space == self.space.id]
         if not rows:
             return 0
-        metadatas = []
-        for node, _ in rows:
-            meta = {k: v for k, v in (node.metadata or {}).items() if isinstance(v, (str, int, float, bool))}
-            meta.update({
-                "outcome_label": node.outcome_label,
-                "is_stale": node.is_stale,
-                "created_at": node.created_at,
-                "sufficiency_score": node.sufficiency_score,
-                "embed_space": node.embed_space,
-            })
-            metadatas.append(meta)
+        metadatas = [self._extract_chroma_node_metadata(node) for node, _ in rows]
         try:
             self._chroma_collection.upsert(
                 ids=[n.ccid for n, _ in rows],
@@ -544,9 +703,11 @@ class TheHoard:
         n_results: int = 5,
         where: Optional[Dict[str, Any]] = None,
         space_id: Optional[str] = None,
+        where_document: Optional[Dict[str, Any]] = None,
     ) -> List[Dict[str, Any]]:
         """
         Semantic similarity search in the active space's collection (top N by cosine distance).
+        Supports compound 4D Celestial & CIT `where` metadata filters and `where_document` text filters.
         `space_id`, when given, must be the active space: a query vector from another space raises ValueError
         instead of returning meaningless neighbours. A ChromaDB failure raises RuntimeError; only a missing
         ChromaDB returns [] (check vector_search_available()).
@@ -558,6 +719,8 @@ class TheHoard:
         kwargs: Dict[str, Any] = {"query_embeddings": [query_embedding], "n_results": n_results}
         if where:
             kwargs["where"] = where
+        if where_document:
+            kwargs["where_document"] = where_document
         try:
             results = self._chroma_collection.query(**kwargs)
             return [
@@ -577,23 +740,30 @@ class TheHoard:
         query_embedding: List[float],
         n_results: int = 21,
         space_id: Optional[str] = None,
+        where: Optional[Dict[str, Any]] = None,
+        where_document: Optional[Dict[str, Any]] = None,
     ) -> List[Dict[str, Any]]:
         """
         The nearest rows of the active space's index, shaped as Rodin candidates (ccid, embedding, embed_space,
-        outcome_label, created_at, is_stale, payload). This is what Gate III reviews: every indexed row, node or lobe
-        chunk, not only the nodes held in memory. A foreign `space_id` raises ValueError; no ChromaDB returns [];
+        outcome_label, created_at, is_stale, payload, metadata). Supports optional 4D Celestial & CIT `where`
+        and `where_document` filters. A foreign `space_id` raises ValueError; no ChromaDB returns [];
         a ChromaDB failure raises RuntimeError.
         """
         if space_id is not None and space_id != self.space.id:
             raise ValueError(f"query vector is in space {space_id}; this Hoard indexes {self.space.id}")
         if self._chroma_collection is None:
             return []
+        kwargs: Dict[str, Any] = {
+            "query_embeddings": [query_embedding],
+            "n_results": n_results,
+            "include": ["embeddings", "documents", "metadatas", "distances"],
+        }
+        if where:
+            kwargs["where"] = where
+        if where_document:
+            kwargs["where_document"] = where_document
         try:
-            res = self._chroma_collection.query(
-                query_embeddings=[query_embedding],
-                n_results=n_results,
-                include=["embeddings", "documents", "metadatas", "distances"],
-            )
+            res = self._chroma_collection.query(**kwargs)
             rows = []
             for i, ccid in enumerate(res["ids"][0]):
                 meta = (res["metadatas"][0][i] or {}) if res.get("metadatas") else {}
@@ -602,9 +772,10 @@ class TheHoard:
                     "embedding": [float(x) for x in res["embeddings"][0][i]],
                     "embed_space": meta.get("embed_space"),
                     "outcome_label": meta.get("outcome_label", 0.5),
-                    "created_at": meta.get("created_at", time.time()),
+                    "created_at": meta.get("created_at", celestial_time()),
                     "is_stale": meta.get("is_stale", False),
                     "payload": res["documents"][0][i] if res.get("documents") else None,
+                    "metadata": meta,
                 })
             return rows
         except Exception as e:
@@ -679,7 +850,16 @@ class TheHoard:
         )
         if not anchor.get("t"):
             anchor["t"] = node.created_at
-        self.local_sparse_cache.append(node)
+        existing_idx = next(
+            (idx for idx, existing in enumerate(self.local_sparse_cache) if existing.ccid == ccid),
+            None,
+        )
+        if existing_idx is not None:
+            self.local_sparse_cache[existing_idx] = node
+            node_index = existing_idx
+        else:
+            self.local_sparse_cache.append(node)
+            node_index = len(self.local_sparse_cache) - 1
 
         # Persist to raw_shards/ via xv6 crash-safe write-ahead transaction logger
         shard_path = self._shard_path(ccid)
@@ -724,7 +904,7 @@ class TheHoard:
 
         return {
             "status": "COMMITTED_TO_HOARD_V2",
-            "node_index": len(self.local_sparse_cache) - 1,
+            "node_index": node_index,
             "ccid": ccid,
             "file": shard_path,
             "schema_version": "2.1",
@@ -778,14 +958,14 @@ class TheHoard:
                 shard_path = self._shard_path(ccid)
                 if os.path.exists(shard_path):
                     try:
-                        with open(shard_path, "r+", encoding="utf-8") as f:
+                        with open(shard_path, "r", encoding="utf-8") as f:
                             data = json.load(f)
-                            data["outcome_label"] = outcome
-                            f.seek(0)
-                            json.dump(data, f, indent=2)
-                            f.truncate()
+                        data["outcome_label"] = outcome
+                        _write_json_atomic(shard_path, data)
                     except Exception:
                         pass
+                if ccid in self.hot_cache.hot_ram:
+                    self.hot_cache.hot_ram[ccid]["outcome_label"] = outcome
                 return True
         return False
 
@@ -951,7 +1131,11 @@ class TheHoard:
     #  SAVE STATE SYNCHRONIZATION
     # ─────────────────────────────────────────────
 
-    def sync_save_state(self, file_path_or_dict: Union[str, Dict[str, Any]]) -> Dict[str, Any]:
+    def sync_save_state(
+        self,
+        file_path_or_dict: Union[str, Dict[str, Any]],
+        overwrite_existing: bool = True,
+    ) -> Dict[str, Any]:
         """
         Synchronizes an external Save State (e.g. from The_Hoard/CCID_*.json)
         into The Hoard's kernel_memory manifold.
@@ -963,9 +1147,9 @@ class TheHoard:
             - Sets outcome_label = 1.0 (verified system save state)
             - Commits via commit_node_v2 into raw_shards and local_sparse_cache
 
-        The node is embedded only when this Hoard was given an embedder; otherwise it is stored without a vector
-        (embedding_status PENDING) and embed_pending() embeds it later. A failed embedding never blocks the sync:
-        the node is stored without a vector and the receipt carries the error. No vector is ever invented.
+        When `overwrite_existing=False` and `raw_shards/<ccid>.json` already exists on disk,
+        hydrates the existing shard into RAM without dirty-overwriting the tracked file or
+        wiping existing embeddings.
         """
         if isinstance(file_path_or_dict, str):
             with open(file_path_or_dict, "r", encoding="utf-8") as f:
@@ -976,17 +1160,46 @@ class TheHoard:
             source_file = "MEMORY_DICT"
 
         ccid = data.get("ccid", celestial_ccid())
-        celestial_stamp = data.get("celestial_stamp", {})
+        shard_path = self._shard_path(ccid)
 
-        # Construct 4D spacetime anchor
-        spacetime_anchor = {
-            "x": 30.5888,
-            "y": -91.1673,
-            "z": 0.0,
-            "t": celestial_stamp.get("unix_epoch", celestial_time()),
-            "anchor": celestial_stamp.get("anchor", "Baker, Louisiana"),
-            "civil_time": celestial_stamp.get("civil_time_utc", "")
-        }
+        if not overwrite_existing and os.path.isfile(shard_path) and self.embedder is None:
+            try:
+                with open(shard_path, "r", encoding="utf-8") as sf:
+                    existing_raw = json.load(sf)
+                existing_node = HoardNode.from_dict(existing_raw)
+                existing_idx = next(
+                    (idx for idx, n in enumerate(self.local_sparse_cache) if n.ccid == ccid),
+                    None,
+                )
+                if existing_idx is not None:
+                    self.local_sparse_cache[existing_idx] = existing_node
+                else:
+                    self.local_sparse_cache.append(existing_node)
+                self.hot_cache.put(ccid, existing_node.to_dict())
+                return {
+                    "status": "SAVE_STATE_SYNCED_TO_HOARD",
+                    "already_present": True,
+                    "ccid": ccid,
+                    "shard_file": shard_path,
+                    "source": source_file,
+                    "mrl_embeddings_created": existing_node.has_vector,
+                    "embedding_status": "EMBEDDED" if existing_node.has_vector else "PENDING",
+                    "embed_space": existing_node.embed_space,
+                    "outcome_label": existing_node.outcome_label,
+                }
+            except Exception:
+                pass
+
+        celestial_stamp = data.get("celestial_stamp", {})
+        if not isinstance(celestial_stamp, dict):
+            celestial_stamp = {}
+
+        # Construct 4D spacetime anchor (Baton Rouge canonical default; historical Baker preserved)
+        spacetime_anchor = _resolve_save_state_spacetime_anchor(
+            data=data,
+            celestial_stamp=celestial_stamp,
+            fallback_t=celestial_time(),
+        )
 
         # The full save state context forms the payload
         payload = {
@@ -1009,6 +1222,16 @@ class TheHoard:
             except EmbeddingUnavailable as exc:
                 embedding_error = {"code": exc.code, "detail": exc.detail}
                 logger.warning("save state %s stored without a vector: %s", ccid, exc)
+        elif os.path.isfile(shard_path):
+            try:
+                with open(shard_path, "r", encoding="utf-8") as sf:
+                    prev_node = HoardNode.from_dict(json.load(sf))
+                if prev_node.has_vector:
+                    embedding_768d = list(prev_node.embedding_768d)
+                    embedding_64d = list(prev_node.embedding_64d)
+                    embed_space = prev_node.embed_space
+            except Exception:
+                pass
 
         # Save states are verified successful states -> outcome_label = 1.0
         commit_res = self.commit_node_v2(
@@ -1036,10 +1259,15 @@ class TheHoard:
             receipt["embedding_error"] = embedding_error
         return receipt
 
-    def sync_all_save_states(self, source_dir: Optional[str] = None) -> List[Dict[str, Any]]:
+    def sync_all_save_states(
+        self,
+        source_dir: Optional[str] = None,
+        overwrite_existing: bool = False,
+    ) -> List[Dict[str, Any]]:
         """
         Scans directory (defaults to 'The_Hoard' at project root) for all CCID_*.json
-        save states and syncs them into the Hoard manifold.
+        save states and syncs them into the Hoard manifold without dirty-overwriting
+        existing tracked shards when `overwrite_existing=False`.
         """
         target_dir = source_dir or os.path.join(self.root_dir, "The_Hoard")
         synced = []
@@ -1050,12 +1278,162 @@ class TheHoard:
             if fname.startswith("CCID_") and fname.endswith(".json"):
                 fpath = os.path.join(target_dir, fname)
                 try:
-                    res = self.sync_save_state(fpath)
+                    res = self.sync_save_state(fpath, overwrite_existing=overwrite_existing)
                     synced.append(res)
                 except Exception as e:
                     print(f"[HOARD] Failed to sync save state {fname}: {e}")
 
         return synced
+
+    def get_hoard_directory_alignment(self) -> Dict[str, Any]:
+        """
+        Audits alignment across inner `The_Hoard/`, inner `The Hoard/`, outer canonical
+        workspace `../The Hoard/` (`save_states_root`), and `kernel_memory/hoard/raw_shards/`.
+        """
+        inner_underscore = os.path.join(self.root_dir, "The_Hoard")
+        inner_space = os.path.join(self.root_dir, "The Hoard")
+        outer_space = os.path.join(os.path.dirname(self.root_dir), "The Hoard")
+        raw_shards_dir = os.path.join(self.kernel_memory_dir, "hoard", "raw_shards")
+
+        def _list_ccids(dpath: str) -> List[str]:
+            if not os.path.isdir(dpath):
+                return []
+            return sorted(
+                fname[:-5]
+                for fname in os.listdir(dpath)
+                if fname.startswith("CCID_") and fname.endswith(".json")
+            )
+
+        def _map_stem_to_internal_ccid(dpath: str, stems: List[str]) -> Dict[str, str]:
+            mapping: Dict[str, str] = {}
+            for stem in stems:
+                fpath = os.path.join(dpath, f"{stem}.json")
+                internal_id = stem
+                try:
+                    with open(fpath, "r", encoding="utf-8") as fh:
+                        parsed = json.load(fh)
+                    if isinstance(parsed, dict) and parsed.get("ccid"):
+                        internal_id = str(parsed["ccid"])
+                except Exception:
+                    pass
+                mapping[stem] = internal_id
+            return mapping
+
+        inner_u_ids = _list_ccids(inner_underscore)
+        inner_s_ids = _list_ccids(inner_space)
+        outer_s_ids = _list_ccids(outer_space) if self._is_default_root else []
+        raw_ids = set(_list_ccids(raw_shards_dir))
+
+        stem_to_ccid: Dict[str, str] = {}
+        stem_to_ccid.update(_map_stem_to_internal_ccid(inner_underscore, inner_u_ids))
+        stem_to_ccid.update(_map_stem_to_internal_ccid(inner_space, inner_s_ids))
+        if self._is_default_root:
+            stem_to_ccid.update(_map_stem_to_internal_ccid(outer_space, outer_s_ids))
+
+        all_save_state_ids = sorted(set(inner_u_ids) | set(inner_s_ids) | set(outer_s_ids))
+        canonical_unique_ccids = sorted({stem_to_ccid.get(c, c) for c in all_save_state_ids})
+        in_ram_ids = {n.ccid for n in self.local_sparse_cache}
+        hydrated_count = sum(
+            1 for c in all_save_state_ids if (c in in_ram_ids or stem_to_ccid.get(c, c) in in_ram_ids)
+        )
+        numeric_ids = sorted(
+            cid for cid in all_save_state_ids if cid.startswith("CCID_") and cid[5:].isdigit()
+        )
+        outer_s_set = set(outer_s_ids)
+        inner_only_checkpoints = sorted(
+            f"{stem}.json" for stem in inner_s_ids if stem not in outer_s_set
+        )
+        non_ccid_code_snapshots = (
+            sorted(
+                fname for fname in os.listdir(inner_space)
+                if fname.endswith(".py") and os.path.isfile(os.path.join(inner_space, fname))
+            )
+            if os.path.isdir(inner_space)
+            else []
+        )
+        return {
+            "inner_the_hoard_underscore_dir": inner_underscore,
+            "inner_the_hoard_underscore_count": len(inner_u_ids),
+            "inner_the_hoard_space_dir": inner_space,
+            "inner_the_hoard_space_count": len(inner_s_ids),
+            "outer_canonical_the_hoard_dir": outer_space if self._is_default_root else None,
+            "outer_canonical_the_hoard_count": len(outer_s_ids),
+            "raw_shards_count": len(raw_ids),
+            "unique_save_state_ccids_total": len(all_save_state_ids),
+            "canonical_unique_ccids_total": len(canonical_unique_ccids),
+            "inner_underscore_synced_to_raw_shards": sum(1 for c in inner_u_ids if c in raw_ids),
+            "save_states_hydrated_in_ram": hydrated_count,
+            "latest_numeric_save_state_ccid": numeric_ids[-1] if numeric_ids else None,
+            "inner_only_checkpoint_files": inner_only_checkpoints,
+            "non_ccid_code_snapshots": non_ccid_code_snapshots,
+            "canonical_save_states_store": "save_states_root (The Hoard)",
+        }
+
+    def hydrate_external_save_states_to_ram(self) -> Dict[str, Any]:
+        """
+        Read-only in-RAM hydration of `CCID_*.json` save states from inner `The Hoard/`
+        and (when operating on default homebase root) outer canonical `../The Hoard/`,
+        without writing untracked files into git-tracked `kernel_memory/hoard/raw_shards/`.
+        """
+        candidate_dirs = [os.path.join(self.root_dir, "The Hoard")]
+        if self._is_default_root:
+            candidate_dirs.append(os.path.join(os.path.dirname(self.root_dir), "The Hoard"))
+
+        known_ccids = {n.ccid for n in self.local_sparse_cache}
+        hydrated_count = 0
+        for dpath in candidate_dirs:
+            if not os.path.isdir(dpath):
+                continue
+            for fname in sorted(os.listdir(dpath)):
+                if not (fname.startswith("CCID_") and fname.endswith(".json")):
+                    continue
+                fpath = os.path.join(dpath, fname)
+                try:
+                    with open(fpath, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                    if not isinstance(data, dict):
+                        continue
+                    ccid = str(data.get("ccid") or fname[:-5])
+                    if ccid in known_ccids:
+                        continue
+                    c_stamp = data.get("celestial_stamp") if isinstance(data.get("celestial_stamp"), dict) else {}
+                    t_val = c_stamp.get("unix_epoch", celestial_time())
+                    anchor = _resolve_save_state_spacetime_anchor(
+                        data=data,
+                        celestial_stamp=c_stamp,
+                        fallback_t=float(t_val) if isinstance(t_val, (int, float)) else celestial_time(),
+                    )
+                    payload = {
+                        "identity_matrix": data.get("identity_matrix", {}),
+                        "cognitive_telemetry": data.get("cognitive_telemetry", {}),
+                        "work_completed": data.get(
+                            "work_completed_this_session",
+                            (data.get("work_inventory") or {}).get("completed", [])
+                            if isinstance(data.get("work_inventory"), dict)
+                            else [],
+                        ),
+                        "work_pending": data.get(
+                            "work_pending",
+                            (data.get("work_inventory") or {}).get("pending", [])
+                            if isinstance(data.get("work_inventory"), dict)
+                            else [],
+                        ),
+                        "type": "SAVE_STATE_CHECKPOINT",
+                    }
+                    node = HoardNode(
+                        ccid=ccid,
+                        payload=payload,
+                        spacetime_anchor=anchor,
+                        outcome_label=1.0,
+                        metadata={"source_file": fpath, "is_checkpoint": True, "ram_only_external_sync": True},
+                        created_at=float(t_val) if isinstance(t_val, (int, float)) else celestial_time(),
+                    )
+                    self.local_sparse_cache.append(node)
+                    known_ccids.add(ccid)
+                    hydrated_count += 1
+                except Exception:
+                    continue
+        return {"external_save_states_hydrated_in_ram": hydrated_count}
 
     # ─────────────────────────────────────────────
     #  TELEMETRY
@@ -1191,7 +1569,8 @@ class TheHoard:
         """
         wal_recovery = self.wal.recover_from_log()
         raw_loaded = self.load_shards_from_disk()
-        synced_states = self.sync_all_save_states()
+        synced_states = self.sync_all_save_states(overwrite_existing=False)
+        external_ram_sync = self.hydrate_external_save_states_to_ram()
 
         for node in self.local_sparse_cache[-self.hot_cache.max_hot_nodes :]:
             self.hot_cache.put(node.ccid, node.to_dict())
@@ -1225,6 +1604,8 @@ class TheHoard:
             "wal_recovery": wal_recovery,
             "raw_shards_loaded": raw_loaded,
             "save_states_synced": len(synced_states),
+            "external_save_states_hydrated_in_ram": external_ram_sync["external_save_states_hydrated_in_ram"],
+            "hoard_directory_alignment": self.get_hoard_directory_alignment(),
             "total_in_memory_nodes": len(self.local_sparse_cache),
             "hot_ram_cache_count": len(self.hot_cache.hot_ram),
             "cold_vault_z1_count": len(self.hot_cache.cold_vault_index),
@@ -1269,7 +1650,7 @@ class Xv6TransactionLogger:
         self.wal_path = wal_path
         os.makedirs(os.path.dirname(self.wal_path), exist_ok=True)
         if not os.path.isfile(self.wal_path):
-            _write_json_atomic(self.wal_path, {"n": 0, "timestamp": time.time(), "blocks": [], "status": "INITIALIZED_CLEAN"})
+            _write_json_atomic(self.wal_path, {"n": 0, "timestamp": celestial_time(), "blocks": [], "status": "INITIALIZED_CLEAN"})
         self.outstanding: int = 0
         self.committing: bool = False
         self.pending_blocks: "OrderedDict[str, Any]" = OrderedDict()
@@ -1319,7 +1700,7 @@ class Xv6TransactionLogger:
                 # Step 1: Write WAL commit header (n > 0)
                 wal_header = {
                     "n": n_blocks,
-                    "timestamp": time.time(),
+                    "timestamp": celestial_time(),
                     "blocks": block_items,
                 }
                 _write_json_atomic(self.wal_path, wal_header)
@@ -1330,7 +1711,7 @@ class Xv6TransactionLogger:
                     _write_json_atomic(item["target_path"], item["payload"])
 
                 # Step 3: Zero WAL header (n = 0 -> transaction complete)
-                _write_json_atomic(self.wal_path, {"n": 0, "timestamp": time.time(), "blocks": []})
+                _write_json_atomic(self.wal_path, {"n": 0, "timestamp": celestial_time(), "blocks": []})
                 self.total_committed_ops += 1
 
                 # Mirror WAL receipt to MongoDB persistent placeholder
@@ -1343,7 +1724,7 @@ class Xv6TransactionLogger:
                         "committed_blocks": n_blocks,
                         "paths": [b["target_path"] for b in block_items],
                         "header_zeroed": True,
-                        "committed_at": time.time(),
+                        "committed_at": celestial_time(),
                     })
                 except Exception:
                     pass
@@ -1381,7 +1762,7 @@ class Xv6TransactionLogger:
                     os.makedirs(os.path.dirname(tpath), exist_ok=True)
                     _write_json_atomic(tpath, item["payload"])
                     replayed += 1
-            _write_json_atomic(self.wal_path, {"n": 0, "timestamp": time.time(), "blocks": []})
+            _write_json_atomic(self.wal_path, {"n": 0, "timestamp": celestial_time(), "blocks": []})
             return {"status": "RECOVERED_FROM_WAL", "replayed_blocks": replayed}
         return {"status": "CLEAN_HEADER_ZERO", "replayed_blocks": 0}
 
@@ -1407,12 +1788,33 @@ class HotStorageRAMCache:
                     "latitudinal_zone": "Z1_SOUTH_POLE",
                     "status": "ACTIVE_READY",
                     "cold_vault_dir": self.cold_vault_dir,
-                    "initialized_at": time.time(),
+                    "initialized_at": celestial_time(),
                 },
             )
         self.max_hot_nodes = max(1, int(max_hot_nodes))
         self.hot_ram: "OrderedDict[str, Dict[str, Any]]" = OrderedDict()
         self.cold_vault_index: Dict[str, str] = {}
+        self._scan_existing_cold_vault()
+
+    def _scan_existing_cold_vault(self) -> None:
+        """Populates `cold_vault_index` from pre-existing shunted Z1 JSON files on disk."""
+        if not os.path.isdir(self.cold_vault_dir):
+            return
+        for fname in sorted(os.listdir(self.cold_vault_dir)):
+            if not fname.endswith(".json") or fname == "cold_vault_manifest.json":
+                continue
+            fpath = os.path.join(self.cold_vault_dir, fname)
+            if not os.path.isfile(fpath):
+                continue
+            ccid_key = fname[:-5]
+            try:
+                with open(fpath, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                if isinstance(data, dict) and data.get("ccid"):
+                    ccid_key = str(data["ccid"])
+            except Exception:
+                pass
+            self.cold_vault_index[ccid_key] = fpath
 
     def _cold_path(self, ccid: str) -> str:
         safe = "".join(c if c.isalnum() or c in ("_", "-") else "_" for c in str(ccid))
@@ -1440,7 +1842,7 @@ class HotStorageRAMCache:
         data["ccid"] = ccid
         data["latitudinal_zone"] = "Z1_SOUTH_POLE"
         data["storage_tier"] = "COLD_VAULT_Z1"
-        data["shunted_at"] = time.time()
+        data["shunted_at"] = celestial_time()
         cpath = self._cold_path(ccid)
         _write_json_atomic(cpath, data)
         self.cold_vault_index[ccid] = cpath

@@ -139,9 +139,9 @@ def test_celestial_clock_active_metadata_calls_true():
     assert "celestial_clock" in stamp
     assert "digital_clock" in stamp
     assert stamp["sync_isolation_verified"] is True
-    assert stamp["digital_clock"]["anchor_location"] == "Baker, Louisiana"
-    assert engine.celestial.anchor_lat == 30.5888
-    assert engine.celestial.anchor_lon == -91.1673
+    assert "Baton Rouge, Louisiana" in stamp["digital_clock"]["anchor_location"]
+    assert engine.celestial.anchor_lat == 30.4515
+    assert engine.celestial.anchor_lon == -91.1871
     assert engine.celestial.compute_4d_coordinates().spiral_accuracy_depth == 1.0
 
 
