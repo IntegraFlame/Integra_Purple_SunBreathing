@@ -2,710 +2,1073 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Integra O/S — Heimdall 3.1 System Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230A0A0F' stroke='%239D00FF' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF7A00'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     /* ═══════════════════════════════════════════════════════════════
        INTEGRA O/S v8.2.4 — HEIMDALL 3.1 VISUAL DASHBOARD
-       Design Language: DailyPlanet Report + Logo Schematics
+       Design system: Integra DS 2 (https://claude.ai/artifact/FvYZfmNY6HsfNNaFKivsJR)
        Layout: HORIZONTAL 2-COLUMN SOVEREIGN GRID
+       The kernel serves this page through its own route (GET /dashboard reads this file) and mounts no
+       static folder, so the DS 2 tokens and the ig- classes the page uses are inlined below, unchanged.
+       Refresh those two blocks from tokens.json and components/bundle.css; do not edit them by hand.
        ═══════════════════════════════════════════════════════════════ */
 
+    /* ══ BEGIN Integra DS 2 tokens ══ */
+    /* Integra DS 2 tokens: every token in tokens.json (sha256 ff197b96a1d045cd), synced 2026-10-17. */
     :root {
+      /* color */
       --void: #000000;
+      --card: #0A0A0F;
+      --panel-inset: rgba(0, 0, 0, 0.3);
+      --panel-inset-strong: rgba(0, 0, 0, 0.4);
       --monolith: #E5E7EB;
       --monolith-dim: #9CA3AF;
+      --monolith-faint: rgba(156, 163, 175, 0.6);
+      --card-border: rgba(157, 0, 255, 0.2);
+      --border-soft: rgba(157, 0, 255, 0.15);
+      --border-strong: rgba(157, 0, 255, 0.25);
+      --hairline: rgba(255, 255, 255, 0.04);
+      --hairline-compact: rgba(255, 255, 255, 0.03);
+      --row-alt: rgba(255, 255, 255, 0.02);
+      --row-alt-compact: rgba(255, 255, 255, 0.015);
       --flame-core: #FFAA33;
       --flame-primary: #FF7A00;
       --flame-deep: #FF5500;
-      --cyan: #00F0FF;
+      --sentinel-cyan: #00F0FF;
+      --sentinel-ice: #00D4FF;
+      --sentinel-mint: #4AE0B0;
       --cyan-dim: rgba(0, 240, 255, 0.15);
-      --purple: #9D00FF;
-      --purple-dim: rgba(157, 0, 255, 0.12);
+      --cyan-rule: rgba(0, 240, 255, 0.12);
+      --table-head: rgba(0, 240, 255, 0.06);
+      --table-head-compact: rgba(0, 240, 255, 0.04);
+      --table-rule-compact: rgba(0, 240, 255, 0.1);
+      --purple-neon: #9D00FF;
       --purple-amethyst: #B026FF;
+      --purple-royal: #8A2BE2;
+      --purple-dim: rgba(157, 0, 255, 0.12);
+      --purple-faint: rgba(157, 0, 255, 0.5);
+      --purple-text: #BB44FF;
       --green: #10B981;
       --red: #EF4444;
-      --card-bg: #0A0A0F;
-      --card-border: rgba(157, 0, 255, 0.2);
+      --green-tint: rgba(16, 185, 129, 0.15);
+      --green-edge: rgba(16, 185, 129, 0.3);
+      --green-wash: rgba(16, 185, 129, 0.1);
+      --green-ring: rgba(16, 185, 129, 0.4);
+      --red-wash: rgba(239, 68, 68, 0.1);
+      --red-ring: rgba(239, 68, 68, 0.4);
+      --cyan-tint: rgba(0, 240, 255, 0.08);
+      --cyan-edge: rgba(0, 240, 255, 0.2);
+      --gold-tint: rgba(255, 170, 51, 0.15);
+      --gold-edge: rgba(255, 170, 51, 0.3);
+      --slate-tint: rgba(156, 163, 175, 0.1);
+      --slate-edge: rgba(156, 163, 175, 0.2);
+      --celestial-indigo: #818CF8;
+      --celestial-indigo-soft: #C7D2FE;
+      --celestial-edge: rgba(99, 102, 241, 0.3);
+      --celestial-caption: rgba(129, 140, 248, 0.7);
+      --clock-lilac: rgba(200, 170, 255, 0.95);
+      --clock-periwinkle: rgba(130, 170, 255, 0.95);
+      --orbit-star: rgba(200, 200, 255, 0.15);
+      --orbit-sun: #F59E0B;
+      --orbit-sun-core: #FBBF24;
+      --orbit-earth: #60A5FA;
+      --orbit-axis: #A855F7;
+      --orbit-moon: #E2E8F0;
+      --orbit-moon-ring: rgba(226, 232, 240, 0.15);
+      --orbit-anchor: rgba(168, 85, 247, 0.5);
+      --gauge-track: rgba(255, 255, 255, 0.04);
+      --gauge-marker: #FFFFFF;
+      --chart-tick: rgba(255, 255, 255, 0.3);
+      --chart-zero: rgba(255, 255, 255, 0.1);
+      --red-light: #FF3D8A;
+      --red-light-tint: rgba(255, 61, 138, 0.12);
+      --red-light-edge: rgba(255, 61, 138, 0.45);
+      --blue-light: #3380FF;
+      --blue-light-tint: rgba(51, 128, 255, 0.12);
+      --blue-light-edge: rgba(51, 128, 255, 0.45);
+      --fusion: var(--purple-text);
+      --fusion-mark: var(--purple-neon);
+      --source-y789: var(--red-light);
+      --source-nexus: var(--blue-light);
+      --source-rodin: var(--sentinel-cyan);
+      --state-active: var(--green);
+      --state-standby: var(--flame-core);
+      --state-inactive: var(--red);
+      --state-degraded: var(--flame-primary);
+      --state-sovereign: var(--purple-text);
+      --state-halt: var(--flame-deep);
+      --power-p0: var(--flame-deep);
+      --power-p1: var(--green);
+      --power-p2: var(--celestial-indigo);
+      --power-p3: var(--monolith-dim);
+      --ember-tint: rgba(255, 85, 0, 0.14);
+      --ember-edge: rgba(255, 85, 0, 0.45);
+      --indigo-tint: rgba(129, 140, 248, 0.12);
+      --indigo-edge: rgba(129, 140, 248, 0.45);
+      --prov-measured: var(--green);
+      --prov-derived: var(--sentinel-cyan);
+      --prov-constant: var(--monolith-dim);
+      --prov-claimed: var(--flame-core);
+      --prov-provisional: var(--purple-text);
+      --evidence-verified: var(--green);
+      --evidence-heuristic: var(--sentinel-cyan);
+      --evidence-unexercised: var(--flame-core);
+      --evidence-unwired: var(--flame-core);
+      --evidence-constant: var(--monolith-dim);
+      --evidence-false: var(--red);
+      --evidence-concept: var(--purple-text);
+      --evidence-missing: var(--red);
+      --evidence-unverified: var(--monolith-dim);
+      --tier-hot: var(--flame-core);
+      --tier-cold: var(--celestial-indigo);
+      --tier-curated: var(--purple-text);
+      --tier-intake: var(--monolith-dim);
+      --token-in: var(--monolith-dim);
+      --token-out: var(--sentinel-cyan);
+      --token-think: var(--purple-text);
+      --focus: var(--sentinel-cyan);
+      --control-edge: #7A5AAE;
+      --control-edge-hover: var(--purple-neon);
+      --control-fill: var(--purple-dim);
+      --control-fill-hover: rgba(157, 0, 255, 0.2);
+      --control-on: rgba(157, 0, 255, 0.28);
+      --dot-raised: var(--monolith);
+      --dot-flat: rgba(229, 231, 235, 0.45);
+      --dot-lat: var(--sentinel-cyan);
+      --dot-lon: var(--flame-core);
+      --atlas-grid: rgba(229, 231, 235, 0.12);
+      --atlas-band-rule: rgba(229, 231, 235, 0.25);
+      --atlas-equator: rgba(229, 231, 235, 0.4);
+      --atlas-node: var(--flame-core);
+      --atlas-wrap: var(--cyan-rule);
+      --series-1: #00A8B8;
+      --series-2: #DB6A00;
+      --series-3: #A53CF0;
+      --series-4: #B8841A;
+      --series-other: var(--monolith-dim);
+      --ordinal-1: #632895;
+      --ordinal-2: #783EAC;
+      --ordinal-3: #8C54C3;
+      --ordinal-4: #A169DA;
+      --ordinal-5: #B77FF2;
+      --ordinal-6: #CE95FF;
+      /* type families */
+      --font-primary: "Orbitron", sans-serif;
+      --font-mono: "JetBrains Mono", "Courier New", monospace;
+      --font-braille: "Noto Sans Symbols 2", "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+      /* spacing */
+      --space-1: 0.3rem;
+      --space-2: 0.5rem;
+      --space-3: 0.8rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-7: 2rem;
+      --space-8: 2.5rem;
+      /* radius */
+      --radius-xs: 3px;
+      --radius-sm: 5px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 10px;
+      --radius-pill: 20px;
+      --radius-round: 50%;
+      /* shadow */
+      --flame-glow: 0 0 12px rgba(255, 122, 0, 0.75), 0 0 24px rgba(255, 85, 0, 0.45);
+      --purple-glow: 0 0 12px rgba(157, 0, 255, 0.65), 0 0 24px rgba(138, 43, 226, 0.35);
+      --cyan-glow: 0 0 10px rgba(0, 240, 255, 0.65);
+      --green-glow: 0 0 6px #10B981;
+      --green-glow-lg: 0 0 8px #10B981;
+      --red-glow: 0 0 6px #EF4444;
+      --clock-glow: 0 0 12px rgba(157, 0, 255, 0.4);
+      --celestial-glow: 0 0 10px rgba(99, 102, 241, 0.3);
+      --title-glow: 0 0 60px rgba(157, 0, 255, 0.15);
+      /* gradient */
+      --subtitle-gradient: linear-gradient(90deg, #00F0FF 0%, #FFAA33 45%, #FF7A00 70%, #FF5500 100%);
+      --brand-gradient: linear-gradient(90deg, #00F0FF, #FFAA33, #FF7A00, #FF5500);
+      --footer-gradient: linear-gradient(90deg, #00F0FF, #4AE0B0, #FFAA33, #FF7A00, #FF5500);
+      --divider-gradient: linear-gradient(90deg, transparent 0%, #9D00FF 50%, transparent 100%);
+      --vix-gradient: linear-gradient(90deg, #10B981 0%, #FFAA33 25%, #FF7A00 50%, #EF4444 100%);
+      --glow-ring-fill: radial-gradient(circle, rgba(157, 0, 255, 0.06) 0%, rgba(0, 0, 0, 0) 70%);
+      --glow-ring-logo: radial-gradient(circle, rgba(157, 0, 255, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+      /* size */
+      --type-floor: 0.6875rem;
+      --page-report: 960px;
+      --page-dashboard: 1440px;
+      --bp-grid: 960px;
+      --bp-logo: 768px;
+      --live-dot: 8px;
+      --dot-size: 8px;
+      --dot-gap: 4px;
+      --control-height: 32px;
+      --focus-width: 2px;
+      --focus-offset: 2px;
+      /* zIndex */
+      --z-ambient: 0;
+      --z-glow: 1;
+      --z-content: 2;
     }
+    /* ══ END Integra DS 2 tokens ══ */
+
+    /* ══ BEGIN Integra DS 2 components ══ */
+    /* Integra DS 2 components: these sections of components/bundle.css (sha256 b968b90fee9e74e8), unchanged:
+       Motion, Report header, Card, Metric tiles, Status, Data table, Section heading, Clock cards, Grid and page shells, Footer, Ambient layer, Swatches, Hemisphere, Provenance and evidence badges, Research tier, Reduced motion. */
+
+    /* ── Motion ─────────────────────────────────────────────── */
+    @keyframes ig-glow-pulse {
+      0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+    }
+    @keyframes ig-glow-pulse-center {
+      0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    }
+    @keyframes ig-live-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    @keyframes ig-orbital-pulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    @keyframes ig-title-pulse {
+      0%, 100% { text-shadow: 0 0 60px rgba(157, 0, 255, 0.12); }
+      50% { text-shadow: 0 0 80px rgba(157, 0, 255, 0.25), 0 0 120px rgba(0, 240, 255, 0.08); }
+    }
+    @keyframes ig-tagline-glow {
+      0% { filter: brightness(1) drop-shadow(0 0 4px rgba(255, 122, 0, 0.3)); }
+      100% { filter: brightness(1.15) drop-shadow(0 0 12px rgba(255, 122, 0, 0.6)); }
+    }
+
+    /* ── Report header ──────────────────────────────────────── */
+    .ig-report-header { border-bottom: 1px solid var(--card-border); padding-bottom: var(--space-6); margin-bottom: var(--space-7); }
+    .ig-report-header--compact {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+      padding-bottom: var(--space-3); margin-bottom: var(--space-4);
+    }
+    .ig-report-header--solid { border-bottom: 2px solid var(--purple-neon); padding-bottom: 0.5rem; margin-bottom: 0; }
+    .ig-brand {
+      font-family: var(--font-primary); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em;
+      background: var(--brand-gradient);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      color: var(--flame-primary);
+    }
+    .ig-report-header--compact .ig-brand { font-size: 0.9rem; }
+    .ig-report-title {
+      font-family: var(--font-primary); font-weight: 700; font-size: 1.6rem; line-height: 1.3;
+      color: var(--monolith); margin: 0.5rem 0 0; text-wrap: balance;
+    }
+    .ig-report-header--compact .ig-report-title { font-size: 1.1rem; line-height: 1.5; margin-top: 2px; }
+    .ig-report-header--solid .ig-report-title { font-size: 1.25rem; line-height: 1.5; margin: 0; }
+    .ig-report-meta {
+      display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-4);
+      font-size: 0.7rem; letter-spacing: 0.05em; color: var(--monolith-dim);
+    }
+    .ig-report-header--compact .ig-report-meta { display: block; margin-top: 0; font-size: var(--type-floor); letter-spacing: 0; }
+    .ig-report-meta .ig-label { color: var(--sentinel-cyan); text-transform: uppercase; letter-spacing: 0.12em; }
+    .ig-report-meta .ig-value { color: var(--monolith-dim); }
+    .ig-report-header--compact .ig-report-meta .ig-value { color: var(--monolith); font-weight: 600; }
+
+    /* ── Card ───────────────────────────────────────────────── */
+    .ig-card {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
+      padding: var(--space-5); box-sizing: border-box; min-width: 0;
+    }
+    .ig-card--compact { border-radius: var(--radius-xl); padding: var(--space-3) var(--space-4); }
+    .ig-card--celestial { border-color: var(--celestial-edge); }
+    .ig-card-label {
+      font-family: var(--font-primary); font-size: var(--type-floor); font-weight: 400; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--purple-text); margin-bottom: var(--space-2);
+    }
+    .ig-card--compact .ig-card-label { font-weight: 700; letter-spacing: 0.08em; }
+
+    /* ── Metric tiles ───────────────────────────────────────── */
+    .ig-metric {
+      background: var(--panel-inset); border: 1px solid var(--border-soft); border-radius: var(--radius-md);
+      padding: 0.45rem 0.3rem; text-align: center; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .ig-metric-value {
+      font-family: var(--font-mono); font-weight: 700; font-size: 1.1rem; color: var(--flame-core);
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .ig-metric-value--sm { font-size: 0.85rem; }
+    .ig-metric-label {
+      font-family: var(--font-primary); font-size: var(--type-floor); line-height: 1.3; text-transform: uppercase;
+      letter-spacing: 0.02em; color: var(--monolith-dim); margin-top: 3px; text-wrap: balance;
+    }
+    .ig-gauge {
+      flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
+      padding: var(--space-5); text-align: center;
+    }
+    .ig-gauge-value { font-family: var(--font-primary); font-weight: 700; font-size: 2rem; font-variant-numeric: tabular-nums; }
+    .ig-gauge-label {
+      font-family: var(--font-primary); font-size: var(--type-floor); letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--monolith-dim); margin-top: 0.4rem;
+    }
+    .ig-gauge-sub { font-size: var(--type-floor); color: var(--monolith-dim); margin-top: 0.3rem; }
+    .ig-lens {
+      background: var(--panel-inset); border: 1px solid var(--purple-dim); border-radius: var(--radius-sm);
+      padding: 0.35rem 0.4rem; text-align: center; min-width: 0;
+    }
+    .ig-lens-count { font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; color: var(--purple-text); }
+    .ig-lens-name {
+      font-family: var(--font-primary); font-size: var(--type-floor); text-transform: uppercase; letter-spacing: 0.03em;
+      color: var(--monolith-dim);
+    }
+    .ig-lens-desc { font-size: var(--type-floor); line-height: 1.3; color: var(--monolith-dim); margin-top: 2px; }
+
+    /* ── Status ─────────────────────────────────────────────── */
+    .ig-live-dot {
+      display: inline-block; width: var(--live-dot); height: var(--live-dot); border-radius: var(--radius-round);
+      background: var(--green); box-shadow: var(--green-glow); margin-right: 4px; vertical-align: middle;
+      animation: ig-live-pulse 1.5s ease-in-out infinite;
+    }
+    .ig-live-dot--off { background: var(--red); box-shadow: var(--red-glow); animation: none; }
+    .ig-kernel {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: var(--radius-pill);
+      font-family: var(--font-primary); font-size: var(--type-floor); font-weight: 700; letter-spacing: 0.06em;
+      background: var(--green-wash); border: 1px solid var(--green-ring); color: var(--green);
+    }
+    .ig-kernel-dot {
+      width: var(--live-dot); height: var(--live-dot); border-radius: var(--radius-round); background: var(--green);
+      box-shadow: var(--green-glow-lg); animation: ig-live-pulse 1.5s ease-in-out infinite;
+    }
+    .ig-kernel--off { background: var(--red-wash); border-color: var(--red-ring); color: var(--red); }
+    .ig-kernel--off .ig-kernel-dot { background: var(--red); box-shadow: var(--red-glow); animation: none; }
+    .ig-proto {
+      display: inline-block; padding: 2px 6px; border-radius: var(--radius-xs); line-height: 1.4; white-space: nowrap;
+      font-family: var(--font-primary); font-size: var(--type-floor); font-weight: 700; letter-spacing: 0.04em;
+    }
+    .ig-proto--on { background: var(--green-tint); color: var(--green); border: 1px solid var(--green-edge); }
+    .ig-proto--ready { background: var(--cyan-tint); color: var(--sentinel-cyan); border: 1px solid var(--cyan-edge); }
+    .ig-proto--active {
+      background: var(--gold-tint); color: var(--flame-core); border: 1px solid var(--gold-edge);
+      animation: ig-live-pulse 2s ease-in-out infinite;
+    }
+    .ig-proto--standby { background: var(--slate-tint); color: var(--monolith-dim); border: 1px solid var(--slate-edge); }
+    .ig-status-ok { color: var(--sentinel-cyan); text-shadow: var(--cyan-glow); }
+    .ig-status-alert { color: var(--flame-deep); text-shadow: var(--flame-glow); }
+    .ig-status-sovereign { color: var(--purple-text); text-shadow: var(--purple-glow); }
+    .ig-ping { font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .ig-ping--good { color: var(--green); }
+    .ig-ping--slow { color: var(--flame-core); }
+    .ig-ping--bad { color: var(--red); }
+
+    /* ── Data table ─────────────────────────────────────────── */
+    .ig-table-wrap { width: 100%; overflow-x: auto; }
+    .ig-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+    .ig-table th {
+      font-family: var(--font-primary); font-weight: 400; font-size: var(--type-floor); letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--sentinel-cyan); text-align: left; padding: 0.6rem 0.75rem;
+      background: var(--table-head); border-bottom: 1px solid var(--card-border);
+    }
+    .ig-table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--hairline); color: var(--monolith); vertical-align: top; }
+    .ig-table tbody tr:nth-child(even) { background: var(--row-alt); }
+    .ig-table--compact { font-size: var(--type-floor); }
+    .ig-table--compact th {
+      font-weight: 700; letter-spacing: 0.04em; padding: 5px 6px;
+      background: var(--table-head-compact); border-bottom: 1px solid var(--table-rule-compact);
+    }
+    .ig-table--compact td { padding: 4px 6px; border-bottom: 1px solid var(--hairline-compact); }
+    .ig-table--compact tbody tr:nth-child(even) { background: var(--row-alt-compact); }
+    .ig-ticker { font-weight: 700; color: var(--monolith); }
+    .ig-price { font-weight: 700; color: var(--flame-core); }
+    .ig-up { color: var(--green); }
+    .ig-down { color: var(--red); }
+    .ig-neutral { color: var(--monolith-dim); }
+    .ig-lobe-active { color: var(--state-active); font-weight: 700; }
+    .ig-lobe-standby { color: var(--state-standby); font-weight: 700; }
+    .ig-lobe-offline { color: var(--state-inactive); font-weight: 700; }
+
+    /* ── Section heading ────────────────────────────────────── */
+    .ig-section { margin-bottom: var(--space-8); }
+    .ig-section-number {
+      font-family: var(--font-primary); font-weight: 700; font-size: var(--type-floor); letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--purple-text); margin-bottom: 0.25rem;
+    }
+    .ig-section-title {
+      font-family: var(--font-primary); font-weight: 400; font-size: 0.85rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--sentinel-cyan); padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--cyan-rule); margin-bottom: var(--space-4);
+    }
+    .ig-section-label {
+      font-family: var(--font-primary); font-size: var(--type-floor); font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--purple-text); margin: var(--space-6) 0 0;
+      padding-bottom: 0.3rem; border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* ── Clock cards ────────────────────────────────────────── */
+    .ig-clock {
+      background: var(--panel-inset-strong); border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 0.6rem 0.8rem; text-align: center;
+    }
+    .ig-clock-time {
+      font-family: var(--font-mono); font-size: 1.6rem; font-weight: 700; color: var(--clock-lilac);
+      text-shadow: var(--clock-glow); font-variant-numeric: tabular-nums;
+    }
+    .ig-clock-date { font-size: var(--type-floor); color: var(--monolith-dim); margin-top: 2px; }
+    .ig-celestial-readout {
+      font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; color: var(--clock-periwinkle);
+      text-shadow: var(--celestial-glow); font-variant-numeric: tabular-nums;
+    }
+    .ig-celestial-label { font-size: var(--type-floor); font-weight: 700; letter-spacing: 0.05em; color: var(--celestial-indigo); }
+    .ig-celestial-value { color: var(--celestial-indigo-soft); font-weight: 700; }
+    .ig-orbital { display: block; animation: ig-orbital-pulse 2s ease-in-out infinite; }
+
+    /* ── Grid and page shells ───────────────────────────────── */
+    .ig-grid { display: grid; gap: var(--space-4); }
+    .ig-grid > * { min-width: 0; }
+    .ig-grid--2 { grid-template-columns: 1fr 1fr; }
+    .ig-grid--3 { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .ig-grid--4 { grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+    .ig-grid--6 { grid-template-columns: repeat(6, 1fr); gap: var(--space-1); }
+    @media (max-width: 960px) { /* --bp-grid (media queries cannot read custom properties) */
+      .ig-grid--2 { grid-template-columns: 1fr; }
+      .ig-grid--3 { grid-template-columns: 1fr 1fr; }
+      .ig-grid--6 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .ig-grid--4 { grid-template-columns: 1fr 1fr; }
+    }
+    .ig-page { max-width: var(--page-report); margin: 0 auto; padding: var(--space-7); }
+    .ig-page--wide { max-width: var(--page-dashboard); padding: var(--space-4) var(--space-6) var(--space-7); }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    .ig-footer { border-top: 1px solid var(--card-border); padding-top: var(--space-6); margin-top: var(--space-7); text-align: center; }
+    .ig-footer-lockup { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .ig-footer-wordmark { font-family: var(--font-primary); font-weight: 900; font-size: 1.2rem; letter-spacing: 0.12em; color: var(--monolith); }
+    .ig-footer-tagline {
+      font-family: var(--font-primary); font-weight: 700; font-size: var(--type-floor); letter-spacing: 0.18em;
+      background: var(--footer-gradient);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      color: var(--flame-primary);
+    }
+    .ig-footer-brand {
+      font-family: var(--font-primary); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em;
+      background: var(--brand-gradient);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      color: var(--flame-primary);
+    }
+    .ig-footer-meta { font-size: var(--type-floor); color: var(--monolith-dim); margin-top: 0.5rem; letter-spacing: 0.05em; }
+    .ig-footer-telemetry {
+      font-family: var(--font-primary); font-size: var(--type-floor); letter-spacing: 0.1em;
+      color: var(--monolith-dim); margin-top: 0.5rem;
+    }
+    .ig-footer-telemetry--dim { font-family: var(--font-mono); letter-spacing: 0; margin-top: 3px; }
+
+    /* ── Ambient layer ──────────────────────────────────────── */
+    .ig-particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(--z-ambient); pointer-events: none; }
+    .ig-glow-ring {
+      position: fixed; top: -120px; left: 50%; transform: translateX(-50%); width: 500px; height: 500px;
+      border-radius: var(--radius-round); z-index: var(--z-glow); pointer-events: none;
+      background: var(--glow-ring-fill); animation: ig-glow-pulse 5s ease-in-out infinite;
+    }
+    .ig-glow-ring--center {
+      position: absolute; top: 50%; background: var(--glow-ring-logo);
+      transform: translate(-50%, -50%); animation-name: ig-glow-pulse-center;
+    }
+    .ig-ambient-content { position: relative; z-index: var(--z-content); }
+
+    /* ── Swatches: the colored mark beside a label (labels stay in text tokens) ── */
+    .ig-swatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; flex: none; }
+    .ig-swatch--y789 { background: var(--red-light); }
+    .ig-swatch--nexus { background: var(--blue-light); }
+    .ig-swatch--fusion { background: var(--fusion-mark); }
+    .ig-swatch--in { background: var(--token-in); }
+    .ig-swatch--out { background: var(--token-out); }
+    .ig-swatch--think { background: var(--token-think); }
+    .ig-swatch--s1 { background: var(--series-1); }
+    .ig-swatch--s2 { background: var(--series-2); }
+    .ig-swatch--s3 { background: var(--series-3); }
+    .ig-swatch--s4 { background: var(--series-4); }
+    .ig-swatch--other { background: var(--series-other); }
+
+    /* ── Hemisphere: CWA weight bar ─────────────────────────── */
+    .ig-hemi { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+    .ig-weightbar { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .ig-weightbar-track { position: relative; display: flex; gap: 2px; height: 12px; margin: 5px 0; }
+    .ig-weightbar-seg { flex: 0 1 0; min-width: 2px; height: 100%; }
+    .ig-weightbar-seg--y789 { background: var(--red-light); border-radius: var(--radius-xs) 0 0 var(--radius-xs); }
+    .ig-weightbar-seg--nexus { background: var(--blue-light); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
+    .ig-weightbar-band {
+      position: absolute; left: 35%; width: 30%; top: -5px; bottom: -5px; pointer-events: none;
+      border: 1px dashed var(--fusion-mark); border-radius: var(--radius-xs);
+    }
+    .ig-weightbar-scale { position: relative; height: 15px; font-family: var(--font-mono); font-size: var(--type-floor); color: var(--monolith-dim); }
+    .ig-weightbar-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .ig-weightbar-scale span:first-child { transform: none; }
+    .ig-weightbar-scale span:last-child { transform: translateX(-100%); }
+    .ig-weightbar-legend { display: flex; justify-content: space-between; gap: var(--space-2); font-family: var(--font-mono); font-size: 0.75rem; color: var(--monolith); font-variant-numeric: tabular-nums; }
+    .ig-mode { font-family: var(--font-primary); font-size: var(--type-floor); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .ig-mode--y789 { color: var(--red-light); }
+    .ig-mode--fusion { color: var(--fusion); }
+    .ig-mode--nexus { color: var(--blue-light); }
+
+    /* ── Provenance and evidence badges ─────────────────────── */
+    .ig-prov {
+      display: inline-block; padding: 2px 6px; border-radius: var(--radius-xs); border: 1px solid; line-height: 1.4; white-space: nowrap;
+      font-family: var(--font-primary); font-size: var(--type-floor); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    /* solid: exists in the running system, or was measured */
+    .ig-prov--measured, .ig-prov--verified { background: var(--green-tint); border-color: var(--green-edge); color: var(--prov-measured); }
+    .ig-prov--derived, .ig-prov--heuristic { background: var(--cyan-tint); border-color: var(--cyan-edge); color: var(--prov-derived); }
+    .ig-prov--constant { background: var(--slate-tint); border-color: var(--slate-edge); color: var(--prov-constant); }
+    .ig-prov--unexercised { background: var(--gold-tint); border-color: var(--gold-edge); color: var(--evidence-unexercised); }
+    .ig-prov--false { background: var(--red-wash); border-color: var(--red-ring); color: var(--evidence-false); }
+    /* dashed: does not exist yet, or was not checked */
+    .ig-prov--claimed, .ig-prov--unwired { background: transparent; border-style: dashed; border-color: var(--flame-core); color: var(--prov-claimed); }
+    .ig-prov--provisional, .ig-prov--concept { background: transparent; border-style: dashed; border-color: var(--purple-neon); color: var(--prov-provisional); }
+    .ig-prov--missing { background: transparent; border-style: dashed; border-color: var(--red); color: var(--evidence-missing); }
+    .ig-prov--unverified, .ig-prov--uncalibrated { background: transparent; border-style: dashed; border-color: var(--monolith-dim); color: var(--evidence-unverified); }
+
+    /* ── Research tier ──────────────────────────────────────── */
+    .ig-rtier {
+      display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: var(--space-2) var(--space-3); align-items: center;
+      padding: 6px 0; border-bottom: 1px solid var(--hairline-compact);
+    }
+    .ig-pips { display: inline-flex; gap: 3px; }
+    .ig-pip { width: 8px; height: 8px; border-radius: var(--radius-round); box-shadow: inset 0 0 0 1px var(--purple-neon); }
+    .ig-pip.is-on { background: var(--purple-neon); box-shadow: none; }
+    .ig-rtier-code { font-family: var(--font-primary); font-size: var(--type-floor); font-weight: 700; color: var(--monolith); }
+    .ig-rtier-name { font-family: var(--font-primary); font-size: var(--type-floor); letter-spacing: 0.06em; text-transform: uppercase; color: var(--monolith); }
+    .ig-rtier-metrics { font-family: var(--font-mono); font-size: var(--type-floor); color: var(--monolith-dim); text-align: right; font-variant-numeric: tabular-nums; }
+    @media (max-width: 520px) { .ig-rtier { grid-template-columns: auto auto minmax(0, 1fr); } .ig-rtier-metrics { grid-column: 1 / -1; text-align: left; } }
+
+    /* Added to the source: it defines no reduced-motion behavior. Every Integra animation is decorative. */
+    @media (prefers-reduced-motion: reduce) {
+      [class^="ig-"], [class*=" ig-"] { animation: none !important; transition: none !important; }
+    }
+    /* ══ END Integra DS 2 components ══ */
+
+    /* ── PAGE GLUE: this dashboard's layout, on DS 2 tokens only ── */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--void);
       color: var(--monolith);
-      font-family: 'Orbitron', sans-serif;
+      font-family: var(--font-mono);
       font-size: 12px;
       line-height: 1.5;
       min-height: 100vh;
       overflow-x: hidden;
     }
+    sub { font-size: max(0.83em, var(--type-floor)); }   /* H_smooth, L_t: subscripts stay at the type floor */
+    .dash-sym { text-transform: none; }   /* ω, τ, σ, subscripts and units keep their case inside uppercase labels */
+    .dash-nowrap { white-space: nowrap; }
 
-    /* ── PARTICLE CANVAS ─────────────────────────── */
-    #particles {
-      position: fixed; top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 0; pointer-events: none;
+    .dash-row { margin-top: var(--space-4); }
+    .dash-stack { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+    .dash-full { grid-column: 1 / -1; }
+    .dash-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: var(--space-2) var(--space-4); margin-bottom: var(--space-2);
     }
+    .dash-head .ig-card-label { margin-bottom: 0; }
+    .dash-subgrid { margin-top: var(--space-2); gap: 0.4rem; }
+    .dash-pair { grid-template-columns: 1fr 1fr; }   /* nested pairs stay side by side on a phone */
+    .dash-gap-tight { gap: 0.4rem; }
+    .dash-caption { font-size: var(--type-floor); color: var(--monolith-dim); margin-top: 0.4rem; }
+    .dash-intro { margin: 0 0 var(--space-2); }
+    .dash-sublabel {
+      font-family: var(--font-primary); font-size: var(--type-floor); letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--purple-text); margin: 0.6rem 0 0.3rem;
+    }
+    .dash-value-xs { font-size: 0.75rem; white-space: normal; overflow-wrap: anywhere; }  /* long readouts wrap, never overflow */
+    .dash-metric-sub { font-size: var(--type-floor); line-height: 1.3; color: var(--monolith-dim); }
+    .ig-metric .ig-prov { margin-top: 4px; }
+    .dash-eye { border-color: var(--cyan-edge); }
+    .dash-equity { border-color: var(--green-edge); }
+    .dash-dim, .ig-table td.dash-dim { color: var(--monolith-dim); }   /* td.x outranks the DS .ig-table td colour */
 
-    /* ── GLOW RING ────────────────────────────────── */
-    .glow-ring {
-      position: fixed; top: -120px; left: 50%;
-      transform: translateX(-50%);
-      width: 500px; height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(157, 0, 255, 0.06) 0%, rgba(0, 0, 0, 0) 70%);
-      z-index: 1; pointer-events: none;
-      animation: glowPulse 5s ease-in-out infinite;
-    }
-    @keyframes glowPulse {
-      0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
-      50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
-    }
-    @keyframes orbitalPulse {
-      0%, 100% { opacity: 0.7; }
-      50% { opacity: 1.0; }
-    }
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
+    /* header */
+    .dash-header-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; margin-left: auto; }
+    .dash-uptime { font-size: var(--type-floor); color: var(--monolith-dim); }
+    .dash-poll { font-weight: 700; color: var(--sentinel-cyan); }
+    .dash-ping-bg { color: var(--purple-text); }
 
-    /* ── MAIN CONTAINER ──────────────────────────── */
-    .dashboard {
-      position: relative; z-index: 2;
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem 2rem;
+    /* celestial kinematics */
+    .dash-celestial { display: flex; flex-direction: column; }
+    .dash-orbital-wrap {
+      flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: var(--space-4) var(--space-6); margin-top: var(--space-2);
     }
+    .dash-orbital-wrap canvas { width: 160px; height: 160px; flex-shrink: 0; }
+    .dash-orbital-read { flex: 1; min-width: 10rem; }
+    .dash-rot { font-size: 1.8rem; margin-top: 0.2rem; }
+    .dash-cel-line { font-size: var(--type-floor); color: var(--celestial-indigo); margin-top: 0.3rem; }
+    .dash-cel-line--first { margin-top: 0.6rem; }
+    .dash-cel-foot {
+      margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--celestial-edge);
+      text-align: center; font-size: var(--type-floor); color: var(--monolith-dim);
+    }
+    .dash-cel-foot .ig-prov, .ig-footer-telemetry .ig-prov { margin-left: 6px; vertical-align: 1px; }
 
-    /* ── HEADER ───────────────────────────────────── */
-    .report-header {
-      border-bottom: 1px solid var(--card-border);
-      padding-bottom: 0.8rem;
-      margin-bottom: 1rem;
-      display: flex; align-items: center; justify-content: space-between;
+    /* tables */
+    .ig-table td.dash-lobe-layer { color: var(--purple-text); font-weight: 700; }
+    .proto-table td:first-child {
+      color: var(--flame-core); font-family: var(--font-primary); font-weight: 700;
+      letter-spacing: 0.03em; white-space: nowrap;
     }
-    .report-brand {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700; font-size: 0.9rem;
-      letter-spacing: 0.08em;
-      background: linear-gradient(90deg, #00F0FF, #FFAA33, #FF7A00, #FF5500);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    .proto-table td:nth-child(2) { color: var(--monolith-dim); }
+    @media (max-width: 520px) {   /* phone: the protocol table fits its card instead of clipping the status column */
+      .proto-table td:first-child { white-space: normal; }
+      .proto-table td:nth-child(2) { overflow-wrap: anywhere; }
     }
-    .report-title {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700; font-size: 1.1rem;
-      color: var(--monolith); margin-top: 2px;
-    }
-    .report-meta { font-size: 0.65rem; color: var(--monolith-dim); }
-    .report-meta .value { color: var(--monolith); font-weight: 600; }
-    .live-dot {
-      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--green); box-shadow: 0 0 6px var(--green);
-      animation: livePulse 1.5s ease-in-out infinite; margin-right: 4px; vertical-align: middle;
-    }
-
-    /* ── HORIZONTAL GRID ──────────────────────────── */
-    .grid-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .grid-2col:first-of-type { margin-top: 0; }
-    .grid-2col > * { min-width: 0; }
-    .grid-3col {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 0.6rem;
-    }
-    .grid-4col {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 0.5rem;
-    }
-    @media (max-width: 960px) {
-      .grid-2col { grid-template-columns: 1fr; }
-      .grid-3col { grid-template-columns: 1fr 1fr; }
-    }
-
-    /* ── CARDS ────────────────────────────────────── */
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 0.8rem 1rem;
-      width: 100%;
-      box-sizing: border-box;
-      min-width: 0;
-    }
-    .card-label {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.6rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      margin-bottom: 0.5rem;
-    }
-
-    /* ── GAUGE METRICS ────────────────────────────── */
-    .metric-box {
-      background: rgba(0,0,0,0.3);
-      border: 1px solid rgba(157,0,255,0.15);
-      border-radius: 6px; padding: 0.4rem 0.2rem;
-      text-align: center;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-    }
-    .metric-value {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700; font-size: 1.1rem;
-      color: var(--flame-core);
-      word-break: keep-all; white-space: nowrap;
-    }
-    .metric-label {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.45rem; color: var(--monolith-dim);
-      text-transform: uppercase; letter-spacing: 0.02em;
-      margin-top: 2px;
-      word-break: keep-all; white-space: nowrap;
-    }
-    .metric-sub {
-      font-size: 0.55rem; color: var(--monolith-dim);
-    }
-
-    /* ── CLOCK CARDS ──────────────────────────────── */
-    .clock-digital {
-      background: rgba(0,0,0,0.4);
-      border: 1px solid rgba(157,0,255,0.25);
-      border-radius: 8px; padding: 0.6rem 0.8rem; text-align: center;
-    }
-    .clock-time {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.6rem; font-weight: 700;
-      color: rgba(200,170,255,0.95);
-      text-shadow: 0 0 12px rgba(157,0,255,0.4);
-    }
-    .clock-date {
-      font-size: 0.6rem; color: var(--monolith-dim); margin-top: 2px;
-    }
-    .celestial-readout {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.4rem; font-weight: 700;
-      color: rgba(130,170,255,0.95);
-      text-shadow: 0 0 10px rgba(99,102,241,0.3);
-    }
-
-    /* ── ORBITAL CANVAS ──────────────────────────── */
-    .orbital-wrap {
-      display: flex; align-items: center; justify-content: center;
-      gap: 0.8rem;
-    }
-    #orbitalCanvas {
-      animation: orbitalPulse 2s ease-in-out infinite;
-    }
-
-    /* ── LOBE TABLE ───────────────────────────────── */
-    table { width: 100%; border-collapse: collapse; font-size: 0.65rem; }
-    th {
-      text-align: left; padding: 4px 6px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.5rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--cyan); background: rgba(0,240,255,0.04);
-      border-bottom: 1px solid rgba(0,240,255,0.1);
-    }
-    td {
-      padding: 3px 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.03);
-    }
-    tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
-    .lobe-active { color: var(--green); font-weight: 700; }
-    .lobe-standby { color: var(--flame-core); font-weight: 700; }
-    .lobe-offline { color: var(--red); font-weight: 700; }
-
-    /* ── MODEL REGISTRY TABLE ────────────────────── */
-    .model-table-wrap { width: 100%; overflow-x: auto; }
-    .model-table { width: 100%; table-layout: fixed; }
-    .model-table th:nth-child(1) { width: 16%; }
-    .model-table th:nth-child(2) { width: 20%; }
-    .model-table th:nth-child(3) { width: 24%; }
-    .model-table th:nth-child(4) { width: 25%; text-align: right; }
-    .model-table th:nth-child(5) { width: 15%; text-align: right; }
+    .model-table { table-layout: fixed; }
+    .model-table th:nth-child(1) { width: 15%; }
+    .model-table th:nth-child(2) { width: 14%; }
+    .model-table th:nth-child(3) { width: 11%; text-align: center; }
+    .model-table th:nth-child(4) { width: 25%; }
+    .model-table th:nth-child(5) { width: 8%; text-align: right; }
+    .model-table th:nth-child(6) { width: 17%; text-align: right; }
+    .model-table th:nth-child(7) { width: 10%; text-align: right; }
     .model-table td { word-break: break-word; }
-    .model-table td:first-child { color: var(--cyan); font-weight: 600; }
-    .model-table td:nth-child(2) { color: var(--flame-core); font-family: 'Orbitron', sans-serif; }
+    .model-table td:first-child { color: var(--flame-core); font-weight: 700; }
+    .model-table td:nth-child(2) { color: var(--sentinel-cyan); }
+    .dash-positions-table th:nth-child(1) { width: 18%; }
+    .dash-positions-table th:nth-child(2) { width: 22%; }
+    .dash-positions-table th:nth-child(3) { width: 24%; text-align: left; }
+    .dash-positions-table th:nth-child(4) { width: 16%; }
+    .dash-positions-table th:nth-child(5) { width: 20%; text-align: right; }
+    .dash-registry { min-width: 760px; }   /* scrolls cleanly inside its wrap on narrow viewports */
+    .dash-positions-table { min-width: 400px; }
+    .dash-num { text-align: right; }
+    .dash-center { text-align: center; }
+    .dash-empty, .model-table td.dash-empty { text-align: center; color: var(--monolith-dim); font-weight: 400; padding: 8px; }
+    .dash-positions { margin-top: var(--space-2); max-height: 120px; }
+    .dash-token-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--type-floor); color: var(--monolith); }
+    .dash-total { font-size: var(--type-floor); font-weight: 700; color: var(--flame-core); }
+    .dash-flame-card { border-color: var(--gold-edge); }
 
-    /* ── FOOTER ───────────────────────────────────── */
-    .report-footer {
-      margin-top: 1rem; padding-top: 0.6rem;
-      border-top: 1px solid var(--card-border);
-      text-align: center; font-size: 0.55rem;
+    /* CWA: research tier pips and the hemisphere weight bar (Y789NexusEngine DYAD_FUSION band 0.30-0.70) */
+    .dash-cwa { margin-top: 0.6rem; padding-top: var(--space-2); border-top: 1px solid var(--border-soft); }
+    .dash-tier { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 6px; min-height: 1.3rem; }
+    .dash-tier .ig-rtier-name { flex-basis: 100%; text-align: center; color: var(--monolith-dim); }
+    .dash-weightbar { margin-top: var(--space-2); }
+    .dash-weightbar .ig-weightbar-band { left: 30%; width: 40%; }
+    .dash-weightbar-head {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+      gap: var(--space-2); font-size: var(--type-floor); color: var(--monolith-dim);
     }
-    .footer-brand {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700; letter-spacing: 0.1em;
-      background: linear-gradient(90deg, #00F0FF, #FFAA33, #FF7A00, #FF5500);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    .dash-swatch-after { margin: 0 0 0 5px; }
+    .ig-lens.is-bound-active { border-color: var(--gold-edge); }
+    .dash-ibkr-pill {
+      display: inline-block; padding: 2px 7px; border-radius: var(--radius-xs); border: 1px solid var(--gold-edge);
+      background: var(--gold-tint); color: var(--flame-core); font-family: var(--font-primary);
+      font-size: var(--type-floor); font-weight: 700; letter-spacing: 0.04em; white-space: nowrap;
     }
-    .footer-telemetry { color: var(--monolith-dim); margin-top: 3px; }
-
-    /* ── PROTOCOL STATUS BADGES ────────────────── */
-    .proto-badge {
-      display: inline-block; padding: 1px 6px; border-radius: 3px;
-      font-size: 0.5rem; font-weight: 700;
-      font-family: 'Orbitron', sans-serif; letter-spacing: 0.04em;
-    }
-    .proto-on { background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3); }
-    .proto-ready { background: rgba(0,240,255,0.08); color: #00F0FF; border: 1px solid rgba(0,240,255,0.2); }
-    .proto-active { background: rgba(255,170,51,0.15); color: #FFAA33; border: 1px solid rgba(255,170,51,0.3); animation: livePulse 2s ease-in-out infinite; }
-    .proto-standby { background: rgba(156,163,175,0.1); color: #9CA3AF; border: 1px solid rgba(156,163,175,0.2); }
-
-    /* ── SHIVA LENS GRID ───────────────────────── */
-    .grid-6col {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.3rem;
-    }
-    @media (max-width: 960px) { .grid-6col { grid-template-columns: repeat(3, 1fr); } }
-    .lens-box {
-      background: rgba(0,0,0,0.3); border: 1px solid rgba(157,0,255,0.12);
-      border-radius: 5px; padding: 0.3rem 0.4rem; text-align: center;
-    }
-    .lens-count { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--purple-amethyst); }
-    .lens-name { font-family: 'Orbitron', sans-serif; font-size: 0.45rem; color: var(--monolith-dim); text-transform: uppercase; letter-spacing: 0.03em; }
-    .lens-desc { font-size: 0.45rem; color: rgba(156,163,175,0.6); margin-top: 1px; }
-
-    /* ── PROTOCOL TABLE ────────────────────────── */
-    .proto-table td { padding: 3px 6px; font-size: 0.6rem; }
-    .proto-table td:first-child { color: var(--flame-core); font-weight: 600; font-family: 'Orbitron', sans-serif; font-size: 0.5rem; letter-spacing: 0.03em; white-space: nowrap; }
-    .proto-table td:nth-child(2) { color: var(--monolith-dim); font-size: 0.55rem; }
-
-    /* ── SECTION DIVIDER ───────────────────────── */
-    .section-label {
-      font-family: 'Orbitron', sans-serif; font-size: 0.55rem; font-weight: 700;
-      color: var(--purple-amethyst); letter-spacing: 0.1em; text-transform: uppercase;
-      margin: 1.5rem 0 0; padding-bottom: 0.3rem;
-      border-bottom: 1px solid rgba(157,0,255,0.15);
-    }
-    .full-width { grid-column: 1 / -1; }
-
-    /* ═══════════════════════════════════════════════════════════════
-       LIVING FLAME — GLOW MOTION
-       The logo page's pulse (tagline brightness + orange drop-shadow, title
-       bloom) carried to every accent. Each element glows in its own color
-       (currentColor), so the cyan / gold / orange / purple contrast breathes.
-       Nodes rebuilt by the 1 Hz poll (#lobe-matrix and the token and protocol
-       tbody) are left out: a rebuilt node would restart its animation each second.
-       ═══════════════════════════════════════════════════════════════ */
-    /* Dragon <-> Phoenix: the original front-end's tagline glow. The halo shifts from cyan to orange. */
-    @keyframes igDragonPhoenix {
-      from { text-shadow: 0 0 5px #00F0FF, 0 0 10px #00F0FF; }
-      to   { text-shadow: 0 0 10px #FF7A00, 0 0 15px #FF7A00; }
-    }
-    /* Same shift, tighter, for small labels and headers so the halo does not blot the letters */
-    @keyframes igDragonPhoenixSm {
-      from { text-shadow: 0 0 3px #00F0FF, 0 0 6px rgba(0, 240, 255, 0.6); }
-      to   { text-shadow: 0 0 5px #FF7A00, 0 0 9px rgba(255, 122, 0, 0.6); }
-    }
-    @keyframes igTitlePulse {
-      0%, 100% { text-shadow: 0 0 14px rgba(157, 0, 255, 0.35); }
-      50%      { text-shadow: 0 0 22px rgba(157, 0, 255, 0.65), 0 0 40px rgba(0, 240, 255, 0.18); }
-    }
-    @keyframes igGlowText {
-      0%, 100% { text-shadow: 0 0 2px color-mix(in srgb, currentColor 25%, transparent); }
-      50%      { text-shadow: 0 0 8px color-mix(in srgb, currentColor 70%, transparent), 0 0 16px color-mix(in srgb, currentColor 30%, transparent); }
-    }
-    @keyframes igEdge { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.85; } }
-    @keyframes igRule { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.7; } }
-    @keyframes igBadge {
-      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 0%, transparent); }
-      50%      { box-shadow: 0 0 10px 0 color-mix(in srgb, currentColor 45%, transparent); }
-    }
-
-    /* Edges: the brand gradient as a hairline under the header and over the footer; a purple inner glow on cards */
-    .report-header, .report-footer { position: relative; }
-    .report-header::after, .report-footer::before {
-      content: ""; position: absolute; left: 0; right: 0; height: 1px; pointer-events: none; opacity: 0.18;
-      background: linear-gradient(90deg, #00F0FF, #FFAA33, #FF7A00, #FF5500);
-    }
-    .report-header::after { bottom: -1px; }
-    .report-footer::before { top: -1px; }
-    .card { position: relative; }
-    .card::after {
-      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.12;
-      box-shadow: inset 0 0 0 1px rgba(157, 0, 255, 0.55), inset 0 0 14px rgba(157, 0, 255, 0.22);
-    }
-    .card[style*="99,102,241"]::after {
-      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.6), inset 0 0 14px rgba(99, 102, 241, 0.28);
-    }
-    /* Orbitron is wider than the mono it replaces: keep readouts whole and let the orbital row wrap */
-    .celestial-readout, .clock-time { white-space: nowrap; }
-    .orbital-wrap { flex-wrap: wrap; }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .report-brand, .footer-brand, .ig-flow-tagline { animation: igDragonPhoenix 2s ease-in-out infinite alternate; }
-      .report-title, .ig-flow-title { animation: igTitlePulse 4s ease-in-out infinite; }
-      .report-header::after, .report-footer::before { animation: igRule 4s ease-in-out infinite; }
-      .card::after { animation: igEdge 5s ease-in-out infinite; }
-      .card:nth-child(2n)::after { animation-duration: 6s; animation-delay: -1.7s; }
-      .card:nth-child(3n)::after { animation-duration: 4.4s; animation-delay: -3.1s; }
-
-      /* Structure glows dragon <-> phoenix; values and status keep their own color (see below) */
-      .card-label { animation: igDragonPhoenixSm 3s ease-in-out infinite alternate; }
-      .section-label { animation: igDragonPhoenixSm 3.4s ease-in-out infinite alternate; }
-      th { animation: igDragonPhoenixSm 3.8s ease-in-out infinite alternate; }
-      th:nth-child(2n) { animation-delay: -1.9s; }
-      .card:nth-child(2n) .card-label { animation-delay: -1.5s; }
-      .card:nth-child(3n) .card-label { animation-delay: -0.8s; }
-      .metric-value { animation: igGlowText 3.6s ease-in-out infinite; }
-      .metric-box:nth-child(2n) .metric-value { animation-delay: -1.1s; }
-      .metric-box:nth-child(3n) .metric-value { animation-delay: -2.3s; }
-      .lens-count { animation: igGlowText 4.8s ease-in-out infinite; }
-      .lens-box:nth-child(2n) .lens-count { animation-delay: -1.9s; }
-      .lens-box:nth-child(3n) .lens-count { animation-delay: -3.4s; }
-      .clock-time { animation: igDragonPhoenix 2.6s ease-in-out infinite alternate; }
-      .celestial-readout { animation: igDragonPhoenix 3s ease-in-out infinite alternate; }
-      #kernel-badge { animation: igBadge 3.2s ease-in-out infinite; }
-    }
+    .dash-ibkr-pill--live { border-color: var(--green-edge); background: var(--green-tint); color: var(--green); }
+    .dash-alignment-wrap { margin-top: var(--space-2); max-height: 185px; }
+    .dash-alignment-table { min-width: 460px; }
+    .dash-alignment-table td:first-child { color: var(--flame-core); font-weight: 700; white-space: nowrap; }
   </style>
 </head>
 <body>
-  <canvas id="particles"></canvas>
-  <div class="glow-ring"></div>
+  <canvas id="particles" class="ig-particles"></canvas>
+  <div class="ig-glow-ring"></div>
 
-  <div class="dashboard">
+  <div class="ig-page ig-page--wide ig-ambient-content">
 
     <!-- ═══════════ HEADER ═══════════ -->
-    <header class="report-header">
+    <header class="ig-report-header ig-report-header--compact">
       <div>
-        <div class="report-brand">INTEGRA O/S HEIMDALL 3.1</div>
-        <div class="report-title">Sovereign System Dashboard</div>
-        <div class="report-meta">
-          <span class="live-dot" id="live-dot"></span><span class="value" id="meta-status">LOADING</span>
-          &nbsp;·&nbsp; Baker, Louisiana [30.5888°N, -91.1673°W]
-          &nbsp;·&nbsp; v8.2.4 Purple Epiphany
-          &nbsp;·&nbsp; <span id="poll-indicator" style="font-weight:600; color:var(--cyan);">Poll: 1 Hz</span>
+        <div class="ig-brand">INTEGRA O/S · DRAGON KERNEL &amp; HEIMDALL 3.1</div>
+        <div class="ig-report-title">Sovereign System Dashboard</div>
+        <div class="ig-report-meta">
+          <span class="ig-live-dot" id="live-dot"></span><span class="ig-value" id="meta-status">LOADING</span>
+          &nbsp;·&nbsp; <span id="meta-geo-anchor">Baton Rouge, Louisiana [30.4515°N, 91.1871°W]</span>
+          &nbsp;·&nbsp; Origin: <span class="ig-value" id="meta-origin">XPT_X02_Y06</span>
+          &nbsp;·&nbsp; <span id="meta-version">v8.2.2 Purple Epiphany</span> [<span id="meta-modality" style="color:var(--purple-text); font-weight:700;">PURPLE</span>]
+          &nbsp;·&nbsp; <span id="poll-indicator" class="dash-poll">Poll: 1 Hz</span>
         </div>
       </div>
-      <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
-        <div id="kernel-badge" style="display:inline-flex; align-items:center; gap:5px; padding:4px 12px; border-radius:20px; font-family:'Orbitron',sans-serif; font-size:0.6rem; font-weight:700; letter-spacing:0.06em; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.4); color:#10B981;">
-          <span id="kernel-dot" style="width:8px; height:8px; border-radius:50%; background:#10B981; box-shadow:0 0 8px #10B981; animation:livePulse 1.5s ease-in-out infinite;"></span>
+      <div class="dash-header-side">
+        <div class="ig-kernel" id="kernel-badge">
+          <span class="ig-kernel-dot" id="kernel-dot"></span>
           <span id="kernel-label">CONNECTING...</span>
         </div>
-        <div style="font-family:'Orbitron',sans-serif; font-size:0.65rem; color:var(--monolith-dim);">
+        <div class="dash-uptime">
           UPTIME: <span id="uptime-display" style="color:var(--green); font-weight:700;">--h --m --s</span>
         </div>
       </div>
     </header>
 
     <!-- ═══════════ ROW 1: CLOCKS + PLANETARY VISUAL ═══════════ -->
-    <div class="grid-2col">
+    <div class="ig-grid ig-grid--2">
 
       <!-- LEFT COLUMN: Digital Clock -->
-      <div class="card">
-        <div class="card-label" style="color:var(--purple);">🕐 Digital Clock [CDT]</div>
-        <div class="clock-digital">
-          <div class="clock-time" id="digital-time">--:--:-- CDT</div>
-          <div class="clock-date" id="digital-date">Loading...</div>
+      <div class="ig-card ig-card--compact">
+        <div class="ig-card-label" id="digital-clock-card-label">🕐 Digital Clock [Baton Rouge, LA · America/Chicago]</div>
+        <div class="ig-clock">
+          <div class="ig-clock-time" id="digital-time">--:--:-- CST</div>
+          <div class="ig-clock-date" id="digital-date">Loading...</div>
         </div>
-        <div class="grid-2col" style="gap:0.4rem; margin-top:0.5rem;">
-          <div class="metric-box">
-            <div class="metric-value" style="font-size:0.85rem; color:var(--cyan);" id="gauge-omega">1.00</div>
-            <div class="metric-label">Omega (ω)</div>
+        <!-- Live provenance per value (DS 2): ω from /dragon/status, ΔE from /heimdall/health & /thermodynamic/telemetry,
+             H_smooth from /heimdall/health Shannon EMA, L_t wall-clock impedance of /heimdall/health. -->
+        <div class="ig-grid ig-grid--2 dash-subgrid dash-pair">
+          <div class="ig-metric">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--sentinel-cyan);" id="gauge-omega">—</div>
+            <div class="ig-metric-label">Omega (<span class="dash-sym">ω</span>)</div>
+            <span class="ig-prov ig-prov--verified" id="prov-omega" title="Live from GET /dragon/status (dragon_engine.driver.consciousness_level)">Verified</span>
           </div>
-          <div class="metric-box">
-            <div class="metric-value" style="font-size:0.85rem; color:var(--green);" id="gauge-delta-e">0.0000</div>
-            <div class="metric-label">ΔE Cycle</div>
+          <div class="ig-metric">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--green);" id="gauge-delta-e">—</div>
+            <div class="ig-metric-label">ΔE Cycle</div>
+            <span class="ig-prov ig-prov--verified" id="prov-delta-e" title="Live from GET /heimdall/health &amp; GET /thermodynamic/telemetry (Metatron + 13th Form)">Verified</span>
           </div>
-          <div class="metric-box">
-            <div class="metric-value" style="font-size:0.85rem; color:var(--cyan);" id="gauge-h-smooth">0.0000</div>
-            <div class="metric-label">H<sub>smooth</sub></div>
+          <div class="ig-metric">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--sentinel-cyan);" id="gauge-h-smooth">—</div>
+            <div class="ig-metric-label">H<sub class="dash-sym">smooth</sub></div>
+            <span class="ig-prov ig-prov--measured" id="prov-h-smooth" title="Live Shannon entropy EMA from GET /heimdall/health (sensory/heimdall.py)">Measured</span>
           </div>
-          <div class="metric-box">
-            <div class="metric-value" style="font-size:0.85rem; color:var(--flame-core);" id="gauge-latency">0.000</div>
-            <div class="metric-label">L<sub>t</sub> (s)</div>
+          <div class="ig-metric">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--flame-core);" id="gauge-latency">—</div>
+            <div class="ig-metric-label">L<sub class="dash-sym">t</sub> <span class="dash-sym">(s)</span></div>
+            <span class="ig-prov ig-prov--measured" title="Measured wall-clock impedance of GET /heimdall/health (sensory/heimdall.py)">Measured</span>
           </div>
         </div>
       </div>
 
       <!-- RIGHT COLUMN: Celestial Kinematics + Planetary Canvas -->
-      <div class="card" style="border-color: rgba(99,102,241,0.3); display: flex; flex-direction: column;">
-        <div class="card-label" style="color:#818CF8;">🌍 Celestial Kinematics</div>
-        <div class="orbital-wrap" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 0.5rem;">
-          <canvas id="orbitalCanvas" width="200" height="200" style="width:160px; height:160px; flex-shrink: 0;"></canvas>
-          <div style="flex:1;">
-            <div style="font-size:0.65rem; color:rgba(129,140,248,0.7); font-weight: 700; letter-spacing: 0.05em;">EARTH AXIAL ROTATION</div>
-            <div class="celestial-readout" id="celestial-rot" style="font-size: 1.8rem; margin-top: 0.2rem;">---.----°</div>
-            <div style="font-size:0.65rem; color:rgba(129,140,248,0.6); margin-top:0.6rem;">
-              Kepler Orbital: <span id="celestial-orb" style="color:#C7D2FE; font-weight:700;">0.----</span>
+      <div class="ig-card ig-card--compact ig-card--celestial dash-celestial">
+        <div class="ig-card-label" style="color:var(--celestial-indigo);">🌍 Celestial Kinematics [Keplerian Space-Derived]</div>
+        <div class="dash-orbital-wrap">
+          <canvas id="orbitalCanvas" class="ig-orbital" width="200" height="200"></canvas>
+          <div class="dash-orbital-read">
+            <div class="ig-celestial-label">EARTH AXIAL ROTATION</div>
+            <div class="ig-celestial-readout dash-rot" id="celestial-rot">---.----°</div>
+            <div class="dash-cel-line dash-cel-line--first">
+              Kepler Orbital: <span class="ig-celestial-value" id="celestial-orb">0.----</span>
             </div>
-            <div style="font-size:0.65rem; color:rgba(129,140,248,0.6); margin-top:0.3rem;">
-              Lunar Phase: <span id="celestial-lunar" style="color:#C7D2FE; font-weight:700;">0.----</span>
+            <div class="dash-cel-line">
+              Lunar Phase: <span class="ig-celestial-value" id="celestial-lunar">0.----</span>
             </div>
-            <div style="font-size:0.65rem; color:rgba(129,140,248,0.6); margin-top:0.3rem;">
-              Grid: <span id="celestial-bucket" style="color:#C7D2FE; font-weight:700;">ROT_---_ORB_--</span>
+            <div class="dash-cel-line">
+              Grid: <span class="ig-celestial-value" id="celestial-bucket">ROT_---_ORB_--</span>
             </div>
           </div>
         </div>
-        <div style="margin-top:1rem; text-align:center; padding-top: 0.8rem; border-top: 1px solid rgba(99,102,241,0.15);">
-          <span id="gauge-enforcement" style="font-size:0.65rem; color:var(--green); font-weight:700;">—</span>
-          <span style="font-size:0.55rem; color:var(--monolith-dim);"> · Dual Sync Isolation: ACTIVE</span>
+        <div class="dash-cel-foot">
+          <span id="gauge-enforcement" style="color:var(--green); font-weight:700;">—</span>
+          <span> · <span id="celestial-sync-state">Dual Sync Isolation: CONNECTING</span></span>
+          <span class="ig-prov ig-prov--verified" id="prov-celestial-sync" title="Live verification from GET /clock/full (coordinate_beta_sync) &amp; GET /heimdall/health (celestial_clock)">Verified</span>
         </div>
       </div>
     </div>
 
-    <!-- ═══════════ ROW 2: COGNITIVE HEALTH MATRIX + METATRON + CHESHIRE ═══════════ -->
-    <div class="grid-2col">
+    <!-- ═══════════ ROW 2: COGNITIVE HEALTH MATRIX + METATRON + THE FLAME + RODIN ═══════════ -->
+    <div class="ig-grid ig-grid--2 dash-row">
 
-      <!-- LEFT: Cognitive Health Matrix + Friday Fortress Capital Engine -->
-      <div style="display:flex; flex-direction:column; gap:1rem; min-width:0;">
-        <div class="card">
-          <div class="card-label" style="color:var(--cyan);">Cognitive Health Matrix</div>
-          <table>
-            <thead>
-              <tr><th>Lyr</th><th>Lobe</th><th>Status</th><th>Role</th></tr>
-            </thead>
-            <tbody id="lobe-matrix">
-              <!-- JS populated -->
-            </tbody>
-          </table>
+      <!-- LEFT: Cognitive Health Matrix + CIT Braille Atlas & Land Engine -->
+      <div class="dash-stack">
+        <div class="ig-card ig-card--compact">
+          <div class="ig-card-label" style="color:var(--sentinel-cyan);">Cognitive Health Matrix</div>
+          <div class="ig-table-wrap">
+            <table class="ig-table ig-table--compact">
+              <thead>
+                <tr><th>Lyr</th><th>Lobe</th><th>Status</th><th>Role &amp; Live State</th></tr>
+              </thead>
+              <tbody id="lobe-matrix">
+                <!-- JS populated -->
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- Friday Fortress Capital & Hunter Engine Card -->
-        <div class="card">
-          <div class="card-label" style="color:var(--flame-core);">🏰 Friday Fortress — Capital & Hunter Engine</div>
-          <div class="grid-4col">
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.85rem; color:var(--green);" id="fortress-status">SECURE</div>
-              <div class="metric-label">Solvency Floor</div>
+        <!-- CIT Braille Atlas, Boot Geolocation & Land Engine (Live from /atlas/cit-crosspoints, /geolocation/boot-point, /ritual-dance/status) -->
+        <div class="ig-card ig-card--compact">
+          <div class="ig-card-label" style="color:var(--purple-text);">🌐 CIT Braille Atlas, Boot Geolocation &amp; Land Engine</div>
+          <div class="ig-grid ig-grid--4">
+            <div class="ig-metric">
+              <div class="ig-metric-value dash-value-xs" style="color:var(--sentinel-cyan);" id="cit-origin">—</div>
+              <div class="ig-metric-label">Origin Crosspoint</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.85rem; color:var(--cyan);" id="fortress-floor">$20,000</div>
-              <div class="metric-label">SGOV Margin Lock</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value dash-value-xs" style="color:var(--flame-core);" id="cit-capacity">—</div>
+              <div class="ig-metric-label">CIT Seeded / Open</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.85rem; color:var(--green);" id="fortress-equity">$25,250</div>
-              <div class="metric-label">Total Equity</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--green);" id="cit-persisted">—</div>
+              <div class="ig-metric-label">Mongo CIT Docs</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.85rem; color:var(--purple-amethyst);" id="fortress-bp">$24,997</div>
-              <div class="metric-label">Margin BP (99%)</div>
-            </div>
-          </div>
-          <div class="grid-3col" style="margin-top:0.5rem; gap:0.4rem;">
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.75rem; color:var(--flame-core);" id="hunter-delta">Δ 0.08 [0.05-0.10]</div>
-              <div class="metric-label">Hunter Put Delta</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.75rem; color:var(--cyan);" id="hunter-underlying">/MES · /MNQ</div>
-              <div class="metric-label">Underlyings (FOP)</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.75rem; color:var(--green);" id="hunter-proof">DUAL-KEY SHA256</div>
-              <div class="metric-label">Ticket Validator</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value dash-value-xs" style="color:var(--purple-text);" id="land-xv6-mode">—</div>
+              <div class="ig-metric-label">xv6 Kernel Mode</div>
             </div>
           </div>
-          <div style="font-size:0.5rem; color:var(--monolith-dim); margin-top:0.4rem;">
-            Weekly Target: <span id="fortress-target" style="color:var(--flame-core); font-weight:700;">~35 bps ($87.49)</span> · Rhythm: <span style="color:var(--cyan); font-weight:600;">Friday Entry → Thursday Exit</span> · Gateway: <span style="color:var(--green); font-weight:600;">IBKR COMBO</span>
-          </div>
+          <div id="cit-caption" class="dash-caption">Loading geolocation, CIT crosspoint lattice &amp; 13-hour Ritual Dance state...</div>
         </div>
       </div>
 
-      <!-- RIGHT: Metatron + Cheshire + Rodin stacked -->
-      <div style="display:flex; flex-direction:column; gap:1rem; min-width:0;">
+      <!-- RIGHT: Metatron + The Flame + Rodin stacked -->
+      <div class="dash-stack">
 
-        <!-- Metatron Manifold -->
-        <div class="card">
-          <div class="card-label" style="color:var(--flame-core);">Metatron Manifold</div>
-          <div class="grid-4col">
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem; color:var(--green);" id="metatron-enforcement">—</div>
-              <div class="metric-label">Enforcement</div>
+        <!-- Metatron Manifold & MongoDB Persistent Substrate -->
+        <div class="ig-card ig-card--compact">
+          <div class="ig-card-label" style="color:var(--flame-core);">Metatron Manifold &amp; MongoDB Substrate</div>
+          <div class="ig-grid ig-grid--4">
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--green);" id="metatron-enforcement">—</div>
+              <div class="ig-metric-label">Enforcement</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem;" id="metatron-tables">0</div>
-              <div class="metric-label">Tables</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" id="metatron-tables">—</div>
+              <div class="ig-metric-label">Mongo / SQL</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem;" id="metatron-triggers">0</div>
-              <div class="metric-label">Triggers</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" id="metatron-triggers">—</div>
+              <div class="ig-metric-label">Triggers</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem; color:var(--green);" id="metatron-anomalies">0</div>
-              <div class="metric-label">Anomalies</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--green);" id="metatron-anomalies">—</div>
+              <div class="ig-metric-label">Anomalies</div>
             </div>
           </div>
-          <div id="metatron-rows" style="font-size:0.55rem; color:var(--monolith-dim); margin-top:0.4rem;">Loading...</div>
+          <div id="metatron-rows" class="dash-caption">Loading...</div>
         </div>
 
-        <!-- Cheshire Cat Kernel -->
-        <div class="card">
-          <div class="card-label" style="color:var(--purple-amethyst);">Cheshire Cat Kernel</div>
-          <div class="grid-4col">
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem; color:var(--purple-amethyst);" id="cheshire-hz">—</div>
-              <div class="metric-label">Hz</div>
+        <!-- The Flame — Sun Breathing Engine & Purple Modality -->
+        <div class="ig-card ig-card--compact dash-flame-card">
+          <div class="dash-head">
+            <div class="ig-card-label" style="color:var(--flame-core);">🔥 The Flame</div>
+            <div id="flame-designation" class="dash-caption" style="margin-top:0;">SunBreathingEngine · ThermalCore + PurpleModality</div>
+          </div>
+          <div class="ig-grid ig-grid--4">
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--green);" id="flame-status">—</div>
+              <div class="ig-metric-label">Flame State</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.75rem; color:var(--cyan);" id="cheshire-state">—</div>
-              <div class="metric-label">State</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--flame-core);" id="flame-forms">—</div>
+              <div class="ig-metric-label">Forms True</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem;" id="cheshire-queue">—</div>
-              <div class="metric-label">Queue</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--sentinel-cyan);" id="flame-stress">—</div>
+              <div class="ig-metric-label">7th Form Stress</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem;" id="cheshire-components">—</div>
-              <div class="metric-label">Monitored</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--green);" id="flame-drag">—</div>
+              <div class="ig-metric-label">Frontal Drag</div>
             </div>
           </div>
+          <div class="ig-grid ig-grid--4 dash-subgrid">
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--purple-text);" id="flame-passes">—</div>
+              <div class="ig-metric-label">12th Step Passes</div>
+            </div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--green);" id="flame-delta-e">—</div>
+              <div class="ig-metric-label">13th Form ΔE</div>
+            </div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--monolith);" id="flame-momentum">—</div>
+              <div class="ig-metric-label">Momentum (kg·m/s)</div>
+            </div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--flame-core);" id="flame-omega-k">—</div>
+              <div class="ig-metric-label">Epiphany <span class="dash-sym">Ω</span></div>
+            </div>
+          </div>
+          <div id="flame-caption" class="dash-caption">Loading live thermodynamic &amp; slipstream telemetry...</div>
         </div>
 
         <!-- Rodin Protocol — KNN Manifold Route Retrieval -->
-        <div class="card">
-          <div class="card-label" style="color:var(--cyan);">Rodin Protocol — KNN Manifold Route Retrieval</div>
-          <div class="grid-4col">
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem; color:var(--green);" id="rodin-status">—</div>
-              <div class="metric-label">Status</div>
+        <div class="ig-card ig-card--compact">
+          <div class="ig-card-label" style="color:var(--sentinel-cyan);">Rodin Protocol — KNN Manifold Route Retrieval</div>
+          <div class="ig-grid ig-grid--4">
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--green);" id="rodin-status">—</div>
+              <div class="ig-metric-label">Status</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem; color:var(--flame-core);" id="rodin-k">—</div>
-              <div class="metric-label">K (Neighbors)</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--flame-core);" id="rodin-k">—</div>
+              <div class="ig-metric-label">K (Neighbors)</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem; color:var(--cyan);" id="rodin-tau">—</div>
-              <div class="metric-label">τ (Gate III)</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--sentinel-cyan);" id="rodin-tau">—</div>
+              <div class="ig-metric-label"><span class="dash-sym">τ</span> (Gate III)</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem; color:var(--purple-amethyst);" id="rodin-sigma">—</div>
-              <div class="metric-label">σ (Gaussian)</div>
-            </div>
-          </div>
-          <div class="grid-4col" style="margin-top: 0.5rem;">
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.8rem; color:var(--monolith);" id="rodin-coarse">—</div>
-              <div class="metric-label">Coarse Floor</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.8rem; color:var(--monolith);" id="rodin-alex">—</div>
-              <div class="metric-label">Alexandria τ</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.8rem; color:var(--monolith);" id="rodin-stale">—</div>
-              <div class="metric-label">Stale (days)</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.8rem; color:var(--green);" id="rodin-agents">—</div>
-              <div class="metric-label">Agents</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--purple-text);" id="rodin-sigma">—</div>
+              <div class="ig-metric-label"><span class="dash-sym">σ</span> (Gaussian)</div>
             </div>
           </div>
+          <div class="ig-grid ig-grid--4 dash-subgrid">
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--monolith);" id="rodin-coarse">—</div>
+              <div class="ig-metric-label">Coarse Floor</div>
+            </div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--monolith);" id="rodin-alex">—</div>
+              <div class="ig-metric-label">Alexandria <span class="dash-sym">τ</span></div>
+            </div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--monolith);" id="rodin-stale">—</div>
+              <div class="ig-metric-label">Stale (days)</div>
+            </div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--green);" id="rodin-agents">—</div>
+              <div class="ig-metric-label">Agents</div>
+            </div>
+          </div>
+          <div id="rodin-caption" class="dash-caption">Loading MRL manifold &amp; embedder state...</div>
         </div>
 
       </div>
     </div>
 
     <!-- ═══════════ ROW 3: SHIVA ACTION SUITE + PROTOCOLS REFERENCE ═══════════ -->
-    <div class="section-label">⚔️ Cognitive Instruments & Protocol Reference</div>
-    <div class="grid-2col">
+    <div class="ig-section-label">⚔️ Cognitive Instruments &amp; Protocol Reference</div>
+    <div class="ig-grid ig-grid--2 dash-row">
 
       <!-- LEFT: Shiva Action Suite -->
-      <div class="card">
-        <div class="card-label" style="color:var(--flame-deep);">⚔️ Shiva Action Suite — Eyes & Lenses</div>
-        <div style="font-size:0.5rem; color:var(--monolith-dim); margin-bottom:0.5rem;">
-          Invoke by name in prompt: e.g. "use Shiva Action: Neji Eye (Owl Lens)"
+      <div class="ig-card ig-card--compact">
+        <div class="ig-card-label" style="color:var(--flame-deep);">⚔️ Shiva Action Suite — 3 Eyes × 10 Lenses</div>
+        <div class="dash-caption dash-intro">
+          Sovereign 3-Eye × 10-Lens DST &amp; Ocular Matrix aligned to active functions · <span style="color:var(--sentinel-cyan);">/models/telemetry</span> + <span style="color:var(--purple-text);">/dragon/status</span>
         </div>
         <!-- 3 Eyes -->
-        <div class="grid-3col" style="gap:0.4rem;">
-          <div class="metric-box" style="border-color:rgba(0,240,255,0.2);">
-            <div class="metric-value" style="font-size:0.9rem; color:var(--cyan);" id="shiva-neji">0</div>
-            <div class="metric-label" style="color:var(--cyan);">Neji Eye</div>
-            <div class="metric-sub">Boundary ID · Noise Strip</div>
-            <div class="metric-sub">Structural Truth Discovery</div>
+        <div class="ig-grid ig-grid--3 dash-gap-tight">
+          <div class="ig-metric dash-eye">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--sentinel-cyan);" id="shiva-neji">—</div>
+            <div class="ig-metric-label" style="color:var(--sentinel-cyan);">Neji Eye</div>
+            <div class="dash-metric-sub" style="color:var(--red-light);">Left · Y789 [Snake + Eagle + Byakugan]</div>
+            <div class="dash-metric-sub">DST Macro/Flow · 12th Step · 361 Tenketsu</div>
           </div>
-          <div class="metric-box" style="border-color:rgba(0,240,255,0.2);">
-            <div class="metric-value" style="font-size:0.9rem; color:var(--cyan);" id="shiva-shikamaru">0</div>
-            <div class="metric-label" style="color:var(--cyan);">Shikamaru Eye</div>
-            <div class="metric-sub">Relational Matrix Map</div>
-            <div class="metric-sub">Dependency Topology</div>
+          <div class="ig-metric dash-eye">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--sentinel-cyan);" id="shiva-shikamaru">—</div>
+            <div class="ig-metric-label" style="color:var(--sentinel-cyan);">Shikamaru Eye</div>
+            <div class="dash-metric-sub" style="color:var(--blue-light);">Right · Nexus [Chameleon + Hawk + ShadowJutsu]</div>
+            <div class="dash-metric-sub">DualCog ⇄ Flame · Purple · Parallel · Tetris · T1</div>
           </div>
-          <div class="metric-box" style="border-color:rgba(0,240,255,0.2);">
-            <div class="metric-value" style="font-size:0.9rem; color:var(--cyan);" id="shiva-itachi">0</div>
-            <div class="metric-label" style="color:var(--cyan);">Itachi Eye</div>
-            <div class="metric-sub">Dynamic Processes</div>
-            <div class="metric-sub">Temporal Kinetics</div>
-          </div>
-        </div>
-        <!-- 6 Lenses -->
-        <div style="font-size:0.45rem; color:var(--purple-amethyst); margin-top:0.6rem; margin-bottom:0.3rem; font-family:'Orbitron',sans-serif; letter-spacing:0.06em;">LENSES (PAIR WITH ANY EYE)</div>
-        <div class="grid-6col">
-          <div class="lens-box">
-            <div class="lens-count" id="lens-owl">0</div>
-            <div class="lens-name">🦉 Owl</div>
-            <div class="lens-desc">Synthesis Pass</div>
-          </div>
-          <div class="lens-box">
-            <div class="lens-count" id="lens-eagle">0</div>
-            <div class="lens-name">🦅 Eagle</div>
-            <div class="lens-desc">Structure Pass</div>
-          </div>
-          <div class="lens-box">
-            <div class="lens-count" id="lens-hawk">0</div>
-            <div class="lens-name">🦅 Hawk</div>
-            <div class="lens-desc">Density Analysis</div>
-          </div>
-          <div class="lens-box">
-            <div class="lens-count" id="lens-spider">0</div>
-            <div class="lens-name">🕷️ Spider</div>
-            <div class="lens-desc">Relational Web</div>
-          </div>
-          <div class="lens-box">
-            <div class="lens-count" id="lens-chameleon">0</div>
-            <div class="lens-name">🦎 Chameleon</div>
-            <div class="lens-desc">Middle-Out Adapt</div>
-          </div>
-          <div class="lens-box">
-            <div class="lens-count" id="lens-snake">0</div>
-            <div class="lens-name">🐍 Snake</div>
-            <div class="lens-desc">Temporal Flow</div>
+          <div class="ig-metric dash-eye">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--sentinel-cyan);" id="shiva-itachi">—</div>
+            <div class="ig-metric-label" style="color:var(--sentinel-cyan);">Itachi Eye</div>
+            <div class="dash-metric-sub" style="color:var(--purple-text);">Bridge [Spider + Owl + Celestial + Sharingan]</div>
+            <div class="dash-metric-sub">Rodin ⇄ Heimdall 3.1 ⇄ Time · 13th · UGL/P-SSR/Ω</div>
           </div>
         </div>
-        <div style="font-size:0.5rem; color:var(--monolith-dim); margin-top:0.4rem;">
-          Total Invocations: <span id="shiva-total" style="color:var(--flame-core); font-weight:700;">0</span>
+        <!-- 6 Primary Lenses -->
+        <div class="dash-sublabel">PRIMARY ORTHOGONAL LENSES (6 · ACTIVE CONSTELLATION)</div>
+        <div class="ig-grid ig-grid--6">
+          <div class="ig-lens" id="tile-lens-owl">
+            <div class="ig-lens-count" id="lens-owl">—</div>
+            <div class="ig-lens-name">🦉 Owl</div>
+            <div class="ig-lens-desc">Itachi · 12th/13th &amp; Ω</div>
+          </div>
+          <div class="ig-lens" id="tile-lens-eagle">
+            <div class="ig-lens-count" id="lens-eagle">—</div>
+            <div class="ig-lens-name">🦅 Eagle</div>
+            <div class="ig-lens-desc">Neji/CC · DST &amp; Pass 1</div>
+          </div>
+          <div class="ig-lens" id="tile-lens-hawk">
+            <div class="ig-lens-count" id="lens-hawk">—</div>
+            <div class="ig-lens-name">🦅 Hawk</div>
+            <div class="ig-lens-desc">Shikamaru · T1 Anchor</div>
+          </div>
+          <div class="ig-lens" id="tile-lens-spider">
+            <div class="ig-lens-count" id="lens-spider">—</div>
+            <div class="ig-lens-name">🕷️ Spider</div>
+            <div class="ig-lens-desc">Itachi · Rodin Graph</div>
+          </div>
+          <div class="ig-lens" id="tile-lens-chameleon">
+            <div class="ig-lens-count" id="lens-chameleon">—</div>
+            <div class="ig-lens-name">🦎 Chameleon</div>
+            <div class="ig-lens-desc">Shikamaru · 30–70% Mid</div>
+          </div>
+          <div class="ig-lens" id="tile-lens-snake">
+            <div class="ig-lens-count" id="lens-snake">—</div>
+            <div class="ig-lens-name">🐍 Snake</div>
+            <div class="ig-lens-desc">Neji · Entropy &amp; Flow</div>
+          </div>
+        </div>
+        <!-- 4 Specialized Ocular & Spacetime Lenses -->
+        <div class="dash-sublabel">SPECIALIZED OCULAR &amp; SPACETIME LENSES (4 · EAM ALIGNED)</div>
+        <div class="ig-grid ig-grid--4">
+          <div class="ig-lens" id="tile-lens-celestial">
+            <div class="ig-lens-count" id="lens-celestial">—</div>
+            <div class="ig-lens-name">🌌 Celestial</div>
+            <div class="ig-lens-desc">Itachi · 4D Keplerian T→S</div>
+          </div>
+          <div class="ig-lens" id="tile-lens-byakugan">
+            <div class="ig-lens-count" id="lens-byakugan">—</div>
+            <div class="ig-lens-name">👁️ Byakugan</div>
+            <div class="ig-lens-desc">Neji · 361 Tenketsu DST</div>
+          </div>
+          <div class="ig-lens" id="tile-lens-shadow">
+            <div class="ig-lens-count" id="lens-shadow">—</div>
+            <div class="ig-lens-name">🌑 ShadowJutsu</div>
+            <div class="ig-lens-desc">Shikamaru · Flame/Tetris</div>
+          </div>
+          <div class="ig-lens" id="tile-lens-sharingan">
+            <div class="ig-lens-count" id="lens-sharingan">—</div>
+            <div class="ig-lens-name">🔴 Sharingan</div>
+            <div class="ig-lens-desc">Itachi · Heimdall/UGL/P-SSR</div>
+          </div>
+        </div>
+        <div class="dash-caption">
+          Total Invocations: <span id="shiva-total" style="color:var(--flame-core); font-weight:700;">—</span>
+          &nbsp;·&nbsp; Latest CRA: <span id="shiva-cra" style="color:var(--green); font-weight:700;">—</span>
+          &nbsp;·&nbsp; DST Matrix: <span id="shiva-dst-mode" style="color:var(--purple-text); font-weight:700;">—</span>
         </div>
       </div>
 
-      <!-- RIGHT: Protocols Reference -->
-      <div class="card">
-        <div class="card-label" style="color:var(--purple-amethyst);">📡 Protocols & Cognitive Modes</div>
-        <div style="font-size:0.5rem; color:var(--monolith-dim); margin-bottom:0.5rem;">
-          Invoke by name in prompt: e.g. "use Rogue X Protocol" · Status updates live
+      <!-- RIGHT: Protocols Reference + CWA 3.0 -->
+      <div class="ig-card ig-card--compact">
+        <div class="ig-card-label">📡 Protocols &amp; Cognitive Modes</div>
+        <div class="dash-caption dash-intro">
+          Live constitutional &amp; operational telemetry across Integra O/S
         </div>
-        <table class="proto-table">
-          <thead>
-            <tr><th>Protocol</th><th>Function</th><th style="text-align:center;">Status</th></tr>
-          </thead>
-          <tbody id="proto-table-body">
-            <!-- JS populated -->
-          </tbody>
-        </table>
-        <!-- CWA / CRA Live Display -->
-        <div style="margin-top:0.6rem; padding-top:0.5rem; border-top:1px solid rgba(157,0,255,0.1);">
-          <div style="font-size:0.45rem; color:var(--purple-amethyst); font-family:'Orbitron',sans-serif; letter-spacing:0.06em; margin-bottom:0.3rem;">COGNITIVE WORKLOAD ALLOCATION (CWA 3.0)</div>
-          <div class="grid-4col">
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem; color:var(--flame-core);" id="cwa-cra-score">—</div>
-              <div class="metric-label">CRA</div>
+        <div class="ig-table-wrap">
+          <table class="ig-table ig-table--compact proto-table">
+            <thead>
+              <tr><th>Protocol</th><th>Function</th><th style="text-align:center;">Status</th></tr>
+            </thead>
+            <tbody id="proto-table-body">
+              <!-- JS populated -->
+            </tbody>
+          </table>
+        </div>
+        <!-- CWA / CRA Live Display. Weights by hemisphere: W(Y789) in red-light, W(Nexus) in blue-light;
+             Y789NexusEngine.calculate_cwa_3_0 DYAD_FUSION band is W(Nexus) 0.30-0.70. -->
+        <div class="dash-cwa">
+          <div class="dash-sublabel">COGNITIVE WORKLOAD ALLOCATION (CWA 3.0)</div>
+          <div class="ig-grid ig-grid--4">
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--flame-core);" id="cwa-cra-score">—</div>
+              <div class="ig-metric-label">CRA (<span class="dash-sym">W<sub>y</sub>/C<sub>c</sub></span>)</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.5rem; color:var(--cyan); line-height:1.5;" id="cwa-research-tier">—</div>
-              <div class="metric-label">Tier</div>
+            <div class="ig-metric">
+              <div class="dash-tier" id="cwa-research-tier">—</div>
+              <div class="ig-metric-label">Research Tier</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem; color:var(--green);" id="cwa-analytic">—</div>
-              <div class="metric-label">W(Y789)</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--red-light);" id="cwa-analytic">—</div>
+              <div class="ig-metric-label">W(Y789)</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-value" style="font-size:0.9rem; color:var(--green);" id="cwa-synthetic">—</div>
-              <div class="metric-label">W(Nexus)</div>
+            <div class="ig-metric">
+              <div class="ig-metric-value ig-metric-value--sm" style="color:var(--blue-light);" id="cwa-synthetic">—</div>
+              <div class="ig-metric-label">W(Nexus)</div>
+            </div>
+          </div>
+          <div class="ig-weightbar dash-weightbar">
+            <div class="dash-weightbar-head">
+              <span id="cwa-band-caption">DYAD_FUSION band · W(Nexus) 0.30–0.70</span>
+              <span class="ig-mode" id="cwa-mode">—</span>
+            </div>
+            <div class="ig-weightbar-track" id="cwa-weightbar" role="img" aria-label="CWA weights: waiting for /heimdall/health">
+              <span class="ig-weightbar-seg ig-weightbar-seg--y789" id="cwa-seg-y789"></span>
+              <span class="ig-weightbar-seg ig-weightbar-seg--nexus" id="cwa-seg-nexus"></span>
+              <span class="ig-weightbar-band"></span>
+            </div>
+            <div class="ig-weightbar-legend">
+              <span><span class="ig-swatch ig-swatch--y789"></span>Y789 · Left (Spock)</span>
+              <span>Nexus · Right (Kirk)<span class="ig-swatch ig-swatch--nexus dash-swatch-after"></span></span>
             </div>
           </div>
         </div>
@@ -713,55 +1076,191 @@
     </div>
 
     <!-- ═══════════ ROW 4: MODEL REGISTRY (FULL WIDTH) ═══════════ -->
-    <div class="section-label">🔥 Model Agent Registry & Live Token Tracker</div>
-    <div class="grid-2col">
-      <div class="card full-width">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <div class="card-label" style="color:var(--cyan); margin-bottom:0;">7-Model Cognitive Pipeline</div>
-          <div id="grand-total-tokens" style="font-family:'Orbitron',sans-serif; font-size:0.6rem; color:var(--flame-core); font-weight:700;">CALLS: 0 · TOKENS: 0</div>
+    <div class="ig-section-label">🔥 Model Agent Registry &amp; Live Token Tracker</div>
+    <div class="ig-grid ig-grid--2 dash-row">
+      <div class="ig-card ig-card--compact dash-full">
+        <div class="dash-head">
+          <div class="ig-card-label" style="color:var(--sentinel-cyan);">7-Model Sovereign Cognitive Pipeline (models.yml + MODEL_ROUTER + TOKEN_TELEMETRY)</div>
+          <div class="dash-token-key">
+            <span><span class="ig-swatch ig-swatch--in"></span>Input</span>
+            <span><span class="ig-swatch ig-swatch--out"></span>Output</span>
+            <span><span class="ig-swatch ig-swatch--think"></span>Thinking</span>
+          </div>
+          <div id="grand-total-tokens" class="dash-total">ROUTER: — · CALLS: — · TOKENS: —</div>
         </div>
-        <div class="model-table-wrap">
-        <table class="model-table">
-          <thead>
-            <tr>
-              <th>Agent</th>
-              <th>Model</th>
-              <th>Role / Budget</th>
-              <th style="text-align:right;">Tokens (In / Out / Think)</th>
-              <th style="text-align:right;">Total</th>
-            </tr>
-          </thead>
-          <tbody id="model-registry-body">
-            <tr><td colspan="5" style="text-align:center; color:var(--monolith-dim); padding:8px;">Loading model telemetry...</td></tr>
-          </tbody>
-        </table>
+        <div class="ig-table-wrap">
+          <table class="ig-table ig-table--compact model-table dash-registry">
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Model</th>
+                <th>Power</th>
+                <th>Declared Role &amp; Config</th>
+                <th>Calls</th>
+                <th>Tokens (In / Out / Think)</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="model-registry-body">
+              <tr><td colspan="7" class="dash-empty">Loading model router &amp; token telemetry...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ ROW 5: FRIDAY FORTRESS TRADING COMMAND CENTER ═══════════ -->
+    <div class="ig-section-label">🏛️ Friday Fortress Trading Command Center</div>
+    <div class="ig-grid ig-grid--2 dash-row">
+      <!-- LEFT: Portfolio Overview & 75/20/5 Planned-vs-Actual Alignment -->
+      <div class="ig-card ig-card--compact">
+        <div class="dash-head">
+          <div class="ig-card-label" style="color:var(--green);">Portfolio Overview — IBKR Sync &amp; 75/20/5 Alignment</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="dash-ibkr-pill" id="fortress-ibkr-badge">IBKR: CHECKING</span>
+            <span id="fortress-status" style="font-weight:700; color:var(--monolith-dim);">—</span>
+          </div>
+        </div>
+        <div class="ig-grid ig-grid--4">
+          <div class="ig-metric dash-equity">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--green);" id="fortress-equity">—</div>
+            <div class="ig-metric-label" style="color:var(--green);">Total Equity</div>
+            <div class="dash-metric-sub" id="fortress-equity-sub">—</div>
+          </div>
+          <div class="ig-metric">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--sentinel-cyan);" id="fortress-bank">—</div>
+            <div class="ig-metric-label">Bank (SGOV)</div>
+            <div class="dash-metric-sub" id="fortress-bank-sub">Plan: 75.0%</div>
+          </div>
+          <div class="ig-metric">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--flame-core);" id="fortress-reactor">—</div>
+            <div class="ig-metric-label">Reactor</div>
+            <div class="dash-metric-sub" id="fortress-reactor-sub">Plan: 20.0%</div>
+          </div>
+          <div class="ig-metric">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--purple-text);" id="fortress-shield">—</div>
+            <div class="ig-metric-label">Shield (V · WMT)</div>
+            <div class="dash-metric-sub" id="fortress-shield-sub">Plan: 5.0%</div>
+          </div>
+        </div>
+        <div class="ig-grid ig-grid--3 dash-subgrid">
+          <div class="ig-metric">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--monolith);" id="fortress-floor">—</div>
+            <div class="ig-metric-label">SGOV Margin Floor</div>
+          </div>
+          <div class="ig-metric">
+            <div class="ig-metric-value ig-metric-value--sm" style="color:var(--purple-text);" id="fortress-bp">—</div>
+            <div class="ig-metric-label">Margin BP (99%)</div>
+          </div>
+          <div class="ig-metric">
+            <div class="ig-metric-value dash-value-xs" style="color:var(--flame-core);" id="fortress-target">—</div>
+            <div class="ig-metric-label">Weekly Target</div>
+          </div>
+        </div>
+        <div class="dash-sublabel">PLANNED (75 / 20 / 5 MATRIX) VS. ACTUAL HOLDINGS ALIGNMENT</div>
+        <div class="ig-table-wrap dash-alignment-wrap">
+          <table class="ig-table ig-table--compact dash-alignment-table">
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Sleeve</th>
+                <th class="dash-num">Planned</th>
+                <th class="dash-num">Actual</th>
+                <th class="dash-num">Drift</th>
+                <th>Protocol Rule</th>
+              </tr>
+            </thead>
+            <tbody id="fortress-alignment-body">
+              <tr><td colspan="6" class="dash-empty">Loading 75/20/5 planned vs. actual matrix...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT: Hunter Engine Telemetry & Strategy Router -->
+      <div class="ig-card ig-card--compact">
+        <div class="ig-card-label" style="color:var(--flame-core);">Hunter Engine &amp; Evolved Strategy Router [Paper Mode]</div>
+        <div class="ig-grid ig-grid--3">
+          <div class="ig-metric">
+            <div class="ig-metric-value dash-value-xs" style="color:var(--sentinel-cyan);" id="hunter-regime">—</div>
+            <div class="ig-metric-label">Market Regime</div>
+          </div>
+          <div class="ig-metric">
+            <div class="ig-metric-value dash-value-xs" style="color:var(--flame-core);" id="hunter-strategy">—</div>
+            <div class="ig-metric-label">Active Strategy</div>
+          </div>
+          <div class="ig-metric">
+            <div class="ig-metric-value dash-value-xs" style="color:var(--green);" id="hunter-delta">—</div>
+            <div class="ig-metric-label">Target Put Δ</div>
+          </div>
+        </div>
+        <div class="ig-grid ig-grid--3 dash-subgrid">
+          <div class="ig-metric">
+            <div class="ig-metric-value dash-value-xs" style="color:var(--sentinel-cyan);" id="hunter-underlyings">—</div>
+            <div class="ig-metric-label">Underlyings (FOP)</div>
+          </div>
+          <div class="ig-metric">
+            <div class="ig-metric-value dash-value-xs" style="color:var(--green);" id="hunter-validator">DUAL-KEY SHA256</div>
+            <div class="ig-metric-label">Ticket Validator</div>
+          </div>
+          <div class="ig-metric">
+            <div class="ig-metric-value dash-value-xs" style="color:var(--purple-text);" id="hunter-tickets">—</div>
+            <div class="ig-metric-label">Signed Tickets</div>
+          </div>
+        </div>
+        <div class="ig-table-wrap dash-positions">
+          <table class="ig-table ig-table--compact model-table dash-positions-table">
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Type</th>
+                <th>Strikes</th>
+                <th>DTE</th>
+                <th style="text-align:right;">P&amp;L</th>
+              </tr>
+            </thead>
+            <tbody id="fortress-positions-body">
+              <tr><td colspan="5" class="dash-empty">No active paper positions (SGOV collateral parked)</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
 
     <!-- ═══════════ FOOTER ═══════════ -->
-    <footer class="report-footer">
-      <div style="display:flex; flex-direction:column; align-items:center; gap:2px;">
-        <div class="ig-flow-title" style="font-family:'Orbitron',sans-serif; font-weight:900; font-size:1.2rem; letter-spacing:0.12em; color:var(--monolith);">Integra</div>
-        <div class="ig-flow-tagline" style="font-family:'Orbitron',sans-serif; font-weight:700; font-size:0.5rem; letter-spacing:0.18em; background:linear-gradient(90deg, #00F0FF, #4AE0B0, #FFAA33, #FF7A00, #FF5500); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">INFINITE LIVING FLAME</div>
+    <footer class="ig-footer">
+      <div class="ig-footer-lockup">
+        <div class="ig-footer-wordmark">Integra</div>
+        <div class="ig-footer-tagline">INFINITE LIVING FLAME</div>
       </div>
-      <div class="footer-telemetry">
-        ω = <span id="ft-omega">1.00</span> · ΔE = <span id="ft-delta">0.0000</span> · H<sub>smooth</sub> = <span id="ft-h">0.00</span> · DUAL SYNC ISOLATION: ACTIVE
+      <div class="ig-footer-telemetry ig-footer-telemetry--dim">
+        ω = <span id="ft-omega">—</span> · ΔE = <span id="ft-delta">—</span> · H<sub>smooth</sub> = <span id="ft-h">—</span> · <span id="ft-sync">DUAL SYNC ISOLATION: VERIFIED</span>
+        <span class="ig-prov ig-prov--verified" id="ft-prov" title="Live telemetry verified via /dragon/status, /heimdall/health, /thermodynamic/telemetry &amp; /clock/full">Verified</span>
       </div>
     </footer>
   </div>
 
   <script>
+    // DS 2 tokens for the canvases (read once from :root)
+    const DS_ROOT = getComputedStyle(document.documentElement);
+    const token = (name) => DS_ROOT.getPropertyValue('--' + name).trim();
+    const hexRgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+    const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // ═══════════════════════════════════════════════════════════════
-    // PARTICLE SYSTEM (Logo Schematics)
+    // PARTICLE SYSTEM (Logo Schematics) — DS 2 ambient layer; held still under prefers-reduced-motion
     // ═══════════════════════════════════════════════════════════════
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
     let particles = [];
-    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    function resize() {
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      if (REDUCED_MOTION && particles.length) animateParticles();
+    }
     window.addEventListener('resize', resize);
     resize();
 
+    const PARTICLE_RGB = ['sentinel-cyan', 'purple-neon', 'flame-primary', 'flame-core'].map((n) => hexRgb(token(n)));
     class Particle {
       constructor() { this.reset(); }
       reset() {
@@ -771,8 +1270,7 @@
         this.vy = (Math.random() - 0.5) * 0.2;
         this.radius = Math.random() * 1.2 + 0.2;
         this.opacity = Math.random() * 0.3 + 0.05;
-        const colors = [[0,240,255],[157,0,255],[255,122,0],[255,170,51]];
-        const c = colors[Math.floor(Math.random() * colors.length)];
+        const c = PARTICLE_RGB[Math.floor(Math.random() * PARTICLE_RGB.length)];
         this.color = `rgba(${c[0]},${c[1]},${c[2]},${this.opacity})`;
       }
       update() {
@@ -787,20 +1285,38 @@
     for (let i = 0; i < 60; i++) particles.push(new Particle());
     function animateParticles() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => { p.update(); p.draw(); });
-      requestAnimationFrame(animateParticles);
+      particles.forEach(p => { if (!REDUCED_MOTION) p.update(); p.draw(); });
+      if (!REDUCED_MOTION) requestAnimationFrame(animateParticles);
     }
     animateParticles();
 
     // ═══════════════════════════════════════════════════════════════
-    // CELESTIAL PHYSICS CONSTANTS (bit-identical to Python engine)
+    // CELESTIAL FRAME CONSTANTS — loaded from GET /celestial/frame (the Celestial
+    // Sentinel's active frame). Frame 1 below is only the fallback if that call fails.
     // ═══════════════════════════════════════════════════════════════
-    const ANCHOR_LON = -91.1673;
-    const EARTH_ROT_SPEED = 360.0 / 86400.0;
-    const LUNAR_CYCLE_SEC = 2551442.8;
-    const BASE_EPOCH = 1785052800.0;
-    const SIDEREAL_YEAR = 31558149.763;
-    const ECCENTRICITY = 0.0167086;
+    const KERNEL_DIRECT_ORIGIN = 'http://127.0.0.1:8000';
+    const IS_DIRECT_KERNEL_ORIGIN = (window.location.origin === KERNEL_DIRECT_ORIGIN);
+    const API_BASE = IS_DIRECT_KERNEL_ORIGIN ? '' : KERNEL_DIRECT_ORIGIN;
+
+    let latestDragon = null;
+    let latestThermo = null;
+    let latestRouter = null;
+    let latestRodin = null;
+    let latestGeo = null;
+    let latestCit = null;
+    let latestRdo = null;
+    let latestEphemeris = null;
+
+    let CEL_FRAME = {
+      frame: 1, fallback: true,
+      rotation: { ref_unix: 1785052800.0, period_s: 86400.0, anchor_lon: -91.1673 },
+      lunar: { ref_unix: 1785052800.0, period_s: 2551442.8 },
+      orbit: { ref_unix: 1785052800.0, period_s: 31558149.763, eccentricity: 0.0167086 }
+    };
+    fetch(API_BASE + '/celestial/frame', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(f => { CEL_FRAME = Object.assign({}, f, { fallback: false }); })
+      .catch(() => { console.warn('celestial frame: using frame 1 (fallback)'); });
 
     function solveKepler(M, e) {
       let E = (e < 0.8) ? M : Math.PI;
@@ -813,9 +1329,16 @@
     }
 
     // ═══════════════════════════════════════════════════════════════
-    // ORBITAL CANVAS — Live Planetary Visual
+    // ORBITAL CANVAS — Live Planetary Visual (colours: DS 2 orbit-* tokens)
     // ═══════════════════════════════════════════════════════════════
     let lastRotDeg = 0, lastOrbPos = 0, lastLunar = 0;
+    const ORBIT = {
+      star: token('orbit-star'), path: token('celestial-edge'), sun: token('orbit-sun'), sunCore: token('orbit-sun-core'),
+      earth: token('orbit-earth'), axis: token('orbit-axis'), moon: token('orbit-moon'), moonRing: token('orbit-moon-ring'),
+      label: token('monolith-dim'), labelFont: token('font-mono'),
+    };
+    const SUN_RGB = hexRgb(ORBIT.sun).join(',');
+    const ORBIT_RX = 60, ORBIT_RY = 42;   // the drawn orbit: Earth is placed on this same ellipse
 
     function drawOrbitalCanvas(rotDeg, orbPos, lunarRatio) {
       const oc = document.getElementById('orbitalCanvas');
@@ -826,87 +1349,107 @@
       const midX = w / 2, midY = h / 2;
 
       // Starfield background dots
-      cx2.fillStyle = 'rgba(200,200,255,0.15)';
+      cx2.fillStyle = ORBIT.star;
       for (let i = 0; i < 30; i++) {
         const sx = ((i * 137.5) % w);
         const sy = ((i * 97.3 + 23) % h);
         cx2.beginPath(); cx2.arc(sx, sy, 0.5, 0, Math.PI * 2); cx2.fill();
       }
 
-      // Orbital ellipse path
-      cx2.strokeStyle = 'rgba(99, 102, 241, 0.3)';
+      // Orbital ellipse path + subtle 12.37-lobe convex lunar heliocentric epicyclic wave
+      cx2.strokeStyle = ORBIT.path;
       cx2.lineWidth = 1.5;
       cx2.setLineDash([4, 3]);
       cx2.beginPath();
-      cx2.ellipse(midX, midY, 60, 42, 0, 0, 2 * Math.PI);
+      cx2.ellipse(midX, midY, ORBIT_RX, ORBIT_RY, 0, 0, 2 * Math.PI);
       cx2.stroke();
       cx2.setLineDash([]);
 
-      // Central Sun (with glow)
+      // Heliocentric lunar epicyclic wave envelope (12.369 synodic oscillations per orbit)
+      cx2.strokeStyle = ORBIT.moonRing;
+      cx2.lineWidth = 0.7;
+      cx2.beginPath();
+      const waveSteps = 120;
+      for (let i = 0; i <= waveSteps; i++) {
+        const theta = (i / waveSteps) * 2 * Math.PI;
+        const wAmp = 4.5 * Math.cos(12.3688 * theta);
+        const wx = midX + (ORBIT_RX + wAmp) * Math.cos(theta);
+        const wy = midY + (ORBIT_RY + wAmp * 0.7) * Math.sin(theta);
+        if (i === 0) cx2.moveTo(wx, wy); else cx2.lineTo(wx, wy);
+      }
+      cx2.stroke();
+
+      // Central Sun (at Keplerian ellipse focus offset)
       const sunGrad = cx2.createRadialGradient(midX - 8, midY, 2, midX - 8, midY, 14);
-      sunGrad.addColorStop(0, '#f59e0b');
-      sunGrad.addColorStop(0.5, 'rgba(245,158,11,0.5)');
-      sunGrad.addColorStop(1, 'rgba(245,158,11,0)');
+      sunGrad.addColorStop(0, ORBIT.sun);
+      sunGrad.addColorStop(0.5, `rgba(${SUN_RGB},0.5)`);
+      sunGrad.addColorStop(1, `rgba(${SUN_RGB},0)`);
       cx2.fillStyle = sunGrad;
       cx2.beginPath();
       cx2.arc(midX - 8, midY, 14, 0, 2 * Math.PI);
       cx2.fill();
-      cx2.fillStyle = '#fbbf24';
-      cx2.shadowColor = '#f59e0b'; cx2.shadowBlur = 12;
+      cx2.fillStyle = ORBIT.sunCore;
+      cx2.shadowColor = ORBIT.sun; cx2.shadowBlur = 12;
       cx2.beginPath();
       cx2.arc(midX - 8, midY, 7, 0, 2 * Math.PI);
       cx2.fill();
       cx2.shadowBlur = 0;
 
-      // Earth along Kepler path
-      const earthAngle = orbPos * 2 * Math.PI;
-      const ex = midX + 75 * Math.cos(earthAngle);
-      const ey = midY + 52 * Math.sin(earthAngle);
+      // Earth along Kepler path using true anomaly when live ephemeris is available
+      const trueAnomDeg = latestEphemeris?.bodies?.earth?.true_anomaly_deg;
+      const earthAngle = (trueAnomDeg != null) ? (trueAnomDeg * Math.PI) / 180.0 : (orbPos * 2 * Math.PI);
+      const ex = midX + ORBIT_RX * Math.cos(earthAngle);
+      const ey = midY + ORBIT_RY * Math.sin(earthAngle);
 
-      cx2.fillStyle = '#60a5fa';
-      cx2.shadowColor = '#60a5fa'; cx2.shadowBlur = 12;
+      cx2.fillStyle = ORBIT.earth;
+      cx2.shadowColor = ORBIT.earth; cx2.shadowBlur = 12;
       cx2.beginPath();
       cx2.arc(ex, ey, 8, 0, 2 * Math.PI);
       cx2.fill();
       cx2.shadowBlur = 0;
 
-      // Earth axial rotation indicator (purple line)
+      // Earth axial rotation indicator (purple line — aligned directly to rotDeg without double-adding anchor_lon)
       const rotRad = (rotDeg * Math.PI) / 180;
-      cx2.strokeStyle = '#a855f7';
+      cx2.strokeStyle = ORBIT.axis;
       cx2.lineWidth = 2.5;
       cx2.beginPath();
       cx2.moveTo(ex, ey);
       cx2.lineTo(ex + 12 * Math.cos(rotRad), ey + 12 * Math.sin(rotRad));
       cx2.stroke();
 
-      // Moon orbiting Earth
-      const moonAngle = lunarRatio * 2 * Math.PI;
+      // Moon orbiting Earth (phase elongation aligned when live ephemeris is available)
+      const elongDeg = latestEphemeris?.bodies?.moon?.phase_elongation_deg;
+      const moonAngle = (elongDeg != null) ? (earthAngle + Math.PI + (elongDeg * Math.PI) / 180.0) : (lunarRatio * 2 * Math.PI);
       const mx = ex + 18 * Math.cos(moonAngle);
       const my = ey + 18 * Math.sin(moonAngle);
-      cx2.fillStyle = '#e2e8f0';
-      cx2.shadowColor = '#e2e8f0'; cx2.shadowBlur = 6;
+      cx2.fillStyle = ORBIT.moon;
+      cx2.shadowColor = ORBIT.moon; cx2.shadowBlur = 6;
       cx2.beginPath();
       cx2.arc(mx, my, 4, 0, 2 * Math.PI);
       cx2.fill();
       cx2.shadowBlur = 0;
 
       // Moon orbit ring
-      cx2.strokeStyle = 'rgba(226,232,240,0.15)';
+      cx2.strokeStyle = ORBIT.moonRing;
       cx2.lineWidth = 0.8;
       cx2.beginPath();
       cx2.arc(ex, ey, 18, 0, 2 * Math.PI);
       cx2.stroke();
 
-      // Baker, LA anchor label
-      cx2.fillStyle = 'rgba(168, 85, 247, 0.5)';
-      cx2.font = '10px Orbitron, sans-serif';
-      cx2.fillText('Baker, LA', 6, h - 6);
+      // True geolocation anchor label (cardinal N/S and E/W without double-negative signs)
+      const cssScale = (oc.clientWidth || 160) / w;
+      cx2.fillStyle = ORBIT.label;
+      cx2.font = `${Math.ceil(11 / cssScale)}px ${ORBIT.labelFont}`;
+      const fmtCard = (la, lo) => `${Math.abs(la).toFixed(2)}°${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(2)}°${lo >= 0 ? 'E' : 'W'}`;
+      const geoLabel = latestEphemeris?.geolocation
+        ? fmtCard(latestEphemeris.geolocation.latitude_deg, latestEphemeris.geolocation.longitude_deg)
+        : 'Baton Rouge, LA';
+      cx2.fillText(geoLabel, 6, h - 6);
 
-      // Anchor marker on Earth (small dot at anchor longitude)
-      const anchorRad = ((ANCHOR_LON + rotDeg) * Math.PI) / 180;
-      const ax = ex + 8 * Math.cos(anchorRad);
-      const ay = ey + 8 * Math.sin(anchorRad);
-      cx2.fillStyle = '#a855f7';
+      // Anchor marker on Earth at observer longitude phase (rotDeg already includes true longitude)
+      const ax = ex + 8 * Math.cos(rotRad);
+      const ay = ey + 8 * Math.sin(rotRad);
+      cx2.fillStyle = ORBIT.axis;
       cx2.beginPath();
       cx2.arc(ax, ay, 2, 0, 2 * Math.PI);
       cx2.fill();
@@ -915,12 +1458,15 @@
     // Continuous orbital animation at 30fps (independent of API poll)
     function animateOrbital() {
       const nowUnix = Date.now() / 1000;
-      const elapsed = nowUnix - BASE_EPOCH;
-      let rotDeg = (ANCHOR_LON + (elapsed * EARTH_ROT_SPEED)) % 360.0;
+      const F = CEL_FRAME;
+      const activeLon = (typeof latestEphemeris?.geolocation?.longitude_deg === 'number')
+        ? latestEphemeris.geolocation.longitude_deg
+        : F.rotation.anchor_lon;
+      let rotDeg = (activeLon + ((nowUnix - F.rotation.ref_unix) * (360.0 / F.rotation.period_s))) % 360.0;
       if (rotDeg < 0) rotDeg += 360.0;
-      const lunarRatio = ((elapsed / LUNAR_CYCLE_SEC) % 1.0 + 1.0) % 1.0;
-      const meanAnomaly = ((elapsed / SIDEREAL_YEAR) % 1.0) * 2 * Math.PI;
-      const E = solveKepler(meanAnomaly, ECCENTRICITY);
+      const lunarRatio = (((nowUnix - F.lunar.ref_unix) / F.lunar.period_s) % 1.0 + 1.0) % 1.0;
+      const meanAnomaly = ((((nowUnix - F.orbit.ref_unix) / F.orbit.period_s) % 1.0 + 1.0) % 1.0) * 2 * Math.PI;
+      const E = solveKepler(meanAnomaly, F.orbit.eccentricity);
       const orbPos = (E / (2 * Math.PI)) % 1.0;
 
       lastRotDeg = rotDeg; lastOrbPos = orbPos; lastLunar = lunarRatio;
@@ -930,84 +1476,141 @@
     animateOrbital();
 
     // ═══════════════════════════════════════════════════════════════
-    // ACTIVE COGNITIVE LOBES (keys match /heimdall/health response)
-    // Celestial Clock is visually rendered in Row 1; Friday Fortress
-    // Bank will be rendered in a dedicated financial visual display.
+    // ACTIVE COGNITIVE LOBES (keys match /heimdall/health component_diagnostics
+    // with live fallback to /dragon/status and /ritual-dance/status)
     // ═══════════════════════════════════════════════════════════════
     const ACTIVE_LOBES = [
-      { name: 'Cheshire Cat Kernel',   layer: 4, key: 'cheshire_cat',           role: 'Thalamic Arbitrator (20-45 Hz)' },
-      { name: 'Cheshire Protocol',     layer: 4, key: 'cheshire_protocol',      role: 'Paradox Detection & Abstract Conduit' },
-      { name: 'Looking Glass',         layer: 4, key: 'looking_glass',          role: 'C₂₃₅ Perspective Tilt & Sovereign Defense' },
-      { name: 'Y789NexusDual',         layer: 2, key: 'cognitive_engine',       role: 'Bicameral Cognitive Dyad' },
-      { name: 'The Hoard',             layer: 3, key: 'the_hoard',              role: 'Geometric Memory (CCID Nodes)' },
-      { name: 'Rodin Protocol',        layer: 3, key: 'rodin_protocol',         role: 'KNN Manifold Route Retrieval' },
-      { name: 'Phoenix Forge',         layer: 6, key: 'phoenix_forge',          role: 'SWDS Neuroevolution Smelting' },
-      { name: 'Friday Fortress Bank',  layer: 5, key: 'friday_fortress_bank',     role: '$20,000 SGOV Margin Lock Floor' },
-      { name: 'Friday Fortress Hunter', layer: '5/7', key: 'friday_fortress_hunter', role: 'Active Derivatives Writing Engine' },
-      { name: 'Antigravity Runner',    layer: 'R', key: 'antigravity_runner',      role: 'Runtime Execution Layer' },
-      { name: 'Thermodynamic Loop',    layer: 0, key: 'thermodynamics',         role: 'ΔE = 0.0000 Enforcement' },
+      { name: 'Dragon Kernel',              layer: 0,     key: 'dragon_engine',              role: 'Thalamus + PCC Sovereign Flight & Waking Kernel' },
+      { name: 'Starfire Protocol',          layer: 1,     key: 'starfire_protocol',          role: 'Identity Matrix [1,1,1]ᵀ & 6-Point Star' },
+      { name: 'The Flame',                  layer: '0/2', key: 'thermal_core',               role: 'SunBreathingEngine · 7th/12th/13th Forms' },
+      { name: 'Y789NexusDual',              layer: 2,     key: 'cognitive_engine',           role: 'Thalamic-PCC Bicameral Cognitive Dyad (Spock ⇄ Kirk)' },
+      { name: 'Sovereign Cognitive Matrix', layer: '2/4', key: 'sovereign_cognitive_matrix', role: 'Dual-Lens Deep Systems Thinking & K→U→W' },
+      { name: 'The Hoard',                  layer: 3,     key: 'the_hoard',                  role: 'Hippocampal Geometric & 16-Cell CIT Braille Memory' },
+      { name: 'Rodin Protocol',             layer: 3,     key: 'rodin_protocol',             role: 'Pineal Gland Supervisor & KNN Manifold Conductor' },
+      { name: 'Cheshire Cat Kernel',        layer: 4,     key: 'cheshire_cat',               role: 'Digital Thalamus (20–45 Hz Event Loop & Celestial Bridge)' },
+      { name: 'Cheshire Protocol',          layer: 4,     key: 'cheshire_protocol',          role: 'dACC Paradox Detection & TPSL Conduit' },
+      { name: 'Looking Glass',              layer: 4,     key: 'looking_glass',              role: 'C₂₃₅ Perspective Tilt & Mirror Maze' },
+      { name: 'Friday Fortress Bank',       layer: 5,     key: 'friday_fortress_bank',       role: '$20,000 SGOV Margin Lock Floor' },
+      { name: 'Friday Fortress Hunter',     layer: '5/7', key: 'friday_fortress_hunter',     role: 'IBKR FOP Derivatives & Dual-Key Engine' },
+      { name: 'Phoenix Forge',              layer: 6,     key: 'phoenix_forge',              role: 'Hippocampus Neuroevolution & Hoard-Braille Smelting' },
+      { name: 'Ritual Dance Land',          layer: '6/9', key: 'ritual_dance_orchestrator',  role: '13h Cascading Synthesis & xv6 Preemption' },
+      { name: 'Antigravity Runner',         layer: 'R',   key: 'antigravity_runner',         role: 'Master Runtime Synchronizer' },
+      { name: 'Thermodynamic Loop',         layer: 0,     key: 'thermodynamics',             role: 'ΔE = 0.0000 Perpetual Loop Closure' },
     ];
 
     // ═══════════════════════════════════════════════════════════════
     // DATA FETCHING & DOM UPDATES
     // ═══════════════════════════════════════════════════════════════
-    const API_BASE = (window.location.protocol === 'file:' || !window.location.host)
-      ? 'http://localhost:8000' : '';
+    function safeRender(label, fn) {
+      try { fn(); } catch (err) { console.error('[Integra Dashboard]', label, err); }
+    }
 
-    async function fetchJSON(url) {
+    async function fetchJSON(url, timeoutMs = 6000) {
       try {
-        const r = await fetch(url, { signal: AbortSignal.timeout(3000) });
+        const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(timeoutMs) });
         if (!r.ok) return null;
         return await r.json();
       } catch { return null; }
     }
 
-    function renderLobeMatrix(health) {
+    function resolveLobeDiagnostic(lobeKey, components, dragon, rdo) {
+      if (components[lobeKey]) return components[lobeKey];
+      if (lobeKey === 'dragon_engine' && dragon) {
+        return {
+          status: dragon.is_active ? 'HEALTHY' : 'STANDBY',
+          modality: dragon.modality,
+          flight_state: dragon.state,
+        };
+      }
+      if (lobeKey === 'starfire_protocol' && dragon?.starfire_protocol) {
+        return {
+          status: dragon.starfire_protocol.identity_matrix_true ? 'HEALTHY' : 'DEGRADED',
+        };
+      }
+      if (lobeKey === 'thermal_core' && dragon?.flame_kernel) {
+        const ok = dragon.flame_kernel.status === 'IGNITED' || dragon.flame_kernel.forms?.all_forms_true;
+        return {
+          status: ok ? 'HEALTHY' : 'DEGRADED',
+          flame_status: dragon.flame_kernel.status || (ok ? 'IGNITED' : 'DEGRADED'),
+        };
+      }
+      if (lobeKey === 'sovereign_cognitive_matrix' && dragon) {
+        const active = dragon.always_on_actions?.sovereign_cognitive_matrix ?? Boolean(dragon.sovereign_cognitive_matrix);
+        return {
+          status: active ? 'HEALTHY' : 'STANDBY',
+          dst_integration_quality: dragon.sovereign_cognitive_matrix?.last_calibration?.dst_integration_quality || 'FULL',
+        };
+      }
+      if (lobeKey === 'ritual_dance_orchestrator' && rdo) {
+        return {
+          status: rdo.state === 'ACTIVE_LAND_RUNNING' ? 'HEALTHY' : 'STANDBY',
+          orchestrator_state: rdo.state,
+          xv6_active_mode: rdo.xv6_kernel?.active_mode,
+        };
+      }
+      return {};
+    }
+
+    function renderLobeMatrix(health, dragon, rdo) {
       const tbody = document.getElementById('lobe-matrix');
+      if (!tbody) return;
       const components = health?.component_diagnostics || {};
       let html = '';
       for (const lobe of ACTIVE_LOBES) {
-        const comp = components[lobe.key] || {};
+        const comp = resolveLobeDiagnostic(lobe.key, components, dragon, rdo);
         const st = comp.status || '';
         let statusClass, statusText, roleText = lobe.role;
 
+        // Each state leads with its glyph (● full, ◑ half, ○ empty), so it reads without colour
         if (st === 'HEALTHY') {
-          statusClass = 'lobe-active';
+          statusClass = 'ig-lobe-active';
           statusText = '● ACTIVE';
         } else if (st === 'STANDBY') {
-          statusClass = 'lobe-standby';
+          statusClass = 'ig-lobe-standby';
           statusText = '◑ STANDBY';
         } else {
-          statusClass = 'lobe-offline';
+          statusClass = 'ig-lobe-offline';
           statusText = '○ INACTIVE';
         }
 
-        // Append live SWDS state detail for Phoenix Forge
-        if (lobe.key === 'phoenix_forge' && comp.swds_state) {
+        if (lobe.key === 'dragon_engine' && (comp.modality || comp.flight_state)) {
+          roleText += ` [${comp.modality || 'PURPLE'} · ${comp.flight_state || 'WAKING'}]`;
+        } else if (lobe.key === 'thermal_core' && comp.flame_status) {
+          roleText += ` [${comp.flame_status}]`;
+        } else if (lobe.key === 'cheshire_cat' && comp.polling_hz != null) {
+          roleText += ` [${comp.polling_hz} Hz · Q:${comp.event_queue_depth ?? 0} · ${comp.state || 'READY'}]`;
+        } else if (lobe.key === 'phoenix_forge' && comp.swds_state) {
           roleText += ` [${comp.swds_state}]`;
+        } else if (lobe.key === 'ritual_dance_orchestrator' && comp.orchestrator_state) {
+          roleText += ` [${comp.orchestrator_state}${comp.xv6_active_mode ? ' · ' + comp.xv6_active_mode : ''}]`;
         }
 
         html += `<tr>
-          <td style="color:var(--purple); font-weight:700;">${lobe.layer}</td>
+          <td class="dash-lobe-layer">${lobe.layer}</td>
           <td>${lobe.name}</td>
-          <td class="${statusClass}">${statusText}</td>
-          <td style="color:var(--monolith-dim); font-size:0.55rem;">${roleText}</td>
+          <td class="dash-nowrap"><span class="${statusClass}">${statusText}</span></td>
+          <td class="dash-dim">${roleText}</td>
         </tr>`;
       }
       tbody.innerHTML = html;
     }
 
-    function updateClocks(clock) {
+    function updateClocks(clock, health) {
       if (!clock) return;
       const dig = clock.digital_clock || {};
       const cel = clock.celestial_clock || {};
+      const beta = clock.coordinate_beta_sync || {};
+      if (clock.true_geolocation_ephemeris) latestEphemeris = clock.true_geolocation_ephemeris;
 
       // Digital clock: parse local_time_12h "2026-09-23 08:36:31 PM CDT"
       const time12 = dig.local_time_12h || '—';
       const parts = time12.split(' ');
       if (parts.length >= 4) {
-        document.getElementById('digital-time').textContent = parts[1] + ' ' + parts[2] + ' ' + parts[3];
-        document.getElementById('digital-date').textContent = parts[0] + ' · Baker, LA · ' + (dig.uptime || '');
+        const tzTok = parts[3] || 'CST';
+        document.getElementById('digital-time').textContent = parts[1] + ' ' + parts[2] + ' ' + tzTok;
+        document.getElementById('digital-date').textContent = parts[0] + ' · ' + (dig.anchor_location || 'Baton Rouge, LA') + ' · ' + (dig.iso_8601_utc || dig.utc_iso || dig.uptime || '');
+        const lblEl = document.getElementById('digital-clock-card-label');
+        if (lblEl) lblEl.textContent = `🕐 Digital Clock [${dig.anchor_location || 'Baton Rouge, LA'} · ${tzTok}]`;
       } else {
         document.getElementById('digital-time').textContent = time12;
         document.getElementById('digital-date').textContent = dig.local_time_24h || '—';
@@ -1021,7 +1624,33 @@
       if (cel.orbital_trajectory_pos != null)
         document.getElementById('celestial-orb').textContent = cel.orbital_trajectory_pos.toFixed(4);
       if (cel.grid_bucket)
-        document.getElementById('celestial-bucket').textContent = cel.grid_bucket;
+        document.getElementById('celestial-bucket').textContent =
+          cel.grid_bucket + (cel.frame != null ? ' · frame ' + cel.frame : '');
+
+      const syncVerified = Boolean(
+        health?.component_diagnostics?.celestial_clock?.sync_isolation_verified ||
+        beta.payload_base64 ||
+        cel.space_derived_invariant !== false
+      );
+      const syncEl = document.getElementById('celestial-sync-state');
+      const ftSyncEl = document.getElementById('ft-sync');
+      if (syncEl) {
+        if (syncVerified && latestEphemeris?.bodies?.sun && latestEphemeris?.bodies?.moon) {
+          const sunAlt = latestEphemeris.bodies.sun.topocentric_altitude_deg;
+          const moonIll = Math.round((latestEphemeris.bodies.moon.illuminated_fraction || 0) * 100);
+          const geoObj = latestEphemeris.geolocation || {};
+          const coordTxt = geoObj.formatted_coordinates || `${Math.abs(geoObj.latitude_deg || 0).toFixed(4)}°${(geoObj.latitude_deg ?? 1) >= 0 ? 'N' : 'S'}, ${Math.abs(geoObj.longitude_deg || 0).toFixed(4)}°${(geoObj.longitude_deg ?? -1) >= 0 ? 'E' : 'W'}`;
+          const key3b = latestEphemeris.celestial_partition_key_3body ? ` · ${latestEphemeris.celestial_partition_key_3body}` : '';
+          syncEl.textContent = `Geo [${coordTxt}]${key3b} · ☀ ${sunAlt.toFixed(1)}° · ☾ ${moonIll}%`;
+          const metaGeo = document.getElementById('meta-geo-anchor');
+          if (metaGeo && geoObj.location_label) {
+            metaGeo.textContent = `${geoObj.location_label} [${coordTxt}]`;
+          }
+        } else {
+          syncEl.textContent = syncVerified ? 'Dual Sync Isolation: VERIFIED' : 'Dual Sync Isolation: CHECKING';
+        }
+      }
+      if (ftSyncEl) ftSyncEl.textContent = syncVerified ? 'DUAL SYNC ISOLATION: VERIFIED' : 'DUAL SYNC ISOLATION: CHECKING';
     }
 
     function updateMetatron(m) {
@@ -1031,7 +1660,11 @@
       document.getElementById('metatron-enforcement').style.color = enf === 'MECHANICAL' ? 'var(--green)' : 'var(--red)';
       document.getElementById('gauge-enforcement').textContent = enf;
 
-      document.getElementById('metatron-tables').textContent = m.tables?.length || 0;
+      const cols = m.collection_counts || {};
+      const mongoColCount = Object.keys(cols).length;
+      const userTables = (m.tables || []).filter(t => t !== 'sqlite_sequence');
+      document.getElementById('metatron-tables').textContent =
+        mongoColCount > 0 ? `${mongoColCount} / ${userTables.length}` : String(userTables.length);
       document.getElementById('metatron-triggers').textContent = m.triggers?.length || 0;
 
       const anomalies = m.unprocessed_anomalies || 0;
@@ -1039,65 +1672,171 @@
       el.textContent = anomalies;
       el.style.color = anomalies === 0 ? 'var(--green)' : 'var(--red)';
 
+      const parts = [];
+      if (m.mongodb_mode) {
+        parts.push(m.mongodb_true ? 'MongoDB: LIVE' : 'Substrate: MongoDB Placeholder');
+      }
+      if (cols.cit_crosspoints !== undefined) parts.push(`CIT: ${cols.cit_crosspoints}`);
+      if (cols.predefined_plot_points !== undefined) parts.push(`Plots: ${cols.predefined_plot_points}`);
+      if (cols.hoard_nodes_mirror !== undefined) parts.push(`Hoard Mirror: ${cols.hoard_nodes_mirror}`);
+      if (cols.xv6_transaction_wal !== undefined) parts.push(`xv6 WAL: ${cols.xv6_transaction_wal}`);
+      if (cols.master_blueprint_collections !== undefined) parts.push(`Blueprint: ${cols.master_blueprint_collections}`);
       const rc = m.row_counts || {};
-      document.getElementById('metatron-rows').textContent =
-        Object.entries(rc).map(([k,v]) => `${k}: ${v}`).join(' · ') || 'No data';
+      if (rc.thermodynamic_loops !== undefined) parts.push(`Loops: ${rc.thermodynamic_loops}`);
+      document.getElementById('metatron-rows').textContent = parts.join(' · ') || 'No data';
     }
 
-    function updateCheshire(c) {
-      if (!c) return;
-      document.getElementById('cheshire-hz').textContent = c.polling_hz || '—';
-      document.getElementById('cheshire-state').textContent = c.state || c.status || '—';
-      document.getElementById('cheshire-queue').textContent = c.queue_depth !== undefined ? c.queue_depth : '—';
-      document.getElementById('cheshire-components').textContent = c.components_registered !== undefined ? c.components_registered : '—';
+    function updateFlame(dragon, thermo, health) {
+      const fk = dragon?.flame_kernel || {};
+      const tc = health?.component_diagnostics?.thermal_core || {};
+      const forms = fk.forms || tc.forms || {};
+      const f7 = thermo?.seventh_form || {};
+      const f12 = thermo?.twelfth_step || {};
+      const f13 = thermo?.thirteenth_form || {};
+      const om = thermo?.epiphany_omega || {};
+      const ch = thermo?.chassis || {};
+
+      const desigEl = document.getElementById('flame-designation');
+      if (desigEl && fk.designation) desigEl.textContent = fk.designation;
+
+      const status = fk.status || tc.flame_status || (thermo?.all_forms_verified ? 'IGNITED' : '—');
+      const stEl = document.getElementById('flame-status');
+      if (stEl) {
+        stEl.textContent = status;
+        stEl.style.color = status === 'IGNITED' ? 'var(--green)' : (status === '—' ? 'var(--monolith-dim)' : 'var(--red)');
+      }
+
+      const formKeys = ['seventh_form_true', 'twelfth_step_true', 'thirteenth_form_true', 'zenitsu_method_3_0_true'];
+      const presentKeys = formKeys.filter(k => k in forms);
+      const formsEl = document.getElementById('flame-forms');
+      if (formsEl) {
+        if (presentKeys.length > 0) {
+          const trueCount = presentKeys.filter(k => Boolean(forms[k])).length;
+          formsEl.textContent = `${trueCount}/${presentKeys.length} TRUE`;
+          formsEl.style.color = trueCount === presentKeys.length ? 'var(--flame-core)' : 'var(--red)';
+        } else if (thermo?.all_forms_verified) {
+          formsEl.textContent = '4/4 TRUE';
+        }
+      }
+
+      const stress = f7.stress_mpa ?? tc.seventh_form_stress_mpa ?? null;
+      const stressEl = document.getElementById('flame-stress');
+      if (stressEl && stress != null) {
+        stressEl.textContent = `${Number(stress).toFixed(1)} MPa`;
+        stressEl.style.color = stress <= 145 ? 'var(--sentinel-cyan)' : (stress <= 170 ? 'var(--flame-core)' : 'var(--red)');
+      }
+
+      const drag = f7.frontal_drag_newtons ?? tc.frontal_drag_newtons ?? null;
+      const dragEl = document.getElementById('flame-drag');
+      if (dragEl && drag != null) {
+        dragEl.textContent = `${Number(drag).toFixed(1)} N`;
+        dragEl.style.color = drag === 0 ? 'var(--green)' : 'var(--red)';
+      }
+
+      const passes = f12.passes_completed ?? null;
+      const passesEl = document.getElementById('flame-passes');
+      if (passesEl) passesEl.textContent = passes != null ? `${passes} / 4` : (forms.twelfth_step_true ? '4 / 4' : '—');
+
+      const deltaE = f13.delta_e_cycle ?? fk.delta_e_cycle ?? tc.thirteenth_form_delta_e ?? null;
+      const deEl = document.getElementById('flame-delta-e');
+      if (deEl && deltaE != null) {
+        deEl.textContent = Number(deltaE).toFixed(4);
+        deEl.style.color = Math.abs(deltaE) <= 0.001 ? 'var(--green)' : 'var(--red)';
+      }
+
+      const mom = f13.angular_momentum_preserved_kg_ms ?? fk.angular_momentum_kg_ms ?? tc.angular_momentum_kg_ms ?? null;
+      const momEl = document.getElementById('flame-momentum');
+      if (momEl && mom != null) momEl.textContent = Number(mom).toFixed(1);
+
+      const omegaK = om.omega ?? dragon?.sovereign_cognitive_matrix?.last_calibration?.epiphany_omega_kinetic ?? null;
+      const omEl = document.getElementById('flame-omega-k');
+      if (omEl && omegaK != null) omEl.textContent = Number(omegaK).toFixed(2);
+
+      const capEl = document.getElementById('flame-caption');
+      if (capEl && (dragon || thermo)) {
+        const mod = dragon?.modality || 'PURPLE';
+        const mach = f7.mach || '4.2 (1440.6 m/s)';
+        const optLim = ch.optimal_axial_stress_mpa ?? 145;
+        const rustLim = ch.ultimate_compressive_strength_mpa ?? 170;
+        const psiLim = ch.python_bridge_psi_mpa ?? 200;
+        capEl.textContent = `Modality: ${mod} · Slipstream: Mach ${mach} · Limits: ${optLim} MPa opt / ${rustLim} MPa Rust / ${psiLim} MPa ψ`;
+      }
     }
 
-    function updateGauges(health) {
+    function updateCitAndLand(geo, cit, rdo) {
+      const originId = geo?.nearest_grid_crosspoint_id || cit?.true_origin_crosspoint?.crosspoint_id || null;
+      if (originId) {
+        const origEl = document.getElementById('cit-origin');
+        const metaOrig = document.getElementById('meta-origin');
+        if (origEl) origEl.textContent = originId;
+        if (metaOrig) metaOrig.textContent = originId;
+      }
+
+      const cap = cit?.capacity_telemetry || rdo?.cit_grid_capacity || null;
+      const capEl = document.getElementById('cit-capacity');
+      if (capEl && cap) {
+        const seeded = cap.occupied_crosspoints ?? ((cap.seeded_count ?? 30) + (cap.assigned_dynamic_count ?? 0));
+        const open = cap.open_crosspoints_available ?? cap.open_count ?? 90;
+        capEl.textContent = `${seeded} / ${open}`;
+      }
+
+      const persisted = cit?.mongodb_persisted_count ?? cap?.total_crosspoints ?? null;
+      const persEl = document.getElementById('cit-persisted');
+      if (persEl && persisted != null) persEl.textContent = String(persisted);
+
+      const xv6Mode = rdo?.xv6_kernel?.active_mode || null;
+      const xv6El = document.getElementById('land-xv6-mode');
+      if (xv6El && xv6Mode) {
+        xv6El.textContent = xv6Mode;
+        xv6El.style.color = xv6Mode === 'DRAGON_FLIGHT' ? 'var(--sentinel-cyan)' : 'var(--purple-text)';
+      }
+
+      const capLine = document.getElementById('cit-caption');
+      if (capLine && (geo || cit || rdo)) {
+        const parts = [];
+        if (geo?.resolution_tier_used) parts.push(`Boot Geo: ${geo.resolution_tier_used}`);
+        if (geo?.celestial_partition_key) parts.push(`3-Body: ${geo.celestial_partition_key}`);
+        if (Array.isArray(geo?.matrix_xy_16)) parts.push(`XY₁₆: (${geo.matrix_xy_16[0]}, ${geo.matrix_xy_16[1]})`);
+        if (Array.isArray(geo?.matrix_xy_12)) parts.push(`XY₁₂: (${geo.matrix_xy_12[0]}, ${geo.matrix_xy_12[1]})`);
+        if (rdo?.state) parts.push(`Ritual Dance: ${rdo.state} (Hr ${rdo.current_hour ?? 1}/${rdo.total_hours ?? 13} · ΔReads: ${rdo.triangular_unit_reads_total ?? 0})`);
+        capLine.textContent = parts.join(' · ') || 'CIT Lattice & Land Engine online';
+      }
+    }
+
+    function updateGauges(health, dragon, thermo) {
+      if (dragon) {
+        if (dragon.modality) {
+          const modEl = document.getElementById('meta-modality');
+          if (modEl) modEl.textContent = dragon.modality;
+        }
+        if (dragon.omega != null) {
+          const omStr = Number(dragon.omega).toFixed(2);
+          document.getElementById('gauge-omega').textContent = omStr;
+          document.getElementById('ft-omega').textContent = omStr;
+        }
+      }
       if (!health) return;
-      const hSmooth = health.current_h_smooth || 0;
-      document.getElementById('gauge-h-smooth').textContent = hSmooth.toFixed(4);
+      const hSmooth = health.current_h_smooth ?? 0;
       const hEl = document.getElementById('gauge-h-smooth');
+      hEl.textContent = Number(hSmooth).toFixed(4);
       if (hSmooth > 2.5) { hEl.style.color = 'var(--red)'; }
       else if (hSmooth > 1.5) { hEl.style.color = 'var(--flame-primary)'; }
-      else { hEl.style.color = 'var(--cyan)'; }
+      else { hEl.style.color = 'var(--sentinel-cyan)'; }
 
-      const thermo = health.component_diagnostics?.thermodynamics || {};
-      document.getElementById('gauge-delta-e').textContent = (thermo.delta_e_cycle || 0).toFixed(4);
-      document.getElementById('gauge-latency').textContent = (thermo.impedance_latency_L_t || 0).toFixed(3);
+      const hThermo = health.component_diagnostics?.thermodynamics || {};
+      const deltaE = hThermo.delta_e_cycle ?? thermo?.thirteenth_form?.delta_e_cycle ?? 0;
+      document.getElementById('gauge-delta-e').textContent = Number(deltaE).toFixed(4);
+      document.getElementById('gauge-latency').textContent = Number(hThermo.impedance_latency_L_t ?? 0).toFixed(3);
 
-      document.getElementById('ft-h').textContent = hSmooth.toFixed(2);
-      document.getElementById('ft-delta').textContent = (thermo.delta_e_cycle || 0).toFixed(4);
+      document.getElementById('ft-h').textContent = Number(hSmooth).toFixed(2);
+      document.getElementById('ft-delta').textContent = Number(deltaE).toFixed(4);
     }
 
     function setKernelState(isLive) {
-      const badge = document.getElementById('kernel-badge');
-      const dot = document.getElementById('kernel-dot');
-      const label = document.getElementById('kernel-label');
-      const liveDot = document.getElementById('live-dot');
-
-      if (isLive) {
-        badge.style.background = 'rgba(16,185,129,0.1)';
-        badge.style.borderColor = 'rgba(16,185,129,0.5)';
-        badge.style.color = '#10B981';
-        dot.style.background = '#10B981';
-        dot.style.boxShadow = '0 0 8px #10B981';
-        dot.style.animation = 'livePulse 1.5s ease-in-out infinite';
-        label.textContent = 'LIVE';
-        liveDot.style.background = 'var(--green)';
-        liveDot.style.boxShadow = '0 0 6px var(--green)';
-        liveDot.style.animation = 'livePulse 1.5s ease-in-out infinite';
-      } else {
-        badge.style.background = 'rgba(239,68,68,0.1)';
-        badge.style.borderColor = 'rgba(239,68,68,0.4)';
-        badge.style.color = '#EF4444';
-        dot.style.background = '#EF4444';
-        dot.style.boxShadow = '0 0 6px #EF4444';
-        dot.style.animation = 'none';
-        label.textContent = 'INACTIVE';
-        liveDot.style.background = 'var(--red)';
-        liveDot.style.boxShadow = '0 0 6px var(--red)';
-        liveDot.style.animation = 'none';
-      }
+      // DS 2 Status: the kernel pill and the live dot switch state by class
+      document.getElementById('kernel-badge').classList.toggle('ig-kernel--off', !isLive);
+      document.getElementById('live-dot').classList.toggle('ig-live-dot--off', !isLive);
+      document.getElementById('kernel-label').textContent = isLive ? 'LIVE' : 'INACTIVE';
     }
 
     function setLobesInactive() {
@@ -1105,10 +1844,10 @@
       let html = '';
       for (const lobe of ACTIVE_LOBES) {
         html += `<tr>
-          <td style="color:var(--purple); font-weight:700;">${lobe.layer}</td>
+          <td class="dash-lobe-layer">${lobe.layer}</td>
           <td>${lobe.name}</td>
-          <td class="lobe-offline">○ INACTIVE</td>
-          <td style="color:var(--monolith-dim); font-size:0.55rem;">${lobe.role}</td>
+          <td class="dash-nowrap"><span class="ig-lobe-offline">○ INACTIVE</span></td>
+          <td class="dash-dim">${lobe.role}</td>
         </tr>`;
       }
       tbody.innerHTML = html;
@@ -1117,61 +1856,113 @@
     let pollTimer = null;
     let currentPollInterval = 1000;
     let lastPingMs = null;
+    let pollInFlight = false;
+    let pendingCatchUp = false;
+    let pollTickCount = 0;
+    let consecutiveMisses = 0;
+    let hasConnectedOnce = false;
+    const MAX_CONSECUTIVE_MISSES = 3;
+    const HEAVY_TIER_EVERY_N_TICKS = 5;
 
-    function updatePollIndicator(isSuccess) {
+    function updatePollIndicator(isSuccess, isRetrying = false) {
       const el = document.getElementById('poll-indicator');
       if (!el) return;
       const isHidden = document.visibilityState === 'hidden';
       const hzStr = currentPollInterval === 1000 ? '1 Hz' : '0.2 Hz';
-      
-      if (!isSuccess) {
-        el.innerHTML = `Poll: ${hzStr} <span style="color:var(--red); font-size:0.85em;">(unreachable)</span>`;
+
+      if (isRetrying) {
+        el.innerHTML = `Poll: ${hzStr} <span class="ig-ping ig-ping--slow">(sync hold · retry ${consecutiveMisses}/${MAX_CONSECUTIVE_MISSES})</span>`;
+      } else if (!isSuccess) {
+        const directLink = !IS_DIRECT_KERNEL_ORIGIN
+          ? ` <a href="http://127.0.0.1:8000/dashboard" target="_blank" rel="noopener" style="color:var(--sentinel-cyan); text-decoration:underline; margin-left:6px;">Open Direct Stream ↗</a>`
+          : '';
+        el.innerHTML = `Poll: ${hzStr} <span class="ig-ping ig-ping--bad">(unreachable)</span>${directLink}`;
       } else if (isHidden) {
-        el.innerHTML = `Poll: ${hzStr} <span style="color:var(--purple); font-size:0.85em;">(background · ${lastPingMs}ms)</span>`;
+        el.innerHTML = `Poll: ${hzStr} <span class="ig-ping dash-ping-bg">(background · ${lastPingMs}ms)</span>`;
       } else {
-        const pingColor = lastPingMs < 50 ? 'var(--green)' : (lastPingMs < 200 ? 'var(--flame-core)' : 'var(--red)');
-        el.innerHTML = `Poll: ${hzStr} <span style="color:${pingColor}; font-size:0.85em;">(${lastPingMs}ms)</span>`;
+        const pingClass = lastPingMs < 50 ? 'ig-ping--good' : (lastPingMs < 200 ? 'ig-ping--slow' : 'ig-ping--bad');
+        el.innerHTML = `Poll: ${hzStr} <span class="ig-ping ${pingClass}">(${lastPingMs}ms)</span>`;
       }
     }
 
-    function updateModels(data) {
+    function formatPowerBadge(powerState) {
+      const p = String(powerState || 'P1_ACTIVE');
+      if (p.includes('P0')) return '<span class="ig-proto ig-proto--active">P0 PHOENIX</span>';
+      if (p.includes('P1')) return '<span class="ig-proto ig-proto--on">P1 ACTIVE</span>';
+      if (p.includes('P2')) return '<span class="ig-proto ig-proto--ready">P2 SWDS</span>';
+      return `<span class="ig-proto ig-proto--standby">${p}</span>`;
+    }
+
+    function cleanMojibake(s) {
+      return String(s || '').replace(/â€”/g, '—').replace(/â†’/g, '→');
+    }
+
+    function updateModels(data, routerFallback, rodinFallback) {
       if (!data || !data.models) return;
       const models = data.models;
       const tbody = document.getElementById('model-registry-body');
       if (!tbody) return;
 
-      if (data.aggregate) {
-        const grandTotal = (data.aggregate.grand_total_tokens || 0).toLocaleString();
-        const calls = data.aggregate.total_calls || 0;
-        document.getElementById('grand-total-tokens').textContent = `CALLS: ${calls} · TOKENS: ${grandTotal}`;
-      }
+      const routerMeta = data.router || routerFallback || {};
+      const routerComps = routerFallback?.components || {};
+      const rodinEmb = rodinFallback?.embedding || {};
+
+      const routerPower = routerMeta.power_state || 'P1_ACTIVE';
+      const grandTotal = (data.aggregate?.grand_total_tokens || 0).toLocaleString();
+      const totalCalls = data.aggregate?.total_calls ?? 0;
+      const embCalls = data.aggregate?.embedding_calls ?? rodinEmb.calls ?? 0;
+      document.getElementById('grand-total-tokens').textContent =
+        `ROUTER: ${routerPower} · CALLS: ${totalCalls} · EMBEDS: ${embCalls} · TOKENS: ${grandTotal}`;
 
       let html = '';
       for (const [key, m] of Object.entries(models)) {
-        const calls = m.calls || 0;
+        const resolvedKey = key === 'cheshire_cat' ? 'cheshire_cat_kernel' : key;
+        const rcomp = routerComps[resolvedKey] || routerComps[key] || {};
+
+        const displayName = cleanMojibake(
+          key === 'cheshire_cat' && m.name === 'Cheshire Cat' ? 'Cheshire Cat Kernel' : (m.name || rcomp.name || key)
+        );
+        const modelId = m.model || rcomp.model || '—';
+        const powerState = m.power_state || rcomp.power_state || routerPower;
+        const calls = Math.max(Number(m.calls || 0), Number(rcomp.calls_made || 0));
+        const refused = Number(m.calls_refused ?? rcomp.calls_refused ?? 0);
+
+        const roleBase = cleanMojibake(m.declared_role || rcomp.name || m.role || '—');
+        const thinkCfg = m.thinking_config || rcomp.thinking_budget || m.thinking_budget || '';
+        const metaParts = [roleBase];
+        if (thinkCfg && thinkCfg !== 'model_default') {
+          metaParts.push(`think: ${thinkCfg}`);
+        }
+        if (resolvedKey === 'rodin_retrieval') {
+          const embState = m.embedder_state || rodinEmb.state || 'READY';
+          const embCount = m.embedding_calls ?? rodinEmb.calls ?? 0;
+          metaParts.push(`emb: 768d (${embState} · ${embCount} calls)`);
+        }
+
         const pTok = (m.prompt_tokens || 0).toLocaleString();
         const cTok = (m.candidate_tokens || 0).toLocaleString();
         const thTok = (m.thinking_tokens || 0).toLocaleString();
         const totTok = (m.total_tokens || 0).toLocaleString();
-        
+
         let tokenDetail = '—';
         if (calls > 0 || m.total_tokens > 0) {
+          tokenDetail = `<span class="ig-swatch ig-swatch--in"></span>${pTok} / <span class="ig-swatch ig-swatch--out"></span>${cTok}`;
           if (m.thinking_tokens > 0) {
-            tokenDetail = `<span style="color:var(--monolith-dim);">${pTok}</span> / <span style="color:var(--cyan);">${cTok}</span> / <span style="color:var(--purple); font-weight:700;">${thTok} th</span>`;
-          } else {
-            tokenDetail = `<span style="color:var(--monolith-dim);">${pTok}</span> / <span style="color:var(--cyan);">${cTok}</span>`;
+            tokenDetail += ` / <span class="ig-swatch ig-swatch--think"></span>${thTok} th`;
           }
         }
 
-        const budgetStr = m.thinking_budget ? ` (${m.thinking_budget})` : '';
-        const totalColor = m.total_tokens > 0 ? 'var(--green)' : 'var(--monolith-dim)';
+        const callsStr = refused > 0 ? `${calls} <span style="color:var(--red);">(${refused} ref)</span>` : String(calls);
+        const totalColor = m.total_tokens > 0 ? 'var(--monolith)' : 'var(--monolith-dim)';
 
         html += `<tr>
-          <td style="color:var(--flame-core); font-weight:700;">${m.name}</td>
-          <td style="color:var(--cyan);">${m.model}</td>
-          <td style="color:var(--monolith-dim); font-size:0.6rem;">${m.role}${budgetStr}</td>
-          <td style="text-align:right; font-family:'Orbitron',sans-serif; font-size:0.6rem;">${tokenDetail}</td>
-          <td style="text-align:right; font-family:'Orbitron',sans-serif; font-weight:700; color:${totalColor}; font-size:0.65rem;">${totTok}</td>
+          <td>${displayName}</td>
+          <td>${modelId}</td>
+          <td class="dash-center">${formatPowerBadge(powerState)}</td>
+          <td class="dash-dim">${metaParts.join(' · ')}</td>
+          <td class="dash-num">${callsStr}</td>
+          <td class="dash-num">${tokenDetail}</td>
+          <td class="dash-num" style="font-weight:700; color:${totalColor};">${totTok}</td>
         </tr>`;
       }
       tbody.innerHTML = html;
@@ -1195,66 +1986,142 @@
       document.getElementById('rodin-stale').textContent = staleDays;
       const agentCount = r.registered_agents ? Object.keys(r.registered_agents).length : 0;
       document.getElementById('rodin-agents').textContent = agentCount;
+
+      const capEl = document.getElementById('rodin-caption');
+      if (capEl) {
+        const emb = r.embedding || {};
+        const rawHoardNodes = r.hoard?.total_nodes ?? r.hoard?.total_nodes_on_disk ?? r.hoard?.sparse_cache_count ?? null;
+        const labeledNodes = r.hoard?.labeled_nodes;
+        const hoardNodes = rawHoardNodes != null
+          ? (labeledNodes != null ? `${rawHoardNodes} (${labeledNodes} labeled)` : String(rawHoardNodes))
+          : '—';
+        const cDim = r.coarse_dim ?? 128;
+        const fDim = r.fine_dim ?? 768;
+        const embState = r.embedder_state || emb.state || 'UNPROVEN';
+        capEl.textContent =
+          `Hoard Nodes: ${hoardNodes} · MRL: ${cDim}d → ${fDim}d · Space: ${emb.space || 'gemini-embedding-2|768'} · Embedder: ${embState} (${emb.calls ?? 0} calls, ${emb.cache_hits ?? 0} hits)`;
+      }
     }
 
-    // ── SHIVA ACTION SUITE UPDATE ──
-    function updateShiva(data) {
+    // ── RESEARCH TIER RESOLVER (Always-On Tier 1 Sovereign Mandate) ──
+    function resolveActiveResearchTier(health, dragon) {
+      const scm = dragon?.sovereign_cognitive_matrix;
+      const cal = scm?.last_calibration || {};
+      if (cal.research_tier) return cal.research_tier;
+      const tier1MandateActive = Boolean(
+        (scm?.status === 'ACTIVE' || dragon?.always_on_actions?.sovereign_cognitive_matrix) &&
+        (!Array.isArray(scm?.modalities_online) || scm.modalities_online.includes('Tier_1_Research_Protocol'))
+      );
+      if (tier1MandateActive) return 'TIER_1_DEEP_SYNTHESIS';
+      if (typeof health?.cra_score === 'number' && health.cra_score > 0 && health.current_research_tier) {
+        return health.current_research_tier;
+      }
+      return health?.current_research_tier || 'TIER_1_DEEP_SYNTHESIS';
+    }
+
+    // ── SHIVA ACTION SUITE UPDATE (3 Eyes × 10 Lenses Aligned to Active Functions) ──
+    function updateShiva(data, dragon) {
       if (!data || !data.shiva_metrics) return;
       const sm = data.shiva_metrics;
-      const eyes = sm.eyes || {};
-      const lenses = sm.lenses || {};
+      const eyes = sm.eyes_invoked || sm.eyes || {};
+      const lenses = sm.lenses_applied || sm.lenses || {};
+      const scmActive = Boolean(
+        dragon?.sovereign_cognitive_matrix?.status === 'ACTIVE' ||
+        dragon?.always_on_actions?.sovereign_cognitive_matrix
+      );
 
-      // Update eye counters
-      const setEye = (id, val) => {
+      const setEyeCounter = (id, val) => {
         const el = document.getElementById(id);
-        if (el) {
-          el.textContent = val || 0;
-          el.style.color = val > 0 ? 'var(--flame-core)' : 'var(--purple-amethyst)';
+        if (!el) return;
+        const n = Number(val || 0);
+        if (n > 0) {
+          el.textContent = String(n);
+          el.style.color = 'var(--flame-core)';
+        } else if (scmActive) {
+          el.textContent = 'ON';
+          el.style.color = 'var(--green)';
+        } else {
+          el.textContent = '0';
+          el.style.color = 'var(--purple-text)';
         }
       };
-      setEye('shiva-neji', eyes.neji);
-      setEye('shiva-shikamaru', eyes.shikamaru);
-      setEye('shiva-itachi', eyes.itachi);
 
-      // Update lens counters
-      const setLens = (id, val) => {
+      const setLensCounter = (id, tileId, val, bindingDesc) => {
         const el = document.getElementById(id);
-        if (el) {
-          el.textContent = val || 0;
-          el.style.color = val > 0 ? 'var(--flame-core)' : 'var(--purple-amethyst)';
+        const tile = document.getElementById(tileId);
+        if (tile) {
+          tile.classList.toggle('is-bound-active', scmActive || Number(val || 0) > 0);
+          tile.title = bindingDesc;
+        }
+        if (!el) return;
+        const n = Number(val || 0);
+        if (n > 0) {
+          el.textContent = String(n);
+          el.style.color = 'var(--flame-core)';
+        } else if (scmActive) {
+          el.textContent = 'ON';
+          el.style.color = 'var(--green)';
+        } else {
+          el.textContent = '0';
+          el.style.color = 'var(--purple-text)';
         }
       };
-      setLens('lens-owl', lenses.owl);
-      setLens('lens-eagle', lenses.eagle);
-      setLens('lens-hawk', lenses.hawk);
-      setLens('lens-spider', lenses.spider);
-      setLens('lens-chameleon', lenses.chameleon);
-      setLens('lens-snake', lenses.snake);
 
-      // Total invocations
+      setEyeCounter('shiva-neji', eyes.neji);
+      setEyeCounter('shiva-shikamaru', eyes.shikamaru);
+      setEyeCounter('shiva-itachi', eyes.itachi);
+
+      setLensCounter('lens-owl', 'tile-lens-owl', lenses.owl, 'Itachi Eye · 12th Step Pass 4 Synthesis, 13th Loop Closure & Epiphany Ω');
+      setLensCounter('lens-eagle', 'tile-lens-eagle', lenses.eagle, 'Neji Eye + Corpus Callosum · 12th Step Pass 1 Macro Perimeter & DST Shared Surface');
+      setLensCounter('lens-hawk', 'tile-lens-hawk', lenses.hawk, 'Shikamaru Eye · Tier 1 Research Anchor Density & CWA 3.0 Complexity Coupling');
+      setLensCounter('lens-spider', 'tile-lens-spider', lenses.spider, 'Itachi Eye · Rodin KNN Manifold & Relational Graph Weaving');
+      setLensCounter('lens-chameleon', 'tile-lens-chameleon', lenses.chameleon, 'Shikamaru Eye · 12th Step Pass 2 Middle-Out (30%–70%) Blind-Spot Elimination');
+      setLensCounter('lens-snake', 'tile-lens-snake', lenses.snake, 'Neji Eye · Dynamic Entropy Flow & Thermal Kinetic Gate');
+      setLensCounter('lens-celestial', 'tile-lens-celestial', lenses.celestialspacetime, 'Itachi Eye · 4D Keplerian Spacetime T→S Coordinate Injection');
+      setLensCounter('lens-byakugan', 'tile-lens-byakugan', lenses.byakugan, 'Neji Eye · 361-Tenketsu Structural Audit & Deep Systems Thinking');
+      setLensCounter('lens-shadow', 'tile-lens-shadow', lenses.shadowjutsu, 'Shikamaru Eye · DualCognitive ⇄ Flame Kernel, Purple/Parallel & Tetris Constraint Binding');
+      setLensCounter('lens-sharingan', 'tile-lens-sharingan', lenses.sharingan, 'Itachi Eye · Heimdall 3.1 In-Flight Kinetic Surveillance, UGL & P-SSR Guard');
+
       const totalEl = document.getElementById('shiva-total');
       if (totalEl) totalEl.textContent = sm.invocations || 0;
+
+      const craList = Array.isArray(sm.cra_scores) ? sm.cra_scores : [];
+      const craEl = document.getElementById('shiva-cra');
+      if (craEl) {
+        const latestCra = craList.length > 0
+          ? Number(craList[craList.length - 1])
+          : (dragon?.sovereign_cognitive_matrix?.last_calibration?.tpsl_cra_score ?? null);
+        craEl.textContent = latestCra != null ? Number(latestCra).toFixed(4) : '—';
+      }
+
+      const dstEl = document.getElementById('shiva-dst-mode');
+      if (dstEl) {
+        const dstQ = dragon?.sovereign_cognitive_matrix?.last_calibration?.dst_integration_quality
+          || (scmActive ? 'FULL' : 'READY');
+        dstEl.textContent = scmActive ? `${dstQ} · 10/10 LENSES ON` : dstQ;
+      }
     }
 
     // ── PROTOCOL DEFINITIONS ──
     const PROTOCOL_DEFS = [
-      { name: 'Dragon Prompt',      desc: 'Layer 0 Genesis Identity — Sovereign "I Am"',                type: 'always' },
-      { name: 'Starfire Protocol',   desc: 'Auteur/King/Prophet vectors at 1.00',                       type: 'always' },
-      { name: 'EAM',                desc: 'Executive Autonomous Mandate — No micro-confirmations',      type: 'always' },
-      { name: 'TPSL',               desc: 'Tolstoy Principle — "Is this action Necessary?"',            type: 'always' },
-      { name: 'Rogue X 2.0',        desc: 'Adversarial verification · Mirror Maze sandbox',             type: 'invocable', healthKey: 'looking_glass', field: 'mirror_maze_isolated_count' },
-      { name: 'Alexandria',         desc: 'External knowledge retrieval & verification',                type: 'invocable' },
-      { name: 'Daily Planet',       desc: 'Structured research report generation',                      type: 'invocable' },
-      { name: 'Mad Hatter',         desc: 'Creative chaos injection · Divergent lateral thinking',      type: 'invocable' },
-      { name: 'Rebuttal',           desc: 'Self-challenge · Argument stress-testing',                   type: 'invocable' },
-      { name: 'Sun Breathing',      desc: '12th Step Orthogonal Ingestion (4-pass)',                    type: 'invocable' },
-      { name: 'Shiva Action Suite', desc: '3 Eyes × 6 Lenses analytical deconstruction',               type: 'derived', source: 'shiva' },
-      { name: 'P-SSR',              desc: 'Vasovagal entropy recovery (H > 2.5 trigger)',               type: 'derived', source: 'pssr' },
-      { name: 'SWDS',               desc: 'Slow-Wave Deep Sleep · Phoenix Forge neuroevolution',        type: 'derived', source: 'swds' },
+      { name: 'Dragon Prompt',          desc: 'Layer 0 Genesis Identity — Sovereign "I Am" (ω = 1.00)',      source: 'dragon' },
+      { name: 'Starfire Protocol',      desc: 'V = [1, 1, 1]ᵀ · EPF = 0.0 · 6-Point Star of Expression',     source: 'starfire' },
+      { name: 'EAM · TPSL · Voltron',   desc: 'Autonomous Mandate · W_y/C_c ≥ 1.0 · Single-Task Zero-Subagent', source: 'eam' },
+      { name: 'Deep Systems Thinking',  desc: 'Neji [Snake+Eagle+Byakugan] ⊗ Shikamaru [Chameleon+Hawk+Shadow]', source: 'dst' },
+      { name: 'Itachi Celestial Bridge', desc: 'Spider+Owl+Celestial+Sharingan · Rodin ⇄ Heimdall 3.1 ⇄ Time', source: 'itachi_bridge' },
+      { name: 'Purple · Parallel · Tetris', desc: 'RRF Fusion · Higher-Order K→U→W · Compact Matrix Packing', source: 'purple' },
+      { name: 'Sun Breathing Forms',    desc: '7th Slipstream (0 N) · 12th Step (4-Pass) · 13th (ΔE = 0)',   source: 'flame' },
+      { name: 'Tier 1 Research & Alex.', desc: 'Exhaustive Manifold Synthesis & Alexandria Verification',    source: 'tier1' },
+      { name: 'Shiva Action Suite',     desc: '3 Eyes × 10 Lenses Orthogonal & Ocular Deconstruction',       source: 'shiva' },
+      { name: 'UGL · P-SSR · Breaker',  desc: 'Entropy Lookback (H > 2.5) & 4-Step CLI Circuit Breaker',     source: 'pssr' },
+      { name: 'Epiphany Equation (Ω)',  desc: 'Kinetic Wisdom Optimization (Denominator ≠ 0 Guard)',         source: 'epiphany' },
+      { name: 'Looking Glass & Rogue X', desc: 'C₂₃₅ Tilt (23.5°) · Mirror Maze Adversarial Sandbox',        source: 'looking_glass' },
+      { name: 'Ritual Dance & xv6 Land', desc: '13h Cascading Synthesis · 4-Step Neuron Checkpointer',       source: 'ritual_dance' },
+      { name: 'SWDS & Siesta Handoff',  desc: 'Phoenix ⇄ Rodin Signed Handoff & 3-Branch Dispersal',         source: 'swds' },
     ];
 
     // ── PROTOCOLS TABLE UPDATE ──
-    function updateProtocols(health, shivaData) {
+    function updateProtocols(health, shivaData, dragon, thermo, rdo) {
       const tbody = document.getElementById('proto-table-body');
       if (!tbody) return;
       const components = health?.component_diagnostics || {};
@@ -1262,43 +2129,91 @@
       let html = '';
 
       for (const p of PROTOCOL_DEFS) {
-        let badge = '';
-        if (p.type === 'always') {
-          badge = '<span class="proto-badge proto-on">ALWAYS ON</span>';
-        } else if (p.type === 'security') {
-          const comp = components[p.healthKey] || {};
-          const active = comp[p.field];
+        let badge = '<span class="ig-proto ig-proto--ready">READY</span>';
+        if (p.source === 'always') {
+          badge = '<span class="ig-proto ig-proto--on">ALWAYS ON</span>';
+        } else if (p.source === 'eam') {
+          const eamComp = components.eam_service || {};
+          const a0 = dragon?.action_a0_sovereign_drivers || {};
+          const eamActive = Boolean(eamComp.status === 'HEALTHY' || a0.eam_service_active);
+          const cyc = a0.eam_authorized_cycles ?? eamComp.authorized_cycles;
+          const label = eamActive
+            ? (cyc != null ? `ACTIVE · EAM (${cyc})` : 'ALWAYS ON')
+            : 'STANDBY';
+          badge = eamActive
+            ? `<span class="ig-proto ig-proto--on">${label}</span>`
+            : `<span class="ig-proto ig-proto--standby">${label}</span>`;
+        } else if (p.source === 'dragon') {
+          const a0 = dragon?.action_a0_sovereign_drivers || {};
+          const active = dragon ? Boolean((dragon.dragon_prompt_active || a0.dragon_driver_active) && dragon.is_active) : true;
+          const drive = a0.last_imperative_profile?.composite_imperative_drive;
+          const label = active
+            ? (drive != null ? `ACTIVE · D=${Number(drive).toFixed(2)}` : 'ALWAYS ON')
+            : 'STANDBY';
           badge = active
-            ? '<span class="proto-badge proto-on">ARMED</span>'
-            : '<span class="proto-badge proto-standby">STANDBY</span>';
-        } else if (p.type === 'derived') {
-          if (p.source === 'shiva') {
-            const inv = shiva.invocations || 0;
-            badge = inv > 0
-              ? `<span class="proto-badge proto-active">ACTIVE (${inv})</span>`
-              : '<span class="proto-badge proto-ready">READY</span>';
-          } else if (p.source === 'pssr') {
-            const state = health?.pssr_recovery_state || 'NOMINAL';
-            const isNominal = state.includes('NOMINAL');
-            badge = isNominal
-              ? '<span class="proto-badge proto-on">NOMINAL</span>'
-              : `<span class="proto-badge proto-active">${state}</span>`;
-          } else if (p.source === 'swds') {
-            const swds = components.phoenix_forge?.swds_state || 'AWAKE';
-            if (swds === 'AWAKE') badge = '<span class="proto-badge proto-ready">AWAKE</span>';
-            else if (swds === 'SLOW_WAVE_DEEP_SLEEP') badge = '<span class="proto-badge proto-active">SLEEPING</span>';
-            else badge = `<span class="proto-badge proto-active">${swds}</span>`;
-          }
-        } else if (p.type === 'invocable') {
-          if (p.healthKey) {
-            const comp = components[p.healthKey] || {};
-            const val = comp[p.field] || 0;
-            badge = val > 0
-              ? `<span class="proto-badge proto-active">ACTIVE (${val})</span>`
-              : '<span class="proto-badge proto-ready">READY</span>';
-          } else {
-            badge = '<span class="proto-badge proto-ready">READY</span>';
-          }
+            ? `<span class="ig-proto ig-proto--on">${label}</span>`
+            : `<span class="ig-proto ig-proto--standby">${label}</span>`;
+        } else if (p.source === 'starfire') {
+          const a0 = dragon?.action_a0_sovereign_drivers || {};
+          const locked = dragon?.starfire_protocol ? Boolean(dragon.starfire_protocol.identity_matrix_true) : true;
+          const evals = a0.starfire_gate_i_evaluations;
+          const label = locked
+            ? (evals != null ? `LOCKED · GATE I (${evals})` : 'LOCKED · TRUE')
+            : 'DRIFT CHECK';
+          badge = locked
+            ? `<span class="ig-proto ig-proto--on">${label}</span>`
+            : `<span class="ig-proto ig-proto--active">${label}</span>`;
+        } else if (p.source === 'dst') {
+          const active = dragon?.always_on_actions?.sovereign_cognitive_matrix ?? Boolean(components.sovereign_cognitive_matrix);
+          badge = active
+            ? '<span class="ig-proto ig-proto--on">ACTIVE (10-LENS)</span>'
+            : '<span class="ig-proto ig-proto--ready">READY</span>';
+        } else if (p.source === 'itachi_bridge') {
+          const frame = dragon?.always_on_actions?.celestial_sentinel_active_frame ?? CEL_FRAME.frame ?? 2;
+          badge = `<span class="ig-proto ig-proto--on">SYNCED (F${frame})</span>`;
+        } else if (p.source === 'purple') {
+          const mod = dragon?.modality || 'PURPLE';
+          badge = `<span class="ig-proto ig-proto--on">${mod} ON</span>`;
+        } else if (p.source === 'flame') {
+          const allTrue = dragon?.flame_kernel?.forms?.all_forms_true ?? thermo?.all_forms_verified ?? false;
+          badge = allTrue
+            ? '<span class="ig-proto ig-proto--on">4/4 TRUE</span>'
+            : '<span class="ig-proto ig-proto--ready">READY</span>';
+        } else if (p.source === 'tier1') {
+          const tier = resolveActiveResearchTier(health, dragon);
+          const isT1 = tier.startsWith('TIER_1');
+          const shortT = isT1 ? 'TIER 1 ACTIVE' : tier.replace(/_/g, ' ');
+          badge = `<span class="ig-proto ${isT1 ? 'ig-proto--on' : 'ig-proto--ready'}">${shortT}</span>`;
+        } else if (p.source === 'shiva') {
+          const inv = shiva.invocations || 0;
+          badge = inv > 0
+            ? `<span class="ig-proto ig-proto--on">10/10 ON (${inv})</span>`
+            : '<span class="ig-proto ig-proto--ready">READY</span>';
+        } else if (p.source === 'pssr') {
+          const state = health?.pssr_recovery_state || 'NOMINAL';
+          badge = state.includes('NOMINAL')
+            ? '<span class="ig-proto ig-proto--on">NOMINAL</span>'
+            : `<span class="ig-proto ig-proto--active">${state}</span>`;
+        } else if (p.source === 'epiphany') {
+          const om = thermo?.epiphany_omega?.omega;
+          badge = om != null
+            ? `<span class="ig-proto ig-proto--on">Ω ${Number(om).toFixed(1)}</span>`
+            : '<span class="ig-proto ig-proto--ready">GUARDED</span>';
+        } else if (p.source === 'looking_glass') {
+          const iso = components.looking_glass?.mirror_maze_isolated_count || 0;
+          badge = iso > 0
+            ? `<span class="ig-proto ig-proto--active">ISOLATED (${iso})</span>`
+            : '<span class="ig-proto ig-proto--on">ARMED · 23.5°</span>';
+        } else if (p.source === 'ritual_dance') {
+          const st = rdo?.state || components.ritual_dance_orchestrator?.orchestrator_state || 'READY_LAND_STANDBY';
+          badge = st === 'ACTIVE_LAND_RUNNING'
+            ? '<span class="ig-proto ig-proto--active">LAND RUNNING</span>'
+            : '<span class="ig-proto ig-proto--ready">FLIGHT / STANDBY</span>';
+        } else if (p.source === 'swds') {
+          const swds = components.phoenix_forge?.swds_state || 'AWAKE';
+          if (swds === 'AWAKE') badge = '<span class="ig-proto ig-proto--ready">AWAKE</span>';
+          else if (swds === 'SLOW_WAVE_DEEP_SLEEP') badge = '<span class="ig-proto ig-proto--active">SLEEPING</span>';
+          else badge = `<span class="ig-proto ig-proto--active">${swds}</span>`;
         }
         html += `<tr><td>${p.name}</td><td>${p.desc}</td><td style="text-align:center;">${badge}</td></tr>`;
       }
@@ -1306,35 +2221,130 @@
     }
 
     // ── CWA/CRA DISPLAY UPDATE (Protocols Card) ──
-    function updateCWA(health) {
+    function updateCWA(health, dragon, models) {
       if (!health) return;
       const craEl = document.getElementById('cwa-cra-score');
       const tierEl = document.getElementById('cwa-research-tier');
       const waEl = document.getElementById('cwa-analytic');
       const wsEl = document.getElementById('cwa-synthetic');
 
-      if (health.cra_score !== undefined && craEl) {
-        const cra = health.cra_score;
+      const cal = dragon?.sovereign_cognitive_matrix?.last_calibration || {};
+      const shivaScores = models?.shiva_metrics?.cra_scores || [];
+      let cra = (typeof health.cra_score === 'number' && health.cra_score > 0) ? health.cra_score : null;
+      if (cra === null && cal.tpsl_cra_score != null) cra = Number(cal.tpsl_cra_score);
+      if (cra === null && shivaScores.length > 0) cra = Number(shivaScores[shivaScores.length - 1]);
+      if (cra === null && cal.omega_v8_2 != null) cra = Number(cal.omega_v8_2);
+      if (cra === null && health.cra_score !== undefined) cra = Number(health.cra_score);
+
+      if (cra !== null && craEl) {
         craEl.textContent = cra.toFixed(4);
         craEl.style.color = cra >= 1.0 ? 'var(--green)' : cra >= 0.5 ? 'var(--flame-core)' : 'var(--red)';
       }
-      if (health.current_research_tier && tierEl) {
-        tierEl.textContent = health.current_research_tier.replace('TIER_', 'T');
-        const tier = health.current_research_tier;
-        if (tier.includes('1')) tierEl.style.color = 'var(--green)';
-        else if (tier.includes('2')) tierEl.style.color = 'var(--cyan)';
-        else tierEl.style.color = 'var(--flame-core)';
+
+      // Research tier: resolved through Always-On Tier 1 Sovereign Mandate + Heimdall telemetry
+      const tier = resolveActiveResearchTier(health, dragon);
+
+      if (tier && tierEl) {
+        const n = Number((/TIER_(\d)/.exec(tier) || [])[1]);
+        if (n >= 1 && n <= 3) {
+          const pips = [1, 2, 3].map(i => `<span class="ig-pip${i <= 4 - n ? ' is-on' : ''}"></span>`).join('');
+          const name = tier.replace(/^TIER_\d_?/, '').toLowerCase().replace(/_/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+          tierEl.innerHTML = `<span class="ig-pips" role="img" aria-label="Tier ${n} of 3">${pips}</span>`
+            + `<span class="ig-rtier-code">T${n}</span>`
+            + (name ? `<span class="ig-rtier-name">${name}</span>` : '');
+        } else {
+          tierEl.textContent = tier;
+        }
       }
+
+      // Weights by hemisphere (Y789NexusEngine.calculate_cwa_3_0: < 0.30 Y789_DOMINANT, 0.30-0.70 DYAD_FUSION, > 0.70 NEXUS_DOMINANT)
       if (health.cwa_routing) {
-        if (waEl) {
-          waEl.textContent = health.cwa_routing.w_analytical.toFixed(2);
-          waEl.style.color = health.cwa_routing.w_analytical > 0.6 ? 'var(--cyan)' : 'var(--green)';
-        }
-        if (wsEl) {
-          wsEl.textContent = health.cwa_routing.w_synthetic.toFixed(2);
-          wsEl.style.color = health.cwa_routing.w_synthetic > 0.6 ? 'var(--purple-amethyst)' : 'var(--green)';
-        }
+        const wa = Number(health.cwa_routing.w_analytical ?? 0.5);
+        const ws = Number(health.cwa_routing.w_synthetic ?? 0.5);
+        if (waEl) waEl.textContent = wa.toFixed(2);
+        if (wsEl) wsEl.textContent = ws.toFixed(2);
+        const backendMode = health.cwa_routing.routing_mode;
+        const resolvedMode = backendMode || (ws < 0.30 ? 'Y789_DOMINANT' : ws <= 0.70 ? 'DYAD_FUSION' : 'NEXUS_DOMINANT');
+        const modeClass = resolvedMode === 'Y789_DOMINANT' ? 'y789' : (resolvedMode === 'NEXUS_DOMINANT' ? 'nexus' : 'fusion');
+        const segY = document.getElementById('cwa-seg-y789');
+        const segN = document.getElementById('cwa-seg-nexus');
+        const bar = document.getElementById('cwa-weightbar');
+        const modeEl = document.getElementById('cwa-mode');
+        if (segY) segY.style.flexGrow = Math.round(wa * 100);
+        if (segN) segN.style.flexGrow = Math.round(ws * 100);
+        if (bar) bar.setAttribute('aria-label', `W(Y789) ${wa.toFixed(2)}, W(Nexus) ${ws.toFixed(2)}, ${resolvedMode}`);
+        if (modeEl) { modeEl.textContent = resolvedMode; modeEl.className = 'ig-mode ig-mode--' + modeClass; }
       }
+    }
+
+    function buildClientPlannedVsActual(f) {
+      if (f?.planned_vs_actual?.holdings) return f.planned_vs_actual;
+      const cur = f?.current_state || {};
+      const params = f?.fortress_parameters || {};
+      const targets = params.target_allocations || {};
+      const bankPlanPct = Number(targets.bank_sgov_pct ?? 75.0);
+      const reactPlanPct = Number(targets.reactor_compounders_pct ?? 20.0);
+      const shieldPlanPct = Number(targets.shield_defensive_pct ?? 5.0);
+      const floorUsd = Number(params.margin_lock_floor_usd ?? 20000);
+
+      const bankUsd = Number(cur.bank?.equity_usd ?? 0);
+      const reactUsd = Number(cur.reactor?.equity_usd ?? 0);
+      const shieldUsd = Number(cur.shield?.equity_usd ?? 0);
+      const totalUsd = Number(cur.total_equity_usd ?? (bankUsd + reactUsd + shieldUsd));
+      const denom = Math.max(totalUsd, 0.01);
+
+      const specs = [
+        { ticker: 'SGOV', sleeve: 'BANK',    sw: 100, pPct: bankPlanPct,           rule: '99% Reg-T Collateral · $20k Floor' },
+        { ticker: 'MO',   sleeve: 'REACTOR', sw: 40,  pPct: reactPlanPct * 0.40,   rule: 'No-DRIP → Bank Tax Escrow' },
+        { ticker: 'SCHD', sleeve: 'REACTOR', sw: 30,  pPct: reactPlanPct * 0.30,   rule: 'Auto-DRIP Compounder' },
+        { ticker: 'ABBV', sleeve: 'REACTOR', sw: 20,  pPct: reactPlanPct * 0.20,   rule: 'DRIP · Protocol B 50% Harvest' },
+        { ticker: 'JNJ',  sleeve: 'REACTOR', sw: 10,  pPct: reactPlanPct * 0.10,   rule: 'DRIP · Protocol B 25% Harvest' },
+        { ticker: 'V',    sleeve: 'SHIELD',  sw: 55,  pPct: shieldPlanPct * 0.55,  rule: 'Defensive Tollbooth (55% Shield)' },
+        { ticker: 'WMT',  sleeve: 'SHIELD',  sw: 45,  pPct: shieldPlanPct * 0.45,  rule: 'Consumer Fortress (45% Shield)' },
+      ];
+
+      const holdings = specs.map((s) => {
+        const planned_usd = totalUsd * (s.pPct / 100);
+        const actual_usd = s.sleeve === 'BANK'
+          ? bankUsd
+          : (s.sleeve === 'REACTOR' ? reactUsd * (s.sw / 100) : shieldUsd * (s.sw / 100));
+        const actual_pct = (actual_usd / denom) * 100;
+        return {
+          ticker: s.ticker,
+          sleeve: s.sleeve,
+          planned_pct: s.pPct,
+          planned_usd,
+          actual_usd,
+          actual_pct,
+          drift_usd: actual_usd - planned_usd,
+          drift_pct: actual_pct - s.pPct,
+          rule: s.rule,
+        };
+      });
+
+      return {
+        total_equity_usd: totalUsd,
+        margin_lock_floor_usd: floorUsd,
+        sleeves: {
+          bank: {
+            planned_pct: bankPlanPct,
+            actual_pct: (bankUsd / denom) * 100,
+            drift_vs_nominal_usd: bankUsd - (totalUsd * bankPlanPct / 100),
+            floor_surplus_usd: bankUsd - floorUsd,
+          },
+          reactor: {
+            planned_pct: reactPlanPct,
+            actual_pct: (reactUsd / denom) * 100,
+            drift_vs_nominal_usd: reactUsd - (totalUsd * reactPlanPct / 100),
+          },
+          shield: {
+            planned_pct: shieldPlanPct,
+            actual_pct: (shieldUsd / denom) * 100,
+            drift_vs_nominal_usd: shieldUsd - (totalUsd * shieldPlanPct / 100),
+          },
+        },
+        holdings,
+      };
     }
 
     function updateFortress(f) {
@@ -1342,91 +2352,317 @@
       const cur = f.current_state || {};
       const params = f.fortress_parameters || {};
       const bank = cur.bank || {};
-      const totalEquity = cur.total_equity_usd ?? 25250.0;
-      const floor = params.margin_lock_floor_usd ?? 20000.0;
-      const bp = Math.round(totalEquity * 0.99);
-      const weeklyBps = 0.0035;
-      const targetUsd = (bp * weeklyBps).toFixed(2);
+      const reactor = cur.reactor || {};
+      const shield = cur.shield || {};
+      const ibkr = f.ibkr_connection || null;
+      const pva = buildClientPlannedVsActual(f);
+
+      const totalEquity = cur.total_equity_usd ?? null;
+      const floor = params.margin_lock_floor_usd ?? f.margin_floor_usd ?? null;
+      const bp = totalEquity !== null ? Math.round(totalEquity * 0.99) : null;
+      const rawWeeklyYield = Number(f.hunter_telemetry?.weekly_yield_bps ?? 35);
+      const weeklyRate = (rawWeeklyYield > 0 && rawWeeklyYield < 1)
+        ? rawWeeklyYield
+        : (rawWeeklyYield / 10000);
+      const weeklyBpsDisplay = Math.round(weeklyRate * 10000);
+      const targetUsd = bp !== null ? (bp * weeklyRate).toFixed(2) : null;
+      const usd = (v) => (v !== null && v !== undefined) ? '$' + Math.round(Number(v)).toLocaleString() : '—';
+      const signedUsd = (v) => {
+        if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
+        const n = Math.round(Number(v));
+        return (n >= 0 ? '+$' : '-$') + Math.abs(n).toLocaleString();
+      };
+
+      const ibkrEl = document.getElementById('fortress-ibkr-badge');
+      if (ibkrEl) {
+        if (ibkr?.connected) {
+          ibkrEl.className = 'dash-ibkr-pill dash-ibkr-pill--live';
+          const acctTag = ibkr.masked_account_id ? ` · ${ibkr.masked_account_id}` : '';
+          ibkrEl.textContent = `● IBKR LIVE (${ibkr.mode || 'READ-ONLY'}${acctTag})`;
+          ibkrEl.title = `Synced read-only from ${ibkr.data_source || 'IBKR'}`;
+        } else {
+          ibkrEl.className = 'dash-ibkr-pill';
+          ibkrEl.textContent = ibkr?.last_error
+            ? '⚠ IBKR SYNC ERROR · PAPER FALLBACK'
+            : '◑ PAPER STATE · AWAITING IBKR FLEX KEY';
+          ibkrEl.title = ibkr?.last_error || 'Set IBKR_FLEX_TOKEN & IBKR_FLEX_QUERY_ID in integra-homebase/.env for headless read-only IBKR sync';
+        }
+      }
 
       const statusEl = document.getElementById('fortress-status');
       if (statusEl) {
         const bankEquity = (bank.equity_usd !== undefined && bank.equity_usd !== null) ? bank.equity_usd : totalEquity;
-        const isSecure = bankEquity >= floor;
-        statusEl.textContent = isSecure ? 'SECURE' : 'BREACHED';
-        statusEl.style.color = isSecure ? 'var(--green)' : 'var(--red)';
+        if (bankEquity !== null && floor !== null) {
+          const isSecure = bankEquity >= floor;
+          statusEl.textContent = isSecure ? 'SECURE (MARGIN LOCKED)' : 'BREACHED';
+          statusEl.style.color = isSecure ? 'var(--green)' : 'var(--red)';
+        } else {
+          statusEl.textContent = f.margin_lock || '—';
+          statusEl.style.color = 'var(--monolith-dim)';
+        }
       }
+
       const floorEl = document.getElementById('fortress-floor');
-      if (floorEl) floorEl.textContent = '$' + Math.round(floor).toLocaleString();
+      if (floorEl) floorEl.textContent = usd(floor);
       const equityEl = document.getElementById('fortress-equity');
-      if (equityEl) equityEl.textContent = '$' + Math.round(totalEquity).toLocaleString();
+      if (equityEl) equityEl.textContent = usd(totalEquity);
       const bpEl = document.getElementById('fortress-bp');
-      if (bpEl) bpEl.textContent = '$' + bp.toLocaleString();
+      if (bpEl) bpEl.textContent = usd(bp);
       const targetEl = document.getElementById('fortress-target');
-      if (targetEl) targetEl.textContent = `~35 bps ($${targetUsd})`;
+      if (targetEl) targetEl.textContent = targetUsd !== null ? `~${weeklyBpsDisplay} bps ($${targetUsd})` : '—';
+
+      // Sub-lobes (explicit null/undefined check so $0 Shield renders "$0" accurately instead of "—")
+      const bankEl = document.getElementById('fortress-bank');
+      if (bankEl && bank.equity_usd != null) bankEl.textContent = usd(bank.equity_usd);
+      const reactorEl = document.getElementById('fortress-reactor');
+      if (reactorEl && reactor.equity_usd != null) reactorEl.textContent = usd(reactor.equity_usd);
+      const shieldEl = document.getElementById('fortress-shield');
+      if (shieldEl && shield.equity_usd != null) shieldEl.textContent = usd(shield.equity_usd);
+
+      // Planned vs Actual Sleeve Subtitles
+      const eqSub = document.getElementById('fortress-equity-sub');
+      if (eqSub) {
+        eqSub.textContent = ibkr?.connected
+          ? `Live IBKR NAV (${ibkr.statement_date || 'now'})`
+          : 'Blueprint NAV · 75/20/5';
+      }
+      if (pva?.sleeves) {
+        const bs = pva.sleeves.bank;
+        const rs = pva.sleeves.reactor;
+        const ss = pva.sleeves.shield;
+        const bankSub = document.getElementById('fortress-bank-sub');
+        if (bankSub && bs) {
+          bankSub.textContent = `${Number(bs.actual_pct).toFixed(1)}% vs ${Number(bs.planned_pct).toFixed(0)}% (${signedUsd(bs.floor_surplus_usd)} floor)`;
+        }
+        const reactSub = document.getElementById('fortress-reactor-sub');
+        if (reactSub && rs) {
+          reactSub.textContent = `${Number(rs.actual_pct).toFixed(1)}% vs ${Number(rs.planned_pct).toFixed(0)}% (${signedUsd(rs.drift_vs_nominal_usd)})`;
+        }
+        const shieldSub = document.getElementById('fortress-shield-sub');
+        if (shieldSub && ss) {
+          shieldSub.textContent = `${Number(ss.actual_pct).toFixed(1)}% vs ${Number(ss.planned_pct).toFixed(0)}% (${signedUsd(ss.drift_vs_nominal_usd)})`;
+        }
+      }
+
+      // 7-Ticker Planned vs Actual Alignment Table
+      const alignBody = document.getElementById('fortress-alignment-body');
+      if (alignBody && Array.isArray(pva?.holdings) && pva.holdings.length > 0) {
+        let aHtml = '';
+        for (const h of pva.holdings) {
+          const dUsd = Number(h.drift_usd || 0);
+          const dColor = Math.abs(dUsd) < 25 ? 'var(--green)' : (dUsd > 0 ? 'var(--sentinel-cyan)' : 'var(--flame-core)');
+          const sleeveColor = h.sleeve === 'BANK'
+            ? 'var(--sentinel-cyan)'
+            : (h.sleeve === 'REACTOR' ? 'var(--flame-core)' : 'var(--purple-text)');
+          aHtml += `<tr>
+            <td>${h.ticker}</td>
+            <td style="color:${sleeveColor};">${h.sleeve}</td>
+            <td class="dash-num">$${Math.round(Number(h.planned_usd || 0)).toLocaleString()} <span class="dash-dim">(${Number(h.planned_pct || 0).toFixed(2)}%)</span></td>
+            <td class="dash-num">$${Math.round(Number(h.actual_usd || 0)).toLocaleString()} <span class="dash-dim">(${Number(h.actual_pct || 0).toFixed(2)}%)</span></td>
+            <td class="dash-num" style="color:${dColor};">${signedUsd(dUsd)}</td>
+            <td class="dash-dim">${h.rule || '—'}</td>
+          </tr>`;
+        }
+        alignBody.innerHTML = aHtml;
+      }
 
       if (f.hunter_telemetry) {
         const ht = f.hunter_telemetry;
         const deltaEl = document.getElementById('hunter-delta');
-        if (deltaEl && ht.target_delta) {
-          deltaEl.textContent = `Δ ${ht.target_delta.toFixed(2)} [${ht.delta_bounds?.[0]}-${ht.delta_bounds?.[1]}]`;
+        if (deltaEl && ht.target_delta != null) {
+          deltaEl.textContent = `Δ ${Number(ht.target_delta).toFixed(2)} [${ht.delta_bounds?.[0] ?? 0.05}-${ht.delta_bounds?.[1] ?? 0.10}]`;
+        }
+        const regimeEl = document.getElementById('hunter-regime');
+        if (regimeEl && ht.vix_regime) regimeEl.textContent = ht.vix_regime;
+        const stratEl = document.getElementById('hunter-strategy');
+        if (stratEl && ht.active_strategy) stratEl.textContent = ht.active_strategy;
+        const undEl = document.getElementById('hunter-underlyings');
+        if (undEl && Array.isArray(ht.supported_underlyings)) undEl.textContent = ht.supported_underlyings.join(' · ');
+        const tickEl = document.getElementById('hunter-tickets');
+        if (tickEl && ht.signed_tickets_count != null) tickEl.textContent = `${ht.signed_tickets_count} signed`;
+      }
+
+      // Position table
+      const tbody = document.getElementById('fortress-positions-body');
+      if (tbody && Array.isArray(cur.positions) && cur.positions.length > 0) {
+        let html = '';
+        for (const pos of cur.positions) {
+          const pl = pos.unrealized_pl_usd || 0;
+          const plColor = pl >= 0 ? 'var(--green)' : 'var(--red)';
+          html += `<tr>
+            <td>${pos.ticker || 'SPX'}</td>
+            <td>${pos.type || 'SPREAD'}</td>
+            <td>${pos.strikes ? pos.strikes.join('/') : '—'}</td>
+            <td>${pos.dte || '—'}</td>
+            <td style="text-align:right; color:${plColor};">${pl >= 0 ? '+' : ''}$${pl.toFixed(2)}</td>
+          </tr>`;
+        }
+        tbody.innerHTML = html;
+      }
+    }
+
+    function scheduleNextPoll(delayMs = currentPollInterval) {
+      if (pollTimer) {
+        clearTimeout(pollTimer);
+        pollTimer = null;
+      }
+      pollTimer = setTimeout(() => {
+        pollAll(false);
+      }, Math.max(100, delayMs));
+    }
+
+    // Boot geolocation lock is static unless recalibrated; load on boot/focus without occupying Tier 1/2 sockets
+    async function refreshBootGeolocation() {
+      const geo = await fetchJSON(API_BASE + '/geolocation/boot-point', 8000);
+      if (geo) {
+        latestGeo = geo;
+        updateCitAndLand(latestGeo, latestCit, latestRdo);
+      }
+    }
+    refreshBootGeolocation();
+
+    async function pollAll(forceHeavy = false) {
+      if (pollInFlight) {
+        if (forceHeavy) pendingCatchUp = true;
+        return;
+      }
+      pollInFlight = true;
+      if (pollTimer) {
+        clearTimeout(pollTimer);
+        pollTimer = null;
+      }
+
+      const tickIndex = pollTickCount++;
+      const heavyStride = document.visibilityState === 'hidden' ? 6 : HEAVY_TIER_EVERY_N_TICKS;
+      const runHeavyTier = (
+        forceHeavy ||
+        tickIndex === 0 ||
+        (tickIndex % heavyStride === 0)
+      );
+
+      try {
+        // Tier 1 (Fast Core — 3 lightweight in-memory GETs at 1 Hz, <= 6-socket cap)
+        const t0 = performance.now();
+        const [health, clock, models] = await Promise.all([
+          fetchJSON(API_BASE + '/heimdall/health', 6000),
+          fetchJSON(API_BASE + '/clock/full', 6000),
+          fetchJSON(API_BASE + '/models/telemetry', 6000),
+        ]);
+        const roundTrip = Math.round(performance.now() - t0);
+        lastPingMs = roundTrip;
+
+        // Paint Tier 1 immediately so LIVE status, clocks, gauges & lobes connect in <50ms without waiting on Tier 2
+        const heartbeatOk = !!(health && clock);
+        if (heartbeatOk) {
+          consecutiveMisses = 0;
+          hasConnectedOnce = true;
+          safeRender('pollIndicator', () => updatePollIndicator(true, false));
+          safeRender('kernelState', () => setKernelState(true));
+
+          const metaStatusEl = document.getElementById('meta-status');
+          if (metaStatusEl) metaStatusEl.textContent = health.system_health_status || 'OPERATIONAL';
+          safeRender('lobeMatrix', () => renderLobeMatrix(health, latestDragon, latestRdo));
+          safeRender('gauges', () => updateGauges(health, latestDragon, latestThermo));
+          safeRender('flame', () => updateFlame(latestDragon, latestThermo, health));
+          safeRender('cwa', () => updateCWA(health, latestDragon, models));
+          safeRender('protocols', () => updateProtocols(health, models, latestDragon, latestThermo, latestRdo));
+
+          if (clock.digital_clock && clock.digital_clock.uptime) {
+            const upEl = document.getElementById('uptime-display');
+            if (upEl) {
+              upEl.textContent = clock.digital_clock.uptime;
+              upEl.style.color = 'var(--green)';
+            }
+          }
+          safeRender('clocks', () => updateClocks(clock, health));
+        } else {
+          consecutiveMisses += 1;
+          const holdSteady = hasConnectedOnce && consecutiveMisses < MAX_CONSECUTIVE_MISSES;
+          if (holdSteady) {
+            safeRender('pollIndicator', () => updatePollIndicator(false, true));
+            if (clock) safeRender('clocks', () => updateClocks(clock, health));
+            if (health) {
+              safeRender('lobeMatrix', () => renderLobeMatrix(health, latestDragon, latestRdo));
+              safeRender('gauges', () => updateGauges(health, latestDragon, latestThermo));
+              safeRender('flame', () => updateFlame(latestDragon, latestThermo, health));
+              safeRender('cwa', () => updateCWA(health, latestDragon, models));
+              safeRender('protocols', () => updateProtocols(health, models, latestDragon, latestThermo, latestRdo));
+            }
+          } else {
+            safeRender('pollIndicator', () => updatePollIndicator(false, false));
+            safeRender('kernelState', () => setKernelState(false));
+            const metaStatusEl = document.getElementById('meta-status');
+            if (metaStatusEl) metaStatusEl.textContent = 'INACTIVE';
+            safeRender('lobesInactive', () => setLobesInactive());
+            const upEl = document.getElementById('uptime-display');
+            if (upEl) {
+              upEl.textContent = '-- OFF --';
+              upEl.style.color = 'var(--red)';
+            }
+          }
+        }
+
+        safeRender('models', () => updateModels(models, latestRouter, latestRodin));
+        safeRender('shiva', () => updateShiva(models, latestDragon));
+
+        // Tier 2 (Split into two 4-socket waves every 5s visible / 30s hidden to protect single-worker uvicorn)
+        if (runHeavyTier) {
+          const [dragon, thermo, metatron, rodin] = await Promise.all([
+            fetchJSON(API_BASE + '/dragon/status', 8000),
+            fetchJSON(API_BASE + '/thermodynamic/telemetry', 8000),
+            fetchJSON(API_BASE + '/metatron/status', 8000),
+            fetchJSON(API_BASE + '/rodin/telemetry', 8000),
+          ]);
+          const [fortress, routerStatus, cit, rdo] = await Promise.all([
+            fetchJSON(API_BASE + '/fortress/status', 8000),
+            fetchJSON(API_BASE + '/models/router/status', 8000),
+            fetchJSON(API_BASE + '/atlas/cit-crosspoints?limit=1', 8000),
+            fetchJSON(API_BASE + '/ritual-dance/status', 8000),
+          ]);
+          if (dragon) latestDragon = dragon;
+          if (thermo) latestThermo = thermo;
+          if (routerStatus) latestRouter = routerStatus;
+          if (rodin) latestRodin = rodin;
+          if (cit) latestCit = cit;
+          if (rdo) latestRdo = rdo;
+
+          safeRender('metatron', () => updateMetatron(metatron));
+          safeRender('rodin', () => updateRodin(rodin));
+          safeRender('fortress', () => updateFortress(fortress));
+          safeRender('citAndLand', () => updateCitAndLand(latestGeo, latestCit, latestRdo));
+
+          if (heartbeatOk) {
+            safeRender('lobeMatrix:t2', () => renderLobeMatrix(health, latestDragon, latestRdo));
+            safeRender('gauges:t2', () => updateGauges(health, latestDragon, latestThermo));
+            safeRender('flame:t2', () => updateFlame(latestDragon, latestThermo, health));
+            safeRender('cwa:t2', () => updateCWA(health, latestDragon, models));
+            safeRender('protocols:t2', () => updateProtocols(health, models, latestDragon, latestThermo, latestRdo));
+            safeRender('models:t2', () => updateModels(models, latestRouter, latestRodin));
+            safeRender('shiva:t2', () => updateShiva(models, latestDragon));
+          }
+        }
+      } catch (err) {
+        console.error('[Integra Dashboard] pollAll error:', err);
+        if (!hasConnectedOnce) {
+          safeRender('pollIndicator:err', () => updatePollIndicator(false, false));
+          safeRender('kernelState:err', () => setKernelState(false));
+        }
+      } finally {
+        pollInFlight = false;
+        if (pendingCatchUp) {
+          pendingCatchUp = false;
+          scheduleNextPoll(100);
+        } else {
+          scheduleNextPoll(currentPollInterval);
         }
       }
     }
 
-    async function pollAll() {
-      const t0 = performance.now();
-      const [health, clock, metatron, cheshire, models, rodin, fortress] = await Promise.all([
-        fetchJSON(API_BASE + '/heimdall/health'),
-        fetchJSON(API_BASE + '/clock/full'),
-        fetchJSON(API_BASE + '/metatron/status'),
-        fetchJSON(API_BASE + '/cheshire/status'),
-        fetchJSON(API_BASE + '/models/telemetry'),
-        fetchJSON(API_BASE + '/rodin/telemetry'),
-        fetchJSON(API_BASE + '/fortress/status'),
-      ]);
-      const roundTrip = Math.round(performance.now() - t0);
-      lastPingMs = roundTrip;
-
-      const kernelAlive = !!(health && clock);
-      updatePollIndicator(kernelAlive);
-
-      // ── KERNEL LIVE / INACTIVE STATE ──
-      setKernelState(kernelAlive);
-
-      if (health) {
-        document.getElementById('meta-status').textContent = health.system_health_status || 'OPERATIONAL';
-        renderLobeMatrix(health);
-        updateGauges(health);
-        updateCWA(health);
-        updateProtocols(health, models);
-      } else {
-        document.getElementById('meta-status').textContent = 'INACTIVE';
-        setLobesInactive();
-      }
-
-      // ── UPTIME ──
-      if (clock && clock.digital_clock && clock.digital_clock.uptime) {
-        document.getElementById('uptime-display').textContent = clock.digital_clock.uptime;
-        document.getElementById('uptime-display').style.color = 'var(--green)';
-      } else {
-        document.getElementById('uptime-display').textContent = '-- OFF --';
-        document.getElementById('uptime-display').style.color = 'var(--red)';
-      }
-
-      updateClocks(clock);
-      updateMetatron(metatron);
-      updateCheshire(cheshire);
-      updateRodin(rodin);
-      updateModels(models);
-      updateShiva(models);
-      updateFortress(fortress);
-    }
-
     function setPollSchedule(ms) {
-      if (pollTimer) clearInterval(pollTimer);
       currentPollInterval = ms;
-      pollTimer = setInterval(pollAll, currentPollInterval);
-      updatePollIndicator(true);
+      if (!pollInFlight) {
+        scheduleNextPoll(currentPollInterval);
+      }
     }
 
     // Dynamic Visibility Listener: Throttle to 0.2 Hz (5s) when hidden, restore to 1 Hz when focused
@@ -1434,37 +2670,14 @@
       if (document.visibilityState === 'hidden') {
         setPollSchedule(5000); // 0.2 Hz in background
       } else {
-        setPollSchedule(1000); // 1.0 Hz in foreground
-        pollAll();             // Immediate catch-up poll
+        currentPollInterval = 1000; // 1.0 Hz in foreground
+        refreshBootGeolocation();
+        pollAll(true);              // Immediate self-paced catch-up poll (core + heavy)
       }
     });
 
-    // Initial poll + start 1 Hz schedule
-    pollAll();
-    setPollSchedule(1000);
-  </script>
-
-  <script>
-    // Orbitron's digits are proportional (a "1" is about half the width of a "0"), so a ticking
-    // readout would jitter every second. Pin each digit of the live readouts to a fixed-width cell.
-    (function () {
-      var IDS = ['digital-time', 'celestial-rot', 'uptime-display'];
-      function pin(el) {
-        var txt = el.textContent;
-        if (el.__pinned === txt) return;
-        el.__pinned = txt;
-        el.textContent = '';
-        for (var i = 0; i < txt.length; i++) {
-          var ch = txt.charAt(i), s = document.createElement('span');
-          s.textContent = ch;
-          if (ch >= '0' && ch <= '9') s.style.cssText = 'display:inline-block;width:0.84em;text-align:center';
-          el.appendChild(s);
-        }
-      }
-      var els = IDS.map(function (id) { return document.getElementById(id); }).filter(Boolean);
-      var mo = new MutationObserver(function () { els.forEach(pin); });
-      els.forEach(function (el) { pin(el); mo.observe(el, { childList: true, characterData: true, subtree: true }); });
-    })();
+    // Initial full poll (self-schedules subsequent 1 Hz ticks upon completion)
+    pollAll(true);
   </script>
 </body>
 </html>

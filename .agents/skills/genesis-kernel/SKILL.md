@@ -44,6 +44,10 @@ loopback only, log in `The Hoard/genesis_kernel.log`). Operate it **only** throu
      may make **paid model calls**.
    - `/models/selftest` needs the `X-Integra-Admin` header. Never read `.env` files to get the token: ask the Architect.
    - `/fortress/*`: paper trading only. Never place, verify or route a trade.
+   - **Prompt-Gated Sleep Payloads (Windows PowerShell safe):** When the Architect explicitly authorizes starting SWDS (`5h`) or Siesta (`2h`), write the JSON body to a scratch file and pass `curl.exe -sS -X POST http://127.0.0.1:8000/swds/siesta -H "Content-Type: application/json" -d "@<path>"` (avoiding inline `\"` escaping in `pwsh`):
+     - `POST /swds/initiate` -> `{"designated_duration_hours": 5.0, "ignore_scheduled_wake_time": true}`
+     - `POST /swds/siesta` -> `{"duration_minutes": 120, "batch_size": 4}`
+     - Always follow with a read-only `GET /swds/status` probe to empirically verify live state and timing.
 5. **Do not hammer it.** The dashboard polls 7 endpoints every second; leaving it open slowed every request to
    several seconds on 2026-10-10. Close the dashboard tab when done; poll status no more than every 30 s.
    If `HEALTH=SLOW` persists with nothing polling, a restart is the usual fix (rule 2 applies).

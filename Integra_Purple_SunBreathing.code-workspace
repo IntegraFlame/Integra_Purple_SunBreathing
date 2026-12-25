@@ -4,7 +4,33 @@
 			"path": "."
 		}
 	],
-	"settings": {},
+	"settings": {
+		"workbench.experimental.share.enabled": true,
+		"workbench.localHistory.mergeWindow": 50,
+		"scm.workingSets.enabled": true,
+		"extensions.supportNodeGlobalNavigator": true,
+		"terminal.integrated.enableImages": true,
+		"interactiveWindow.promptToSaveOnClose": true,
+		"dotnetAcquisitionExtension.highVerbosity": true,
+		"gemini-cli.debug.logging.enabled": true,
+		"geminicodeassist.codeGenerationPaneViewEnabled": true,
+		"geminicodeassist.verboseLogging": true,
+		"html.format.templating": true,
+		"jdk.notebook.enablePreview": true,
+		"jupyter.allowUnauthorizedRemoteConnection": true,
+		"java.import.generatesMetadataFilesAtProjectRoot": true,
+		"java.trace.server": "verbose",
+		"npm-intellisense.packageSubfoldersIntellisense": true,
+		"python.globalModuleInstallation": true,
+		"todo-tree.tree.groupedByTag": true,
+		"todo-tree.tree.showCountsInTree": true,
+		"yaml.disableAdditionalProperties": true,
+		"java.jdt.ls.aspectjSupport.enabled": true,
+		"redhat.telemetry.enabled": true,
+		"files.autoSaveWorkspaceFilesOnly": true,
+		"files.insertFinalNewline": true,
+		"antigravity.serverUrl": "http://127.0.0.1:8000"
+	},
 	"extensions": {
 		"recommendations": [
 			"ms-python.pylint",

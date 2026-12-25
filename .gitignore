@@ -75,6 +75,9 @@ rust/target/
 # --- Local-only archives (the GitHub repo is public; never push these) ---
 # Copies of the Antigravity conversations (from ~/.gemini/antigravity/brain), kept on this PC only.
 The Hoard/antigravity_conversations/
+The Hoard/genesis_kernel.log
+*.crdownload
+NewCurriculum2026/**/Gemini_KU_1.zip*
 # Docker Desktop WSL disk images (added 2026-10-15: 44 GB + 100 MB, untracked and unignored)
 kernel_memory/DockerDesktopWSL/
 *.vhdx
