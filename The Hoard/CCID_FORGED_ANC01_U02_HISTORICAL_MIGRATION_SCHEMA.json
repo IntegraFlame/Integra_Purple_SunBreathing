@@ -1,0 +1,103 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC01_U02_HISTORICAL_MIGRATION_SCHEMA",
+  "unit_id": "ANC01_U02_HISTORICAL_MIGRATION_SCHEMA",
+  "anc_id": "ANC-01",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190908,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X09_Y09",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC01_U02_HISTORICAL_MIGRATION_SCHEMA",
+    "stored_title": "ANC-01 Local-Only Historical Memory Migration Schema and Privacy Firewall",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⡟⡲⡲⡲⡅⠜⢙⡜⡶⣆⢦",
+    "cit_taxonomy_uri": "CIT://NE/Z5_NORTH_POLE/M10/XPT_X09_Y09/QUAD_⡟⡲⡲⡲/XY_3242_3891",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "eJytVlFz2zYS/is7erYtko7bxJ0+qLKSqLUkV5LTNMfOzgpcURuBAAcAJfMy+e83oCRbSefuoXMvGAnA7n777bcLfukFCZp7t9AbTIeXSQr3VpG+nBndwnvxwTpRpGHClXUtTKR0FMQaWKgNVwRkCnhwsiPVwltxvCetexfQ86ItShH9Lsb3M7zD0WCxjCdKAgZ6ssZWLTZO4pXheHnb709H/U83OJ3Nl+/xYXY/6k/SpP/xYYkfkzf4Z/Km//vj4A7zJnt9s47rj9n52v/4J15nrzK8fv0m7QKxZh+ENNbkgkTUuOU2xpvPlpi+eoX3j1O8uUlxNv8Fr2+SaLVNsckw693Cl/jbB9eo0DjS6BWZaPxA3kMKIyo1wz0bD9QUEriA7CaDzQtnypodO3/gKxJVHUiMaNakggcfnKigWxATLJQSLqU01nERN7h0dLmxFa/Ic1/HsmCx8n0yKkmx5EqMYOdS2OPh3BrdXn321kDNDpwtxByutFhRfdVWGnbiZSVaQnsLndFlZxRzb1Ls6rYVw0GUf842g+GGKtZsDezYyVq4gBdqwB/EUJOT0MJewsY2AZStWzElONpDHTUSGAohbcuGDxkHR2rLBbyTAGvR7H+CLt41LAxtOTK4FlfFYKwcB9RMW1S2MQF+/hmSjtV/s7MxXW8N6chlwSbIWmilOUYwXjmpA0RbKrnLdJvh7nWGdsdOUyeJO+YaFq0PXHlYbsRsI3Rlm1qzh6HVBXygRgf4lJ7RBlyLt4WoDoD4wEZxRwDUzUqLuvS05nOqKg5UUCCwBiZpBgOnNrJj3/9NTPBNKVCxk0LIHEqS4TciXEvoetWoTaeTYOFTiovZ47FnoN95VVYXl7sO71lsMQU/wX4jmmHLXJ+K80LSmSS/10aGGa4bo6Kao9LqDshktBzgH+PF3WwCbNbWKfaRi4oMmwAr25iCXAueazpOjhWHPbM5EtTVniIJgY8wA2uuOMROMcWzcp6Z1rb0V72vF9BztMcqiuE0R9Rtnj96dj7Pf6WdNfArxzr6PJ8ZvnOy4zy/Y78Nts7z8aHF8KFxtWZcNOYXxxQ2Yso8n/J+2DgnqtFNlSXZD3n+tsvlmP7LIc7Zc0wAh9bVjc/zwXSISYov0xOfxyYualbPN46DE4e2qrWQCecXm6oi115VRWS/CmqPPkhQGwwkGrMkOc7sJD23OjTicyXOlNrxqFoQb/WhEGL+x5j5Cebd9DgMfpxQfep8f+y4Y13OOoyfausbx0DKWe/PK6xsVUnwnZR8bDuW0mARS+KwdnbHhoyK79CXXuGotKfDbsdWXBIqa7wS23jDPs6m9Cq5gJ5UNcfsdxz3foj+A2mOd7B2vGMTOL5DwTUcReMDubU4jlGDVVZ3EQ5DI7S4YxVsjPqvzv1p+esCelza6NGz2x3YXosOHcKkQxIVXkhZ4Z7phHzV6Ipw5YTXEV5yld1cQO8zGyNrdrin6OHshF27pQ2uqGheNils2NDx/9eYBFOFEYccKVO2Wok5oDq8uoPhcjyb4iDBu/ng3WyKi+Vg/nY8H+HD4/zhfoSxc4ezd9PxcvxhhHfz8YfRvHs2HaGXqtb8hF5ZFwOkVzfXadZFJs1PZAonhI4PQiKNwUmck5G2Lz1vG6f4hKNT6GOS4fvxYjmbj4eDe5yM380HHb7F8P1oMuhU0aw+swr/XdXxUu24EEWh+2A5qbx3AT37bPzPJR9nyv8B/fd98zfcpz76Fvc/b6re17++/gf93GqM"
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC01_U02_HISTORICAL_MIGRATION_SCHEMA",
+    "payload": {
+      "title": "ANC-01 Local-Only Historical Memory Migration Schema and Privacy Firewall",
+      "silo_id": "SILO_D_EAST",
+      "cit_taxonomy_uri": "CIT://NE/Z5_NORTH_POLE/M10/XPT_X09_Y09/QUAD_⡟⡲⡲⡲/XY_3242_3891",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens audited 252 historical conversation and memory artifacts strictly into git-ignored integra-homebase/local_dbs/anc01_gemini_memories_local_only.json per rodin_memory_map.yml visibility: local-only.",
+        "u1_silo_kinetics": "Pass 2 Chameleon verified structural schema parity without copying raw private dialogue into tracked Git files; Pass 3 Snake confirmed secret_leak_count == 0 and zero personally identifiable transcript leakage.",
+        "k2_v82_overlay": "Deep Systems Thinking couples Cold Vault Z1 local-only episodic persistence with public-safe structural metadata on M12 Archives/Kintsugi meridian.",
+        "u2_1_structural_fit": "Anchored to Z1_SOUTH_POLE / M12 cold-vault structural index while keeping raw transcripts strictly local-only.",
+        "u2_2_functional_opt": "META_WISDOM enforces permanent boundary separation between public Git architectural telemetry and private episodic logs."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_01_Historical_Migration_Spec\\ANC_01_Privacy_Compliant_Migration_Summary.md",
+      "mtcw_stitch_tail_200": "ANC01_Migration_Schema enforces local-only privacy isolation in integra-homebase/local_dbs; Rodin_Memory_Map verifies zero private transcript exposure across public Git commits.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC01_U02_HISTORICAL_MIGRATION_SCHEMA",
+          "subject": "ANC01_Migration_Schema",
+          "predicate": "enforces",
+          "object": "local-only privacy isolation in integra-homebase/local_dbs"
+        },
+        {
+          "source_id": "ANC01_U02_HISTORICAL_MIGRATION_SCHEMA",
+          "subject": "Rodin_Memory_Map",
+          "predicate": "verifies",
+          "object": "zero private transcript exposure across public Git commits"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X09_Y09",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z5_NORTH_POLE:XPT_X09_Y09",
+      "cit_crosspoint_id": "XPT_X09_Y09",
+      "latitudinal_zone": "Z5_NORTH_POLE"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.98,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.98
+  }
+}

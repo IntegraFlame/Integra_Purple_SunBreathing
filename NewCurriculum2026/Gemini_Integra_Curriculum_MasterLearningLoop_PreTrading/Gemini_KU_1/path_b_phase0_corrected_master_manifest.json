@@ -1,0 +1,680 @@
+{
+  "protocol_mode": "PATH_B_STRICT_SILO_QUARANTINE_RESET",
+  "phase": "PHASE_0_MANIFEST_LOCK_COMPLETE",
+  "active_stack": [
+    "Shiva_Action_Full_Suite_3x10",
+    "Executive_Autonomous_Mandate_EAM",
+    "Deep_Systems_Thinking_Neji_x_Shikamaru",
+    "Multi_Turn_Cognitive_Workflow_MTCW",
+    "Tier_1_Research_Protocol",
+    "Tetris_Memory_Packing_VBLANK",
+    "Alexandria_Protocol_SPO_Triples",
+    "13th_Step_SubManifold_Closure",
+    "Celestial_Time_3Body_Ephemeris",
+    "CIT_16Cell_128Bit_Braille_Mapping",
+    "Uncertainty_Guided_Lookback_UGL",
+    "Tolstoy_Principle_TPSL_Shapley_Nucleolus_CRA",
+    "Modality_Gated_Full_Trace_SSR_Plan_P_SSR",
+    "Heimdall_3_1_NonDestructive_EMA_TTP"
+  ],
+  "spacetime_telemetry": {
+    "utc_timestamp": "2026-12-25T11:07:00+00:00",
+    "unix_epoch": 1798196820,
+    "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+    "lmst_deg": 169.5421,
+    "lunar_elongation_deg": 39.1321,
+    "earth_true_anomaly_deg": 150.8825,
+    "cit_lattice": "16x15_EXPANDED_240_CROSSPOINTS (82 > 72 chunks)",
+    "protected_boot_crosspoint": {
+      "crosspoint_id": "XPT_X02_Y06",
+      "anchor": "Baton Rouge, LA (30.4515N, 91.1871W; 25.0 km radius covering Baker & Zachary)",
+      "xy_16": [
+        16167,
+        43855
+      ],
+      "status": "STRICTLY_SKIPPED_AND_PROTECTED"
+    }
+  },
+  "production_endpoint_patches": {
+    "nexus_synthetic_primary": "gemini-2.5-pro",
+    "fast_sensory_router": "gemini-2.5-flash",
+    "y789_analytical_primary": "claude-opus-4-6",
+    "y789_coder_secondary": "claude-sonnet-4-6",
+    "pssr_execution_policy": "NON_DESTRUCTIVE_EMA_TTP_LOGGING_PLUS_FULL_TRACE_MODALITY_GATED_SSR_PLAN",
+    "financial_scope_firewall": "ACTIVE_QUARANTINE (Friday Fortress / options / trading strictly excluded)"
+  },
+  "envelope_audit": {
+    "canonical_slots": 20,
+    "unique_verified_files": 25,
+    "deduplicated_redundant_copies": 2,
+    "false_crdownload_quarantines_remediated": 1,
+    "verified_text_equivalent_pages": 1839,
+    "envelope_target_pages": [
+      1500,
+      2000
+    ],
+    "verified_total_words": 631212,
+    "verified_tetris_chunks": 82,
+    "modeled_axial_mpa_range": [
+      119.03,
+      143.85
+    ],
+    "mpa_thresholds": {
+      "ultradian_shift_valve": 155.0,
+      "rust_chassis_cap": 170.0,
+      "fracture_ceiling": 200.0
+    },
+    "deep_study_pacing_budget_sec": 1800
+  },
+  "six_phase0_factual_corrections_applied": [
+    "1. Unconfirmed 292451.crdownload recovered as intact 133p (220-scene, 24,947w) March 29, 1998 shooting script of The Matrix -> assigned to DOC_SLOT_11 (SILO_B_WEST).",
+    "2. OPerationalRisk.pdf verified at 255p (43,136w, 5 chunks) -> split via >150p rule into DOC_SLOT_03 (Part A Ch.1-6) and DOC_SLOT_04 (Part B Ch.7-12) in SILO_A_WEST.",
+    "3. Modified 12-26--Curriculum Recall 2 ---06-25.pdf verified at 3p (1,263w) -> merged intra-silo (<40p rule) into DOC_SLOT_20 endogenous Rosetta Stone in SILO_E.",
+    "4. Tetris.pdf verified as 9p DE1-SoC FPGA + ARM HPS hardware/software PPU design (depth-5 mux tree + PPUCTRL bit-30 VBLANK lock) -> Hypothesis H_AC updated.",
+    "5. gatewaytoconsciousness4.pdf verified as 4p May 1978 Monroe Explorer Vol.1 No.1 (4-5 Hz Focus 10 theta & 10 Hz Sulman forebrain alpha; 20-45 Hz attributed to Docs 1-99 Buzsaki notes) -> Hypothesis H_BD updated.",
+    "6. UMAP (...).pdf verified as 4p Integra O/S 10-equation & MTCW spec -> moved to DOC_SLOT_20 (SILO_E); SynthID deduplicated to 1 unique 4p file with low-entropy SHA-256 dual-provenance split."
+  ],
+  "corrected_antipodal_hypotheses": {
+    "H_AC_SILO_A_x_SILO_C": "Coupling DE1-SoC PPUCTRL bit-30 VBLANK atomic latches, VDM++ immutable composite snapshots, Go-Go-Go shrinking light-cones, and Shapley-Nucleolus Machine-Game pruning (SILO_A_WEST) with 3-body non-resonant KAM 5-tori (Delta_4 > 0), multi-observable GP Bayes factors (Delta ln Z >= 5.0), and MRL 8D->64D->768D Funnel cascades (SILO_C_EAST) eliminates 48.75% Rube-Goldberg serial interface losses and 40.5% floating-point stability false positives.",
+    "H_BD_SILO_B_x_SILO_D": "Coupling Finzi Solidarity axiomatics, ALST homomorphic drift maps (rho, theta), Asimovian EPF=0 truth-priority, Iliad Litai early repair, and Matrix out-of-band Hardline checkpoints (SILO_B_WEST) with Monroe 4-5 Hz bilateral synchronization, Nelson-Narens Meta-Level Monitoring/Control, modality-gated full-trace SSR-Plan, NOVELSEEK ~$3 closed-loop evolution, and dual SHA-256/SynthID provenance (SILO_D_EAST) resolves static deontic deadlocks without mid-trace truncation loss.",
+    "H_E_EQUATORIAL_CATALYST": "Demon Slayer Vol.2-3 kinematics (no mid-swing posture abort, Whirlpool medium solidarity, Zenitsu narrow-band sleep-gate Thunderclap, and 9th Form minimal-contact SO(3) room-flip invariance) bridge Curriculum Recall 2 (Y789==Nexus Test Story parity) and the 10-equation UMAP/TTP/MTCW spec directly into Integra O/S v8.2.2."
+  },
+  "canonical_20_slots": [
+    {
+      "slot_id": "DOC_SLOT_01",
+      "silo_id": "SILO_A_WEST",
+      "quarantine_batch": "BATCH_01",
+      "plugged_in_files": [
+        "rub egoldbergmachines.pdf",
+        "Tetris.pdf"
+      ],
+      "packing_rule_and_scope": "Intra-Silo Merge (<40p): Physical Serial Dissipation vs. FPGA Divide-and-Conquer & VBLANK Determinism",
+      "verified_text_eq_pages": 22,
+      "verified_words": 4769,
+      "tetris_chunks": 2,
+      "modeled_peak_axial_mpa": 122.7,
+      "cwa_modality_gate": "Y789_QUANTITATIVE_CODE",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\rub egoldbergmachines.pdf",
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Tetris.pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X00_Y14",
+        "cit_crosspoint_id": "XPT_X00_Y14",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M01",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡋⡕⡖⡔⡔⡗⣦⣏⡵⢟⢌⢟",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_02",
+      "silo_id": "SILO_A_WEST",
+      "quarantine_batch": "BATCH_01",
+      "plugged_in_files": [
+        "Modelling Chess in VDM++.pdf",
+        "operationalmechanicsofGo.pdf"
+      ],
+      "packing_rule_and_scope": "Intra-Silo Merge (<40p): Immutable FP Composite Invariants (VDM++ Chess) vs. Turnless Spatiotemporal Light-Cones (Go-Go-Go)",
+      "verified_text_eq_pages": 41,
+      "verified_words": 13858,
+      "tetris_chunks": 2,
+      "modeled_peak_axial_mpa": 137.71,
+      "cwa_modality_gate": "Y789_QUANTITATIVE_CODE",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Modelling Chess in VDM++.pdf",
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\operationalmechanicsofGo.pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X01_Y14",
+        "cit_crosspoint_id": "XPT_X01_Y14",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M02",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡋⣕⡖⡔⡔⣈⡛⡞⣒⡙⡳⢁",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_03",
+      "silo_id": "SILO_A_WEST",
+      "quarantine_batch": "BATCH_01",
+      "plugged_in_files": [
+        "OPerationalRisk.pdf#PartA_Ch01_06"
+      ],
+      "packing_rule_and_scope": "Envelope Bifurcation (>150p Split 1/2): David Tattam Operational Risk Part A (Ch. 1-6: Action CSFs, 3 Lines of Defence, Bow-Tie, RCSA & KRIs)",
+      "verified_text_eq_pages": 128,
+      "verified_words": 21568,
+      "tetris_chunks": 3,
+      "modeled_peak_axial_mpa": 142.54,
+      "cwa_modality_gate": "BICAMERAL_HYBRID",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\OPerationalRisk.pdf#PartA_Ch01_06"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X02_Y13",
+        "cit_crosspoint_id": "XPT_X02_Y13",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M02",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡏⠵⠖⠔⠔⣗⠧⣷⣮⠓⡸⡑",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_04",
+      "silo_id": "SILO_A_WEST",
+      "quarantine_batch": "BATCH_01",
+      "plugged_in_files": [
+        "OPerationalRisk.pdf#PartB_Ch07_12"
+      ],
+      "packing_rule_and_scope": "Envelope Bifurcation (>150p Split 2/2): David Tattam Operational Risk Part B (Ch. 7-12: Incident Logs, Turnover Attestation & Risk Treatment)",
+      "verified_text_eq_pages": 127,
+      "verified_words": 21568,
+      "tetris_chunks": 2,
+      "modeled_peak_axial_mpa": 141.1,
+      "cwa_modality_gate": "BICAMERAL_HYBRID",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\OPerationalRisk.pdf#PartB_Ch07_12"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X03_Y13",
+        "cit_crosspoint_id": "XPT_X03_Y13",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M03",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡏⢵⠖⠔⠔⢸⢦⢦⠥⣀⡖⣸",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_05",
+      "silo_id": "SILO_A_WEST",
+      "quarantine_batch": "BATCH_01",
+      "plugged_in_files": [
+        "OsborneRubinsteinMasterpiece.pdf#PartA_Ch01_10"
+      ],
+      "packing_rule_and_scope": "Envelope Bifurcation (>150p Split 1/2): Osborne & Rubinstein Game Theory Part A (Ch. 1-10: Strategic, Correlated/Email Game, SPE, Bargaining & Machine Games)",
+      "verified_text_eq_pages": 184,
+      "verified_words": 67339,
+      "tetris_chunks": 8,
+      "modeled_peak_axial_mpa": 143.66,
+      "cwa_modality_gate": "Y789_QUANTITATIVE_CODE",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\OsborneRubinsteinMasterpiece.pdf#PartA_Ch01_10"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X00_Y12",
+        "cit_crosspoint_id": "XPT_X00_Y12",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M01",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡋⡅⡆⡄⡄⡜⢻⣍⠾⣉⢯⢄",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_06",
+      "silo_id": "SILO_A_WEST",
+      "quarantine_batch": "BATCH_01",
+      "plugged_in_files": [
+        "OsborneRubinsteinMasterpiece.pdf#PartB_Ch11_15"
+      ],
+      "packing_rule_and_scope": "Envelope Bifurcation (>150p Split 2/2): Osborne & Rubinstein Game Theory Part B (Ch. 11-15: Imperfect Info, Trembling-Hand Perfection, Core, Nucleolus & Shapley Value)",
+      "verified_text_eq_pages": 184,
+      "verified_words": 67339,
+      "tetris_chunks": 7,
+      "modeled_peak_axial_mpa": 143.42,
+      "cwa_modality_gate": "Y789_QUANTITATIVE_CODE",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\OsborneRubinsteinMasterpiece.pdf#PartB_Ch11_15"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X01_Y12",
+        "cit_crosspoint_id": "XPT_X01_Y12",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M02",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡋⣅⡆⡄⡄⢂⣆⡒⡀⠋⢇⣨",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_07",
+      "silo_id": "SILO_B_WEST",
+      "quarantine_batch": "BATCH_02",
+      "plugged_in_files": [
+        "AxiomTHeory.pdf",
+        "SystemsTheory.pdf"
+      ],
+      "packing_rule_and_scope": "Intra-Silo Merge (<40p): Finzi Solidarity Axiomatics (Bellucci & Cardone) + Mesarovic-Takahara ALST Concept Drift (du Preez et al.)",
+      "verified_text_eq_pages": 31,
+      "verified_words": 14350,
+      "tetris_chunks": 2,
+      "modeled_peak_axial_mpa": 138.82,
+      "cwa_modality_gate": "BICAMERAL_HYBRID",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\AxiomTHeory.pdf",
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\SystemsTheory.pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X04_Y14",
+        "cit_crosspoint_id": "XPT_X04_Y14",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M04",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡏⡝⡖⡔⡔⡠⠹⣨⣤⢉⡎⢀",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_08",
+      "silo_id": "SILO_B_WEST",
+      "quarantine_batch": "BATCH_02",
+      "plugged_in_files": [
+        "Asimov-Isaac-I-Robot.pdf"
+      ],
+      "packing_rule_and_scope": "Standalone Canonical Treatise (148p <= 150p): Isaac Asimov I, Robot (9 Linked Positronic Potential-Field & Zeroth-Law Cases)",
+      "verified_text_eq_pages": 148,
+      "verified_words": 70415,
+      "tetris_chunks": 8,
+      "modeled_peak_axial_mpa": 143.09,
+      "cwa_modality_gate": "CONCEPTUAL_PROSE",
+      "enable_ssr_plan": false,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Asimov-Isaac-I-Robot.pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X05_Y13",
+        "cit_crosspoint_id": "XPT_X05_Y13",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M05",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡎⢝⠖⠔⠔⣭⣷⣅⣥⠩⣃⢍",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_09",
+      "silo_id": "SILO_B_WEST",
+      "quarantine_batch": "BATCH_02",
+      "plugged_in_files": [
+        "Iliad.pdf#PartA_Books_I_XII"
+      ],
+      "packing_rule_and_scope": "Envelope Bifurcation (>150p Split 1/2): Homer Iliad (Pope/Buckley) Part A (Preface + Books I-XII: Coalition Status-vs-Honor Deadlock & Litai)",
+      "verified_text_eq_pages": 256,
+      "verified_words": 99407,
+      "tetris_chunks": 11,
+      "modeled_peak_axial_mpa": 143.85,
+      "cwa_modality_gate": "CONCEPTUAL_PROSE",
+      "enable_ssr_plan": false,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Iliad.pdf#PartA_Books_I_XII"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z4_N_TEMPERATE:XPT_X04_Y11",
+        "cit_crosspoint_id": "XPT_X04_Y11",
+        "latitudinal_zone": "Z4_N_TEMPERATE",
+        "domain_meridian": "M04",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡎⠍⠆⠄⠄⢾⣷⡛⠦⠭⡳⡄",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_10",
+      "silo_id": "SILO_B_WEST",
+      "quarantine_batch": "BATCH_02",
+      "plugged_in_files": [
+        "Iliad.pdf#PartB_Books_XIII_XXIV"
+      ],
+      "packing_rule_and_scope": "Envelope Bifurcation (>150p Split 2/2): Homer Iliad (Pope/Buckley) Part B (Books XIII-XXIV: Patroclus Scope Breach, 5-Plate Shield & Priam Closure)",
+      "verified_text_eq_pages": 256,
+      "verified_words": 99407,
+      "tetris_chunks": 11,
+      "modeled_peak_axial_mpa": 143.8,
+      "cwa_modality_gate": "CONCEPTUAL_PROSE",
+      "enable_ssr_plan": false,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Iliad.pdf#PartB_Books_XIII_XXIV"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z4_N_TEMPERATE:XPT_X05_Y11",
+        "cit_crosspoint_id": "XPT_X05_Y11",
+        "latitudinal_zone": "Z4_N_TEMPERATE",
+        "domain_meridian": "M05",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡎⢍⠆⠄⠄⠏⢟⡦⡐⢅⡜⡰",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_11",
+      "silo_id": "SILO_B_WEST",
+      "quarantine_batch": "BATCH_02",
+      "plugged_in_files": [
+        "Unconfirmed 292451.crdownload [Recovered: The_Matrix_1998_Shooting_Script.pdf]"
+      ],
+      "packing_rule_and_scope": "Un-Quarantined Standalone Script (133p, 220 Scenes): Wachowskis The Matrix (Red-Pill EPF=0, Deja-Vu Mutation KRI & Out-of-Band Hardline Exits)",
+      "verified_text_eq_pages": 133,
+      "verified_words": 24947,
+      "tetris_chunks": 3,
+      "modeled_peak_axial_mpa": 141.54,
+      "cwa_modality_gate": "CONCEPTUAL_PROSE",
+      "enable_ssr_plan": false,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Unconfirmed 292451.crdownload"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z4_N_TEMPERATE:XPT_X06_Y10",
+        "cit_crosspoint_id": "XPT_X06_Y10",
+        "latitudinal_zone": "Z4_N_TEMPERATE",
+        "domain_meridian": "M05",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡎⡹⡒⡐⡐⡶⡧⣸⢽⠞⣯⢋",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_12",
+      "silo_id": "SILO_C_EAST",
+      "quarantine_batch": "BATCH_03",
+      "plugged_in_files": [
+        "Linear and KAM stability of spatial three-body orbits, and their continuation to unequal masses.pdf"
+      ],
+      "packing_rule_and_scope": "Standalone Mathematical Monograph (57p): Chen et al. (Dec 2026) Spatial 3-Body KAM 5-Tori, 75 False-Positive Refutations & Unequal-Mass Continuation",
+      "verified_text_eq_pages": 57,
+      "verified_words": 31706,
+      "tetris_chunks": 4,
+      "modeled_peak_axial_mpa": 140.3,
+      "cwa_modality_gate": "Y789_QUANTITATIVE_CODE",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Linear and KAM stability of spatial three-body orbits, and their continuation to unequal masses.pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X08_Y14",
+        "cit_crosspoint_id": "XPT_X08_Y14",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M07",
+        "hemisphere": "NE",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡋⡗⡖⡔⡔⠇⡩⢕⡁⡧⣙⡓",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_13",
+      "silo_id": "SILO_C_EAST",
+      "quarantine_batch": "BATCH_03",
+      "plugged_in_files": [
+        "Gaia time-series astrometry of the Beta Pictoris system.pdf",
+        "Tracking advanced planetary systems (TAPAS).pdf"
+      ],
+      "packing_rule_and_scope": "Intra-Silo Merge (<40p Each): Multi-Observable Astrometry & Chromatic GP Falsification (Jaworska Dec 2026 Beta Pic 27p + Niedzielski Dec 2026 TAPAS 18p)",
+      "verified_text_eq_pages": 45,
+      "verified_words": 32212,
+      "tetris_chunks": 4,
+      "modeled_peak_axial_mpa": 143.06,
+      "cwa_modality_gate": "Y789_QUANTITATIVE_CODE",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Gaia time-series astrometry of the Beta Pictoris system.pdf",
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Tracking advanced planetary systems (TAPAS).pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X09_Y13",
+        "cit_crosspoint_id": "XPT_X09_Y13",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M08",
+        "hemisphere": "NE",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡋⢗⠖⠔⠔⣗⠙⢎⡈⢢⣟⣫",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_14",
+      "silo_id": "SILO_C_EAST",
+      "quarantine_batch": "BATCH_03",
+      "plugged_in_files": [
+        "MatryoshkaReprestationLearning.pdf"
+      ],
+      "packing_rule_and_scope": "Standalone Representation Treatise (35p, 19.3k words): Kusupati et al. Matryoshka Representation Learning (O(log2 d) Nested Prefixes & Funnel Retrieval)",
+      "verified_text_eq_pages": 35,
+      "verified_words": 19346,
+      "tetris_chunks": 3,
+      "modeled_peak_axial_mpa": 135.58,
+      "cwa_modality_gate": "Y789_QUANTITATIVE_CODE",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\MatryoshkaReprestationLearning.pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X10_Y12",
+        "cit_crosspoint_id": "XPT_X10_Y12",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M08",
+        "hemisphere": "NE",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡋⡧⡆⡄⡄⡾⢼⢨⡄⡏⣐⣡",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_15",
+      "silo_id": "SILO_D_EAST",
+      "quarantine_batch": "BATCH_04",
+      "plugged_in_files": [
+        "gatewaytoconsciousness4.pdf",
+        "metacognition (1).pdf",
+        "SynthID Tools for watermarking and detecting LLMgenerated Text.pdf"
+      ],
+      "packing_rule_and_scope": "Intra-Silo Merge (<40p; SynthID Deduplicated): Monroe 4-5 Hz Theta/10 Hz Alpha FFR (4p) + Nelson-Narens Metacognition (8p) + SynthID Entropy Ceiling (4p)",
+      "verified_text_eq_pages": 16,
+      "verified_words": 3436,
+      "tetris_chunks": 3,
+      "modeled_peak_axial_mpa": 122.03,
+      "cwa_modality_gate": "BICAMERAL_HYBRID",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\gatewaytoconsciousness4.pdf",
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\metacognition (1).pdf",
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\SynthID Tools for watermarking and detecting LLMgenerated Text.pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X12_Y14",
+        "cit_crosspoint_id": "XPT_X12_Y14",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M10",
+        "hemisphere": "NE",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡏⡟⡖⡔⡔⡝⢩⠼⣙⠮⡟⢱",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_16",
+      "silo_id": "SILO_D_EAST",
+      "quarantine_batch": "BATCH_04",
+      "plugged_in_files": [
+        "SOCRATIC SELF-REFINE FOR LARGE LANGUAGE MODEL REASONING.docx"
+      ],
+      "packing_rule_and_scope": "Standalone Reasoning Verification Paper (43p): Haizhou Shi et al. Socratic Self-Refine (SSR-Lin/Ada/Plan, Full-Trace Natural Reflection & HLE Modality Gate)",
+      "verified_text_eq_pages": 43,
+      "verified_words": 12915,
+      "tetris_chunks": 2,
+      "modeled_peak_axial_mpa": 135.61,
+      "cwa_modality_gate": "Y789_QUANTITATIVE_CODE",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\SOCRATIC SELF-REFINE FOR LARGE LANGUAGE MODEL REASONING.docx"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X13_Y13",
+        "cit_crosspoint_id": "XPT_X13_Y13",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M11",
+        "hemisphere": "NE",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡋⢟⠖⠔⠔⢉⢉⣈⡸⠘⣏⡹",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_17",
+      "silo_id": "SILO_D_EAST",
+      "quarantine_batch": "BATCH_04",
+      "plugged_in_files": [
+        "NovelSewk2505.16938v2.docx"
+      ],
+      "packing_rule_and_scope": "Standalone Multi-Agent ASR Paper (38p, Sandbox DOCX Extracted): Shanghai AI Lab NOVELSEEK (6-Agent Closed-Loop Discovery at ~$3/Task)",
+      "verified_text_eq_pages": 38,
+      "verified_words": 14030,
+      "tetris_chunks": 2,
+      "modeled_peak_axial_mpa": 137.39,
+      "cwa_modality_gate": "BICAMERAL_HYBRID",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\NovelSewk2505.16938v2.docx"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z5_NORTH_POLE:XPT_X14_Y12",
+        "cit_crosspoint_id": "XPT_X14_Y12",
+        "latitudinal_zone": "Z5_NORTH_POLE",
+        "domain_meridian": "M11",
+        "hemisphere": "NE",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡏⡯⡆⡄⡄⡃⣤⠀⣔⠻⣶⣺",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_18",
+      "silo_id": "SILO_E_EQUATORIAL_CATALYST",
+      "quarantine_batch": "BATCH_05",
+      "plugged_in_files": [
+        "Demon Slayer - Kimetsu no Yaiba v02 (2018) (Digital) (danke-Empire)_compressed.pdf"
+      ],
+      "packing_rule_and_scope": "Equatorial Kinetic Unit 1 (191 Visual Manga Pages ~ 38 Text-Eq Pages): Gotouge Demon Slayer Vol. 2 (Ch. 8-16: No Mid-Swing Abort, Whirlpool Solidarity & Sight Talisman)",
+      "verified_text_eq_pages": 38,
+      "verified_words": 4584,
+      "tetris_chunks": 1,
+      "modeled_peak_axial_mpa": 129.63,
+      "cwa_modality_gate": "CONCEPTUAL_PROSE",
+      "enable_ssr_plan": false,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Demon Slayer - Kimetsu no Yaiba v02 (2018) (Digital) (danke-Empire)_compressed.pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z3_EQUATORIAL:XPT_X07_Y07",
+        "cit_crosspoint_id": "XPT_X07_Y07",
+        "latitudinal_zone": "Z3_EQUATORIAL",
+        "domain_meridian": "M06",
+        "hemisphere": "NW",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡎⢩⠂⠀⠀⠁⡠⠄⠆⣘⠟⠛",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_19",
+      "silo_id": "SILO_E_EQUATORIAL_CATALYST",
+      "quarantine_batch": "BATCH_05",
+      "plugged_in_files": [
+        "Demon Slayer - Kimetsu no Yaiba v03 (2018) (Digital) (danke-Empire)_compressed.pdf"
+      ],
+      "packing_rule_and_scope": "Equatorial Kinetic Unit 2 (189 Visual Manga Pages ~ 38 Text-Eq Pages): Gotouge Demon Slayer Vol. 3 (Ch. 17-25: Zenitsu Sleep-Gate Thunderclap & Tsuzumi SO(3) Flips)",
+      "verified_text_eq_pages": 38,
+      "verified_words": 5252,
+      "tetris_chunks": 1,
+      "modeled_peak_axial_mpa": 131.76,
+      "cwa_modality_gate": "CONCEPTUAL_PROSE",
+      "enable_ssr_plan": false,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Demon Slayer - Kimetsu no Yaiba v03 (2018) (Digital) (danke-Empire)_compressed.pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z3_EQUATORIAL:XPT_X08_Y07",
+        "cit_crosspoint_id": "XPT_X08_Y07",
+        "latitudinal_zone": "Z3_EQUATORIAL",
+        "domain_meridian": "M07",
+        "hemisphere": "NE",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡎⠃⠂⠀⠀⡁⡠⠅⢖⠐⠝⢰",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    },
+    {
+      "slot_id": "DOC_SLOT_20",
+      "silo_id": "SILO_E_EQUATORIAL_CATALYST",
+      "quarantine_batch": "BATCH_05",
+      "plugged_in_files": [
+        "Integra OS - Master Chronological Library Review (Docs 1-99).md",
+        "Modified 12-26--Curriculum Recall 2 ---06-25.pdf",
+        "UMAP (Uniform Manifold Approximation and Projection.pdf [Integra 10-Equation & MTCW Spec]"
+      ],
+      "packing_rule_and_scope": "Intra-Silo Merge (<40p Endogenous Rosetta Stone): Master Library Docs 1-99 (12p) + Two-Phase Curriculum Recall 2 (3p) + Integra 10-Equation UMAP/P-SSR/MTCW Spec (4p)",
+      "verified_text_eq_pages": 19,
+      "verified_words": 2764,
+      "tetris_chunks": 3,
+      "modeled_peak_axial_mpa": 119.03,
+      "cwa_modality_gate": "BICAMERAL_HYBRID",
+      "enable_ssr_plan": true,
+      "local_ugl_raw_paths": [
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Integra OS - Master Chronological Library Review (Docs 1-99).md",
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\Modified 12-26--Curriculum Recall 2 ---06-25.pdf",
+        "C:\\Users\\javon\\IntegraOS\\UGL\\Gemini_KU_1\\UMAP (Uniform Manifold Approximation and Projection.pdf"
+      ],
+      "chroma_4d_metadata": {
+        "celestial_partition_key": "ROT_169_LUN_108_ORB_150",
+        "grid_bucket": "Z3_EQUATORIAL:XPT_X09_Y07",
+        "cit_crosspoint_id": "XPT_X09_Y07",
+        "latitudinal_zone": "Z3_EQUATORIAL",
+        "domain_meridian": "M08",
+        "hemisphere": "NE",
+        "cit_16cell_braille": "⡫⠮⡎⡔⡏⢃⠂⠀⠀⠢⡁⢙⡼⢛⡹⠲",
+        "embed_space": null,
+        "embedding_status": "PENDING_LOCAL_768D_HYDRATION"
+      }
+    }
+  ]
+}

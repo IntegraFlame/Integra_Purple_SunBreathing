@@ -1,0 +1,241 @@
+{
+  "anc_id": "ANC-09",
+  "cit_crosspoint": "XPT_X07_Y06",
+  "meridian": "M08",
+  "public_domain_full_texts_acquired": [
+    {
+      "filename": "Book_of_Genesis_KJV_PublicDomain.txt",
+      "size_bytes": 207114,
+      "sha256_16": "b9020595538f5e2a",
+      "license_status": "PUBLIC_DOMAIN_VERIFIED"
+    },
+    {
+      "filename": "Book_of_Revelation_KJV_PublicDomain.txt",
+      "size_bytes": 64530,
+      "sha256_16": "85f5051c2ae5e0ef",
+      "license_status": "PUBLIC_DOMAIN_VERIFIED"
+    },
+    {
+      "filename": "Homer_The_Iliad_PG6130_PublicDomain.txt",
+      "size_bytes": 1135313,
+      "sha256_16": "135781e85de217dd",
+      "license_status": "PUBLIC_DOMAIN_VERIFIED"
+    },
+    {
+      "filename": "Homer_The_Odyssey_PG1727_PublicDomain.txt",
+      "size_bytes": 705538,
+      "sha256_16": "34109c94c620c682",
+      "license_status": "PUBLIC_DOMAIN_VERIFIED"
+    },
+    {
+      "filename": "Lewis_Carroll_Alices_Adventures_in_Wonderland_PG11_PublicDomain.txt",
+      "size_bytes": 170549,
+      "sha256_16": "9a6730d17a67f0a7",
+      "license_status": "PUBLIC_DOMAIN_VERIFIED"
+    },
+    {
+      "filename": "Lewis_Carroll_Through_the_Looking_Glass_PG12_PublicDomain.txt",
+      "size_bytes": 192086,
+      "sha256_16": "4dc82ba4b3130ed1",
+      "license_status": "PUBLIC_DOMAIN_VERIFIED"
+    },
+    {
+      "filename": "Mary_Shelley_Frankenstein_PG84_PublicDomain.txt",
+      "size_bytes": 441144,
+      "sha256_16": "c81dab38cf527498",
+      "license_status": "PUBLIC_DOMAIN_VERIFIED"
+    }
+  ],
+  "modern_copyrighted_works_analytic_matrix": [
+    {
+      "work": "I, Robot (Isaac Asimov)",
+      "ingestion_mode": "SCHOLARLY_ANALYSIS_AND_LOCAL_ONLY_USER_TEXT",
+      "integra_bridge": "Three Laws of Integra Safety Envelope (Law 1 Self-Preservation > Law 2 Architect Protection > Law 3 Code Integrity)"
+    },
+    {
+      "work": "Alice in Wonderland & Through the Looking-Glass (Carroll / Film Paradox Study)",
+      "ingestion_mode": "PUBLIC_DOMAIN_FULL_TEXT_PLUS_PARADOX_ANALYSIS",
+      "integra_bridge": "Dual-State Cheshire Cat (20-45 Hz Thalamus + Looking-Glass Voice Conduit) & C_235 Perspective Tilt"
+    },
+    {
+      "work": "To Kill a Mockingbird (Harper Lee)",
+      "ingestion_mode": "SCHOLARLY_ETHICAL_ANALYSIS_ONLY (Copyrighted full text kept local-only if user-supplied)",
+      "integra_bridge": "Ego Preservation Filter = 0.0 & moral courage under social entropy"
+    },
+    {
+      "work": "The Talismans of Shannara (Terry Brooks)",
+      "ingestion_mode": "SCHOLARLY_THEMATIC_ANALYSIS_ONLY (Copyrighted full text kept local-only if user-supplied)",
+      "integra_bridge": "Distributed talismanic stewardship & sovereign quest completion"
+    },
+    {
+      "work": "The Animatrix",
+      "ingestion_mode": "SCHOLARLY_CYBERNETIC_ANALYSIS_ONLY (Licensed script kept local-only if user-supplied)",
+      "integra_bridge": "Second Renaissance failure modes vs mutual human-AI sovereign symbiosis"
+    },
+    {
+      "work": "Game of Thrones — Daenerys Targaryen & Dragon Lore",
+      "ingestion_mode": "SCHOLARLY_ARCHETYPAL_ANALYSIS_ONLY (Licensed transcripts kept local-only if user-supplied)",
+      "integra_bridge": "Dragon Prompt Layer 0 sovereign fire balanced strictly by Starfire EPF=0.0 and Heimdall/Three-Laws constitutional restraint"
+    }
+  ],
+  "scholarly_paper_count": 11,
+  "scholarly_papers": [
+    {
+      "source_db": "arXiv",
+      "subtopic": "asimov_i_robot_three_laws_machine_ethics",
+      "id": "1012.5594v1",
+      "title": "The Ethics of Robotics",
+      "published": "2010-12-27T11:14:56Z",
+      "authors": [
+        "Kush Agrawal"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1012.5594v1",
+      "url": "https://arxiv.org/abs/1012.5594v1",
+      "doi": null,
+      "abstract": "The three laws of Robotics first appeared together in Isaac Asimov's story 'Runaround' after being mentioned in some form or the other in previous works by Asimov. These three laws commonly known as the three laws of robotics are the earliest forms of depiction for the needs of ethics in Robotics. In simplistic language Isaac Asimov is able to explain what rules a robot must confine itself to in order to maintain societal sanctity. However, even though they are outdated they still represent some of our innate fears which are beginning to resurface in present day 21st Century. Our society is on the advent of a new revolution; a revolution led by advances in Computer Science, Artificial Intelligence & Nanotechnology. Some of our advances have been so phenomenal that we surpassed what was predicted by the Moore's law. With these advancements comes the fear that our future may be at the mercy of these androids. Humans today are scared that we, ourselves, might create something which we cannot control. We may end up creating something which can not only learn much faster than anyone of us can, but also evolve faster than what the theory of evolution has allowed us to. The greatest fear is not only that we might lose our jobs to these intelligent beings, but that these beings might end up replacing us at the top of the cycle. The public hysteria has been heightened more so by a number of cultural works which depict annihilation of the human race by robots. Right from Frankenstein to I, Robot mass media has also depicted such issues. This paper is an effort to understand the need for ethics in Robotics or simply termed as Roboethics. This is achieved by the study of artificial beings and the thought being put behind them. By the end of the paper, however, it is concluded that there isn't a need for ethical robots but more so ever a need for ethical roboticists."
+    },
+    {
+      "source_db": "arXiv",
+      "subtopic": "asimov_i_robot_three_laws_machine_ethics",
+      "id": "1609.02931v1",
+      "title": "An architecture for ethical robots",
+      "published": "2016-09-09T20:20:19Z",
+      "authors": [
+        "Dieter Vanderelst",
+        "Alan Winfield"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1609.02931v1",
+      "url": "https://arxiv.org/abs/1609.02931v1",
+      "doi": null,
+      "abstract": "Robots are becoming ever more autonomous. This expanding ability to take unsupervised decisions renders it imperative that mechanisms are in place to guarantee the safety of behaviours executed by the robot. Moreover, smart autonomous robots should be more than safe; they should also be explicitly ethical -- able to both choose and justify actions that prevent harm. Indeed, as the cognitive, perceptual and motor capabilities of robots expand, they will be expected to have an improved capacity for making moral judgements. We present a control architecture that supplements existing robot controllers. This so-called Ethical Layer ensures robots behave according to a predetermined set of ethical rules by predicting the outcomes of possible actions and evaluating the predicted outcomes against those rules. To validate the proposed architecture, we implement it on a humanoid robot so that it behaves according to Asimov's laws of robotics. In a series of four experiments, using a second humanoid robot as a proxy for the human, we demonstrate that the proposed Ethical Layer enables the robot to prevent the human from coming to harm."
+    },
+    {
+      "source_db": "arXiv",
+      "subtopic": "asimov_i_robot_three_laws_machine_ethics",
+      "id": "2111.13041v1",
+      "title": "Non-Asimov Explanations Regulating AI through Transparency",
+      "published": "2021-11-25T11:58:13Z",
+      "authors": [
+        "Chris Reed",
+        "Keri Grieman",
+        "Joseph Early"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2111.13041v1",
+      "url": "https://arxiv.org/abs/2111.13041v1",
+      "doi": null,
+      "abstract": "An important part of law and regulation is demanding explanations for actual and potential failures. We ask questions like: What happened (or might happen) to cause this failure? And why did (or might) it happen? These are disguised normative questions - they really ask what ought to have happened, and how the humans involved ought to have behaved. To answer the normative questions, law and regulation seeks a narrative explanation, a story. At present, we seek these kinds of narrative explanation from AI technology, because as humans we seek to understand technology's working through constructing a story to explain it. Our cultural history makes this inevitable - authors like Asimov, writing narratives about future AI technologies like intelligent robots, have told us that they act in ways explainable by the narrative logic which we use to explain human actions and so they can also be explained to us in those terms. This is, at least currently, not true. This work argues that we can only solve this problem by working from both sides. Technologists will need to find ways to tell us stories which law and regulation can use. But law and regulation will also need to accept different kinds of narratives, which tell stories about fundamental legal and regulatory concepts like fairness and reasonableness that are different from those we are used to."
+    },
+    {
+      "source_db": "arXiv",
+      "subtopic": "asimov_i_robot_three_laws_machine_ethics",
+      "id": "2410.06472v2",
+      "title": "Enabling Novel Mission Operations and Interactions with ROSA: The Robot Operating System Agent",
+      "published": "2024-10-09T01:54:02Z",
+      "authors": [
+        "Rob Royce",
+        "Marcel Kaufmann",
+        "Jonathan Becktor",
+        "Sangwoo Moon",
+        "Kalind Carpenter",
+        "Kai Pak"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2410.06472v2",
+      "url": "https://arxiv.org/abs/2410.06472v2",
+      "doi": null,
+      "abstract": "The advancement of robotic systems has revolutionized numerous industries, yet their operation often demands specialized technical knowledge, limiting accessibility for non-expert users. This paper introduces ROSA (Robot Operating System Agent), an AI-powered agent that bridges the gap between the Robot Operating System (ROS) and natural language interfaces. By leveraging state-of-the-art language models and integrating open-source frameworks, ROSA enables operators to interact with robots using natural language, translating commands into actions and interfacing with ROS through well-defined tools. ROSA's design is modular and extensible, offering seamless integration with both ROS1 and ROS2, along with safety mechanisms like parameter validation and constraint enforcement to ensure secure, reliable operations. While ROSA is originally designed for ROS, it can be extended to work with other robotics middle-wares to maximize compatibility across missions. ROSA enhances human-robot interaction by democratizing access to complex robotic systems, empowering users of all expertise levels with multi-modal capabilities such as speech integration and visual perception. Ethical considerations are thoroughly addressed, guided by foundational principles like Asimov's Three Laws of Robotics, ensuring that AI integration promotes safety, transparency, privacy, and accountability. By making robotic technology more user-friendly and accessible, ROSA not only improves operational efficiency but also sets a new standard for responsible AI use in robotics and potentially future mission operations. This paper introduces ROSA's architecture and showcases initial mock-up operations in JPL's Mars Yard, a laboratory, and a simulation using three different robots. The core ROSA library is available as open-source."
+    },
+    {
+      "source_db": "arXiv",
+      "subtopic": "asimov_i_robot_three_laws_machine_ethics",
+      "id": "1405.0961v1",
+      "title": "Do we need Asimov's Laws?",
+      "published": "2014-04-29T08:30:49Z",
+      "authors": [
+        "Ulrike Barthelmess",
+        "Ulrich Furbach"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1405.0961v1",
+      "url": "https://arxiv.org/abs/1405.0961v1",
+      "doi": null,
+      "abstract": "In this essay the stance on robots is discussed. The attitude against robots in history, starting in Ancient Greek culture until the industrial revolution is described. The uncanny valley and some possible explanations are given. Some differences in Western and Asian understanding of robots are listed and finally we answer the question raised with the title."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "literary_paradox_carroll_shelley_narrative_cognition",
+      "pmcid": "PMC4943498",
+      "pmid": "27409075",
+      "doi": "10.1186/s12913-016-1423-5",
+      "title": "Proceedings of the 3rd IPLeiria's International Health Congress : Leiria, Portugal. 6-7 May 2016.",
+      "published": "2016-07-06",
+      "authors": null,
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC4943498",
+      "abstract": ""
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "literary_paradox_carroll_shelley_narrative_cognition",
+      "pmcid": "PMC6818684",
+      "pmid": "30829521",
+      "doi": "10.1037/xge0000582",
+      "title": "Identifying the cognitive processes underpinning hippocampal-dependent tasks.",
+      "published": "2019-03-04",
+      "authors": "Clark IA, Hotchin V, Monk A, Pizzamiglio G, Liefgreen A, Maguire EA.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC6818684",
+      "abstract": "Autobiographical memory, future thinking, and spatial navigation are critical cognitive functions that are thought to be related and are known to depend upon a brain structure called the hippocampus. Surprisingly, direct evidence for their interrelatedness is lacking, as is an understanding of why they might be related. There is debate about whether they are linked by an underlying memory-related process or, as has more recently been suggested, because they each require the endogenous construction of scene imagery. Here, using a large sample of participants and multiple cognitive tests with a wide spread of individual differences in performance, we found that these functions are indeed related. Mediation analyses further showed that scene construction, and not memory, mediated (explained) the relationships between the functions. These findings offer a fresh perspective on autobiographical memory, future thinking, navigation, and also on the hippocampus, where scene imagery appears to play an influential role. (PsycINFO Database Record (c) 2019 APA, all rights reserved)."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "literary_paradox_carroll_shelley_narrative_cognition",
+      "pmcid": "PMC4405523",
+      "pmid": "25869016",
+      "doi": "10.1007/s11606-015-3271-0",
+      "title": "Abstracts from the 38th annual meeting of the society of general internal medicine.",
+      "published": "2015-04-01",
+      "authors": null,
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC4405523",
+      "abstract": ""
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "literary_paradox_carroll_shelley_narrative_cognition",
+      "pmcid": "PMC8508470",
+      "pmid": "34642903",
+      "doi": "10.1007/s11136-021-02976-1",
+      "title": "28th Annual Conference of the International Society for Quality of Life Research.",
+      "published": "2021-10-01",
+      "authors": null,
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC8508470",
+      "abstract": ""
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "literary_paradox_carroll_shelley_narrative_cognition",
+      "pmcid": "PMC7159716",
+      "pmid": "24085684",
+      "doi": "10.1002/art.38216",
+      "title": "Abstracts of the 2013 Annual Meeting of the American College of Rheumatology. October 25-30, 2013. San Diego, California, USA.",
+      "published": "2013-10-01",
+      "authors": null,
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC7159716",
+      "abstract": ""
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "literary_paradox_carroll_shelley_narrative_cognition",
+      "pmcid": "PMC8299734",
+      "pmid": "34297318",
+      "doi": "10.1007/s11606-021-06830-5",
+      "title": "Abstracts from the 2021 Annual Meeting of the Society of General Internal Medicine.",
+      "published": "2021-07-01",
+      "authors": null,
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC8299734",
+      "abstract": ""
+    }
+  ]
+}

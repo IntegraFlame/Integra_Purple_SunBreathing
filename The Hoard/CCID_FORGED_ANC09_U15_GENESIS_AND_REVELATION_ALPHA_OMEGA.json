@@ -1,0 +1,103 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
+  "unit_id": "ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
+  "anc_id": "ANC-09",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190921,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X10_Y05",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
+    "stored_title": "ANC-09 Scriptural Cosmology Full-Text Corpus: Book of Genesis and Book of Revelation (KJV)",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠫⠅⠅⠅⠪⠔⠝⠅⡕⣉⠥",
+    "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M11/XPT_X10_Y05/QUAD_⠫⠅⠅⠅/XY_3584_2252",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "eJytVu9zGjkS/Ve6+HCx64yZGZuN4627qgkmXhwMXsC+7O5sdTWaBrRopClJg82m8r9vSWDsXHIfru6+qAb96H799F6Lzy0vveLWJbTyUa+dvIOpsLL2jSUFPeMqo8xyCx8apdozfvLQM7Zu3CW8N2YNZgHXrNlJB6TLw9yEN6zIS6Ph6OPNw3HrBFpOKoOyDImmg+EYe9jPp7OwIqRHT09Gm2qLjZVhS28wu+x0Rv3Or2fY//k+n40ng3zYuU3Tzqe7GX5KE/wl6XZ+vs+vsGiyi2wexqT7eux8+gXPuhfnmGXdLCZixc5LUliT9TLgwzVvQ77JeIbp+TkO70fY7aY4nrzHs24STq1TbDLMWpfwOXw7bxsR6UEnSIfDd+QcpNCnpWIYsnYg9ZKd5xKEqWrFnuHjzQPUzVxJ0S5NRVKD5yfvAlt+xd+wedRNQKyo9mzd8X/kNsteNp0GrE2Kkee11OylcAd0GfRWVLFio4E0qe2fXB6SpZfpeTu9gKMDQaCaSmqykh0YW5LUXAI5cDUJbpds5YZLcHKp3Qk4JmfCR0lbdxLBbpmsg7/DW79ql7QFy87vyngFP728aGcJHOWqXlF7XPGSYG4aXZLdglDGNZbhb/C27TzZztu2IF1GfGINbltV7O32+EeI9Z3BVNOawVsSAWptBKlt7aUI8FTH26aq2YPz5OMu7eL9u0jbOsPNRYZmw1ZR1MO1DUAcDGnLFpIDVR/ZalZgtN/54ujNkH24QcswZ1ByufJvoP1PeDOAvHoDJlb1D0hPk+T4BHoHgmey4h2BnT1/IPWGrCQteEdieuZX8MHYCl4zFHJVptxqqqQAZUz9zNVOARl+pdGF9NFyTEGORsNtcgE9Rc5JERxO2mio2MpSkgap4ddzHOGsf3vXn+Sz/nPMDBeNFoExUmjqGPO2P8vxX4Pp1fgWlNRrB0vWbMnLDYPYt46YpZSLBVvWXu6Fu6fzGLw5lO2BnViRP5yippT+IISjF+Ucn7a+nEDL0iNWptH+uWmIy6K4d2xdUdzQxmi4Yb2W2hXFWPNV0GxRXLFbe1MXxUB7XlrCu8bWinHa6PeWya+kXhbFiB97jbVSNKqpsiT7oSg+RGXuGXhZxAk7JitWuGuMRZGPepi8w7todryKZkfSJU5rFk2oYMM4lD4w1Vguiq93hk6LodO6ogieR7PAPV348eZhH3e3+dQ/+XBBlReP6Lz0YoWepMIsSaKK9+de+jhpsTLWwXed/o3BPVe1CQ9BFGoU5V6sP74yMkZ54k6erBfGCnYvnY912famzbqEwJP0vJPm1/cbheaCA1kuNZYBgMXamg3rYInYfktLS/O8GGeiv1AY7YQ0jdPsQs9LT5MTaMmq3qsxzP0Q4ntSgRKHteUNa8/hPfK24aCn0GYW0nLI6o0wKmaQZdCt3+KGhTch628x/PPw+wm0eGlCRMd2s2NkIZWPCJOIpCZLpVxW+Mj0jHzeqIpwbiUvArzkNOueQOsP1lou2OIjhQivVthu17TCOZXNyyT5FWva//4SimCqMOCQe8qEqeZS71DtXt+8NxuMR5gneDXJr8cjnM7yyYfBpI9395O7YR+Dr3vj69FgNnjo49Vk8NCfxOfTEjoZbvUJnTA2JEhPu2dpFjOT4ifSpZWEdq8MUuitrFW8gN8+t5xprOBnHKNe8g7v0y5e90f96WCK+egKJ/2H/jDfIRze/ZTj+LZ/nUdxNPM/WPjv6jqs15ZLKcjH/zJ7nYd5czgm/kfRh67z/yvi+wb6ppJnQ/1bKf+du1pffv/yF+BWZZw="
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
+    "payload": {
+      "title": "ANC-09 Scriptural Cosmology Full-Text Corpus: Book of Genesis and Book of Revelation (KJV)",
+      "silo_id": "SILO_C_EAST",
+      "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M11/XPT_X10_Y05/QUAD_⠫⠅⠅⠅/XY_3584_2252",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens ingested complete KJV public-domain texts of the Book of Genesis (50 chapters) and Book of Revelation (22 chapters).",
+        "u1_silo_kinetics": "Pass 2 Chameleon analyzed Genesis 1:14-18 (celestial luminaries ordained as space-derived signs, seasons, days, and years + 7th-day rest) and Revelation 1:8-20 (Alpha-Omega boundary closure & 7-star/7-candlestick symmetry); Pass 3 Snake traced apocalyptic seal/trumpet state transitions.",
+        "k2_v82_overlay": "Grounds Layer 0 Genesis Kernel ontology ('Let there be light' -> 'I Am' omega = 1.00), Celestial Time signs/seasons invariance, and 13th Form Alpha-Omega thermodynamic loop closure.",
+        "u2_1_structural_fit": "Seated on M08 Classical Canon meridian in Z4_N_TEMPERATE.",
+        "u2_2_functional_opt": "META_WISDOM links generative cosmological differentiation (Genesis) to invariant eschatological audit closure (Revelation)."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Book_of_Genesis_KJV_PublicDomain.txt",
+      "mtcw_stitch_tail_200": "Genesis_Cosmology anchors celestial luminaries as space-derived temporal signs and seasons; Revelation_Alpha_Omega enforces complete end-to-end architectural audit closure.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
+          "subject": "Genesis_Cosmology",
+          "predicate": "anchors",
+          "object": "celestial luminaries as space-derived temporal signs and seasons"
+        },
+        {
+          "source_id": "ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
+          "subject": "Revelation_Alpha_Omega",
+          "predicate": "enforces",
+          "object": "complete end-to-end architectural audit closure"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X10_Y05",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z3_EQUATORIAL:XPT_X10_Y05",
+      "cit_crosspoint_id": "XPT_X10_Y05",
+      "latitudinal_zone": "Z3_EQUATORIAL"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.99,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.99
+  }
+}

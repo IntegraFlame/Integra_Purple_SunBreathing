@@ -1,0 +1,308 @@
+{
+  "anc_id": "ANC-07",
+  "cit_crosspoint": "XPT_X06_Y06",
+  "meridian": "M07",
+  "pedagogy_and_poetics_taxonomy": {
+    "orthography_and_pedagogy_tiers": {
+      "Tier_1_Elementary_Foundational": [
+        "left-to-right grapheme-phoneme decoding",
+        "phonological awareness",
+        "syllable morphology",
+        "terminal punctuation (. ? !)",
+        "SVO clause foundations"
+      ],
+      "Tier_2_English_Learner_EL_Bridge": [
+        "orthographic depth navigation",
+        "tense-aspect-modality alignment",
+        "idiomatic & prepositional semantics",
+        "clause subordination & cohesion"
+      ],
+      "Tier_3_Adult_Academic_Rhetoric": [
+        "hypotactic/paratactic cadence",
+        "semicolon/em-dash/colon precision",
+        "argumentative synthesis",
+        "pragmatic register & precision"
+      ]
+    },
+    "literary_elements_matrix": [
+      "archetype",
+      "irony (dramatic/situational/verbal)",
+      "paradox",
+      "chiasmus",
+      "anagnorisis",
+      "peripeteia",
+      "motif",
+      "allegory",
+      "metonymy/synecdoche",
+      "foil",
+      "in_medias_res"
+    ],
+    "poetic_forms_and_prosody": {
+      "meters": [
+        "iambic pentameter",
+        "dactylic hexameter (Homeric)",
+        "trochaic",
+        "anapestic",
+        "spondaic"
+      ],
+      "forms": [
+        "Homeric epic",
+        "Shakespearean & Petrarchan sonnet",
+        "villanelle",
+        "sestina",
+        "ghazal",
+        "haiku/tanka",
+        "ode",
+        "elegy",
+        "blank verse",
+        "free verse"
+      ],
+      "starfire_6pt_star_link": "Auteur (sensory world-building) x King (structural authority) x Prophet (esoteric/metaphoric revelation)"
+    }
+  },
+  "paper_count": 17,
+  "papers": [
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "english_reading_pedagogy_ltr_orthography_el_adult",
+      "pmcid": "PMC4538954",
+      "pmid": "26011789",
+      "doi": "10.1037/bul0000021",
+      "title": "Inner Speech: Development, Cognitive Functions, Phenomenology, and Neurobiology.",
+      "published": "2015-05-25",
+      "authors": "Alderson-Day B, Fernyhough C.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC4538954",
+      "abstract": "Inner speech-also known as covert speech or verbal thinking-has been implicated in theories of cognitive development, speech monitoring, executive function, and psychopathology. Despite a growing body of knowledge on its phenomenology, development, and function, approaches to the scientific study of inner speech have remained diffuse and largely unintegrated. This review examines prominent theoretical approaches to inner speech and methodological challenges in its study, before reviewing current evidence on inner speech in children and adults from both typical and atypical populations. We conclude by considering prospects for an integrated cognitive science of inner speech, and present a multicomponent model of the phenomenon informed by developmental, cognitive, and psycholinguistic considerations. Despite its variability among individuals and across the life span, inner speech appears to perform significant functions in human cognition, which in some cases reflect its developmental origins and its sharing of resources with other cognitive processes."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "english_reading_pedagogy_ltr_orthography_el_adult",
+      "pmcid": "PMC8870220",
+      "pmid": "35204003",
+      "doi": "10.3390/brainsci12020240",
+      "title": "Prevalence of Developmental Dyslexia in Primary School Children: A Systematic Review and Meta-Analysis.",
+      "published": "2022-02-10",
+      "authors": "Yang L, Li C, Li X, Zhai M, An Q, Zhang Y, Zhao J, Weng X.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC8870220",
+      "abstract": "<h4>Background</h4>Developmental dyslexia (DD) is a specific learning disorder concerning reading acquisition that may has a lifelong negative impact on individuals. A reliable estimate of the prevalence of DD serves as the basis for diagnosis, intervention, and evidence-based health resource allocation and policy-making. Hence, the present meta-analysis aims to generate a reliable prevalence estimate of DD worldwide in primary school children and explore the potential variables related to that prevalence.<h4>Methods</h4>Studies from the 1950s to June 2021 were collated using a combination of search terms related to DD and prevalence. Study quality was assessed using the STROBE guidelines according to the study design, with study heterogeneity assessed using the <i>I</i><sup>2</sup> statistic, and random-effects meta-analyses were conducted. Variations in the prevalence of DD in different subgroups were assessed via subgroup meta-analysis and meta-regression.<h4>Results</h4>The pooled prevalence of DD was 7.10% (95% CI: 6.27-7.97%). The prevalence in boys was significantly higher than that in girls (boys: 9.22%, 95%CI, 8.07-10.44%; girls: 4.66%, 95% CI, 3.84-5.54%; <i>p</i> < 0.001), but no significant difference was found in the prevalence across different writing systems (alphabetic scripts: 7.26%, 95%CI, 5.94-8.71%; logographic scripts: 6.97%, 95%CI, 5.86-8.16%; <i>p</i> > 0.05) or across different orthographic depths (shallow: 7.13%, 95% CI, 5.23-9.30%; deep: 7.55%, 95% CI, 4.66-11.04%; <i>p</i> > 0.05). It is worth noting that most articles had small sample sizes with diverse operational definitions, making comparisons challenging.<h4>Conclusions</h4>This study provides an estimation of worldwide DD prevalence in primary school children. The prevalence was higher in boys than in girls but was not significantly different across different writing systems."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "english_reading_pedagogy_ltr_orthography_el_adult",
+      "pmcid": "PMC6328448",
+      "pmid": "30662416",
+      "doi": "10.3389/fpsyg.2018.02534",
+      "title": "Cracking the Code: The Impact of Orthographic Transparency and Morphological-Syllabic Complexity on Reading and Developmental Dyslexia.",
+      "published": "2019-01-04",
+      "authors": "Borleffs E, Maassen BAM, Lyytinen H, Zwarts F.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC6328448",
+      "abstract": "Reading is an essential skill in modern societies, yet not all learners necessarily become proficient readers. Theoretical concepts (e.g., the orthographic depth hypothesis; the grain size theory) as well as empirical evidence suggest that certain orthographies are easier to learn than others. The present paper reviews the literature on orthographic transparency, morphological complexity, and syllabic complexity of alphabetic languages. These notions are elaborated to show that differences in reading acquisition reflect fundamental differences in the nature of the phonological recoding and reading strategies developing in response to the specific orthography to be learned. The present paper provides a narrative, cross-linguistic and integrated literature review, thereby contributing to the development of universal reading models and at the same time pointing out the important differences between orthographies at the more detailed level. Our review also yields suggestions to devise language-specific instruction and interventions for the development of the specific reading strategies required by the characteristics of the orthography being acquired."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "english_reading_pedagogy_ltr_orthography_el_adult",
+      "pmcid": "PMC8156942",
+      "pmid": "34068951",
+      "doi": "10.3390/brainsci11050631",
+      "title": "The Polygenic Nature and Complex Genetic Architecture of Specific Learning Disorder.",
+      "published": "2021-05-14",
+      "authors": "Georgitsi M, Dermitzakis I, Soumelidou E, Bonti E.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC8156942",
+      "abstract": "Specific Learning Disorder (SLD) is a multifactorial, neurodevelopmental disorder which may involve persistent difficulties in reading (dyslexia), written expression and/or mathematics. Dyslexia is characterized by difficulties with speed and accuracy of word reading, deficient decoding abilities, and poor spelling. Several studies from different, but complementary, scientific disciplines have investigated possible causal/risk factors for SLD. Biological, neurological, hereditary, cognitive, linguistic-phonological, developmental and environmental factors have been incriminated. Despite worldwide agreement that SLD is highly heritable, its exact biological basis remains elusive. We herein present: (a) an update of studies that have shaped our current knowledge on the disorder's genetic architecture; (b) a discussion on whether this genetic architecture is 'unique' to SLD or, alternatively, whether there is an underlying common genetic background with other neurodevelopmental disorders; and, (c) a brief discussion on whether we are at a position of generating meaningful correlations between genetic findings and anatomical data from neuroimaging studies or specific molecular/cellular pathways. We conclude with open research questions that could drive future research directions."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "english_reading_pedagogy_ltr_orthography_el_adult",
+      "pmcid": "PMC6895138",
+      "pmid": "31849595",
+      "doi": "10.3389/fnins.2019.01287",
+      "title": "Children With Dyslexia and Familial Risk for Dyslexia Present Atypical Development of the Neuronal Phonological Network.",
+      "published": "2019-11-29",
+      "authors": "Łuniewska M, Chyl K, Dębska A, Banaszkiewicz A, Żelechowska A, Marchewka A, Grabowska A, Jednoróg K.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC6895138",
+      "abstract": "Learning to read changes the brain language system. Phonological processing is the language domain most crucial for reading, but it is still unknown how reading acquisition modifies the neural phonological network in children who either develop dyslexia or are at risk of dyslexia. For the two first years of formal education, we followed 90 beginning readers with (<i>n</i> = 55) and without (<i>n</i> = 35) familial risk of dyslexia who became typical readers (<i>n</i> = 70) or developed dyslexia (<i>n</i> = 20). We used functional magnetic resonance imaging to identify the neural correlates of phonological awareness using an auditory rhyme judgment task. This task was applied when participants were starting formal education, and repeated 2 years later. By applying two alternative group splits, we analyzed the effects of dyslexia and the effects of familial risk of dyslexia separately. We found that the phonological brain network undergoes reorganization during the first 2 years of formal education. This process proceeds differently depending on the presence of a familial history of dyslexia and reading impairment. Typical readers without risk for dyslexia activate structures responsible for phonological processing already at the beginning of literacy. This group shows reduced brain activation over time during phonological processing, perhaps due to automatization of phonological skills. Children who develop reading impairment present a delay in the development of phonological structures such as the bilateral superior temporal gyri, left middle temporal gyrus, right insula and right frontal cortex, where we observed time and group interaction. Finally, typical readers with familial risk of dyslexia also present an atypical development of the neural phonological structures, visible both at the beginning of reading instruction and 2 years later. These children used a presumably efficient neural mechanism of phonological processing, based on the activation of the precentral and postcentral gyri, and achieved a typical level of phonological awareness."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "english_reading_pedagogy_ltr_orthography_el_adult",
+      "pmcid": "PMC3058530",
+      "pmid": "21475679",
+      "doi": "10.1007/s11145-010-9232-4",
+      "title": "Cognitive and linguistic factors in reading acquisition.",
+      "published": "2010-05-13",
+      "authors": "Verhoeven L, Reitsma P, Siegel LS.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC3058530",
+      "abstract": ""
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "poetics_prosody_syntactic_processing",
+      "pmcid": "PMC3813894",
+      "pmid": "24198765",
+      "doi": "10.3389/fnsys.2013.00068",
+      "title": "Rhythmic cognition in humans and animals: distinguishing meter and pulse perception.",
+      "published": "2013-10-31",
+      "authors": "Fitch WT.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC3813894",
+      "abstract": "This paper outlines a cognitive and comparative perspective on human rhythmic cognition that emphasizes a key distinction between pulse perception and meter perception. Pulse perception involves the extraction of a regular pulse or \"tactus\" from a stream of events. Meter perception involves grouping of events into hierarchical trees with differing levels of \"strength\", or perceptual prominence. I argue that metrically-structured rhythms are required to either perform or move appropriately to music (e.g., to dance). Rhythms, from this metrical perspective, constitute \"trees in time.\" Rhythmic syntax represents a neglected form of musical syntax, and warrants more thorough neuroscientific investigation. The recent literature on animal entrainment clearly demonstrates the capacity to extract the pulse from rhythmic music, and to entrain periodic movements to this pulse, in several parrot species and a California sea lion, and a more limited ability to do so in one chimpanzee. However, the ability of these or other species to infer hierarchical rhythmic trees remains, for the most part, unexplored (with some apparent negative results from macaques). The results from this animal comparative research, combined with new methods to explore rhythmic cognition neurally, provide exciting new routes for understanding not just rhythmic cognition, but hierarchical cognition more generally, from a biological and neural perspective."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "poetics_prosody_syntactic_processing",
+      "pmcid": "PMC3439120",
+      "pmid": "22973254",
+      "doi": "10.3389/fpsyg.2012.00327",
+      "title": "Music and early language acquisition.",
+      "published": "2012-09-11",
+      "authors": "Brandt A, Gebrian M, Slevc LR.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC3439120",
+      "abstract": "Language is typically viewed as fundamental to human intelligence. Music, while recognized as a human universal, is often treated as an ancillary ability - one dependent on or derivative of language. In contrast, we argue that it is more productive from a developmental perspective to describe spoken language as a special type of music. A review of existing studies presents a compelling case that musical hearing and ability is essential to language acquisition. In addition, we challenge the prevailing view that music cognition matures more slowly than language and is more difficult; instead, we argue that music learning matches the speed and effort of language acquisition. We conclude that music merits a central place in our understanding of human development."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "poetics_prosody_syntactic_processing",
+      "pmcid": "PMC4686839",
+      "pmid": "26733848",
+      "doi": "10.3389/fnhum.2015.00672",
+      "title": "Awareness of Rhythm Patterns in Speech and Music in Children with Specific Language Impairments.",
+      "published": "2015-12-22",
+      "authors": "Cumming R, Wilson A, Leong V, Colling LJ, Goswami U.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC4686839",
+      "abstract": "Children with specific language impairments (SLIs) show impaired perception and production of language, and also show impairments in perceiving auditory cues to rhythm [amplitude rise time (ART) and sound duration] and in tapping to a rhythmic beat. Here we explore potential links between language development and rhythm perception in 45 children with SLI and 50 age-matched controls. We administered three rhythmic tasks, a musical beat detection task, a tapping-to-music task, and a novel music/speech task, which varied rhythm and pitch cues independently or together in both speech and music. Via low-pass filtering, the music sounded as though it was played from a low-quality radio and the speech sounded as though it was muffled (heard \"behind the door\"). We report data for all of the SLI children (N = 45, IQ varying), as well as for two independent subgroupings with intact IQ. One subgroup, \"Pure SLI,\" had intact phonology and reading (N = 16), the other, \"SLI PPR\" (N = 15), had impaired phonology and reading. When IQ varied (all SLI children), we found significant group differences in all the rhythmic tasks. For the Pure SLI group, there were rhythmic impairments in the tapping task only. For children with SLI and poor phonology (SLI PPR), group differences were found in all of the filtered speech/music AXB tasks. We conclude that difficulties with rhythmic cues in both speech and music are present in children with SLIs, but that some rhythmic measures are more sensitive than others. The data are interpreted within a \"prosodic phrasing\" hypothesis, and we discuss the potential utility of rhythmic and musical interventions in remediating speech and language difficulties in children."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "poetics_prosody_syntactic_processing",
+      "pmcid": "PMC3560350",
+      "pmid": "23386837",
+      "doi": "10.3389/fpsyg.2013.00010",
+      "title": "Aesthetic and emotional effects of meter and rhyme in poetry.",
+      "published": "2013-01-31",
+      "authors": "Obermeier C, Menninghaus W, von Koppenfels M, Raettig T, Schmidt-Kassow M, Otterbein S, Kotz SA.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC3560350",
+      "abstract": "Metrical patterning and rhyme are frequently employed in poetry but also in infant-directed speech, play, rites, and festive events. Drawing on four line-stanzas from nineteenth and twentieth German poetry that feature end rhyme and regular meter, the present study tested the hypothesis that meter and rhyme have an impact on aesthetic liking, emotional involvement, and affective valence attributions. Hypotheses that postulate such effects have been advocated ever since ancient rhetoric and poetics, yet they have barely been empirically tested. More recently, in the field of cognitive poetics, these traditional assumptions have been readopted into a general cognitive framework. In the present experiment, we tested the influence of meter and rhyme as well as their interaction with lexicality in the aesthetic and emotional perception of poetry. Participants listened to stanzas that were systematically modified with regard to meter and rhyme and rated them. Both rhyme and regular meter led to enhanced aesthetic appreciation, higher intensity in processing, and more positively perceived and felt emotions, with the latter finding being mediated by lexicality. Together these findings clearly show that both features significantly contribute to the aesthetic and emotional perception of poetry and thus confirm assumptions about their impact put forward by cognitive poetics. The present results are explained within the theoretical framework of cognitive fluency, which links structural features of poetry with aesthetic and emotional appraisal."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "poetics_prosody_syntactic_processing",
+      "pmcid": "PMC6851814",
+      "pmid": "31237365",
+      "doi": "10.1111/nyas.14166",
+      "title": "Rhythm in speech and animal vocalizations: a cross-species perspective.",
+      "published": "2019-06-25",
+      "authors": "Ravignani A, Dalla Bella S, Falk S, Kello CT, Noriega F, Kotz SA.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC6851814",
+      "abstract": "Why does human speech have rhythm? As we cannot travel back in time to witness how speech developed its rhythmic properties and why humans have the cognitive skills to process them, we rely on alternative methods to find out. One powerful tool is the comparative approach: studying the presence or absence of cognitive/behavioral traits in other species to determine which traits are shared between species and which are recent human inventions. Vocalizations of many species exhibit temporal structure, but little is known about how these rhythmic structures evolved, are perceived and produced, their biological and developmental bases, and communicative functions. We review the literature on rhythm in speech and animal vocalizations as a first step toward understanding similarities and differences across species. We extend this review to quantitative techniques that are useful for computing rhythmic structure in acoustic sequences and hence facilitate cross-species research. We report links between vocal perception and motor coordination and the differentiation of rhythm based on hierarchical temporal structure. While still far from a complete cross-species perspective of speech rhythm, our review puts some pieces of the puzzle together."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "subtopic": "poetics_prosody_syntactic_processing",
+      "pmcid": "PMC5666296",
+      "pmid": "29163276",
+      "doi": "10.3389/fpsyg.2017.01894",
+      "title": "A Joint Prosodic Origin of Language and Music.",
+      "published": "2017-10-30",
+      "authors": "Brown S.",
+      "journal": null,
+      "url": "https://europepmc.org/article/PMC/PMC5666296",
+      "abstract": "Vocal theories of the origin of language rarely make a case for the precursor functions that underlay the evolution of speech. The vocal expression of emotion is unquestionably the best candidate for such a precursor, although most evolutionary models of both language and speech ignore emotion and prosody altogether. I present here a model for a joint prosodic precursor of language and music in which ritualized group-level vocalizations served as the ancestral state. This precursor combined not only affective and intonational aspects of prosody, but also holistic and combinatorial mechanisms of phrase generation. From this common stage, there was a bifurcation to form language and music as separate, though homologous, specializations. This separation of language and music was accompanied by their (re)unification in songs with words."
+    },
+    {
+      "source_db": "arXiv",
+      "subtopic": "computational_linguistics_grammar_poetics",
+      "id": "2308.07081v1",
+      "title": "Aesthetics of Sanskrit Poetry from the Perspective of Computational Linguistics: A Case Study Analysis on Siksastaka",
+      "published": "2023-08-14T11:26:25Z",
+      "authors": [
+        "Jivnesh Sandhan",
+        "Amruta Barbadikar",
+        "Malay Maity",
+        "Pavankumar Satuluri",
+        "Tushar Sandhan",
+        "Ravi M. Gupta"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2308.07081v1",
+      "url": "https://arxiv.org/abs/2308.07081v1",
+      "doi": null,
+      "abstract": "Sanskrit poetry has played a significant role in shaping the literary and cultural landscape of the Indian subcontinent for centuries. However, not much attention has been devoted to uncovering the hidden beauty of Sanskrit poetry in computational linguistics. This article explores the intersection of Sanskrit poetry and computational linguistics by proposing a roadmap of an interpretable framework to analyze and classify the qualities and characteristics of fine Sanskrit poetry. We discuss the rich tradition of Sanskrit poetry and the significance of computational linguistics in automatically identifying the characteristics of fine poetry. The proposed framework involves a human-in-the-loop approach that combines deterministic aspects delegated to machines and deep semantics left to human experts. We provide a deep analysis of Siksastaka, a Sanskrit poem, from the perspective of 6 prominent kavyashastra schools, to illustrate the proposed framework. Additionally, we provide compound, dependency, anvaya (prose order linearised form), meter, rasa (mood), alankar (figure of speech), and riti (writing style) annotations for Siksastaka and a web application to illustrate the poem's analysis and annotations. Our key contributions include the proposed framework, the analysis of Siksastaka, the annotations and the web application for future research. Link for interactive analysis: https://sanskritshala.github.io/shikshastakam/"
+    },
+    {
+      "source_db": "arXiv",
+      "subtopic": "computational_linguistics_grammar_poetics",
+      "id": "2109.07148v1",
+      "title": "Semantics of European poetry is shaped by conservative forces: The relationship between poetic meter and meaning in accentual-syllabic verse",
+      "published": "2021-09-15T08:20:01Z",
+      "authors": [
+        "Artjoms Šeļa",
+        "Petr Plecháč",
+        "Alie Lassche"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2109.07148v1",
+      "url": "https://arxiv.org/abs/2109.07148v1",
+      "doi": "10.1371/journal.pone.0266556",
+      "abstract": "Recent advances in cultural analytics and large-scale computational studies of art, literature and film often show that long-term change in the features of artistic works happens gradually. These findings suggest that conservative forces that shape creative domains might be underestimated. To this end, we provide the first large-scale formal evidence of the persistent association between poetic meter and semantics in 18-19th European literatures, using Czech, German and Russian collections with additional data from English poetry and early modern Dutch songs. Our study traces this association through a series of clustering experiments using the abstracted semantic features of 150,000 poems. With the aid of topic modeling we infer semantic features for individual poems. Texts were also lexically simplified across collections to increase generalizability and decrease the sparseness of word frequency distributions. Topics alone enable recognition of the meters in each observed language, as may be seen from highly robust clustering of same-meter samples (median Adjusted Rand Index between 0.48 and 1). In addition, this study shows that the strength of the association between form and meaning tends to decrease over time. This may reflect a shift in aesthetic conventions between the 18th and 19th centuries as individual innovation was increasingly favored in literature. Despite this decline, it remains possible to recognize semantics of the meters from past or future, which suggests the continuity of semantic traditions while also revealing the historical variability of conditions across languages. This paper argues that distinct metrical forms, which are often copied in a language over centuries, also maintain long-term semantic inertia in poetry. Our findings, thus, highlight the role of the formal features of cultural items in influencing the pace and shape of cultural evolution."
+    },
+    {
+      "source_db": "arXiv",
+      "subtopic": "computational_linguistics_grammar_poetics",
+      "id": "2403.12392v1",
+      "title": "AraPoemBERT: A Pretrained Language Model for Arabic Poetry Analysis",
+      "published": "2024-03-19T02:59:58Z",
+      "authors": [
+        "Faisal Qarah"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2403.12392v1",
+      "url": "https://arxiv.org/abs/2403.12392v1",
+      "doi": null,
+      "abstract": "Arabic poetry, with its rich linguistic features and profound cultural significance, presents a unique challenge to the Natural Language Processing (NLP) field. The complexity of its structure and context necessitates advanced computational models for accurate analysis. In this paper, we introduce AraPoemBERT, an Arabic language model pretrained exclusively on Arabic poetry text. To demonstrate the effectiveness of the proposed model, we compared AraPoemBERT with 5 different Arabic language models on various NLP tasks related to Arabic poetry. The new model outperformed all other models and achieved state-of-the-art results in most of the downstream tasks. AraPoemBERT achieved unprecedented accuracy in two out of three novel tasks: poet's gender classification (99.34\\% accuracy), and poetry sub-meter classification (97.79\\% accuracy). In addition, the model achieved an accuracy score in poems' rhyme classification (97.73\\% accuracy) which is almost equivalent to the best score reported in this study. Moreover, the proposed model significantly outperformed previous work and other comparative models in the tasks of poems' sentiment analysis, achieving an accuracy of 78.95\\%, and poetry meter classification (99.03\\% accuracy), while significantly expanding the scope of these two problems. The dataset used in this study, contains more than 2.09 million verses collected from online sources, each associated with various attributes such as meter, sub-meter, poet, rhyme, and topic. The results demonstrate the effectiveness of the proposed model in understanding and analyzing Arabic poetry, achieving state-of-the-art results in several tasks and outperforming previous works and other language models included in the study. AraPoemBERT model is publicly available on \\url{https://huggingface.co/faisalq}."
+    },
+    {
+      "source_db": "arXiv",
+      "subtopic": "computational_linguistics_grammar_poetics",
+      "id": "2603.11254v1",
+      "title": "Artificial Intelligence for Sentiment Analysis of Persian Poetry",
+      "published": "2026-03-11T19:34:23Z",
+      "authors": [
+        "Arash Zargar",
+        "Abolfazl Moshiri",
+        "Mitra Shafaei",
+        "Shabnam Rahimi-Golkhandan",
+        "Mohamad Tavakoli-Targhi",
+        "Farzad Khalvati"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2603.11254v1",
+      "url": "https://arxiv.org/abs/2603.11254v1",
+      "doi": null,
+      "abstract": "Recent advancements of the Artificial Intelligence (AI) have led to the development of large language models (LLMs) that are capable of understanding, analysing, and creating textual data. These language models open a significant opportunity in analyzing the literature and more specifically poetry. In the present work, we employ multiple Bidirectional encoder representations from transformers (BERT) and Generative Pre-trained Transformer (GPT) based language models to analyze the works of two prominent Persian poets: Jalal al-Din Muhammad Rumi (Rumi) and Parvin E'tesami. The main objective of this research is to investigate the capability of the modern language models in grasping complexities of the Persian poetry and explore potential correlations between the poems' sentiment and their meters. Our findings in this study indicates that GPT4o language model can reliably be used in analysis of Persian poetry. Furthermore, the results of our sentiment analysis revealed that in general, Rumi's poems express happier sentiments compared to Parvin E'tesami's poems. Furthermore, comparing the utilization of poetic meters highlighted Rumi's poems superiority in using meters to express a wider variety of sentiments. These findings are significant as they confirm that LLMs can be effectively applied in conducting computer-based semantic studies, where human interpretations are not required, and thereby significantly reducing potential biases in the analysis."
+    },
+    {
+      "source_db": "arXiv",
+      "subtopic": "computational_linguistics_grammar_poetics",
+      "id": "1807.03491v1",
+      "title": "Deep-speare: A Joint Neural Model of Poetic Language, Meter and Rhyme",
+      "published": "2018-07-10T06:26:24Z",
+      "authors": [
+        "Jey Han Lau",
+        "Trevor Cohn",
+        "Timothy Baldwin",
+        "Julian Brooke",
+        "Adam Hammond"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/1807.03491v1",
+      "url": "https://arxiv.org/abs/1807.03491v1",
+      "doi": null,
+      "abstract": "In this paper, we propose a joint architecture that captures language, rhyme and meter for sonnet modelling. We assess the quality of generated poems using crowd and expert judgements. The stress and rhyme models perform very well, as generated poems are largely indistinguishable from human-written poems. Expert evaluation, however, reveals that a vanilla language model captures meter implicitly, and that machine-generated poems still underperform in terms of readability and emotion. Our research shows the importance expert evaluation for poetry generation, and that future research should look beyond rhyme/meter and focus on poetic language."
+    }
+  ]
+}

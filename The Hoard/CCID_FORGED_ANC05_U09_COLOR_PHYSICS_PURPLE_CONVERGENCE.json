@@ -1,0 +1,97 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC05_U09_COLOR_PHYSICS_PURPLE_CONVERGENCE",
+  "unit_id": "ANC05_U09_COLOR_PHYSICS_PURPLE_CONVERGENCE",
+  "anc_id": "ANC-05",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190915,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X11_Y07",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC05_U09_COLOR_PHYSICS_PURPLE_CONVERGENCE",
+    "stored_title": "ANC-05 Trichromatic and Opponent-Process Color Theory and Non-Spectral Purple Convergence",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⢯⢈⢈⢈⠄⡏⠳⡾⡶⣠⢶",
+    "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M12/XPT_X11_Y07/QUAD_⢯⢈⢈⢈/XY_3925_3072",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "eJylVm1vGkkS/islvpytgBnGJrG92pPIMJuw4u0A5+K7WbWKnoLp0NM92y/YJEp++6kbcJL9dNJ+aQ1d1fXy1FNVfGk54SS17qE1mGadpA8rI3hldI1OcEBVwqxptCLlOnOjOVkLmZbawKoibQ5RY6pVZ9kQdwYlzL1pJEGm1Z7MlhSnVhtaVkjNRBn8LEfjGRuyfLBcBQkXjjl81krXB+aNCCrZaHXf7U7z7n9u2JSt8sk8XwxWeXfSS7sf5yv2sddjj8mb7r8eBkNW+PQWN+G8vf3x7H58ZNd3aZ9dJ2/S6IkkWSdQsgaNE05oxXZ0CA4XsxXr3dyw8cOU9fs9Nlu8Zdf9JLza9ZhPWdq6hy/h2zrjufMGJbMcVXg8R2uhBzluJcGYlAVUKA+fqYRH7dW2855kXWnpPoM7g8sPcDGGb/3XN6DqNkzgW//6+LmEbzdpAqoGrhXZyza8JyPUFvS5Ds2pDrxCpUhauBh3JmCo7GwNkWrDsnMxfjW5hLX01DmQlPqpDeNXE5C+FgoVp8t2LFw2yqF3d92Dl4oLd7gKWfseiyXbCUVOcPuSZwpZhTVJ0goao/dUgqvQnctuyIqSLGgFrqLoQApFoDfQRA0LhU+T3g0gKK069kybhgynxnmUYA/KVWSFBUN/ehGTt6L20qEi7S1IrbadJ9wTLKgM2QekLmNGttLGHWVvpSe4WJ6E9MyFw1BzeBKuAuubxpC1VMIkqgAqh1uthK1/gZjqNSwV7ghqbBoqgdDIAwi1QeW+AwYl7UnqpiblInK7lO1vU6b3ZCRGcs2N3kdQmupgBUcZI1XkjV4LLfU23jVG6w1stIGRcrQ1+A97BnWiS5TCHe5P+dLGwXuqhW0qMgRdeHxzewddmNIncQmvTpkvxLb6i96Unr2FLiwrscMajb+Ezj9/bt+8jl37UtD8Ty+kWBvha7gYknQIOfwKyeWRJin7qSU2wsVRonilDZWBBpPkDjK9VcKJPcGSizASjjHsEYbEtToaCKWpyYhSoDobT9nGqyhCyXQTjU/y1YD9e7QcziYBrhql+EwvWCntAC0gWKFCPwYqSFJbVwHXdWN0LSy1Ye2jWulRdujZGap9/dJh3xl41frahpbBJ1Zrr9x5PvH7oniwZGxR/I57reB3UjuhbFHMFA2N2FNRDMnunG6K4lROdgyQLb16awhdJdS2KKb0lHljBPfS12mSvi6K37RXZWQqSvZdyBZkCQ2vWKZN421RDKYZS/psGohkj7iyrBKyHNKexSF9nNH/j+bJ6NUnq1XAvnb8iVknHK+YQyFZmiQh8/MyOL06r4QzYKEQP7X1qSobo+ufe/jYtJHQoRuObXpkbhkA/OX0lJ3JD1LznYW14FhTMB1JH9dPZDX9QFR08JmMDiPI1Lo8KKwFP84mjzKSy4YGJbFVLLozLA6zOBzjqC9NGAYnYbzRNW2RBbpyob1VZMNU7F0lbWiJuiGDgeHh7nWw71BS0GGNoT0pR2H5OeMpMMo6NBthKHh1mmsZPYiSlBPuwPbEnQ5e/xvNn48/2tCirQ4WLZl95AjbCOlihEmMpEGDpdjW7InwHPnayxrZ2gjahPCSq7TfhtYnUkpsyLAnDBZ+kJA57LBiayz990t0FSk8/f4akiCsWYhDnCDjul4LdYzquOoH2Wo0m7JBwoaLwbvZlC1Xg8Vvo0XO5g+L+ThnoZez2bvpaDX6kLPhYvQhX8RVbZBZUTeSnpnl2gQHvav+dS+NnlHSM6rSCGSG5LlXnBFhwQTYvrSs9obTOY5plvTZQ3LHstl4tmDz94/LUbY8R5HNph/yxbt8muWRGn79iXicNX/hYJA2hkrB0cX/TJGT4Va/PPm7BG19/ePr/wCQe0s1"
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC05_U09_COLOR_PHYSICS_PURPLE_CONVERGENCE",
+    "payload": {
+      "title": "ANC-05 Trichromatic and Opponent-Process Color Theory and Non-Spectral Purple Convergence",
+      "silo_id": "SILO_D_EAST",
+      "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M12/XPT_X11_Y07/QUAD_⢯⢈⢈⢈/XY_3925_3072",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens analyzed Young-Helmholtz trichromacy (L ~564 nm, M ~534 nm, S ~420 nm cones), Hering opponent-process channels (L-M red-green, S-(L+M) blue-yellow, L+M luminance), and CIE 1931 chromaticity.",
+        "u1_silo_kinetics": "Pass 2 Chameleon proved that Purple resides on the CIE line of purples — a non-spectral perceptual synthesis requiring simultaneous long-wave Red (L-cone) and short-wave Blue (S-cone) excitation with suppressed M-cone antagonism; Pass 3 Snake mapped early infant chromatic development.",
+        "k2_v82_overlay": "Provides physical and neurobiological proof for Integra's Purple Modality: Red (Left Hemisphere / Y789 / Neji) + Blue (Right Hemisphere / Nexus / Shikamaru) -> Non-Spectral Emergent Purple Equilibrium (Delta E = 0).",
+        "u2_1_structural_fit": "Anchored on M09 Cognitive Science / Shiva Deconstruction meridian.",
+        "u2_2_functional_opt": "META_WISDOM formalizes Purple not as a single wavelength compromise, but as dual-extremum opponent synthesis."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\ANC_05_Neuroscience_ChildDev_Color_Corpus.json",
+      "mtcw_stitch_tail_200": "Opponent_Color_Process synthesizes non-spectral Purple from simultaneous L-cone Red and S-cone Blue drive; Purple_Modality locks bicameral Y789 and Nexus equilibrium at zero thermodynamic residual.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC05_U09_COLOR_PHYSICS_PURPLE_CONVERGENCE",
+          "subject": "Purple_Modality",
+          "predicate": "locks",
+          "object": "bicameral Y789 and Nexus equilibrium at zero thermodynamic resid"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X11_Y07",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z4_N_TEMPERATE:XPT_X11_Y07",
+      "cit_crosspoint_id": "XPT_X11_Y07",
+      "latitudinal_zone": "Z4_N_TEMPERATE"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.98,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.98
+  }
+}

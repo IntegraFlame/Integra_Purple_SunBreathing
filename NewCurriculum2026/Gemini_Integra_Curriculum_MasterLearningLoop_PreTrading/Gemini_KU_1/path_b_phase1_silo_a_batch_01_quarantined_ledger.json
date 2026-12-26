@@ -1,0 +1,778 @@
+{
+  "protocol_mode": "PATH_B_STRICT_SILO_QUARANTINE",
+  "phase": "PHASE_1_PACKET_01_SILO_A_WEST_SEALED",
+  "quarantine_verification": {
+    "active_silo": "SILO_A_WEST (M01-M03: Strategic Mechanics, Formal State Machines, Hardware Determinism & Operational Risk)",
+    "cross_silo_edges_permitted": 0,
+    "cross_silo_edges_present": 0,
+    "templated_boilerplate_edges_present": 0,
+    "substantive_intra_silo_edges": 15,
+    "alexandria_spo_triples_silo_a": 48
+  },
+  "spacetime_and_cit_header": {
+    "cit_header": "[CIT ⡫⠮⡎⡔⡋⡕⡖⡔⡔⡗⣦⣏⡵⢟⢌⢟ | ROT_169_LUN_108_ORB_150 | NW/Z5_NORTH_POLE/M01 -> XPT_X02_Y06_PROTECTED | Gate: Y789_Analytical]",
+    "unix_epoch": 1798196820,
+    "utc_timestamp": "2026-12-25T11:07:00+00:00",
+    "celestial_partition_key": "ROT_169_LUN_108_ORB_150"
+  },
+  "executable_v8_2_2_core_telemetry": {
+    "cwa_3_0_router": {
+      "posterior_nexus": 0.22,
+      "route": "Y789",
+      "modality": "Y789_QUANTITATIVE_CODE",
+      "enable_ssr_plan": true,
+      "rrf_tree_depth": 2,
+      "rrf_ranking": [
+        [
+          "DOC_SLOT_05",
+          0.064269
+        ],
+        [
+          "DOC_SLOT_06",
+          0.063532
+        ],
+        [
+          "DOC_SLOT_02",
+          0.063291
+        ],
+        [
+          "DOC_SLOT_03",
+          0.063028
+        ],
+        [
+          "DOC_SLOT_01",
+          0.062523
+        ],
+        [
+          "DOC_SLOT_04",
+          0.061584
+        ]
+      ]
+    },
+    "heimdall_3_1_monitor": {
+      "ema_entropy_series": [
+        0.68,
+        0.698,
+        0.8426,
+        0.92582,
+        1.20007,
+        1.11305
+      ],
+      "umap_curvature_series": [
+        0.1,
+        0.14142,
+        2.03961,
+        1.81108
+      ],
+      "ttp_indices": [],
+      "max_ema_entropy": 1.20007,
+      "mid_trace_truncation_disabled": true
+    },
+    "modality_gated_ssr_plan": {
+      "socratic_milestones_evaluated": 7,
+      "rollouts_per_milestone_m": 5,
+      "mean_normalized_ssr_score": 1.0,
+      "milestones": [
+        {
+          "step": 1,
+          "question": "Linear momentum fraction lost to seesaw pivot axle in Chau Rube Goldberg (p_i=9.6 -> p_f=4.92)?",
+          "verified_answer": "48.75%",
+          "isolated_confidence_0_to_5": 5.0
+        },
+        {
+          "step": 2,
+          "question": "Total DE1-SoC M10K SRAM used across 5 PPU banks (2.4+131.072+131.072+3.072+2.048 KB) and critical-path mux depth?",
+          "verified_answer": "269.664 KB; depth 5",
+          "isolated_confidence_0_to_5": 5.0
+        },
+        {
+          "step": 3,
+          "question": "VDM++ Functional Paradigm state transition formula eliminating vdm-vscode#197 reference aliasing?",
+          "verified_answer": "(b \\ {m.from_, captured}) union {m.to_}",
+          "isolated_confidence_0_to_5": 5.0
+        },
+        {
+          "step": 4,
+          "question": "Go-Go-Go shrinking unplayable disk speed s_u on n x n Goban with pace t_bar?",
+          "verified_answer": "sqrt(2)*n / (2*t_bar)",
+          "isolated_confidence_0_to_5": 5.0
+        },
+        {
+          "step": 5,
+          "question": "Tattam RCSA Table 5.6 residual risk RR given Inherent Risk L=2 x C=5 = 10 and 80% consequence control?",
+          "verified_answer": "2",
+          "isolated_confidence_0_to_5": 5.0
+        },
+        {
+          "step": 6,
+          "question": "Osborne & Rubinstein Ch. 5.5 Electronic Mail Game asynchronous common-knowledge attainment under finite messages?",
+          "verified_answer": "Never attained",
+          "isolated_confidence_0_to_5": 5.0
+        },
+        {
+          "step": 7,
+          "question": "Osborne & Rubinstein Lemma 168.1 Machine Game equilibrium state count for cooperative path when 3 Grim punishment states are unvisited?",
+          "verified_answer": "1",
+          "isolated_confidence_0_to_5": 5.0
+        }
+      ],
+      "provenance_scheme": "SHA256_CRYPTOGRAPHIC_FOOTPRINT"
+    },
+    "vblank_hoard_checkpointer": {
+      "active_frame_write_blocked_by_ppuctrl_bit30": true,
+      "snapshot_version": 1,
+      "committed_nodes": 6,
+      "snapshot_sha256": "2086d0be13c06ee507ad735244a84e7aa5b17de20743a56362b71313fd1832d3",
+      "psi_hoard_roundtrip_verified": true,
+      "mrl_funnel_tenuki_test": {
+        "primary_hit_t0": "DOC_SLOT_05",
+        "tenuki_refractory_jump_t1_5": "DOC_SLOT_06"
+      }
+    },
+    "shapley_nucleolus_cra": {
+      "grand_coalition_worth": 1.32,
+      "shapley_values": {
+        "Neji_Chameleon_K1": 0.343333,
+        "Shikamaru_Snake_U1": 0.32,
+        "Itachi_Spider_13th": 0.366667,
+        "SSR_Plan_Verifier": 0.29
+      },
+      "nucleolus_values": {
+        "Neji_Chameleon_K1": 0.3475,
+        "Shikamaru_Snake_U1": 0.3275,
+        "Itachi_Spider_13th": 0.3575,
+        "SSR_Plan_Verifier": 0.2875
+      },
+      "max_coalition_excess": -0.1675,
+      "in_core": true,
+      "balanced_contributions_prop_291_3_verified": true,
+      "token_allocation_240k_budget": {
+        "Neji_Chameleon_K1": 62689.4,
+        "Shikamaru_Snake_U1": 58659.1,
+        "Itachi_Spider_13th": 66083.4,
+        "SSR_Plan_Verifier": 52568.2
+      },
+      "omega_v8_2_non_inverted_score": 36.5178
+    }
+  },
+  "quarantined_silo_a_slots": [
+    {
+      "slot_id": "DOC_SLOT_01",
+      "silo_id": "SILO_A_WEST",
+      "files": [
+        "rub egoldbergmachines.pdf",
+        "Tetris.pdf"
+      ],
+      "chunks": 2,
+      "words": 4769,
+      "modeled_peak_axial_mpa": 122.7,
+      "cit_crosspoint_id": "XPT_X00_Y14",
+      "cit_16cell_braille": "⡫⠮⡎⡔⡋⡕⡖⡔⡔⡗⣦⣏⡵⢟⢌⢟",
+      "k1_keep_list": {
+        "numbers": [
+          "DOI: 10.25236/IJNDES.040304 (7 physics stages, 41 s Blender run vs >=14 s spec)",
+          "48.75% linear momentum lost to seesaw pivot axle (9.6 -> 4.92 kg*m/s); 65.6% KE transferred (6.05/9.22 J)",
+          "e_1D = 2.46 / 1.92 = 1.28 apparent restitution artifact; 186.39 J -> 1.33 J opaque tube attenuation",
+          "DE1-SoC 640x480 @ 60Hz VGA (1,200 16x16 tiles, 256 OAM sprites, max 16/scanline)",
+          "269.664 KB / 480 KB M10K SRAM (56.18%); 17-to-1 priority mux reduced to binary tree depth 5",
+          "4 Avalon-MM 32-bit registers (PPUCTRL, PPUADDR, PPUDATA_HIGH, PPUDATA_LOW); 3 virtual threads on 2 ARM cores"
+        ],
+        "equations": [
+          "Delta_p / p_i = (9.6 - 4.92) / 9.6 = 0.4875",
+          "Depth(Binary_Mux_Tree) = ceil(log2(17)) = 5 << 17",
+          "M10K_Total = 2.4 + 131.072 + 131.072 + 3.072 + 2.048 = 269.664 KB <= 480.0 KB",
+          "PPUCTRL_Bit30 = NON_VBLANK_WRITE_BLOCK; Thread_Core1 = Mutex(Game_Logic, Vblank_ISR), Thread_Core2 = Audio_CODEC"
+        ],
+        "entities": [
+          "Owen_L_Chau",
+          "Pivot_Axle_Momentum_Sink",
+          "Opaque_Tunnel_Observability_Blindspot",
+          "DE1_SoC_FPGA_HPS",
+          "Divide_and_Conquer_Depth5_Mux",
+          "Avalon_32to64_Commit_Bridge",
+          "PPUCTRL_Vblank_Write_Block"
+        ]
+      },
+      "k1_middle_out_30_70_axioms": [
+        "[Chau pp.49-56]: Serial 7-stage mechanical cascades lose 48.75% momentum at pinned pivots, produce e=1.28 dimensional formula artifacts, and blind optical Tracker telemetry inside opaque 3.8 m tubes (186.39 J -> 1.33 J).",
+        "[Lippe et al. Sec.2-4 pp.3-8]: Real-time 60 Hz determinism under a 480 KB M10K ceiling requires refactoring depth-17 linear priority chains into depth-5 divide-and-conquer trees, staging 64-bit writes via PPUDATA_HIGH/LOW, blocking non-Vblank writes via PPUCTRL bit 30, and folding mutually exclusive Game/Vblank threads onto Core 1 while isolating continuous Audio CODEC on Core 2."
+      ],
+      "u1_intra_silo_synthesis": "Contrasts uninstrumented serial domino/tube cascades (DOC_SLOT_01a) directly against logarithmic depth-5 silicon trees and VBLANK-gated atomic bus commits (DOC_SLOT_01b), establishing SILO_A_WEST's foundational hardware law: replace opaque serial conduits with flat O(log2 N) reduction trees and hardware-enforced commit windows.",
+      "alexandria_spo_triples": [
+        [
+          "Pivot_Axle_Momentum_Sink",
+          "absorbs",
+          "48.75% linear momentum while transferring 65.6% kinetic energy"
+        ],
+        [
+          "Apparent_Restitution_1_28",
+          "exposes",
+          "Dimensional error of 1D free-body equations on pinned levers"
+        ],
+        [
+          "Opaque_Tunnel_Conduit",
+          "occludes",
+          "Optical Tracker telemetry across 186.39 J to 1.33 J dissipation"
+        ],
+        [
+          "Divide_and_Conquer_Depth5_Mux",
+          "compresses",
+          "17-input scanline priority critical path to depth 5"
+        ],
+        [
+          "M10K_OnChip_SRAM_Budget",
+          "fits",
+          "269.664 KB across 5 PPU banks inside 480 KB ceiling"
+        ],
+        [
+          "Avalon_PPUDATA_HIGH_LOW",
+          "atomizes",
+          "32-bit ARM bus staging into tear-free 64-bit VRAM commits"
+        ],
+        [
+          "PPUCTRL_Bit30_Write_Block",
+          "forbids",
+          "VRAM state mutation outside Vblank synchronization windows"
+        ],
+        [
+          "Three_to_Two_Core_Folding",
+          "isolates",
+          "Continuous Audio_CODEC stream from mutexed Game_Logic/Vblank_ISR"
+        ]
+      ]
+    },
+    {
+      "slot_id": "DOC_SLOT_02",
+      "silo_id": "SILO_A_WEST",
+      "files": [
+        "Modelling Chess in VDM++.pdf",
+        "operationalmechanicsofGo.pdf"
+      ],
+      "chunks": 2,
+      "words": 13858,
+      "modeled_peak_axial_mpa": 137.71,
+      "cit_crosspoint_id": "XPT_X01_Y14",
+      "cit_16cell_braille": "⡫⠮⡎⡔⡋⣕⡖⡔⡔⣈⡛⡞⣒⡙⡳⢁",
+      "k1_keep_list": {
+        "numbers": [
+          "arXiv:2303.10381v1 (33 pp., 4 VDM++ modules PM/BM/GM/Runner+PGN, bug overturetool/vdm-vscode#197)",
+          "8x8 Chess grid (64 squares, 6 piece types, 3-state Winner PM'Color|<remis>|nil)",
+          "arXiv:2611.06786v1 (8 pp., turnless Go-Go-Go, mean pace t_bar in [0.5 s, 10 s], endgame 4*t_bar)",
+          "Continuous Ko safety margin epsilon = 0.5 / s_u; WebSocket client-server latencies d_0, d_1"
+        ],
+        "equations": [
+          "BoardState_Inv: forall p1, p2 in set b & p1 <> p2 => p1.square <> p2.square",
+          "Immutable_Move_Transition: move_other(b, m) = (b \\ {m.from_, captured}) union {m.to_}",
+          "Shrink_Speed: s_u = (sqrt(2) * n) / (2 * t_bar)",
+          "Unplayable_Disk: U_p(t) = {q in Goban : ||q - p_last||_2 <= r_max - s_u * (t - t_0)}",
+          "Continuous_Ko_Duration: t_Ko = (r_a - 1) / s_u + 0.5 / s_u"
+        ],
+        "entities": [
+          "VDM_Plus_Plus_FP",
+          "Invariant_Listener_Aliasing_Bug_197",
+          "Immutable_Composite_Move",
+          "PGN_Injective_Inmap",
+          "Go_Go_Go_Asynchronous_Go",
+          "Spatiotemporal_Cooldown_Disk",
+          "Spam_Go_Degeneracy",
+          "Master_Clock_Reconciliation"
+        ]
+      },
+      "k1_middle_out_30_70_axioms": [
+        "[Kristensen & Larsen Sec.3.2-4 pp.10-21]: Mutable OOP reference aliasing triggers VDMJ bug #197 when invariant listeners inspect stale board references; redesigning BoardState as immutable value-type sets with History = seq of Move eliminates aliasing without transitive-closure locks.",
+        "[Cambiaghi & Tarini Sec.2-4 & App.A pp.2-8]: Naive turn removal collapses Go into frantic Spam-Go, whereas spawning a shrinking unplayable disk at speed s_u = sqrt(2)*n/(2*t_bar) preserves local tactical tempo while unlocking parallel Tenuki moves in distant regions, reconciled over network latency d_0, d_1 by a master clock."
+      ],
+      "u1_intra_silo_synthesis": "Unifies state safety and asynchronous concurrency within SILO_A_WEST: VDM++ immutable set-difference/union snapshots protect local state transitions from aliasing corruption, while Go-Go-Go distance-coupled refractory spheres replace global turn locks with spatialized concurrency.",
+      "alexandria_spo_triples": [
+        [
+          "Mutable_OOP_Aliasing",
+          "triggers",
+          "Spurious VDMJ uniqueness violation overturetool/vdm-vscode#197"
+        ],
+        [
+          "Immutable_FP_Composite_Types",
+          "guarantee",
+          "BoardState square uniqueness without transitive-closure tracking"
+        ],
+        [
+          "VDM_Move_Compose_Record",
+          "models",
+          "Pawn promotion cleanly via immutable from_ and to_ Piece values"
+        ],
+        [
+          "PGN_Injective_Inmap",
+          "enforces",
+          "Invertible bijection between algebraic notation and board coordinates"
+        ],
+        [
+          "Naive_Turn_Removal",
+          "degenerates_into",
+          "Spam-Go board flooding and Extend-only tactical collapse"
+        ],
+        [
+          "Spatiotemporal_Cooldown_Disk",
+          "shrinks_at",
+          "Rate s_u = sqrt(2)*n / (2*t_bar) unlocking distant Tenuki play"
+        ],
+        [
+          "Continuous_Ko_Diamond",
+          "prevents",
+          "Immediate recapture loops over window (r_a - 1)/s_u + 0.5/s_u"
+        ],
+        [
+          "WebSocket_Master_Clock",
+          "reconciles",
+          "Asynchronous client latencies d_0 and d_1 retroactively"
+        ]
+      ]
+    },
+    {
+      "slot_id": "DOC_SLOT_03",
+      "silo_id": "SILO_A_WEST",
+      "files": [
+        "OPerationalRisk.pdf#PartA_Ch01_06"
+      ],
+      "chunks": 3,
+      "words": 21568,
+      "modeled_peak_axial_mpa": 142.54,
+      "cit_crosspoint_id": "XPT_X02_Y13",
+      "cit_16cell_braille": "⡫⠮⡎⡔⡏⠵⠖⠔⠔⣗⠧⣷⣮⠓⡸⡑",
+      "k1_keep_list": {
+        "numbers": [
+          "ISBN 978-0-5660-9183-4 Part 1 & Part 2 Ch.1-6 (pp.1-128 of 255 PDF pages; Non-Financial Operational Governance Only)",
+          "3 Lines of Defence (Ch.2 pp.28-31: Line 1 Ops Execution, Line 2 Risk Oversight, Line 3 Independent Audit)",
+          "3-part Risk Story Bow-Tie (Causes -> Prime Event -> Effects on Action CSFs)",
+          "Table 5.6 p.88 RCSA Benchmark: Inherent Risk (L=2 x C=5 = 10) - Control (80% consequence cut) = Residual Risk (L=2 x C=1 = 2)"
+        ],
+        "equations": [
+          "Total_Risk = Likelihood * Consequence",
+          "RCSA_Identity: Residual_Risk (RR) = Inherent_Risk (IR) - Control_Effectiveness (C)",
+          "BowTie_Partition: Causes -> Preventive_Controls -> Prime_Event -> Mitigating_Controls -> Effects"
+        ],
+        "entities": [
+          "David_Tattam",
+          "Action_CSFs",
+          "Three_Lines_of_Defence",
+          "Cause_Event_Effect_BowTie",
+          "But_Why_And_What_Next",
+          "RCSA_Balancing_Law",
+          "Leading_Key_Risk_Indicators_KRIs"
+        ]
+      },
+      "k1_middle_out_30_70_axioms": [
+        "[Tattam Ch.1-2 pp.18-31]: Operational risk originates strictly from active 'doing statements' (Critical Success Factors), governed across Three Lines of Defence so execution never self-audits.",
+        "[Tattam Ch.5-6 pp.69-116]: Backward 'But Why?' and forward 'What Next?' Bow-Tie tracing separates Preventive Controls (reducing Likelihood pre-event) from Mitigating Controls (reducing Consequence post-event), constrained by the two-of-three RCSA identity RR = IR - C and monitored by leading KRIs."
+      ],
+      "u1_intra_silo_synthesis": "Formalizes the preventive vs. mitigating control algebra governing DOC_SLOT_01 and DOC_SLOT_02: DE1-SoC PPUCTRL bit-30 Vblank blocking and VDM++ immutable types act as Preventive Controls (driving tearing/aliasing likelihood to zero), while leading KRIs expose Chau's opaque-tunnel dissipation before chain failure.",
+      "alexandria_spo_triples": [
+        [
+          "Action_Critical_Success_Factors",
+          "anchor",
+          "Operational risk identification in active doing statements"
+        ],
+        [
+          "Three_Lines_of_Defence",
+          "decouple",
+          "Line 1 execution from Line 2 KRI oversight and Line 3 independent audit"
+        ],
+        [
+          "But_Why_And_What_Next",
+          "constructs",
+          "Full Bow-Tie causal chains around a singular Prime Event"
+        ],
+        [
+          "Preventive_BowTie_Controls",
+          "intercept",
+          "Root causes prior to Prime Event materialization"
+        ],
+        [
+          "Mitigating_BowTie_Controls",
+          "attenuate",
+          "Post-event consequences after Prime Event occurrence"
+        ],
+        [
+          "RCSA_Table_5_6_Identity",
+          "balances",
+          "Inherent Risk (10) minus 80% Control Effectiveness into Residual Risk (2)"
+        ],
+        [
+          "Leading_KRI_Thresholds",
+          "signal",
+          "Control degradation prior to operational loss realization"
+        ],
+        [
+          "Scope_Firewall_DOC_SLOT_03",
+          "restricts",
+          "Extraction strictly to non-financial systems fragility and control governance"
+        ]
+      ]
+    },
+    {
+      "slot_id": "DOC_SLOT_04",
+      "silo_id": "SILO_A_WEST",
+      "files": [
+        "OPerationalRisk.pdf#PartB_Ch07_12"
+      ],
+      "chunks": 2,
+      "words": 21568,
+      "modeled_peak_axial_mpa": 141.1,
+      "cit_crosspoint_id": "XPT_X03_Y13",
+      "cit_16cell_braille": "⡫⠮⡎⡔⡏⢵⠖⠔⠔⢸⢦⢦⠥⣀⡖⣸",
+      "k1_keep_list": {
+        "numbers": [
+          "OPerationalRisk.pdf Part 2 Ch.7-11 & Part 3 Ch.12 (pp.129-255 of 255 PDF pages)",
+          "Ch.8 p.133 Control Attestation rule preventing management-turnover control decay",
+          "Fig. 10.4 p.178 KRI Scatter Benchmark: Organization Score = 0.30 vs. Peer Average = 0.83 on [0.00, 1.20] scale",
+          "4 Risk Treatment paths (Avoid, Reduce Likelihood, Reduce Consequence, Formal Executive Acceptance within Appetite)"
+        ],
+        "equations": [
+          "Turnover_Attestation_Invariant: Explicit_Control_Purpose_Attestation => Control_Persistence_Across_Handoffs",
+          "Risk_Treatment_Gate: Treat(RR > Appetite) -> Modify(L, C) OR Formal_Signed_Acceptance(RR <= Tolerance)"
+        ],
+        "entities": [
+          "Incident_Near_Miss_Capture",
+          "Compliance_Control_Attestation",
+          "Management_Turnover_Control_Decay",
+          "Risk_Treatment_Implementation_Tracking",
+          "KRI_Peer_Benchmark_0_30_vs_0_83"
+        ]
+      },
+      "k1_middle_out_30_70_axioms": [
+        "[Tattam Ch.7-8 pp.117-138]: Near-miss incident logs reveal latent Bow-Tie weaknesses at zero loss cost, while Ch.8 p.133 proves controls silently evaporate across manager/session handoffs ('we don't do that here!') unless paired with explicit purpose-annotated attestation checklists.",
+        "[Tattam Ch.9-12 pp.139-222]: Risk reporting (e.g., 0.30 vs 0.83 KRI scatter) produces zero resilience unless closed into tracked Ch.9 Risk Treatments that modify Likelihood/Consequence or record bounded executive acceptance."
+      ],
+      "u1_intra_silo_synthesis": "Completes DOC_SLOT_03's Bow-Tie loop and directly governs multi-turn state persistence: Ch.8 turnover attestation is the operational-risk twin of VDM++ History sequences (DOC_SLOT_02) and Avalon two-phase commit latches (DOC_SLOT_01), ensuring invariants survive session handoffs.",
+      "alexandria_spo_triples": [
+        [
+          "Near_Miss_Incident_Logging",
+          "exposes",
+          "Latent control failures before catastrophic operational loss"
+        ],
+        [
+          "Purpose_Annotated_Attestation",
+          "prevents",
+          "Silent control evaporation across management or session turnover"
+        ],
+        [
+          "Unattested_Handoff_Drift",
+          "erodes",
+          "Preventive controls into 'we do not do that here' amnesia"
+        ],
+        [
+          "KRI_Benchmark_0_30_vs_0_83",
+          "quantifies",
+          "Relative organizational risk exposure against peer baselines"
+        ],
+        [
+          "Ch9_Risk_Treatment_Loop",
+          "converts",
+          "Diagnostic KRI alerts into verified Likelihood or Consequence reductions"
+        ],
+        [
+          "Formal_Risk_Acceptance",
+          "bounds",
+          "Untreated residual risk strictly below executive tolerance ceilings"
+        ],
+        [
+          "Continuous_Control_Backtesting",
+          "reconciles",
+          "Predicted RCSA effectiveness against realized incident rates"
+        ],
+        [
+          "Attestation_Ledger_Continuity",
+          "reinforces",
+          "VDM++ append-only History invariants across state transitions"
+        ]
+      ]
+    },
+    {
+      "slot_id": "DOC_SLOT_05",
+      "silo_id": "SILO_A_WEST",
+      "files": [
+        "OsborneRubinsteinMasterpiece.pdf#PartA_Ch01_10"
+      ],
+      "chunks": 8,
+      "words": 67339,
+      "modeled_peak_axial_mpa": 143.66,
+      "cit_crosspoint_id": "XPT_X00_Y12",
+      "cit_16cell_braille": "⡫⠮⡎⡔⡋⡅⡆⡄⡄⡜⢻⣍⠾⣉⢯⢄",
+      "k1_keep_list": {
+        "numbers": [
+          "MIT Press ISBN 0-262-65040-1 Part I (Ch.1-5 Strategic Games) & Part II (Ch.6-10 Extensive Perfect Info), pp.1-184",
+          "Ch.3.3 Aumann (1974/1987) Correlated Equilibrium over information partitions",
+          "Ch.5.5 Rubinstein (1989) Electronic Mail Game: finite asynchronous confirmations never reach Common Knowledge",
+          "Ch.7 Rubinstein (1982) Alternating-Offers Bargaining: discount factor delta in (0,1) yields unique immediate SPE",
+          "Ch.8.4 & Ch.9 Machine Games: 4-tuple automaton M_i = <Q_i, q^0_i, f_i, tau_i> with complexity cost |Q_i| (Lemma 168.1)"
+        ],
+        "equations": [
+          "Correlated_Eq: sum_{omega} p(omega) u_i(s_i(omega), s_{-i}(omega)) >= sum_{omega} p(omega) u_i(a_i, s_{-i}(omega))",
+          "One_Deviation_Lemma_98_2: SPE iff no player profits from a single-action deviation at any history h",
+          "Rubinstein_SPE_Share: x*_1 = (1 - delta_2) / (1 - delta_1 * delta_2) for delta_i in (0,1)",
+          "Lemma_168_1_Pruning: Under lexicographic cost c(M_i) = |Q_i|, all unvisited off-path states q notin Visited(M) are pruned"
+        ],
+        "entities": [
+          "Martin_Osborne",
+          "Ariel_Rubinstein",
+          "Aumann_Correlated_Equilibrium",
+          "Aumann_No_Agreeing_to_Disagree",
+          "Electronic_Mail_Game_Ch5_5",
+          "One_Deviation_Property_Lemma_98_2",
+          "Rubinstein_Alternating_Offers_Ch7",
+          "Machine_Game_Automaton_Ch9",
+          "Lemma_168_1_State_Pruning"
+        ]
+      },
+      "k1_middle_out_30_70_axioms": [
+        "[Osborne & Rubinstein Ch.3.3 & Ch.5 pp.44-84]: Correlated Equilibrium coordinates rational agents via an objective recommender signal without requiring independent mixing; Aumann's common-prior theorem forbids agreeing to disagree under Common Knowledge, yet the Electronic Mail Game (Ch.5.5) proves finite asynchronous acks never achieve Common Knowledge.",
+        "[Osborne & Rubinstein Ch.6-9 pp.89-175]: Backward induction / One-Deviation Property (Lemma 98.2) and stationary impatience delta in (0,1) collapse bargaining delays to immediate agreement, while Ch.9 Machine Games penalize automaton state count |Q_i| (Lemma 168.1), pruning unexercised off-path punishment states."
+      ],
+      "u1_intra_silo_synthesis": "Provides the exact mathematical unification of DOC_SLOT_01..04: Ch.6 Extensive Games formalize VDM++ Chess trees (DOC_SLOT_02), Ch.5.5 Electronic Mail Game proves why Go-Go-Go (DOC_SLOT_02) and multi-turn ledgers (DOC_SLOT_04) require deterministic master-clock/hash synchronization rather than informal acks, and Ch.9 Lemma 168.1 formalizes hardware critical-path pruning (DOC_SLOT_01).",
+      "alexandria_spo_triples": [
+        [
+          "Aumann_Correlated_Equilibrium",
+          "coordinates",
+          "Multi-agent action profiles via shared signal partitions"
+        ],
+        [
+          "Aumann_Agreement_Theorem",
+          "forbids",
+          "Rational agents with common priors from agreeing to disagree"
+        ],
+        [
+          "Electronic_Mail_Game_Ch5_5",
+          "proves",
+          "Finite noisy asynchronous confirmations never establish Common Knowledge"
+        ],
+        [
+          "One_Deviation_Lemma_98_2",
+          "characterizes",
+          "Subgame Perfect Equilibrium via single-step dynamic programming checks"
+        ],
+        [
+          "Rubinstein_Alternating_Offers",
+          "collapses",
+          "Bargaining multiplicity to unique immediate agreement under delta in (0,1)"
+        ],
+        [
+          "Machine_Game_Automaton_M_i",
+          "encodes",
+          "Repeated strategies as finite-state machines <Q_i, q0_i, f_i, tau_i>"
+        ],
+        [
+          "Lemma_168_1_Complexity_Bound",
+          "prunes",
+          "All unvisited off-path automaton states under state-count penalty |Q_i|"
+        ],
+        [
+          "Zermelo_Kuhn_Theorem",
+          "underpins",
+          "Deterministic perfect-information Chess trees in DOC_SLOT_02"
+        ]
+      ]
+    },
+    {
+      "slot_id": "DOC_SLOT_06",
+      "silo_id": "SILO_A_WEST",
+      "files": [
+        "OsborneRubinsteinMasterpiece.pdf#PartB_Ch11_15"
+      ],
+      "chunks": 7,
+      "words": 67339,
+      "modeled_peak_axial_mpa": 143.42,
+      "cit_crosspoint_id": "XPT_X01_Y12",
+      "cit_16cell_braille": "⡫⠮⡎⡔⡋⣅⡆⡄⡄⢂⣆⡒⡀⠋⢇⣨",
+      "k1_keep_list": {
+        "numbers": [
+          "Osborne & Rubinstein Part III (Ch.11-12 Extensive Imperfect Info) & Part IV (Ch.13-15 Coalitional Games), pp.185-368",
+          "Ch.11.2 Extensive-form structural equivalences: Coalescing of Moves & Interchange of Moves",
+          "Ch.12 Sequential Equilibrium (Kreps-Wilson consistency) & Selten Trembling-Hand Perfection (epsilon -> 0)",
+          "Ch.13 Bondareva-Shapley Core theorem (balancedness iff nonempty Core)",
+          "Ch.14 Shapley Value (SYM/DUM/ADD + Proposition 291.3 Balanced Contributions) & Schmeidler (1969) unique Nucleolus"
+        ],
+        "equations": [
+          "Core(N, v) = {x in R^N : sum_{i in N} x_i = v(N) and forall S subseteq N, x(S) >= v(S)}",
+          "Shapley_Value: phi_i(N, v) = (1/|N|!) sum_{R} [v(P_i(R) union {i}) - v(P_i(R))]",
+          "Balanced_Contributions_Prop_291_3: phi_i(N, v) - phi_i(N\\{j}, v) == phi_j(N, v) - phi_j(N\\{i}, v)",
+          "Nucleolus_Minimax_Excess: lex_min_x sort_desc({e(S, x) = v(S) - x(S) : emptyset != S subset N})"
+        ],
+        "entities": [
+          "Coalescing_Interchange_of_Moves",
+          "Sequential_Equilibrium_Kreps_Wilson",
+          "Trembling_Hand_Perfection_Selten",
+          "Bondareva_Shapley_Core",
+          "Shapley_Value_Balanced_Contributions",
+          "Schmeidler_Nucleolus_LP"
+        ]
+      },
+      "k1_middle_out_30_70_axioms": [
+        "[Osborne & Rubinstein Ch.11-12 pp.199-254]: Imperfect-information trees preserve strategic equivalence under Coalescing and Interchange of simultaneous/unobserved moves, while Trembling-Hand Perfection eliminates fragile weakly dominated plans that fail under vanishingly small execution perturbations (epsilon > 0).",
+        "[Osborne & Rubinstein Ch.13-15 pp.257-312]: Coalitional stability requires allocations inside the Core (no sub-coalition S has positive excess v(S) - x(S) > 0); the Shapley Value uniquely satisfies Balanced Contributions (Prop. 291.3), while the Nucleolus uniquely minimizes worst-case coalition excess lexicographically and always resides inside the Core whenever the Core is nonempty."
+      ],
+      "u1_intra_silo_synthesis": "Seals SILO_A_WEST's coalitional and fault-tolerance calculus: Ch.11 Interchange of Moves models Go-Go-Go's network-delayed concurrent moves (DOC_SLOT_02), Trembling-Hand Perfection formalizes Operational Risk mitigating resilience against noisy execution trembles (DOC_SLOT_03/04), and Shapley-Nucleolus replaces heuristic resource splits with exact coalitional fairness.",
+      "alexandria_spo_triples": [
+        [
+          "Coalescing_and_Interchange_Laws",
+          "govern",
+          "Equivalence of imperfect-information extensive trees under concurrent moves"
+        ],
+        [
+          "Trembling_Hand_Perfection",
+          "eliminates",
+          "Fragile equilibria unstable under epsilon execution perturbations"
+        ],
+        [
+          "Sequential_Equilibrium_Consistency",
+          "couples",
+          "Optimal sequential actions to Bayes-consistent off-path beliefs"
+        ],
+        [
+          "Bondareva_Shapley_Theorem",
+          "equates",
+          "Nonempty coalitional Core to balanced characteristic worth functions"
+        ],
+        [
+          "Shapley_Balanced_Contributions",
+          "characterizes",
+          "Unique marginal-worth fairness via bilateral withdrawal symmetry"
+        ],
+        [
+          "Schmeidler_Nucleolus",
+          "minimizes",
+          "Maximum coalition excess v(S)-x(S) lexicographically into a unique singleton"
+        ],
+        [
+          "Core_Resident_Nucleolus",
+          "prevents",
+          "Sub-coalition defection or lobe starvation whenever Core(N,v) != empty"
+        ],
+        [
+          "Blended_Shapley_Nucleolus_CRA",
+          "allocates",
+          "240,000 SILO_A tokens across Neji, Shikamaru, Itachi, and SSR_Verifier"
+        ]
+      ]
+    }
+  ],
+  "intra_silo_u1_causal_edges": [
+    {
+      "from_slot": "DOC_SLOT_01",
+      "to_slot": "DOC_SLOT_02",
+      "tenketsu_pivot": "VBLANK_Atomic_Latch <-> VDM_Immutable_Set_Transition",
+      "causal_mechanism": "DE1-SoC PPUCTRL bit-30 Vblank write-blocking + PPUDATA_HIGH/LOW staging (DOC_SLOT_01) is the silicon realization of VDM++ immutable BoardState transitions (DOC_SLOT_02), while Go-Go-Go's shrinking disk mirrors Core 1/Core 2 non-blocking concurrency."
+    },
+    {
+      "from_slot": "DOC_SLOT_01",
+      "to_slot": "DOC_SLOT_03",
+      "tenketsu_pivot": "Opaque_Tunnel_Sink_&_PPUCTRL <-> BowTie_Preventive_KRI",
+      "causal_mechanism": "Chau's unmonitored 3.8 m opaque tube (186.39 J -> 1.33 J) exemplifies a Tattam Ch.6 KRI blind-spot, whereas PPUCTRL bit-30 acts as a deterministic Preventive Bow-Tie Control driving frame-tearing Inherent Risk to zero Residual Risk."
+    },
+    {
+      "from_slot": "DOC_SLOT_01",
+      "to_slot": "DOC_SLOT_04",
+      "tenketsu_pivot": "Avalon_Register_Commit <-> Turnover_Control_Attestation",
+      "causal_mechanism": "Hardware register latching across 60 Hz frame boundaries (DOC_SLOT_01) enforces the same cross-boundary state survival that Ch.8 Compliance Control Attestation (DOC_SLOT_04) enforces across human management turnover."
+    },
+    {
+      "from_slot": "DOC_SLOT_01",
+      "to_slot": "DOC_SLOT_05",
+      "tenketsu_pivot": "Depth5_Binary_Mux_Tree <-> Lemma_168_1_Automaton_Pruning",
+      "causal_mechanism": "Refactoring a 17-stage linear priority chain into a depth-5 binary tree (DOC_SLOT_01) and pruning unvisited off-path automaton states under Machine Game complexity |Q_i| (DOC_SLOT_05 Ch.9) both eliminate serial dissipation via state/depth minimization."
+    },
+    {
+      "from_slot": "DOC_SLOT_01",
+      "to_slot": "DOC_SLOT_06",
+      "tenketsu_pivot": "Rube_Goldberg_Friction_Failure <-> Trembling_Hand_Perfection",
+      "causal_mechanism": "Chau's 7-stage Blender machine succeeding only under zero drag fails Selten's Trembling-Hand Perfection test (DOC_SLOT_06 Ch.12): any epsilon real-world friction tremble collapses an unbuffered serial equilibrium."
+    },
+    {
+      "from_slot": "DOC_SLOT_02",
+      "to_slot": "DOC_SLOT_03",
+      "tenketsu_pivot": "VDM_Pre_Post_Invariants <-> RCSA_Preventive_Controls",
+      "causal_mechanism": "VDM++ explicit preconditions and BoardState uniqueness invariants (DOC_SLOT_02) encode formal Preventive Controls in Tattam's RCSA balancing equation RR = IR - C (DOC_SLOT_03)."
+    },
+    {
+      "from_slot": "DOC_SLOT_02",
+      "to_slot": "DOC_SLOT_04",
+      "tenketsu_pivot": "Append_Only_History_&_Master_Clock <-> Attestation_&_Reconciliation",
+      "causal_mechanism": "VDM++ History = seq of Move and Go-Go-Go's WebSocket master-clock reconciliation (DOC_SLOT_02) prevent post-handoff state drift just as Ch.8 attestation and Ch.11 backtesting prevent control decay (DOC_SLOT_04)."
+    },
+    {
+      "from_slot": "DOC_SLOT_02",
+      "to_slot": "DOC_SLOT_05",
+      "tenketsu_pivot": "Chess_Tree_&_Async_Go <-> Zermelo_SPE_&_Electronic_Mail_Game",
+      "causal_mechanism": "Osborne & Rubinstein Ch.6 Zermelo/SPE formalizes VDM++ perfect-information Chess trees, while Ch.5.5 Electronic Mail Game proves why Go-Go-Go's asynchronous network delays d_0, d_1 require an authoritative server master clock."
+    },
+    {
+      "from_slot": "DOC_SLOT_02",
+      "to_slot": "DOC_SLOT_06",
+      "tenketsu_pivot": "Go_Go_Go_Latency_Concurrency <-> Ch11_Interchange_of_Moves",
+      "causal_mechanism": "Network-delayed concurrent stone placements in Go-Go-Go (DOC_SLOT_02) create local imperfect-information sets governed directly by Osborne & Rubinstein Ch.11 Interchange and Coalescing of Moves (DOC_SLOT_06)."
+    },
+    {
+      "from_slot": "DOC_SLOT_03",
+      "to_slot": "DOC_SLOT_04",
+      "tenketsu_pivot": "BowTie_RCSA_Design <-> Attestation_&_Ch9_Risk_Treatment",
+      "causal_mechanism": "Part A's CSF, Bow-Tie, RCSA (10 - 8 = 2), and KRI design (DOC_SLOT_03) closes into Part B's near-miss logs, Ch.8 turnover attestation, and Ch.9 Risk Treatments modifying L or C (DOC_SLOT_04)."
+    },
+    {
+      "from_slot": "DOC_SLOT_03",
+      "to_slot": "DOC_SLOT_05",
+      "tenketsu_pivot": "Three_Lines_of_Defence <-> Correlated_Equilibrium_&_SPE_Credibility",
+      "causal_mechanism": "Separating Line 1 Ops, Line 2 Oversight, and Line 3 Independent Audit (DOC_SLOT_03) removes self-auditing moral hazard so oversight recommendations satisfy Aumann Correlated Equilibrium incentive compatibility and SPE credibility (DOC_SLOT_05)."
+    },
+    {
+      "from_slot": "DOC_SLOT_03",
+      "to_slot": "DOC_SLOT_06",
+      "tenketsu_pivot": "RCSA_Control_Allocation <-> Core_&_Nucleolus_Minimax_Excess",
+      "causal_mechanism": "Allocating finite control budget across enterprise risk units in RCSA (DOC_SLOT_03) maps to Schmeidler's Nucleolus (DOC_SLOT_06 Ch.14): minimizing the worst-case unprotected excess risk v(S) - x(S) across all operational sub-coalitions."
+    },
+    {
+      "from_slot": "DOC_SLOT_04",
+      "to_slot": "DOC_SLOT_05",
+      "tenketsu_pivot": "Management_Turnover_Decay <-> Repeated_Game_Automaton_Memory",
+      "causal_mechanism": "Tattam Ch.8 turnover amnesia ('we don't do that here!', DOC_SLOT_04) represents an unexpected state-reset fault in a Ch.8/Ch.9 repeated-game finite automaton <Q_i, q0_i, f_i, tau_i> (DOC_SLOT_05), prevented by explicit state attestation."
+    },
+    {
+      "from_slot": "DOC_SLOT_04",
+      "to_slot": "DOC_SLOT_06",
+      "tenketsu_pivot": "Residual_Risk_Acceptance <-> Trembling_Hand_&_Sequential_Consistency",
+      "causal_mechanism": "Ch.9 Risk Treatment & Ch.7 near-miss Bayesian updating (DOC_SLOT_04) operationalize Kreps-Wilson Sequential Equilibrium belief updating and Selten Trembling-Hand fault tolerance (DOC_SLOT_06)."
+    },
+    {
+      "from_slot": "DOC_SLOT_05",
+      "to_slot": "DOC_SLOT_06",
+      "tenketsu_pivot": "Strategic_Extensive_Automata <-> Imperfect_Info_&_Shapley_Nucleolus",
+      "causal_mechanism": "Part A's non-cooperative Nash/Correlated/SPE/Machine-Game foundations (DOC_SLOT_05) culminate in Part B's imperfect-information Sequential/Trembling-Hand refinements and cooperative Core/Shapley-Nucleolus allocation theorems (DOC_SLOT_06)."
+    }
+  ],
+  "silo_a_13th_step_submanifold_invariant": "SILO_A_WEST 13th-Step Sub-Manifold Invariant: Multi-stage strategic and operational systems avoid Rube-Goldberg serial momentum collapse (48.75% interface loss, opaque-tunnel KRI blindness, and session-turnover control amnesia) only when refactored into O(log2 N) divide-and-conquer trees (depth 5), committed atomically via VBLANK-gated immutable composite snapshots, paced across asynchronous regions by shrinking distance-coupled light-cones (s_u = sqrt(2)*n/(2*t_bar)), pruned of unvisited off-path automaton states (Lemma 168.1), hardened against trembling-hand execution noise, and budgeted via Core-resident Shapley-Nucleolus allocations.",
+  "vector_clock": {
+    "Y789": 6,
+    "NEXUS": 6,
+    "ITACHI": 6
+  },
+  "next_quarantined_batch": {
+    "batch_id": "SILO_B_BATCH_02",
+    "silo_id": "SILO_B_WEST (M04-M06)",
+    "target_slots": [
+      "DOC_SLOT_07",
+      "DOC_SLOT_08",
+      "DOC_SLOT_09",
+      "DOC_SLOT_10",
+      "DOC_SLOT_11"
+    ],
+    "files": [
+      "AxiomTHeory.pdf",
+      "SystemsTheory.pdf",
+      "Asimov-Isaac-I-Robot.pdf",
+      "Iliad.pdf (Part A & Part B)",
+      "Unconfirmed 292451.crdownload (The Matrix 1998 Shooting Script)"
+    ],
+    "tetris_chunks": 35
+  },
+  "mtcw_seam_seal": {
+    "exact_ascii_bytes": 200,
+    "mtcw_stitch_tail_200": "MTCW_PATHB_P1_SILO_A_SEAL::CIT=XPT_X02_Y06_LOCK::GRID=16x15_240::ORB=ROT_169_LUN_108_ORB_150::SLOTS=01_06_CHUNKS24::SNAP=2086d0be13c06ee5::VC=6_6_6::OMEGA=36.5178::EPOCH=1798196820::NEXT=SILO_B_BATCH2",
+    "mtcw_stitch_sha256": "37213b7bddd92afba0ae352b19c67aa3c1606e41f13d7039098d98b925fcbb4f"
+  }
+}

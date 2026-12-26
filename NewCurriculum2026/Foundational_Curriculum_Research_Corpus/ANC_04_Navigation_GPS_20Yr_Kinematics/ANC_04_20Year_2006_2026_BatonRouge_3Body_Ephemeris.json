@@ -1,0 +1,2191 @@
+{
+  "schema": "integra_anc04_20yr_3body_ephemeris/v1",
+  "anchor": "Baton Rouge, Louisiana, United States (30.4515°N, 91.1871°W, XPT_X02_Y06, WGS-84 v_rot=1444.642 km/h)",
+  "quarters_computed": 84,
+  "checkpoints": [
+    {
+      "quarter_utc": "2006-01-01T12:00:00Z",
+      "unix": 1136116800.0,
+      "julian_date": 2453737.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_052_ORB_357",
+      "sun_ecliptic_lon_deg": 280.9468,
+      "sun_declination_deg": -22.9873,
+      "equation_of_time_min": -3.5492,
+      "earth_true_anomaly_deg": 357.9062,
+      "earth_helio_radius_au": 0.983302,
+      "earth_lmst_baton_rouge_deg": 189.8125,
+      "moon_elongation_deg": 18.7239,
+      "moon_phase_name": "NEW_MOON",
+      "moon_distance_km": 362221.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5422.554,
+        -937.861,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2006-04-01T12:00:00Z",
+      "unix": 1143892800.0,
+      "julian_date": 2453827.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_115_ORB_088",
+      "sun_ecliptic_lon_deg": 11.6379,
+      "sun_declination_deg": 4.6023,
+      "equation_of_time_min": -3.8841,
+      "earth_true_anomaly_deg": 88.5931,
+      "earth_helio_radius_au": 0.999311,
+      "earth_lmst_baton_rouge_deg": 278.5208,
+      "moon_elongation_deg": 41.6847,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 373544.6,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        815.381,
+        -5442.318,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2006-07-01T12:00:00Z",
+      "unix": 1151755200.0,
+      "julian_date": 2453918.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_183_ORB_176",
+      "sun_ecliptic_lon_deg": 99.5375,
+      "sun_declination_deg": 23.0955,
+      "equation_of_time_min": -3.8283,
+      "earth_true_anomaly_deg": 176.4884,
+      "earth_helio_radius_au": 1.016676,
+      "earth_lmst_baton_rouge_deg": 8.2147,
+      "moon_elongation_deg": 66.1704,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 404735.8,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5446.596,
+        786.295,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2006-10-01T12:00:00Z",
+      "unix": 1159704000.0,
+      "julian_date": 2454010.0,
+      "celestial_partition_key_3body": "ROT_098_LUN_285_ORB_265",
+      "sun_ecliptic_lon_deg": 188.1889,
+      "sun_declination_deg": -3.2479,
+      "equation_of_time_min": 10.2899,
+      "earth_true_anomaly_deg": 265.1355,
+      "earth_helio_radius_au": 1.001139,
+      "earth_lmst_baton_rouge_deg": 98.8943,
+      "moon_elongation_deg": 102.9576,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 376782.8,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -850.838,
+        5436.888,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2007-01-01T12:00:00Z",
+      "unix": 1167652800.0,
+      "julian_date": 2454102.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_427_ORB_357",
+      "sun_ecliptic_lon_deg": 280.7008,
+      "sun_declination_deg": -23.0071,
+      "equation_of_time_min": -3.4333,
+      "earth_true_anomaly_deg": 357.643,
+      "earth_helio_radius_au": 0.983305,
+      "earth_lmst_baton_rouge_deg": 189.5738,
+      "moon_elongation_deg": 153.7256,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 376126.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5426.414,
+        -915.261,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2007-04-01T12:00:00Z",
+      "unix": 1175428800.0,
+      "julian_date": 2454192.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_462_ORB_088",
+      "sun_ecliptic_lon_deg": 11.4002,
+      "sun_declination_deg": 4.5094,
+      "equation_of_time_min": -3.9555,
+      "earth_true_anomaly_deg": 88.3382,
+      "earth_helio_radius_au": 0.999237,
+      "earth_lmst_baton_rouge_deg": 278.2821,
+      "moon_elongation_deg": 166.6221,
+      "moon_phase_name": "FULL_MOON",
+      "moon_distance_km": 405015.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        792.7,
+        -5445.668,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2007-07-01T12:00:00Z",
+      "unix": 1183291200.0,
+      "julian_date": 2454283.0,
+      "celestial_partition_key_3body": "ROT_007_LUN_531_ORB_176",
+      "sun_ecliptic_lon_deg": 99.3085,
+      "sun_declination_deg": 23.1116,
+      "equation_of_time_min": -3.7842,
+      "earth_true_anomaly_deg": 176.2422,
+      "earth_helio_radius_au": 1.016671,
+      "earth_lmst_baton_rouge_deg": 7.976,
+      "moon_elongation_deg": 191.2172,
+      "moon_phase_name": "FULL_MOON",
+      "moon_distance_km": 386331.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5449.825,
+        763.596,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2007-10-01T12:00:00Z",
+      "unix": 1191240000.0,
+      "julian_date": 2454375.0,
+      "celestial_partition_key_3body": "ROT_098_LUN_680_ORB_264",
+      "sun_ecliptic_lon_deg": 187.9522,
+      "sun_declination_deg": -3.1545,
+      "equation_of_time_min": 10.2115,
+      "earth_true_anomaly_deg": 264.8816,
+      "earth_helio_radius_au": 1.001213,
+      "earth_lmst_baton_rouge_deg": 98.6556,
+      "moon_elongation_deg": 244.8463,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 367429.6,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -828.179,
+        5440.385,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2008-01-01T12:00:00Z",
+      "unix": 1199188800.0,
+      "julian_date": 2454467.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_785_ORB_357",
+      "sun_ecliptic_lon_deg": 280.4548,
+      "sun_declination_deg": -23.0265,
+      "equation_of_time_min": -3.317,
+      "earth_true_anomaly_deg": 357.3799,
+      "earth_helio_radius_au": 0.983308,
+      "earth_lmst_baton_rouge_deg": 189.3351,
+      "moon_elongation_deg": 282.7989,
+      "moon_phase_name": "LAST_QUARTER",
+      "moon_distance_km": 403270.6,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5430.18,
+        -892.645,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2008-04-01T12:00:00Z",
+      "unix": 1207051200.0,
+      "julian_date": 2454558.0,
+      "celestial_partition_key_3body": "ROT_279_LUN_832_ORB_089",
+      "sun_ecliptic_lon_deg": 12.1494,
+      "sun_declination_deg": 4.802,
+      "equation_of_time_min": -3.7305,
+      "earth_true_anomaly_deg": 89.0702,
+      "earth_helio_radius_au": 0.99945,
+      "earth_lmst_baton_rouge_deg": 279.029,
+      "moon_elongation_deg": 299.6763,
+      "moon_phase_name": "WANING_CRESCENT",
+      "moon_distance_km": 386203.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        863.623,
+        -5434.872,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2008-07-01T12:00:00Z",
+      "unix": 1214913600.0,
+      "julian_date": 2454649.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_937_ORB_176",
+      "sun_ecliptic_lon_deg": 100.0329,
+      "sun_declination_deg": 23.0589,
+      "equation_of_time_min": -3.9325,
+      "earth_true_anomaly_deg": 176.9494,
+      "earth_helio_radius_au": 1.016684,
+      "earth_lmst_baton_rouge_deg": 8.7229,
+      "moon_elongation_deg": 337.4426,
+      "moon_phase_name": "WANING_CRESCENT",
+      "moon_distance_km": 359435.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5439.408,
+        834.576,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2008-10-01T12:00:00Z",
+      "unix": 1222862400.0,
+      "julian_date": 2454741.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_070_ORB_265",
+      "sun_ecliptic_lon_deg": 188.6988,
+      "sun_declination_deg": -3.4488,
+      "equation_of_time_min": 10.4569,
+      "earth_true_anomaly_deg": 265.611,
+      "earth_helio_radius_au": 1.001001,
+      "earth_lmst_baton_rouge_deg": 99.4025,
+      "moon_elongation_deg": 25.2045,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 396525.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -899.03,
+        5429.127,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2009-01-01T12:00:00Z",
+      "unix": 1230811200.0,
+      "julian_date": 2454833.0,
+      "celestial_partition_key_3body": "ROT_190_LUN_151_ORB_358",
+      "sun_ecliptic_lon_deg": 281.228,
+      "sun_declination_deg": -22.9635,
+      "equation_of_time_min": -3.6719,
+      "earth_true_anomaly_deg": 358.1359,
+      "earth_helio_radius_au": 0.9833,
+      "earth_lmst_baton_rouge_deg": 190.0821,
+      "moon_elongation_deg": 54.6933,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 395676.1,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5418.082,
+        -963.357,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2009-04-01T12:00:00Z",
+      "unix": 1238587200.0,
+      "julian_date": 2454923.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_209_ORB_088",
+      "sun_ecliptic_lon_deg": 11.9118,
+      "sun_declination_deg": 4.7093,
+      "equation_of_time_min": -3.8017,
+      "earth_true_anomaly_deg": 88.8154,
+      "earth_helio_radius_au": 0.999376,
+      "earth_lmst_baton_rouge_deg": 278.7903,
+      "moon_elongation_deg": 75.3926,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 370315.1,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        840.972,
+        -5438.422,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2009-07-01T12:00:00Z",
+      "unix": 1246449600.0,
+      "julian_date": 2455014.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_317_ORB_176",
+      "sun_ecliptic_lon_deg": 99.8039,
+      "sun_declination_deg": 23.0758,
+      "equation_of_time_min": -3.8889,
+      "earth_true_anomaly_deg": 176.7032,
+      "earth_helio_radius_au": 1.01668,
+      "earth_lmst_baton_rouge_deg": 8.4842,
+      "moon_elongation_deg": 114.3352,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 392389.7,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5442.838,
+        811.907,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2009-10-01T12:00:00Z",
+      "unix": 1254398400.0,
+      "julian_date": 2455106.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_411_ORB_265",
+      "sun_ecliptic_lon_deg": 188.4621,
+      "sun_declination_deg": -3.3555,
+      "equation_of_time_min": 10.3791,
+      "earth_true_anomaly_deg": 265.3571,
+      "earth_helio_radius_au": 1.001075,
+      "earth_lmst_baton_rouge_deg": 99.1638,
+      "moon_elongation_deg": 147.9604,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 398928.2,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -876.403,
+        5432.825,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2010-01-01T12:00:00Z",
+      "unix": 1262347200.0,
+      "julian_date": 2455198.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_526_ORB_357",
+      "sun_ecliptic_lon_deg": 280.982,
+      "sun_declination_deg": -22.9839,
+      "equation_of_time_min": -3.5563,
+      "earth_true_anomaly_deg": 357.8727,
+      "earth_helio_radius_au": 0.983303,
+      "earth_lmst_baton_rouge_deg": 189.8434,
+      "moon_elongation_deg": 189.6372,
+      "moon_phase_name": "FULL_MOON",
+      "moon_distance_km": 359145.0,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5422.049,
+        -940.776,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2010-04-01T12:00:00Z",
+      "unix": 1270123200.0,
+      "julian_date": 2455288.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_589_ORB_088",
+      "sun_ecliptic_lon_deg": 11.6742,
+      "sun_declination_deg": 4.6164,
+      "equation_of_time_min": -3.873,
+      "earth_true_anomaly_deg": 88.5606,
+      "earth_helio_radius_au": 0.999301,
+      "earth_lmst_baton_rouge_deg": 278.5516,
+      "moon_elongation_deg": 212.0854,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 375786.9,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        818.307,
+        -5441.879,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2010-07-01T12:00:00Z",
+      "unix": 1277985600.0,
+      "julian_date": 2455379.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_654_ORB_176",
+      "sun_ecliptic_lon_deg": 99.5749,
+      "sun_declination_deg": 23.0923,
+      "equation_of_time_min": -3.845,
+      "earth_true_anomaly_deg": 176.457,
+      "earth_helio_radius_au": 1.016676,
+      "earth_lmst_baton_rouge_deg": 8.2455,
+      "moon_elongation_deg": 235.6875,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 405291.9,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5446.173,
+        789.223,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2010-10-01T12:00:00Z",
+      "unix": 1285934400.0,
+      "julian_date": 2455471.0,
+      "celestial_partition_key_3body": "ROT_098_LUN_761_ORB_265",
+      "sun_ecliptic_lon_deg": 188.2254,
+      "sun_declination_deg": -3.2622,
+      "equation_of_time_min": 10.3011,
+      "earth_true_anomaly_deg": 265.1032,
+      "earth_helio_radius_au": 1.001149,
+      "earth_lmst_baton_rouge_deg": 98.9251,
+      "moon_elongation_deg": 274.2189,
+      "moon_phase_name": "LAST_QUARTER",
+      "moon_distance_km": 376354.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -853.761,
+        5436.429,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2011-01-01T12:00:00Z",
+      "unix": 1293883200.0,
+      "julian_date": 2455563.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_903_ORB_357",
+      "sun_ecliptic_lon_deg": 280.736,
+      "sun_declination_deg": -23.0038,
+      "equation_of_time_min": -3.4404,
+      "earth_true_anomaly_deg": 357.6095,
+      "earth_helio_radius_au": 0.983305,
+      "earth_lmst_baton_rouge_deg": 189.6046,
+      "moon_elongation_deg": 325.2075,
+      "moon_phase_name": "WANING_CRESCENT",
+      "moon_distance_km": 380971.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5425.921,
+        -918.178,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2011-04-01T12:00:00Z",
+      "unix": 1301659200.0,
+      "julian_date": 2455653.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_935_ORB_088",
+      "sun_ecliptic_lon_deg": 11.4365,
+      "sun_declination_deg": 4.5235,
+      "equation_of_time_min": -3.9444,
+      "earth_true_anomaly_deg": 88.3058,
+      "earth_helio_radius_au": 0.999227,
+      "earth_lmst_baton_rouge_deg": 278.3129,
+      "moon_elongation_deg": 336.9073,
+      "moon_phase_name": "WANING_CRESCENT",
+      "moon_distance_km": 405860.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        795.627,
+        -5445.241,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2011-07-01T12:00:00Z",
+      "unix": 1309521600.0,
+      "julian_date": 2455744.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_004_ORB_176",
+      "sun_ecliptic_lon_deg": 99.3459,
+      "sun_declination_deg": 23.1085,
+      "equation_of_time_min": -3.8009,
+      "earth_true_anomaly_deg": 176.2109,
+      "earth_helio_radius_au": 1.016671,
+      "earth_lmst_baton_rouge_deg": 8.0068,
+      "moon_elongation_deg": 1.6755,
+      "moon_phase_name": "NEW_MOON",
+      "moon_distance_km": 381477.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5449.414,
+        766.526,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2011-10-01T12:00:00Z",
+      "unix": 1317470400.0,
+      "julian_date": 2455836.0,
+      "celestial_partition_key_3body": "ROT_098_LUN_156_ORB_264",
+      "sun_ecliptic_lon_deg": 187.9887,
+      "sun_declination_deg": -3.1688,
+      "equation_of_time_min": 10.2227,
+      "earth_true_anomaly_deg": 264.8493,
+      "earth_helio_radius_au": 1.001223,
+      "earth_lmst_baton_rouge_deg": 98.6864,
+      "moon_elongation_deg": 56.2341,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 366599.6,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -831.104,
+        5439.939,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2012-01-01T12:00:00Z",
+      "unix": 1325419200.0,
+      "julian_date": 2455928.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_257_ORB_357",
+      "sun_ecliptic_lon_deg": 280.49,
+      "sun_declination_deg": -23.0232,
+      "equation_of_time_min": -3.3242,
+      "earth_true_anomaly_deg": 357.3463,
+      "earth_helio_radius_au": 0.983309,
+      "earth_lmst_baton_rouge_deg": 189.3659,
+      "moon_elongation_deg": 92.66,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 403575.6,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5429.7,
+        -895.564,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2012-04-01T12:00:00Z",
+      "unix": 1333281600.0,
+      "julian_date": 2456019.0,
+      "celestial_partition_key_3body": "ROT_279_LUN_304_ORB_089",
+      "sun_ecliptic_lon_deg": 12.1857,
+      "sun_declination_deg": 4.8161,
+      "equation_of_time_min": -3.7195,
+      "earth_true_anomaly_deg": 89.0377,
+      "earth_helio_radius_au": 0.99944,
+      "earth_lmst_baton_rouge_deg": 279.0598,
+      "moon_elongation_deg": 109.5971,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 384707.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        866.545,
+        -5434.406,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2012-07-01T12:00:00Z",
+      "unix": 1341144000.0,
+      "julian_date": 2456110.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_412_ORB_176",
+      "sun_ecliptic_lon_deg": 100.0703,
+      "sun_declination_deg": 23.0555,
+      "equation_of_time_min": -3.949,
+      "earth_true_anomaly_deg": 176.9181,
+      "earth_helio_radius_au": 1.016684,
+      "earth_lmst_baton_rouge_deg": 8.7538,
+      "moon_elongation_deg": 148.547,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 362463.7,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5438.958,
+        837.5,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2012-10-01T12:00:00Z",
+      "unix": 1349092800.0,
+      "julian_date": 2456202.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_542_ORB_265",
+      "sun_ecliptic_lon_deg": 188.7353,
+      "sun_declination_deg": -3.4631,
+      "equation_of_time_min": 10.4681,
+      "earth_true_anomaly_deg": 265.5787,
+      "earth_helio_radius_au": 1.00101,
+      "earth_lmst_baton_rouge_deg": 99.4333,
+      "moon_elongation_deg": 195.4061,
+      "moon_phase_name": "FULL_MOON",
+      "moon_distance_km": 399600.2,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -901.949,
+        5428.643,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2013-01-01T12:00:00Z",
+      "unix": 1357041600.0,
+      "julian_date": 2456294.0,
+      "celestial_partition_key_3body": "ROT_190_LUN_627_ORB_358",
+      "sun_ecliptic_lon_deg": 281.2633,
+      "sun_declination_deg": -22.9601,
+      "equation_of_time_min": -3.6789,
+      "earth_true_anomaly_deg": 358.1024,
+      "earth_helio_radius_au": 0.9833,
+      "earth_lmst_baton_rouge_deg": 190.1129,
+      "moon_elongation_deg": 225.8134,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 393045.6,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5417.564,
+        -966.27,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2013-04-01T12:00:00Z",
+      "unix": 1364817600.0,
+      "julian_date": 2456384.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_687_ORB_088",
+      "sun_ecliptic_lon_deg": 11.9481,
+      "sun_declination_deg": 4.7233,
+      "equation_of_time_min": -3.7907,
+      "earth_true_anomaly_deg": 88.783,
+      "earth_helio_radius_au": 0.999366,
+      "earth_lmst_baton_rouge_deg": 278.8211,
+      "moon_elongation_deg": 247.4916,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 368645.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        843.896,
+        -5437.97,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2013-07-01T12:00:00Z",
+      "unix": 1372680000.0,
+      "julian_date": 2456475.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_792_ORB_176",
+      "sun_ecliptic_lon_deg": 99.8413,
+      "sun_declination_deg": 23.0725,
+      "equation_of_time_min": -3.9055,
+      "earth_true_anomaly_deg": 176.6719,
+      "earth_helio_radius_au": 1.016679,
+      "earth_lmst_baton_rouge_deg": 8.515,
+      "moon_elongation_deg": 285.2301,
+      "moon_phase_name": "LAST_QUARTER",
+      "moon_distance_km": 393940.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5442.4,
+        814.833,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2013-10-01T12:00:00Z",
+      "unix": 1380628800.0,
+      "julian_date": 2456567.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_883_ORB_265",
+      "sun_ecliptic_lon_deg": 188.4985,
+      "sun_declination_deg": -3.3698,
+      "equation_of_time_min": 10.3903,
+      "earth_true_anomaly_deg": 265.3247,
+      "earth_helio_radius_au": 1.001084,
+      "earth_lmst_baton_rouge_deg": 99.1946,
+      "moon_elongation_deg": 317.8874,
+      "moon_phase_name": "WANING_CRESCENT",
+      "moon_distance_km": 396451.0,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -879.324,
+        5432.353,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2014-01-01T12:00:00Z",
+      "unix": 1388577600.0,
+      "julian_date": 2456659.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_001_ORB_357",
+      "sun_ecliptic_lon_deg": 281.0173,
+      "sun_declination_deg": -22.9805,
+      "equation_of_time_min": -3.5633,
+      "earth_true_anomaly_deg": 357.8392,
+      "earth_helio_radius_au": 0.983303,
+      "earth_lmst_baton_rouge_deg": 189.8742,
+      "moon_elongation_deg": 0.4022,
+      "moon_phase_name": "NEW_MOON",
+      "moon_distance_km": 357373.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5421.542,
+        -943.691,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2014-04-01T12:00:00Z",
+      "unix": 1396353600.0,
+      "julian_date": 2456749.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_061_ORB_088",
+      "sun_ecliptic_lon_deg": 11.7105,
+      "sun_declination_deg": 4.6305,
+      "equation_of_time_min": -3.8619,
+      "earth_true_anomaly_deg": 88.5282,
+      "earth_helio_radius_au": 0.999292,
+      "earth_lmst_baton_rouge_deg": 278.5824,
+      "moon_elongation_deg": 22.1425,
+      "moon_phase_name": "NEW_MOON",
+      "moon_distance_km": 378981.1,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        821.233,
+        -5441.438,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2014-07-01T12:00:00Z",
+      "unix": 1404216000.0,
+      "julian_date": 2456840.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_127_ORB_176",
+      "sun_ecliptic_lon_deg": 99.6123,
+      "sun_declination_deg": 23.0891,
+      "equation_of_time_min": -3.8617,
+      "earth_true_anomaly_deg": 176.4257,
+      "earth_helio_radius_au": 1.016675,
+      "earth_lmst_baton_rouge_deg": 8.2763,
+      "moon_elongation_deg": 45.7787,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 405607.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5445.748,
+        792.151,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2014-10-01T12:00:00Z",
+      "unix": 1412164800.0,
+      "julian_date": 2456932.0,
+      "celestial_partition_key_3body": "ROT_098_LUN_238_ORB_265",
+      "sun_ecliptic_lon_deg": 188.2618,
+      "sun_declination_deg": -3.2765,
+      "equation_of_time_min": 10.3123,
+      "earth_true_anomaly_deg": 265.0708,
+      "earth_helio_radius_au": 1.001158,
+      "earth_lmst_baton_rouge_deg": 98.9559,
+      "moon_elongation_deg": 86.0203,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 375592.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -856.683,
+        5435.97,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2015-01-01T12:00:00Z",
+      "unix": 1420113600.0,
+      "julian_date": 2457024.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_378_ORB_357",
+      "sun_ecliptic_lon_deg": 280.7713,
+      "sun_declination_deg": -23.0004,
+      "equation_of_time_min": -3.4475,
+      "earth_true_anomaly_deg": 357.576,
+      "earth_helio_radius_au": 0.983306,
+      "earth_lmst_baton_rouge_deg": 189.6354,
+      "moon_elongation_deg": 136.4208,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 385302.2,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5425.427,
+        -921.095,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2015-04-01T12:00:00Z",
+      "unix": 1427889600.0,
+      "julian_date": 2457114.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_408_ORB_088",
+      "sun_ecliptic_lon_deg": 11.4728,
+      "sun_declination_deg": 4.5376,
+      "equation_of_time_min": -3.9333,
+      "earth_true_anomaly_deg": 88.2733,
+      "earth_helio_radius_au": 0.999218,
+      "earth_lmst_baton_rouge_deg": 278.3437,
+      "moon_elongation_deg": 147.2225,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 405902.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        798.555,
+        -5444.812,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2015-07-01T12:00:00Z",
+      "unix": 1435752000.0,
+      "julian_date": 2457205.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_478_ORB_176",
+      "sun_ecliptic_lon_deg": 99.3833,
+      "sun_declination_deg": 23.1053,
+      "equation_of_time_min": -3.8176,
+      "earth_true_anomaly_deg": 176.1795,
+      "earth_helio_radius_au": 1.01667,
+      "earth_lmst_baton_rouge_deg": 8.0376,
+      "moon_elongation_deg": 172.2607,
+      "moon_phase_name": "FULL_MOON",
+      "moon_distance_km": 376796.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5449.001,
+        769.456,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2015-10-01T12:00:00Z",
+      "unix": 1443700800.0,
+      "julian_date": 2457297.0,
+      "celestial_partition_key_3body": "ROT_098_LUN_630_ORB_264",
+      "sun_ecliptic_lon_deg": 188.0251,
+      "sun_declination_deg": -3.1832,
+      "equation_of_time_min": 10.2339,
+      "earth_true_anomaly_deg": 264.817,
+      "earth_helio_radius_au": 1.001232,
+      "earth_lmst_baton_rouge_deg": 98.7172,
+      "moon_elongation_deg": 226.9834,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 366460.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -834.028,
+        5439.492,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2016-01-01T12:00:00Z",
+      "unix": 1451649600.0,
+      "julian_date": 2457389.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_727_ORB_357",
+      "sun_ecliptic_lon_deg": 280.5253,
+      "sun_declination_deg": -23.0199,
+      "equation_of_time_min": -3.3313,
+      "earth_true_anomaly_deg": 357.3128,
+      "earth_helio_radius_au": 0.983309,
+      "earth_lmst_baton_rouge_deg": 189.3967,
+      "moon_elongation_deg": 262.0693,
+      "moon_phase_name": "LAST_QUARTER",
+      "moon_distance_km": 403958.2,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5429.217,
+        -898.483,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2016-04-01T12:00:00Z",
+      "unix": 1459512000.0,
+      "julian_date": 2457480.0,
+      "celestial_partition_key_3body": "ROT_279_LUN_778_ORB_089",
+      "sun_ecliptic_lon_deg": 12.222,
+      "sun_declination_deg": 4.8302,
+      "equation_of_time_min": -3.7085,
+      "earth_true_anomaly_deg": 89.0053,
+      "earth_helio_radius_au": 0.999431,
+      "earth_lmst_baton_rouge_deg": 279.0906,
+      "moon_elongation_deg": 280.1589,
+      "moon_phase_name": "LAST_QUARTER",
+      "moon_distance_km": 383673.2,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        869.466,
+        -5433.94,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2016-07-01T12:00:00Z",
+      "unix": 1467374400.0,
+      "julian_date": 2457571.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_888_ORB_176",
+      "sun_ecliptic_lon_deg": 100.1077,
+      "sun_declination_deg": 23.0522,
+      "equation_of_time_min": -3.9656,
+      "earth_true_anomaly_deg": 176.8867,
+      "earth_helio_radius_au": 1.016683,
+      "earth_lmst_baton_rouge_deg": 8.7846,
+      "moon_elongation_deg": 320.0058,
+      "moon_phase_name": "WANING_CRESCENT",
+      "moon_distance_km": 366199.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5438.507,
+        840.425,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2016-10-01T12:00:00Z",
+      "unix": 1475323200.0,
+      "julian_date": 2457663.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_014_ORB_265",
+      "sun_ecliptic_lon_deg": 188.7717,
+      "sun_declination_deg": -3.4774,
+      "equation_of_time_min": 10.4793,
+      "earth_true_anomaly_deg": 265.5463,
+      "earth_helio_radius_au": 1.00102,
+      "earth_lmst_baton_rouge_deg": 99.4641,
+      "moon_elongation_deg": 5.3766,
+      "moon_phase_name": "NEW_MOON",
+      "moon_distance_km": 402298.2,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -904.868,
+        5428.157,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2017-01-01T12:00:00Z",
+      "unix": 1483272000.0,
+      "julian_date": 2457755.0,
+      "celestial_partition_key_3body": "ROT_190_LUN_102_ORB_358",
+      "sun_ecliptic_lon_deg": 281.2985,
+      "sun_declination_deg": -22.9566,
+      "equation_of_time_min": -3.6858,
+      "earth_true_anomaly_deg": 358.0688,
+      "earth_helio_radius_au": 0.983301,
+      "earth_lmst_baton_rouge_deg": 190.1437,
+      "moon_elongation_deg": 36.9574,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 389515.1,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5417.043,
+        -969.183,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2017-04-01T12:00:00Z",
+      "unix": 1491048000.0,
+      "julian_date": 2457845.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_165_ORB_088",
+      "sun_ecliptic_lon_deg": 11.9845,
+      "sun_declination_deg": 4.7374,
+      "equation_of_time_min": -3.7797,
+      "earth_true_anomaly_deg": 88.7505,
+      "earth_helio_radius_au": 0.999357,
+      "earth_lmst_baton_rouge_deg": 278.8519,
+      "moon_elongation_deg": 59.7268,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 366580.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        846.82,
+        -5437.515,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2017-07-01T12:00:00Z",
+      "unix": 1498910400.0,
+      "julian_date": 2457936.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_265_ORB_176",
+      "sun_ecliptic_lon_deg": 99.8787,
+      "sun_declination_deg": 23.0693,
+      "equation_of_time_min": -3.9221,
+      "earth_true_anomaly_deg": 176.6405,
+      "earth_helio_radius_au": 1.016679,
+      "earth_lmst_baton_rouge_deg": 8.5458,
+      "moon_elongation_deg": 95.4564,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 395034.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5441.961,
+        817.759,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2017-10-01T12:00:00Z",
+      "unix": 1506859200.0,
+      "julian_date": 2458028.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_354_ORB_265",
+      "sun_ecliptic_lon_deg": 188.5349,
+      "sun_declination_deg": -3.3841,
+      "equation_of_time_min": 10.4015,
+      "earth_true_anomaly_deg": 265.2924,
+      "earth_helio_radius_au": 1.001094,
+      "earth_lmst_baton_rouge_deg": 99.2254,
+      "moon_elongation_deg": 127.4782,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 394228.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -882.245,
+        5431.88,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2018-01-01T12:00:00Z",
+      "unix": 1514808000.0,
+      "julian_date": 2458120.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_476_ORB_357",
+      "sun_ecliptic_lon_deg": 281.0525,
+      "sun_declination_deg": -22.977,
+      "equation_of_time_min": -3.5703,
+      "earth_true_anomaly_deg": 357.8056,
+      "earth_helio_radius_au": 0.983303,
+      "earth_lmst_baton_rouge_deg": 189.905,
+      "moon_elongation_deg": 171.4019,
+      "moon_phase_name": "FULL_MOON",
+      "moon_distance_km": 357108.2,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5421.034,
+        -946.606,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2018-04-01T12:00:00Z",
+      "unix": 1522584000.0,
+      "julian_date": 2458210.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_533_ORB_088",
+      "sun_ecliptic_lon_deg": 11.7468,
+      "sun_declination_deg": 4.6446,
+      "equation_of_time_min": -3.8509,
+      "earth_true_anomaly_deg": 88.4957,
+      "earth_helio_radius_au": 0.999283,
+      "earth_lmst_baton_rouge_deg": 278.6132,
+      "moon_elongation_deg": 192.2192,
+      "moon_phase_name": "FULL_MOON",
+      "moon_distance_km": 382935.0,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        824.158,
+        -5440.996,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2018-07-01T12:00:00Z",
+      "unix": 1530446400.0,
+      "julian_date": 2458301.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_599_ORB_176",
+      "sun_ecliptic_lon_deg": 99.6497,
+      "sun_declination_deg": 23.0859,
+      "equation_of_time_min": -3.8783,
+      "earth_true_anomaly_deg": 176.3943,
+      "earth_helio_radius_au": 1.016674,
+      "earth_lmst_baton_rouge_deg": 8.3071,
+      "moon_elongation_deg": 215.7319,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 405426.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5445.321,
+        795.079,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2018-10-01T12:00:00Z",
+      "unix": 1538395200.0,
+      "julian_date": 2458393.0,
+      "celestial_partition_key_3body": "ROT_098_LUN_717_ORB_265",
+      "sun_ecliptic_lon_deg": 188.2982,
+      "sun_declination_deg": -3.2908,
+      "equation_of_time_min": 10.3235,
+      "earth_true_anomaly_deg": 265.0385,
+      "earth_helio_radius_au": 1.001168,
+      "earth_lmst_baton_rouge_deg": 98.9867,
+      "moon_elongation_deg": 258.241,
+      "moon_phase_name": "LAST_QUARTER",
+      "moon_distance_km": 374237.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -859.606,
+        5435.508,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2019-01-01T12:00:00Z",
+      "unix": 1546344000.0,
+      "julian_date": 2458485.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_855_ORB_357",
+      "sun_ecliptic_lon_deg": 280.8065,
+      "sun_declination_deg": -22.9971,
+      "equation_of_time_min": -3.4545,
+      "earth_true_anomaly_deg": 357.5425,
+      "earth_helio_radius_au": 0.983306,
+      "earth_lmst_baton_rouge_deg": 189.6663,
+      "moon_elongation_deg": 307.9733,
+      "moon_phase_name": "WANING_CRESCENT",
+      "moon_distance_km": 388852.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5424.931,
+        -924.012,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2019-04-01T12:00:00Z",
+      "unix": 1554120000.0,
+      "julian_date": 2458575.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_880_ORB_088",
+      "sun_ecliptic_lon_deg": 11.5091,
+      "sun_declination_deg": 4.5517,
+      "equation_of_time_min": -3.9222,
+      "earth_true_anomaly_deg": 88.2408,
+      "earth_helio_radius_au": 0.999208,
+      "earth_lmst_baton_rouge_deg": 278.3745,
+      "moon_elongation_deg": 317.006,
+      "moon_phase_name": "WANING_CRESCENT",
+      "moon_distance_km": 405305.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        801.482,
+        -5444.382,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2019-07-01T12:00:00Z",
+      "unix": 1561982400.0,
+      "julian_date": 2458666.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_951_ORB_176",
+      "sun_ecliptic_lon_deg": 99.4207,
+      "sun_declination_deg": 23.1022,
+      "equation_of_time_min": -3.8343,
+      "earth_true_anomaly_deg": 176.1481,
+      "earth_helio_radius_au": 1.01667,
+      "earth_lmst_baton_rouge_deg": 8.0684,
+      "moon_elongation_deg": 342.7014,
+      "moon_phase_name": "NEW_MOON",
+      "moon_distance_km": 372713.7,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5448.586,
+        772.386,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2019-10-01T12:00:00Z",
+      "unix": 1569931200.0,
+      "julian_date": 2458758.0,
+      "celestial_partition_key_3body": "ROT_098_LUN_105_ORB_264",
+      "sun_ecliptic_lon_deg": 188.0615,
+      "sun_declination_deg": -3.1975,
+      "equation_of_time_min": 10.2451,
+      "earth_true_anomaly_deg": 264.7846,
+      "earth_helio_radius_au": 1.001242,
+      "earth_lmst_baton_rouge_deg": 98.748,
+      "moon_elongation_deg": 37.8065,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 367324.8,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -836.953,
+        5439.042,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2020-01-01T12:00:00Z",
+      "unix": 1577880000.0,
+      "julian_date": 2458850.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_198_ORB_357",
+      "sun_ecliptic_lon_deg": 280.5605,
+      "sun_declination_deg": -23.0167,
+      "equation_of_time_min": -3.3385,
+      "earth_true_anomaly_deg": 357.2793,
+      "earth_helio_radius_au": 0.98331,
+      "earth_lmst_baton_rouge_deg": 189.4275,
+      "moon_elongation_deg": 71.5385,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 404473.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5428.733,
+        -901.403,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2020-04-01T12:00:00Z",
+      "unix": 1585742400.0,
+      "julian_date": 2458941.0,
+      "celestial_partition_key_3body": "ROT_279_LUN_252_ORB_088",
+      "sun_ecliptic_lon_deg": 12.2584,
+      "sun_declination_deg": 4.8442,
+      "equation_of_time_min": -3.6976,
+      "earth_true_anomaly_deg": 88.9728,
+      "earth_helio_radius_au": 0.999421,
+      "earth_lmst_baton_rouge_deg": 279.1215,
+      "moon_elongation_deg": 90.7252,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 382838.0,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        872.388,
+        -5433.471,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2020-07-01T12:00:00Z",
+      "unix": 1593604800.0,
+      "julian_date": 2459032.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_366_ORB_176",
+      "sun_ecliptic_lon_deg": 100.1452,
+      "sun_declination_deg": 23.0488,
+      "equation_of_time_min": -3.9822,
+      "earth_true_anomaly_deg": 176.8553,
+      "earth_helio_radius_au": 1.016683,
+      "earth_lmst_baton_rouge_deg": 8.8154,
+      "moon_elongation_deg": 131.9452,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 370160.1,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5438.054,
+        843.349,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2020-10-01T12:00:00Z",
+      "unix": 1601553600.0,
+      "julian_date": 2459124.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_488_ORB_265",
+      "sun_ecliptic_lon_deg": 188.8081,
+      "sun_declination_deg": -3.4917,
+      "equation_of_time_min": 10.4905,
+      "earth_true_anomaly_deg": 265.514,
+      "earth_helio_radius_au": 1.001029,
+      "earth_lmst_baton_rouge_deg": 99.4949,
+      "moon_elongation_deg": 175.7921,
+      "moon_phase_name": "FULL_MOON",
+      "moon_distance_km": 404347.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -907.786,
+        5427.67,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2021-01-01T12:00:00Z",
+      "unix": 1609502400.0,
+      "julian_date": 2459216.0,
+      "celestial_partition_key_3body": "ROT_190_LUN_577_ORB_358",
+      "sun_ecliptic_lon_deg": 281.3338,
+      "sun_declination_deg": -22.9531,
+      "equation_of_time_min": -3.6928,
+      "earth_true_anomaly_deg": 358.0353,
+      "earth_helio_radius_au": 0.983301,
+      "earth_lmst_baton_rouge_deg": 190.1745,
+      "moon_elongation_deg": 207.9694,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 385178.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5416.521,
+        -972.096,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2021-04-01T12:00:00Z",
+      "unix": 1617278400.0,
+      "julian_date": 2459306.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_643_ORB_088",
+      "sun_ecliptic_lon_deg": 12.0208,
+      "sun_declination_deg": 4.7515,
+      "equation_of_time_min": -3.7686,
+      "earth_true_anomaly_deg": 88.7181,
+      "earth_helio_radius_au": 0.999347,
+      "earth_lmst_baton_rouge_deg": 278.8827,
+      "moon_elongation_deg": 231.5343,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 364481.9,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        849.743,
+        -5437.059,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2021-07-01T12:00:00Z",
+      "unix": 1625140800.0,
+      "julian_date": 2459397.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_738_ORB_176",
+      "sun_ecliptic_lon_deg": 99.9161,
+      "sun_declination_deg": 23.066,
+      "equation_of_time_min": -3.9387,
+      "earth_true_anomaly_deg": 176.6091,
+      "earth_helio_radius_au": 1.016678,
+      "earth_lmst_baton_rouge_deg": 8.5767,
+      "moon_elongation_deg": 265.7292,
+      "moon_phase_name": "LAST_QUARTER",
+      "moon_distance_km": 395966.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5441.521,
+        820.685,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2021-10-01T12:00:00Z",
+      "unix": 1633089600.0,
+      "julian_date": 2459489.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_825_ORB_265",
+      "sun_ecliptic_lon_deg": 188.5714,
+      "sun_declination_deg": -3.3984,
+      "equation_of_time_min": 10.4127,
+      "earth_true_anomaly_deg": 265.26,
+      "earth_helio_radius_au": 1.001103,
+      "earth_lmst_baton_rouge_deg": 99.2562,
+      "moon_elongation_deg": 297.093,
+      "moon_phase_name": "WANING_CRESCENT",
+      "moon_distance_km": 392418.1,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -885.165,
+        5431.405,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2022-01-01T12:00:00Z",
+      "unix": 1641038400.0,
+      "julian_date": 2459581.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_950_ORB_357",
+      "sun_ecliptic_lon_deg": 281.0878,
+      "sun_declination_deg": -22.9736,
+      "equation_of_time_min": -3.5774,
+      "earth_true_anomaly_deg": 357.7721,
+      "earth_helio_radius_au": 0.983304,
+      "earth_lmst_baton_rouge_deg": 189.9358,
+      "moon_elongation_deg": 342.0963,
+      "moon_phase_name": "NEW_MOON",
+      "moon_distance_km": 358347.8,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5420.524,
+        -949.521,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2022-04-01T12:00:00Z",
+      "unix": 1648814400.0,
+      "julian_date": 2459671.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_007_ORB_088",
+      "sun_ecliptic_lon_deg": 11.7831,
+      "sun_declination_deg": 4.6587,
+      "equation_of_time_min": -3.8398,
+      "earth_true_anomaly_deg": 88.4632,
+      "earth_helio_radius_au": 0.999273,
+      "earth_lmst_baton_rouge_deg": 278.644,
+      "moon_elongation_deg": 2.6992,
+      "moon_phase_name": "NEW_MOON",
+      "moon_distance_km": 387323.1,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        827.084,
+        -5440.552,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2022-07-01T12:00:00Z",
+      "unix": 1656676800.0,
+      "julian_date": 2459762.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_072_ORB_176",
+      "sun_ecliptic_lon_deg": 99.6871,
+      "sun_declination_deg": 23.0827,
+      "equation_of_time_min": -3.895,
+      "earth_true_anomaly_deg": 176.363,
+      "earth_helio_radius_au": 1.016674,
+      "earth_lmst_baton_rouge_deg": 8.3379,
+      "moon_elongation_deg": 26.0171,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 404524.7,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5444.893,
+        798.007,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2022-10-01T12:00:00Z",
+      "unix": 1664625600.0,
+      "julian_date": 2459854.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_195_ORB_265",
+      "sun_ecliptic_lon_deg": 188.3347,
+      "sun_declination_deg": -3.3051,
+      "equation_of_time_min": 10.3347,
+      "earth_true_anomaly_deg": 265.0061,
+      "earth_helio_radius_au": 1.001177,
+      "earth_lmst_baton_rouge_deg": 99.0175,
+      "moon_elongation_deg": 70.2454,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 372179.1,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -862.529,
+        5435.045,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2023-01-01T12:00:00Z",
+      "unix": 1672574400.0,
+      "julian_date": 2459946.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_331_ORB_357",
+      "sun_ecliptic_lon_deg": 280.8418,
+      "sun_declination_deg": -22.9937,
+      "equation_of_time_min": -3.4616,
+      "earth_true_anomaly_deg": 357.5089,
+      "earth_helio_radius_au": 0.983307,
+      "earth_lmst_baton_rouge_deg": 189.6971,
+      "moon_elongation_deg": 119.1642,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 391526.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5424.433,
+        -926.929,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2023-04-01T12:00:00Z",
+      "unix": 1680350400.0,
+      "julian_date": 2460036.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_352_ORB_088",
+      "sun_ecliptic_lon_deg": 11.5455,
+      "sun_declination_deg": 4.5658,
+      "equation_of_time_min": -3.911,
+      "earth_true_anomaly_deg": 88.2084,
+      "earth_helio_radius_au": 0.999199,
+      "earth_lmst_baton_rouge_deg": 278.4053,
+      "moon_elongation_deg": 126.9653,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 404312.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        804.41,
+        -5443.951,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2023-07-01T12:00:00Z",
+      "unix": 1688212800.0,
+      "julian_date": 2460127.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_424_ORB_176",
+      "sun_ecliptic_lon_deg": 99.4581,
+      "sun_declination_deg": 23.099,
+      "equation_of_time_min": -3.851,
+      "earth_true_anomaly_deg": 176.1168,
+      "earth_helio_radius_au": 1.016669,
+      "earth_lmst_baton_rouge_deg": 8.0992,
+      "moon_elongation_deg": 152.843,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 369572.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5448.17,
+        775.315,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2023-10-01T12:00:00Z",
+      "unix": 1696161600.0,
+      "julian_date": 2460219.0,
+      "celestial_partition_key_3body": "ROT_098_LUN_578_ORB_264",
+      "sun_ecliptic_lon_deg": 188.098,
+      "sun_declination_deg": -3.2118,
+      "equation_of_time_min": 10.2563,
+      "earth_true_anomaly_deg": 264.7523,
+      "earth_helio_radius_au": 1.001251,
+      "earth_lmst_baton_rouge_deg": 98.7788,
+      "moon_elongation_deg": 208.1117,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 369355.5,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -839.878,
+        5438.592,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2024-01-01T12:00:00Z",
+      "unix": 1704110400.0,
+      "julian_date": 2460311.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_670_ORB_357",
+      "sun_ecliptic_lon_deg": 280.5958,
+      "sun_declination_deg": -23.0133,
+      "equation_of_time_min": -3.3456,
+      "earth_true_anomaly_deg": 357.2457,
+      "earth_helio_radius_au": 0.98331,
+      "earth_lmst_baton_rouge_deg": 189.4584,
+      "moon_elongation_deg": 241.3136,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 405047.2,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5428.248,
+        -904.322,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2024-04-01T12:00:00Z",
+      "unix": 1711972800.0,
+      "julian_date": 2460402.0,
+      "celestial_partition_key_3body": "ROT_279_LUN_727_ORB_088",
+      "sun_ecliptic_lon_deg": 12.2947,
+      "sun_declination_deg": 4.8583,
+      "equation_of_time_min": -3.6866,
+      "earth_true_anomaly_deg": 88.9404,
+      "earth_helio_radius_au": 0.999412,
+      "earth_lmst_baton_rouge_deg": 279.1523,
+      "moon_elongation_deg": 261.9349,
+      "moon_phase_name": "LAST_QUARTER",
+      "moon_distance_km": 381873.8,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        875.31,
+        -5433.002,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2024-07-01T12:00:00Z",
+      "unix": 1719835200.0,
+      "julian_date": 2460493.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_843_ORB_176",
+      "sun_ecliptic_lon_deg": 100.1826,
+      "sun_declination_deg": 23.0455,
+      "equation_of_time_min": -3.9988,
+      "earth_true_anomaly_deg": 176.824,
+      "earth_helio_radius_au": 1.016682,
+      "earth_lmst_baton_rouge_deg": 8.8462,
+      "moon_elongation_deg": 303.6871,
+      "moon_phase_name": "WANING_CRESCENT",
+      "moon_distance_km": 373894.9,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5437.6,
+        846.273,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2024-10-01T12:00:00Z",
+      "unix": 1727784000.0,
+      "julian_date": 2460585.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_961_ORB_265",
+      "sun_ecliptic_lon_deg": 188.8445,
+      "sun_declination_deg": -3.5059,
+      "equation_of_time_min": 10.5016,
+      "earth_true_anomaly_deg": 265.4816,
+      "earth_helio_radius_au": 1.001038,
+      "earth_lmst_baton_rouge_deg": 99.5257,
+      "moon_elongation_deg": 346.1131,
+      "moon_phase_name": "NEW_MOON",
+      "moon_distance_km": 405583.6,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -910.705,
+        5427.181,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2025-01-01T12:00:00Z",
+      "unix": 1735732800.0,
+      "julian_date": 2460677.0,
+      "celestial_partition_key_3body": "ROT_190_LUN_053_ORB_358",
+      "sun_ecliptic_lon_deg": 281.369,
+      "sun_declination_deg": -22.9496,
+      "equation_of_time_min": -3.6998,
+      "earth_true_anomaly_deg": 358.0018,
+      "earth_helio_radius_au": 0.983301,
+      "earth_lmst_baton_rouge_deg": 190.2053,
+      "moon_elongation_deg": 19.2729,
+      "moon_phase_name": "NEW_MOON",
+      "moon_distance_km": 380295.0,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5415.998,
+        -975.008,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2025-04-01T12:00:00Z",
+      "unix": 1743508800.0,
+      "julian_date": 2460767.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_118_ORB_088",
+      "sun_ecliptic_lon_deg": 12.0571,
+      "sun_declination_deg": 4.7656,
+      "equation_of_time_min": -3.7576,
+      "earth_true_anomaly_deg": 88.6856,
+      "earth_helio_radius_au": 0.999338,
+      "earth_lmst_baton_rouge_deg": 278.9136,
+      "moon_elongation_deg": 42.7903,
+      "moon_phase_name": "WAXING_CRESCENT",
+      "moon_distance_km": 362784.9,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        852.667,
+        -5436.601,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2025-07-01T12:00:00Z",
+      "unix": 1751371200.0,
+      "julian_date": 2460858.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_209_ORB_176",
+      "sun_ecliptic_lon_deg": 99.9536,
+      "sun_declination_deg": 23.0627,
+      "equation_of_time_min": -3.9553,
+      "earth_true_anomaly_deg": 176.5778,
+      "earth_helio_radius_au": 1.016678,
+      "earth_lmst_baton_rouge_deg": 8.6075,
+      "moon_elongation_deg": 75.4687,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 396996.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5441.079,
+        823.611,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2025-10-01T12:00:00Z",
+      "unix": 1759320000.0,
+      "julian_date": 2460950.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_297_ORB_265",
+      "sun_ecliptic_lon_deg": 188.6078,
+      "sun_declination_deg": -3.4127,
+      "equation_of_time_min": 10.4239,
+      "earth_true_anomaly_deg": 265.2277,
+      "earth_helio_radius_au": 1.001112,
+      "earth_lmst_baton_rouge_deg": 99.287,
+      "moon_elongation_deg": 107.1492,
+      "moon_phase_name": "FIRST_QUARTER",
+      "moon_distance_km": 391039.0,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -888.086,
+        5430.928,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2026-01-01T12:00:00Z",
+      "unix": 1767268800.0,
+      "julian_date": 2461042.0,
+      "celestial_partition_key_3body": "ROT_189_LUN_425_ORB_357",
+      "sun_ecliptic_lon_deg": 281.123,
+      "sun_declination_deg": -22.9702,
+      "equation_of_time_min": -3.5844,
+      "earth_true_anomaly_deg": 357.7386,
+      "earth_helio_radius_au": 0.983304,
+      "earth_lmst_baton_rouge_deg": 189.9666,
+      "moon_elongation_deg": 153.2839,
+      "moon_phase_name": "WAXING_GIBBOUS",
+      "moon_distance_km": 360886.7,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -5420.013,
+        -952.435,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2026-04-01T12:00:00Z",
+      "unix": 1775044800.0,
+      "julian_date": 2461132.0,
+      "celestial_partition_key_3body": "ROT_278_LUN_480_ORB_088",
+      "sun_ecliptic_lon_deg": 11.8194,
+      "sun_declination_deg": 4.6728,
+      "equation_of_time_min": -3.8287,
+      "earth_true_anomaly_deg": 88.4308,
+      "earth_helio_radius_au": 0.999264,
+      "earth_lmst_baton_rouge_deg": 278.6748,
+      "moon_elongation_deg": 172.9374,
+      "moon_phase_name": "FULL_MOON",
+      "moon_distance_km": 391749.4,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        830.009,
+        -5440.106,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2026-07-01T12:00:00Z",
+      "unix": 1782907200.0,
+      "julian_date": 2461223.0,
+      "celestial_partition_key_3body": "ROT_008_LUN_546_ORB_176",
+      "sun_ecliptic_lon_deg": 99.7246,
+      "sun_declination_deg": 23.0794,
+      "equation_of_time_min": -3.9116,
+      "earth_true_anomaly_deg": 176.3316,
+      "earth_helio_radius_au": 1.016673,
+      "earth_lmst_baton_rouge_deg": 8.3688,
+      "moon_elongation_deg": 196.5677,
+      "moon_phase_name": "FULL_MOON",
+      "moon_distance_km": 402770.9,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        5444.463,
+        800.935,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    },
+    {
+      "quarter_utc": "2026-10-01T12:00:00Z",
+      "unix": 1790856000.0,
+      "julian_date": 2461315.0,
+      "celestial_partition_key_3body": "ROT_099_LUN_673_ORB_264",
+      "sun_ecliptic_lon_deg": 188.3711,
+      "sun_declination_deg": -3.3194,
+      "equation_of_time_min": 10.3458,
+      "earth_true_anomaly_deg": 264.9738,
+      "earth_helio_radius_au": 1.001186,
+      "earth_lmst_baton_rouge_deg": 99.0483,
+      "moon_elongation_deg": 242.6026,
+      "moon_phase_name": "WANING_GIBBOUS",
+      "moon_distance_km": 369488.3,
+      "observer_ecef_km": [
+        -114.009,
+        -5501.879,
+        3213.621
+      ],
+      "observer_eci_km": [
+        -865.451,
+        5434.581,
+        3213.621
+      ],
+      "kepler_2nd_law_verified": true
+    }
+  ]
+}

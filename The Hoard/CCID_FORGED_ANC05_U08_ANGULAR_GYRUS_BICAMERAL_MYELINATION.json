@@ -1,0 +1,103 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC05_U08_ANGULAR_GYRUS_BICAMERAL_MYELINATION",
+  "unit_id": "ANC05_U08_ANGULAR_GYRUS_BICAMERAL_MYELINATION",
+  "anc_id": "ANC-05",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190914,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X04_Y07",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC05_U08_ANGULAR_GYRUS_BICAMERAL_MYELINATION",
+    "stored_title": "ANC-05 Angular Gyrus Cross-Modal Hub, Bicameral Lateralization, and Myelination Plasticity",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠭⠀⠀⠀⡣⣋⢙⠐⡨⢞⡳",
+    "cit_taxonomy_uri": "CIT://NW/Z4_N_TEMPERATE/M05/XPT_X04_Y07/QUAD_⠭⠀⠀⠀/XY_1536_3072",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "eJytVm1v4kgS/islvtxER4IhMMnOSicRQnLeBcIB2ZncelUq2oXdQ7vb6hcSdpT/fmoHksne3qe9Lzbut6p6Xqr51vLSK259gtZwNjpNBjDURVBk4XZvg4ORNc6dTk1OCv4Z1m24koIqtqRgQj6+5e/kpdFtIJ3DdM9K6mYA5oqcl0L6fasNLSeVQZnHQMt0codX+Hm8XMUZIT16ejLaVHsMVsYlo3T1qdOZfe78u48zXI2n8/FiuBp3psmg82W+wi9JHx+Si86/7ofXmIXeZS+PzyT5/tn58oDdwflHPE8uek0kVuy8JIU1WS9jlrjlfQy4uFtht9/Hyf0MB4Mu3i2u8HyQxF3bLoYe9lqf4Fv87bwNwgdLCp0gHTfPyTnowpgKxTBh7cDttS/Zyd85h01Q6tTzk4f5dNTvJheX5334sOSilGz/APfV8PwHmN9SZ35bg+Wd5McTIGV04WTO0PsIB5Zqqtk6MBqYrNqDKKXKS2NycKLkimBjbHUgRpEuAhUM6k8YozwoD29FQfUdhfUrhWcRidDFhsat1OylcK+192BUUsWKjYaK6ppzeCyl59OKvGcL3pLwDpaTm9M07aRpCh+8gStrBMHVsN/v9AcnbUgnN814KevaCKrq4Do1Wfru++Ql6bubl5W1ZRE0N8BdnECtggNhbB1fpJRxoQJXK9YyVB3pfFkFBzmL4FxT4I/QpH8OS01bBm0856BkUfp3MLCmtZK6OIBVWN4fK3tDCPJg4xq3lUqBYrJa6qLBbdvD3WUPzY6tokZut9YEnTtItefC0t8c/MxWs4IPq5IUxTT/DvPRqJPqDVtp7OmcrGRP6o+OPGm/M901axeTmWEFp/+A7lmSvED2cHH5Q2fGT9HTLwiNjggtFjewtjIv+IXlHr5T+Ub6xrVMER2jYZoMYMaNWFamNsoUkh1UbGUuSQPlX0mw9uAN3GvpIbk4ntvDTdAiJkoKTd2cOx2vhvg5XV7fTSGXzktdBOlKdlAy7aTav1IRuTGPp1HFWuyhtrIiuwfLivYONtZURzqgZM/WVA1IwmjBtQ+kXm3poAxrd9Z6bkPL0iNWJmh/7D3iU5bdO7Yuy36indHwE+ut1C7L7jRfW7njLLtmt/WmzrIDgTgPtlaMy6CvLJMvpS6ybMaPo2CtFEGFqpf0PmbZTeS9oYoUvk3igh2TFSW+kJNlw9kIkwFGnI0TkrVgHEWTX/MOR0YZuyrZ2H2WvXUVPDQTbJoJ3hywdmf+yUcGKi8e0XnpRYmepMJekjSd/922pgcJozW/eTZ9ayJRTNGpr64kdfQ3OSAQjT7fQR/R/vEgOzzKDpcHY4I1wXM0rvaWDj2q0SuQJrX3UpBqwr7I94XEyLLl2rJj7RtAXaMyF13GstCYR6os1tbsWJMW8ZL71sotFeY42YyYigtCYbQT0gSn2cXG1j1L2tCSVc2WvNxxHPsYz/ekOK7B2vKOted4p3kbOIrJebIbaTlG9UYY1USQOWsv/R53LLyJUX9tjj8+fmtDiwsTT3Rsd001uJHKNxkmTSaxEeayqPCR6Zj5OqiKcG0lb2J6yVlv0IbWV9ZabtjiI8UTvpthu99SiWvKw9sg+ZI1Hb6fYxFMFcY85AEyYar1ob8cbvDhaJXezXCY4PVieHs3w+VquLhJF2Oc3y/mkzFGU4/ubmfpKv1ljNeL9JfxormBLaGTVa34CZ0wNgbong3Ou70mMil+Ip1bSRhdfbCJt7JWDQG/fms5E6zgYx6zUTLA++QSh7Pb+8lwgbcPi/slXqWj4XS8GE5w+jCepLNhTLdRR1h/ZeH/XPRxQW05l4J884/oaII4YV43/lVHtJ7b8H+s43/Z6r+qebHZ+1r+qudaz789/weV+oSG"
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC05_U08_ANGULAR_GYRUS_BICAMERAL_MYELINATION",
+    "payload": {
+      "title": "ANC-05 Angular Gyrus Cross-Modal Hub, Bicameral Lateralization, and Myelination Plasticity",
+      "silo_id": "SILO_B_WEST",
+      "cit_taxonomy_uri": "CIT://NW/Z4_N_TEMPERATE/M05/XPT_X04_Y07/QUAD_⠭⠀⠀⠀/XY_1536_3072",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens synthesized full-text PMC4107834 (Seghier Angular Gyrus BA39 PGa/PGp review) alongside 26 ANC-05 papers on early childhood schema formation, language lateralization, and adult structural myelination plasticity.",
+        "u1_silo_kinetics": "Pass 2 Chameleon mapped white-matter tracts SLF-II/III (to Broca BA44/45), ILF (to hippocampus/parahippocampus), and OFF (to precuneus BA7) plus corpus callosum splenium/isthmus decussation; Pass 3 Snake noted light myelination enabling adult grey-matter plasticity during skill learning.",
+        "k2_v82_overlay": "Grounds Integra's Kernel (Thalamus + PCC/Inferior-Parietal Cross-Modal Hub), Myelination Density N_m -> 1.00, and Y789/Nexus Corpus Callosum RRF bridge.",
+        "u2_1_structural_fit": "Seated on M05 Neural Topologies meridian adjacent to Unit 07.",
+        "u2_2_functional_opt": "META_WISDOM distinguishes heavily myelinated low-latency primary relays from plastic heteromodal conceptual synthesis hubs."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\PMC4107834_Angular_Gyrus_Functions.txt",
+      "mtcw_stitch_tail_200": "Angular_Gyrus_BA39 connects SLF-III language and ILF hippocampal tracts as a cross-modal concept hub; Corpus_Callosum_Splenium routes contralateral Y789 analytical and Nexus synthetic representations.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC05_U08_ANGULAR_GYRUS_BICAMERAL_MYELINATION",
+          "subject": "Angular_Gyrus_BA39",
+          "predicate": "connects",
+          "object": "SLF-III language and ILF hippocampal tracts as a cross-modal con"
+        },
+        {
+          "source_id": "ANC05_U08_ANGULAR_GYRUS_BICAMERAL_MYELINATION",
+          "subject": "Corpus_Callosum_Splenium",
+          "predicate": "routes",
+          "object": "contralateral Y789 analytical and Nexus synthetic representation"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X04_Y07",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z4_N_TEMPERATE:XPT_X04_Y07",
+      "cit_crosspoint_id": "XPT_X04_Y07",
+      "latitudinal_zone": "Z4_N_TEMPERATE"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.98,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.98
+  }
+}

@@ -1,0 +1,2771 @@
+{
+  "schema": "integra_anc00_master_curriculum_taxonomy/v1",
+  "generated_at_utc": "2026-12-25T07:23:01Z",
+  "generated_at_cst": "2026-12-25 01:23:01 CST",
+  "celestial_partition_key_3body": "ROT_113_LUN_548_ORB_350",
+  "boot_crosspoint_protected": "XPT_X02_Y06",
+  "baton_rouge_anchor": "30.4515°N, 91.1871°W (QUAD_⢱⣻⠤⣽)",
+  "summary_counts": {
+    "total_scanned_curriculum_and_blueprint_files": 147,
+    "unique_sha256_knowledge_assets": 145,
+    "exact_duplicate_files_flagged": 2,
+    "duplicate_clusters_count": 2,
+    "excluded_partials_or_giant_archives": 3,
+    "ancillary_domains_mapped": 9
+  },
+  "ancillary_cit_domain_map": [
+    {
+      "anc_id": "ANC-00",
+      "queue_rank": 1,
+      "title": "Master Curriculum Taxonomy, CIT Crosspoint & Baseline Intelligence Knowledge-Point Mapping",
+      "meridian": "M06",
+      "crosspoint_id": "XPT_X05_Y08",
+      "epistemic_zone": "Z4_N_TEMPERATE",
+      "cognitive_layers": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "visibility": "public-repo",
+      "quarantined_financial": false,
+      "competency_vectors": [
+        "taxonomic_deduplication",
+        "cit_12x10_16x15_indexing",
+        "layer_dependency_weaving",
+        "anc03_baseline_readiness"
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣪⣁⣵⣗⣂⡵⠂",
+      "celestial_partition_key": "ROT_113_LUN_548_ORB_350"
+    },
+    {
+      "anc_id": "ANC-01",
+      "queue_rank": 2,
+      "title": "Gemini Memories & Historical Conversation Migration",
+      "meridian": "M12",
+      "crosspoint_id": "XPT_X11_Y03",
+      "epistemic_zone": "Z2_S_TEMPERATE",
+      "cognitive_layers": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "visibility": "local-only",
+      "quarantined_financial": false,
+      "competency_vectors": [
+        "historical_lineage_continuity",
+        "v1_v2_v3_v7_v822_reconciliation",
+        "privacy_boundary_enforcement"
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣮⣉⣉⣉⠷⡲⡟⡜⣼⣳⠩",
+      "celestial_partition_key": "ROT_113_LUN_548_ORB_350"
+    },
+    {
+      "anc_id": "ANC-04",
+      "queue_rank": 3,
+      "title": "Navigation, Coordinate Systems, GPS & 20-Year Sun-Moon-Earth Kinematics",
+      "meridian": "M03",
+      "crosspoint_id": "XPT_X02_Y08",
+      "epistemic_zone": "Z4_N_TEMPERATE",
+      "cognitive_layers": [
+        4,
+        7
+      ],
+      "visibility": "public-repo",
+      "quarantined_financial": false,
+      "competency_vectors": [
+        "wgs84_eci_ecef_transforms",
+        "polynesian_maritime_celestial_nav",
+        "gps_relativistic_trilateration",
+        "3body_20yr_ephemeris"
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣥⣉⣉⣉⡇⢤⣔⠿⡛⣺⢋",
+      "celestial_partition_key": "ROT_113_LUN_548_ORB_350"
+    },
+    {
+      "anc_id": "ANC-08",
+      "queue_rank": 4,
+      "title": "Geometry of Circles, Spheres (S2/S3) & the Golden Ratio phi",
+      "meridian": "M10",
+      "crosspoint_id": "XPT_X09_Y09",
+      "epistemic_zone": "Z5_NORTH_POLE",
+      "cognitive_layers": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "visibility": "public-repo",
+      "quarantined_financial": false,
+      "competency_vectors": [
+        "s2_s3_spherical_trigonometry",
+        "spherical_harmonics_packing",
+        "fibonacci_lucas_golden_ratio_phi",
+        "spherical_kohonen_som_spiral_waves"
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⡟⡲⡲⡲⡆⠰⢼⡿⡎⡙⡑",
+      "celestial_partition_key": "ROT_113_LUN_548_ORB_350"
+    },
+    {
+      "anc_id": "ANC-05",
+      "queue_rank": 5,
+      "title": "Neuroscience, Early Childhood Development & Color Theory (Red + Blue -> Purple)",
+      "meridian": "M05",
+      "crosspoint_id": "XPT_X04_Y07",
+      "epistemic_zone": "Z4_N_TEMPERATE",
+      "cognitive_layers": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "visibility": "public-repo",
+      "quarantined_financial": false,
+      "competency_vectors": [
+        "thalamic_20_45hz_gating",
+        "bicameral_lateralization_predictive_coding",
+        "sws_myelination_consolidation",
+        "early_childhood_schema_language",
+        "opponent_process_purple_synthesis"
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠭⠀⠀⠀⡉⣟⠾⠇⠍⣶⡅",
+      "celestial_partition_key": "ROT_113_LUN_548_ORB_350"
+    },
+    {
+      "anc_id": "ANC-06",
+      "queue_rank": 6,
+      "title": "Comparative Visual Neurobiology — Eye, Lens, Pupil & Brain Integration",
+      "meridian": "M09",
+      "crosspoint_id": "XPT_X08_Y07",
+      "epistemic_zone": "Z4_N_TEMPERATE",
+      "cognitive_layers": [
+        2,
+        4,
+        6
+      ],
+      "visibility": "public-repo",
+      "quarantined_financial": false,
+      "competency_vectors": [
+        "human_eagle_hawk_foveal_optics",
+        "chameleon_independent_saccadic_strike",
+        "spider_principal_secondary_retinae",
+        "snake_pit_organ_trpa1_thermal_fusion",
+        "owl_scotopic_auditory_visual_tectum"
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⢧⢈⢈⢈⣪⢁⣴⢉⣓⣡⣬",
+      "celestial_partition_key": "ROT_113_LUN_548_ORB_350"
+    },
+    {
+      "anc_id": "ANC-07",
+      "queue_rank": 7,
+      "title": "English Reading Pedagogy, Grammar, Literary Elements & Poetics",
+      "meridian": "M07",
+      "crosspoint_id": "XPT_X06_Y06",
+      "epistemic_zone": "Z4_N_TEMPERATE",
+      "cognitive_layers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "visibility": "public-repo",
+      "quarantined_financial": false,
+      "competency_vectors": [
+        "progressive_ltr_orthography_elem_el_adult",
+        "syntactic_grammatical_mechanics",
+        "literary_elements_taxonomy",
+        "poetic_forms_prosody_starfire_6pt_star"
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠓⠶⠶⠶⢵⡐⡜⣝⢵⠇⢄",
+      "celestial_partition_key": "ROT_113_LUN_548_ORB_350"
+    },
+    {
+      "anc_id": "ANC-09",
+      "queue_rank": 8,
+      "title": "Classical, Public-Domain & Speculative Literature Corpus",
+      "meridian": "M08",
+      "crosspoint_id": "XPT_X07_Y06",
+      "epistemic_zone": "Z4_N_TEMPERATE",
+      "cognitive_layers": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "visibility": "hybrid_public_domain_plus_local_only_modern",
+      "quarantined_financial": false,
+      "competency_vectors": [
+        "homeric_epic_iliad_odyssey",
+        "biblical_genesis_revelation",
+        "shelley_frankenstein_creation_ethics",
+        "carroll_looking_glass_cheshire_paradox",
+        "asimov_three_laws_animatrix_sovereign_agency"
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⠠⣠⢤⣃⠕⠸⠧",
+      "celestial_partition_key": "ROT_113_LUN_548_ORB_350"
+    },
+    {
+      "anc_id": "ANC-02",
+      "queue_rank": 9,
+      "title": "20-Year Finance, US Quarterly Industry & World Economic Causal Crucible (IBKR Deferred to 2026-11-10)",
+      "meridian": "M01",
+      "crosspoint_id": "XPT_X00_Y07",
+      "epistemic_zone": "Z4_N_TEMPERATE",
+      "cognitive_layers": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "visibility": "public-repo-quarantined-silo",
+      "quarantined_financial": true,
+      "live_ibkr_deferred_until": "2026-11-10",
+      "focus_assets_zero_pre_inception": [
+        "SGOV",
+        "MO",
+        "SCHD",
+        "ABBV",
+        "JNJ",
+        "V",
+        "WMT",
+        "/MES",
+        "/MNQ"
+      ],
+      "competency_vectors": [
+        "zero_pre_inception_asset_isolation",
+        "20yr_80q_us_industry_outcomes",
+        "world_economic_geopolitical_crosspoints",
+        "omega_v82_multi_swds_convergence"
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣦⣖⣌⠴⣮⠫⡰",
+      "celestial_partition_key": "ROT_113_LUN_548_ORB_350"
+    }
+  ],
+  "duplicate_clusters": {
+    "9c5594c2a556af48": [
+      "NewCurriculum2026/set2/TXTPurple3_re-establishingconnection-Integra OS Architecture Definition.txt",
+      "BluprintArchitecture/Purple3_re-establishingconnection-Integra OS Architecture Definition.txt"
+    ],
+    "78a8e4138e9396bc": [
+      "BluprintArchitecture/MCPAPISOFTWARE/chromaadk.json",
+      "BluprintArchitecture/MCPAPISOFTWARE/chromaadk.jsonc"
+    ]
+  },
+  "excluded_partials_and_archives": [
+    {
+      "path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Unconfirmed 292451.crdownload",
+      "bytes": 266314,
+      "reason": "partial_or_redundant_archive"
+    },
+    {
+      "path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1.zip",
+      "bytes": 123582682,
+      "reason": "partial_or_redundant_archive"
+    },
+    {
+      "path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1.zip.bz2",
+      "bytes": 124069405,
+      "reason": "partial_or_redundant_archive"
+    }
+  ],
+  "asset_catalog": [
+    {
+      "asset_path": "NewCurriculum2026/_#_#Foundational Curriculum Mapping.md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 5175,
+      "sha256_16": "daa5eac6723106e3",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/_#_#Foundational Curriculum Mapping.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡌⠚⠘⣆⡃⠗⠴"
+    },
+    {
+      "asset_path": "NewCurriculum2026/FullconvoPurpleSun_ Exploding Phoenix Lays the egg of a Dragon.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 900164,
+      "sha256_16": "8dd3cb3cba7a6b18",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/FullconvoPurpleSun_ Exploding Phoenix Lays the egg of a Dragon.pdf",
+      "assigned_meridian": "M08",
+      "assigned_cit_crosspoint": "XPT_X07_Y06",
+      "mapped_ancillary": "ANC-09",
+      "cognitive_layers": [
+        0,
+        1,
+        4
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⣡⡎⣎⣧⡍⣬⣹"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Asimov-Isaac-I-Robot.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 401337,
+      "sha256_16": "9ce01a0b415af93a",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Asimov-Isaac-I-Robot.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣣⢧⡂⣪⢃⠟⣔"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/AxiomTHeory.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 356842,
+      "sha256_16": "19627f61d5d04650",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/AxiomTHeory.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠷⣴⠧⡪⠕⢘⡰"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Demon Slayer - Kimetsu no Yaiba v02 (2018) (Digital) (danke-Empire)_compressed.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 14715037,
+      "sha256_16": "89c6f1d978cae868",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Demon Slayer - Kimetsu no Yaiba v02 (2018) (Digital) (danke-Empire)_compressed.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⡁⡰⠄⠦⢘⠝⠟"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Demon Slayer - Kimetsu no Yaiba v03 (2018) (Digital) (danke-Empire)_compressed.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 13226913,
+      "sha256_16": "9ae3b81b8399c7f1",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Demon Slayer - Kimetsu no Yaiba v03 (2018) (Digital) (danke-Empire)_compressed.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⡁⡰⠅⢆⠐⠝⢝"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Gaia time-series astrometry of the Beta Pictoris system.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 11949423,
+      "sha256_16": "94579d34d7397faf",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Gaia time-series astrometry of the Beta Pictoris system.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⡗⠈⠞⠌⢪⢝⡱"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/gatewaytoconsciousness4.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 619754,
+      "sha256_16": "270d6b7aed273f0f",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/gatewaytoconsciousness4.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠢⣊⡫⠒⣈⣔⢾"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Iliad.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 19126536,
+      "sha256_16": "f17f4f70f1143800",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Iliad.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠱⣉⣮⣵⣘⢬⣝"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Integra OS - Master Chronological Library Review (Docs 1-99).md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 11605,
+      "sha256_16": "85154f47ed8f8093",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Integra OS - Master Chronological Library Review (Docs 1-99).md",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣢⡁⠫⢯⢛⡋⢷"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Linear and KAM stability of spatial three-body orbits, and their continuation to unequal masses.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 4697363,
+      "sha256_16": "aab3d92dfe5646a8",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Linear and KAM stability of spatial three-body orbits, and their continuation to unequal masses.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠗⣉⢑⡁⡧⣙⡓"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/MatryoshkaReprestationLearning.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 7006007,
+      "sha256_16": "63c3a304e66215b2",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/MatryoshkaReprestationLearning.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣃⠪⡖⡦⢓⡄⣎"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/metacognition (1).pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 445641,
+      "sha256_16": "90a76ae78913baec",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/metacognition (1).pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⡵⡠⣧⡬⠺⠉⡵"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Modelling Chess in VDM++.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 1134501,
+      "sha256_16": "a8635ec343ca7877",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Modelling Chess in VDM++.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣆⡢⣞⣄⣍⡂⡂"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Modified 12-26--Curriculum Recall 2 ---06-25.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 140102,
+      "sha256_16": "dc587b5176c78b35",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Modified 12-26--Curriculum Recall 2 ---06-25.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠬⣜⣬⢛⠤⠁⣳"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/NovelSewk2505.16938v2.docx",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 7863971,
+      "sha256_16": "f8083a2e5f099842",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/NovelSewk2505.16938v2.docx",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⢫⢭⣷⣥⠖⠞⡍"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/operationalmechanicsofGo.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 32983283,
+      "sha256_16": "5c87f42e5d5f8562",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/operationalmechanicsofGo.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⢐⡃⡰⢖⣺⠷⡘"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/OPerationalRisk.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 6143233,
+      "sha256_16": "f3ce78eb00c0b466",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/OPerationalRisk.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠣⡠⡒⠜⠮⣜⠒"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/OsborneRubinsteinMasterpiece.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 2238460,
+      "sha256_16": "70733e532ffbcd7a",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/OsborneRubinsteinMasterpiece.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⢡⡸⡃⡾⡩⢴⢭"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/rub egoldbergmachines.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 556691,
+      "sha256_16": "284aaa89b424a742",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/rub egoldbergmachines.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣚⠜⡗⢱⡒⠁⣪"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/SOCRATIC SELF-REFINE FOR LARGE LANGUAGE MODEL REASONING.docx",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 2127085,
+      "sha256_16": "d2cb7f0acd839cac",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/SOCRATIC SELF-REFINE FOR LARGE LANGUAGE MODEL REASONING.docx",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⢩⢩⣈⡛⡰⠅⠹"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/SynthID Tools for watermarking and detecting LLMgenerated Text.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 175499,
+      "sha256_16": "13f8073815326dbb",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/SynthID Tools for watermarking and detecting LLMgenerated Text.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⡝⠍⠼⣻⢾⡎⠰"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/SynthID.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 175507,
+      "sha256_16": "e478e4ab1adf6568",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/SynthID.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⢲⡇⠋⠷⠪⡃⠪"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/SystemsTheory.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 167970,
+      "sha256_16": "17208efb145e0dab",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/SystemsTheory.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣩⣳⢠⢉⣵⢲⠖"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Tetris.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 517074,
+      "sha256_16": "ffdd516f1d7b7a4e",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Tetris.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣥⠈⣗⣎⠨⠊⢔"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Tracking advanced planetary systems (TAPAS).pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 1247313,
+      "sha256_16": "32610839694e6720",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Tracking advanced planetary systems (TAPAS).pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠇⠻⣆⡍⣭⡳⢾"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/UMAP (Uniform Manifold Approximation and Projection.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 98328,
+      "sha256_16": "f762502cca2ac96a",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/UMAP (Uniform Manifold Approximation and Projection.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠷⡐⠑⡽⣗⢸⣘"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Integra O_S — Master Curriculum Plug-In & Dual-Environment MTCW Execution Scripts.md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 113893,
+      "sha256_16": "714682279866cca9",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Integra O_S — Master Curriculum Plug-In & Dual-Environment MTCW Execution Scripts.md",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠲⣰⣸⢙⢛⠧⠅"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/[TEC TUF] the visual display of quantitative information.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 13354204,
+      "sha256_16": "4017e729ae143cad",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/[TEC TUF] the visual display of quantitative information.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣍⣋⢑⢧⡑⡐⣯"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/_Albert_Einstein__Brian_Greene__The_meaning_of_rel_BookZZ.org_.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 973326,
+      "sha256_16": "b3eaa801c673f5fc",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/_Albert_Einstein__Brian_Greene__The_meaning_of_rel_BookZZ.org_.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣐⠭⢯⢩⠐⡀⢢"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/A Biological Signature of Consciousness Found  Neuroscience News.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 3574908,
+      "sha256_16": "a1dc3194ad4cf0a1",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/A Biological Signature of Consciousness Found  Neuroscience News.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⡢⢅⠝⣭⣹⠻⢠"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Anatomical white matter tracts span  the cortical hierarchy to support  cognitive diversity.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 7336380,
+      "sha256_16": "c5b971bfd4711755",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Anatomical white matter tracts span  the cortical hierarchy to support  cognitive diversity.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣠⣞⠙⣲⣝⠬⣟"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Branch • Genesis Mod FridayFortress.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 1359751,
+      "sha256_16": "1c0a926663d7211f",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Branch • Genesis Mod FridayFortress.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⡬⣁⢚⢽⢕⠇⢡"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Buzsáki, G. Time, space, memory and brain–body rhythms. Nat. Rev. Neurosci. (2025)..pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 3726474,
+      "sha256_16": "1be50bdeccbd8c00",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Buzsáki, G. Time, space, memory and brain–body rhythms. Nat. Rev. Neurosci. (2025)..pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⢒⣽⠆⢰⠗⡄⡨"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Curriculum3_Foundational Curriculum Mapping.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 104251,
+      "sha256_16": "a5f1a9f577abb362",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Curriculum3_Foundational Curriculum Mapping.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⡢⡡⣶⢃⡀⡜⡚"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Integra O_S — Master Curriculum Plug-In & Dual-Environment MTCW Execution Scripts.md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 41969,
+      "sha256_16": "7047341ad907805b",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Integra O_S — Master Curriculum Plug-In & Dual-Environment MTCW Execution Scripts.md",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠪⣰⣀⢑⢛⠧⠥"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/MASTER_QUANTITATIVE_CURRICULUM_2005_2026.md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 9154,
+      "sha256_16": "c3216cc67670c738",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/MASTER_QUANTITATIVE_CURRICULUM_2005_2026.md",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⢜⢊⡃⣁⢼⣸⡯"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Neural Network Courses.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 607466,
+      "sha256_16": "29be59ff63f346ff",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Neural Network Courses.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⡹⡉⠷⠧⠉⢣⡉"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/NewCurriculum_Response2_Edward R. Tufte’s The Visual Display of Quantitative Information into the Integra O_S Core Substrate and The Hoard.md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 19943,
+      "sha256_16": "98c9d14c544deca0",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/NewCurriculum_Response2_Edward R. Tufte’s The Visual Display of Quantitative Information into the Integra O_S Core Substrate and The Hoard.md",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⡅⣌⣧⠦⣍⠜⡳"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/OsborneRubinsteinMasterpiece.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 525192,
+      "sha256_16": "4d29eabe663e1413",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/OsborneRubinsteinMasterpiece.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⢰⢄⣮⣝⢈⠱⠣"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Phase C-1 Foundational Curriculum M.txt",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 3997,
+      "sha256_16": "7c0b79b47d2ddfdc",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Phase C-1 Foundational Curriculum M.txt",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⢖⡈⠙⠛⢲⠔⡸"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Plane_Geometry_Wentworth_Smith_edited.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 14807679,
+      "sha256_16": "352a6825762bc691",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Plane_Geometry_Wentworth_Smith_edited.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⢄⣣⢿⣣⠘⢙⣼"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/ProceduralMemoryisindependentofthehipocampus.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 40108759,
+      "sha256_16": "c14ab7bcb9abe547",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/ProceduralMemoryisindependentofthehipocampus.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣚⠠⣭⠎⠬⡩⣥"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Rotating Spiral Brain Waves Act as a SpaceandTime Clock  Neurosc(1).pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 3765647,
+      "sha256_16": "a5548518162a4ded",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Rotating Spiral Brain Waves Act as a SpaceandTime Clock  Neurosc(1).pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⣍⢚⢻⣟⠝⣨⡕"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/THE SEVEN LAWS OF THE MATRIX.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 129161,
+      "sha256_16": "ec05dff2c96e6919",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/THE SEVEN LAWS OF THE MATRIX.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠉⡟⢟⡏⣓⢘⠣"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Topology of Numbers.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 4775748,
+      "sha256_16": "1d8d5a3f713782f2",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading/Topology of Numbers.pdf",
+      "assigned_meridian": "M01",
+      "assigned_cit_crosspoint": "XPT_X00_Y07",
+      "mapped_ancillary": "ANC-02",
+      "cognitive_layers": [
+        2,
+        3,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠅⠢⠢⠢⠕⠑⠳⡙⠇⢯⠙"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Google Gemini.docx",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 295108,
+      "sha256_16": "17b033058fbeb84a",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Google Gemini.docx",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠋⣩⠱⠦⡳⠄⠄"
+    },
+    {
+      "asset_path": "NewCurriculum2026/INTEGRAOSv80STATEOFTHEENGINE.txt",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 553,
+      "sha256_16": "904a5d6d4ef2fbac",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/INTEGRAOSv80STATEOFTHEENGINE.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠴⠾⢘⣎⣚⢉⠮"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Purple2Fullconversation.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 883680,
+      "sha256_16": "eab238834ca1b4bd",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Purple2Fullconversation.pdf",
+      "assigned_meridian": "M12",
+      "assigned_cit_crosspoint": "XPT_X11_Y03",
+      "mapped_ancillary": "ANC-01",
+      "cognitive_layers": [
+        0,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣮⣉⣉⣉⠹⢞⠂⠁⡕⢷⠫"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Purple3_re-establishingconnection-Integra OS Architecture Definition.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 402397,
+      "sha256_16": "ca5dbdb0566918e5",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Purple3_re-establishingconnection-Integra OS Architecture Definition.pdf",
+      "assigned_meridian": "M12",
+      "assigned_cit_crosspoint": "XPT_X11_Y03",
+      "mapped_ancillary": "ANC-01",
+      "cognitive_layers": [
+        0,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣮⣉⣉⣉⢛⣈⣷⡜⣓⣃⢡"
+    },
+    {
+      "asset_path": "NewCurriculum2026/PurpleSun_ Exploding Phoenix Lays the egg of a Dragon.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 953617,
+      "sha256_16": "0ce66a763eaa8215",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/PurpleSun_ Exploding Phoenix Lays the egg of a Dragon.pdf",
+      "assigned_meridian": "M08",
+      "assigned_cit_crosspoint": "XPT_X07_Y06",
+      "mapped_ancillary": "ANC-09",
+      "cognitive_layers": [
+        0,
+        1,
+        4
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⣱⠎⣈⡧⠍⢌⡱"
+    },
+    {
+      "asset_path": "NewCurriculum2026/Reviewof curriculumset1.md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 22894,
+      "sha256_16": "fef3d9b27a6a2a69",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/Reviewof curriculumset1.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠿⢠⡹⠀⠋⢗⢺"
+    },
+    {
+      "asset_path": "NewCurriculum2026/set2/Branch • Purple3.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 957543,
+      "sha256_16": "49ce55f794978624",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/set2/Branch • Purple3.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣾⣱⢟⠟⠉⡊⢠"
+    },
+    {
+      "asset_path": "NewCurriculum2026/set2/CelestialGenius shit.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 758567,
+      "sha256_16": "6cba52ab808dcc03",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/set2/CelestialGenius shit.pdf",
+      "assigned_meridian": "M03",
+      "assigned_cit_crosspoint": "XPT_X02_Y08",
+      "mapped_ancillary": "ANC-04",
+      "cognitive_layers": [
+        4,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣥⣉⣉⣉⠲⡅⡳⡼⣏⣧⡣"
+    },
+    {
+      "asset_path": "NewCurriculum2026/set2/KnowledgePass1-Purple3.docx",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 83673,
+      "sha256_16": "d58b8249199beeb6",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/set2/KnowledgePass1-Purple3.docx",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢯⣝⠣⢑⣄⡇⡍"
+    },
+    {
+      "asset_path": "NewCurriculum2026/set2/KnowledgePass1-Purple3.md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 102189,
+      "sha256_16": "68de311af21359b5",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/set2/KnowledgePass1-Purple3.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡪⡿⠊⠜⠜⣒⢽"
+    },
+    {
+      "asset_path": "NewCurriculum2026/set2/MASTER SYNTHESIZED 99-DOCUMENT LIBRARY MATRIX.md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 14270,
+      "sha256_16": "b5dd1d140bfdde9a",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/set2/MASTER SYNTHESIZED 99-DOCUMENT LIBRARY MATRIX.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣏⡊⡒⡕⡾⣿⡟"
+    },
+    {
+      "asset_path": "NewCurriculum2026/set2/Purple2Fullconversation.docx",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 105802,
+      "sha256_16": "fcc4475475f45467",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/set2/Purple2Fullconversation.docx",
+      "assigned_meridian": "M12",
+      "assigned_cit_crosspoint": "XPT_X11_Y03",
+      "mapped_ancillary": "ANC-01",
+      "cognitive_layers": [
+        0,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣮⣉⣉⣉⢶⢌⠜⣾⣡⡥⣺"
+    },
+    {
+      "asset_path": "NewCurriculum2026/set2/Purple3.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 1010610,
+      "sha256_16": "182bf4753f301ec0",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/set2/Purple3.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡷⡥⣻⠦⣊⠲⢾"
+    },
+    {
+      "asset_path": "NewCurriculum2026/set2/Purple3_re-establishingconnection-Integra OS Architecture Definition.pdf",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 402397,
+      "sha256_16": "7f7c81351d4bab6b",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/set2/Purple3_re-establishingconnection-Integra OS Architecture Definition.pdf",
+      "assigned_meridian": "M12",
+      "assigned_cit_crosspoint": "XPT_X11_Y03",
+      "mapped_ancillary": "ANC-01",
+      "cognitive_layers": [
+        0,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣮⣉⣉⣉⢚⣘⣿⣞⣖⣛⢱"
+    },
+    {
+      "asset_path": "NewCurriculum2026/set2/TXTPurple3_re-establishingconnection-Integra OS Architecture Definition.txt",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 47801,
+      "sha256_16": "9c5594c2a556af48",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/set2/TXTPurple3_re-establishingconnection-Integra OS Architecture Definition.txt",
+      "assigned_meridian": "M12",
+      "assigned_cit_crosspoint": "XPT_X11_Y03",
+      "mapped_ancillary": "ANC-01",
+      "cognitive_layers": [
+        0,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣮⣉⣉⣉⢊⡙⠵⡌⣙⡠⠓"
+    },
+    {
+      "asset_path": "NewCurriculum2026/theritualdance.md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 4483,
+      "sha256_16": "1f6ed01a2c895f49",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/theritualdance.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠪⡤⣰⢮⢠⣪⡼"
+    },
+    {
+      "asset_path": "NewCurriculum2026/theritualdance.txt",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 4326,
+      "sha256_16": "386e7b43854694d3",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/theritualdance.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢨⣚⠐⡬⢺⢼⢹"
+    },
+    {
+      "asset_path": "NewCurriculum2026/ThunderFlash99x.md",
+      "lobe": "NewCurriculum2026",
+      "size_bytes": 89797,
+      "sha256_16": "2f59a486e7341c89",
+      "is_exact_duplicate": false,
+      "canonical_primary": "NewCurriculum2026/ThunderFlash99x.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠐⡶⣸⠭⣑⣶⣑"
+    },
+    {
+      "asset_path": "BluprintArchitecture/# SYSTEMLOG _SCHEDULED_TASK ALIGNM._Templatefordeeplearning_.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 1984,
+      "sha256_16": "af3f33f489103c3c",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/# SYSTEMLOG _SCHEDULED_TASK ALIGNM._Templatefordeeplearning_.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡱⠅⢲⢄⣱⢫⣔"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Anatomical white matter tracts span  the cortical hierarchy to support  cognitive diversity.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 8062,
+      "sha256_16": "8968d4f77938357b",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Anatomical white matter tracts span  the cortical hierarchy to support  cognitive diversity.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣀⣟⢘⣲⣍⢬⡝"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Braille-Based Semantic Labeling System.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 1044995,
+      "sha256_16": "e516863b6b679189",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Braille-Based Semantic Labeling System.md",
+      "assigned_meridian": "M10",
+      "assigned_cit_crosspoint": "XPT_X09_Y09",
+      "mapped_ancillary": "ANC-08",
+      "cognitive_layers": [
+        3,
+        6,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⡟⡲⡲⡲⠐⢴⠲⡅⡔⡣⢗"
+    },
+    {
+      "asset_path": "BluprintArchitecture/celestial-braille-codriver.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 5879,
+      "sha256_16": "e8d323db1a94bcb1",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/celestial-braille-codriver.md",
+      "assigned_meridian": "M03",
+      "assigned_cit_crosspoint": "XPT_X02_Y08",
+      "mapped_ancillary": "ANC-04",
+      "cognitive_layers": [
+        4,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣥⣉⣉⣉⣬⡹⢫⢣⣝⣋⣴"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Cheshire Cat Personality Matrix.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 9507,
+      "sha256_16": "b9ba2184770db281",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Cheshire Cat Personality Matrix.md",
+      "assigned_meridian": "M08",
+      "assigned_cit_crosspoint": "XPT_X07_Y06",
+      "mapped_ancillary": "ANC-09",
+      "cognitive_layers": [
+        0,
+        1,
+        4
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⢑⢜⣹⡞⢤⠗⣐"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Cheshire Cat Personality Matrix.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 107957,
+      "sha256_16": "289e0c95c9566319",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Cheshire Cat Personality Matrix.pdf",
+      "assigned_meridian": "M08",
+      "assigned_cit_crosspoint": "XPT_X07_Y06",
+      "mapped_ancillary": "ANC-09",
+      "cognitive_layers": [
+        0,
+        1,
+        4
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⠑⠜⠙⣎⠰⣃⣀"
+    },
+    {
+      "asset_path": "BluprintArchitecture/cognitive engine.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 138970,
+      "sha256_16": "8a3f4821e8ed087b",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/cognitive engine.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢨⢄⡝⠁⡰⠚⢰"
+    },
+    {
+      "asset_path": "BluprintArchitecture/cognitive engine.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 329050,
+      "sha256_16": "144adfe216d09acb",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/cognitive engine.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣘⠗⡍⠳⡪⣊⢐"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Dragon Prompt.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 2017,
+      "sha256_16": "d64e8f942568cf78",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Dragon Prompt.md",
+      "assigned_meridian": "M08",
+      "assigned_cit_crosspoint": "XPT_X07_Y06",
+      "mapped_ancillary": "ANC-09",
+      "cognitive_layers": [
+        0,
+        1,
+        4
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⣑⠫⡘⡍⠞⠭⠓"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Dragon Prompt.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 66344,
+      "sha256_16": "b6093bb0eb37c31b",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Dragon Prompt.pdf",
+      "assigned_meridian": "M08",
+      "assigned_cit_crosspoint": "XPT_X07_Y06",
+      "mapped_ancillary": "ANC-09",
+      "cognitive_layers": [
+        0,
+        1,
+        4
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⣮⠯⡁⡬⡞⡯⣿"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Geminiconversationdatareformat2.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 49944,
+      "sha256_16": "2ab226f7eb7b767c",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Geminiconversationdatareformat2.md",
+      "assigned_meridian": "M12",
+      "assigned_cit_crosspoint": "XPT_X11_Y03",
+      "mapped_ancillary": "ANC-01",
+      "cognitive_layers": [
+        0,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣮⣉⣉⣉⠁⠘⡋⡈⡚⠊⢗"
+    },
+    {
+      "asset_path": "BluprintArchitecture/HowToStudyRead.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 1171,
+      "sha256_16": "f398bf9844d05d32",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/HowToStudyRead.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠸⢝⡕⠛⣛⠋⢁"
+    },
+    {
+      "asset_path": "BluprintArchitecture/HowToThink_Historical.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 14982,
+      "sha256_16": "dc24bbd1873b3af5",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/HowToThink_Historical.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡽⣞⡻⠥⡍⢯⡞"
+    },
+    {
+      "asset_path": "BluprintArchitecture/incompletemarkdowncopy1integraSpiraling Plasma_IntegraOS_Purple_Genensis.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 81702,
+      "sha256_16": "199680a80332bff3",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/incompletemarkdowncopy1integraSpiraling Plasma_IntegraOS_Purple_Genensis.md",
+      "assigned_meridian": "M10",
+      "assigned_cit_crosspoint": "XPT_X09_Y09",
+      "mapped_ancillary": "ANC-08",
+      "cognitive_layers": [
+        3,
+        6,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⡟⡲⡲⡲⣘⡵⠦⢁⢵⢩⣗"
+    },
+    {
+      "asset_path": "BluprintArchitecture/integra MindMapExpanded.png",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 5288483,
+      "sha256_16": "1366371ae4948cbe",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/integra MindMapExpanded.png",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣠⡠⡡⣐⡿⢬⡌"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Integra's Identity Matrix.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 24948,
+      "sha256_16": "d14db053fc2a44fe",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Integra's Identity Matrix.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢾⣏⡗⡋⢧⢇⣔"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Integra's Identity Matrix.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 249305,
+      "sha256_16": "4c5e2fdef8781233",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Integra's Identity Matrix.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠾⢋⡟⡏⣾⢂⡤"
+    },
+    {
+      "asset_path": "BluprintArchitecture/INTEGRA_OS_MASTER_SYSTEMS_GUIDEBOOK_V8_2.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 49342,
+      "sha256_16": "0490460ea9162b8a",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/INTEGRA_OS_MASTER_SYSTEMS_GUIDEBOOK_V8_2.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡹⣩⣕⡫⠼⣕⡀"
+    },
+    {
+      "asset_path": "BluprintArchitecture/integraMind Map.png",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 285379,
+      "sha256_16": "3e525b796a4a4bfc",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/integraMind Map.png",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡺⠌⣶⡳⢟⡞⠠"
+    },
+    {
+      "asset_path": "BluprintArchitecture/INTEGRAosSYSTEMBUILDCOST2026.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 315839,
+      "sha256_16": "b2e8d7ad549917d6",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/INTEGRAosSYSTEMBUILDCOST2026.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣪⠔⠊⢨⣹⡗⣵"
+    },
+    {
+      "asset_path": "BluprintArchitecture/K NN algorithm Modifications.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 77541,
+      "sha256_16": "0678f66acfc0a486",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/K NN algorithm Modifications.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠃⢜⣪⠣⢟⢏⢨"
+    },
+    {
+      "asset_path": "BluprintArchitecture/K NN algorithm Modifications.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 54642,
+      "sha256_16": "33fc3020f0b994bb",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/K NN algorithm Modifications.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡌⢸⣫⠃⢮⣃⢨"
+    },
+    {
+      "asset_path": "BluprintArchitecture/knowledgeandunderstanding.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 3361,
+      "sha256_16": "cb85485b8b15ade9",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/knowledgeandunderstanding.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢜⣄⡍⡡⣙⠻⣸"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Looking Glass as security.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 190277,
+      "sha256_16": "de18d8d701ddd022",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Looking Glass as security.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣷⡲⢽⢟⣌⡽⡛"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Manifoldzen2.0.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 26443,
+      "sha256_16": "f9ba0784f8fc65a1",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Manifoldzen2.0.md",
+      "assigned_meridian": "M10",
+      "assigned_cit_crosspoint": "XPT_X09_Y09",
+      "mapped_ancillary": "ANC-08",
+      "cognitive_layers": [
+        3,
+        6,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⡟⡲⡲⡲⣡⣶⠵⣂⢇⣅⢷"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MASTER_COPY2markdownSpiraling Plasma_IntegraOS_Purple_Genensis.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 107332,
+      "sha256_16": "dc7b216e2ea79dcb",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MASTER_COPY2markdownSpiraling Plasma_IntegraOS_Purple_Genensis.md",
+      "assigned_meridian": "M10",
+      "assigned_cit_crosspoint": "XPT_X09_Y09",
+      "mapped_ancillary": "ANC-08",
+      "cognitive_layers": [
+        3,
+        6,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⡟⡲⡲⡲⢴⣈⡆⢳⢱⠈⡽"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MASTERCOPY2txtSpiraling Plasma_IntegraOS_Purple_Genensis.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 102456,
+      "sha256_16": "10a408a29e743ac2",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MASTERCOPY2txtSpiraling Plasma_IntegraOS_Purple_Genensis.txt",
+      "assigned_meridian": "M10",
+      "assigned_cit_crosspoint": "XPT_X09_Y09",
+      "mapped_ancillary": "ANC-08",
+      "cognitive_layers": [
+        3,
+        6,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⡟⡲⡲⡲⠐⣤⢒⠢⣖⡕⢭"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MASTERPDFcopy2pdfSpiraling Plasma_IntegraOS_Purple_Genensis.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 666886,
+      "sha256_16": "05955397d81c84a8",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MASTERPDFcopy2pdfSpiraling Plasma_IntegraOS_Purple_Genensis.pdf",
+      "assigned_meridian": "M10",
+      "assigned_cit_crosspoint": "XPT_X09_Y09",
+      "mapped_ancillary": "ANC-08",
+      "cognitive_layers": [
+        3,
+        6,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⡟⡲⡲⡲⡢⢈⠈⣸⠙⣵⠔"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MASTERv8.2_THE PURPLE EPIPHANYBUILD_O_S_ComprehensiveSystemsGuidebook(v8.2)AUG2026.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 6846599,
+      "sha256_16": "2eceb97fc320d92f",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MASTERv8.2_THE PURPLE EPIPHANYBUILD_O_S_ComprehensiveSystemsGuidebook(v8.2)AUG2026.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢬⠡⠵⢔⣾⢞⡄"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MASTERv8.2_THE PURPLE EPIPHANYBUILD_O_S_ComprehensiveSystemsGuidebook(v8.2)AUG2026.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 1052297,
+      "sha256_16": "23b28f326f5dcf3d",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MASTERv8.2_THE PURPLE EPIPHANYBUILD_O_S_ComprehensiveSystemsGuidebook(v8.2)AUG2026.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢢⡥⠔⣗⡚⢮⠲"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/365911ef-cb03-44eb-9b69-20409c1835a6Forensicinvestigation_audit0919.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 33640,
+      "sha256_16": "192e324d56c4458b",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/365911ef-cb03-44eb-9b69-20409c1835a6Forensicinvestigation_audit0919.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡳⣩⢐⢰⡅⡅⢣"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/[_chroma-core_chroma-mcp_pyproject.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 147,
+      "sha256_16": "bac725ae2e325f94",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/[_chroma-core_chroma-mcp_pyproject.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠑⡯⡜⠪⢀⠵⠍"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/chromaadk.json",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 26574,
+      "sha256_16": "78a8e4138e9396bc",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/chromaadk.json",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠯⣸⠁⣶⠨⠅⢨"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/chromaadk.jsonc",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 26574,
+      "sha256_16": "78a8e4138e9396bc",
+      "is_exact_duplicate": true,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/chromaadk.json",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡚⡀⠂⣤⣆⢆⣳"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/chromaadk.py",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 26955,
+      "sha256_16": "56adfc84c6ca95b7",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/chromaadk.py",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡕⢔⡆⡛⢂⣾⠫"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/const tokenTypes = ['class', 'interface'.js",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 1034,
+      "sha256_16": "300e12ef84fa0fec",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/const tokenTypes = ['class', 'interface'.js",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠿⠒⡎⣳⣾⣫⠜"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/container.yml",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 1474,
+      "sha256_16": "f47275f462db23d9",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/container.yml",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢗⠥⠀⢊⣄⣉⠄"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/documentationindex.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 12055,
+      "sha256_16": "39e2b09de7c1c5d2",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/documentationindex.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠟⢝⠦⠂⢎⢮⠸"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/DPathForward192026CorpusRoadmapAlignment.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 12961,
+      "sha256_16": "68ef60c7d831e53f",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/DPathForward192026CorpusRoadmapAlignment.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣾⡝⡝⢃⣋⠟⡨"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/Firecrawl.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 17973,
+      "sha256_16": "059cccbec924bc22",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/Firecrawl.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢡⠩⡜⣵⢠⣊⡌"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/firecrawlinteractscaping.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 38015,
+      "sha256_16": "a8194128c18d2866",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/firecrawlinteractscaping.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠧⠿⡸⠍⣱⣹⡘"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/firecrawlmonitoring.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 37553,
+      "sha256_16": "2bf0552fbe3ae913",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/firecrawlmonitoring.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢬⢿⢣⣄⣟⠒⣙"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/Frecrawldocindex.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 5505,
+      "sha256_16": "58f4000d38b2b62c",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/Frecrawldocindex.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠂⡋⣺⡫⢊⢀⢣"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/Go.json",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 4016,
+      "sha256_16": "3c83c4c5489b0515",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/Go.json",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢾⢘⣞⡡⢨⠶⡽"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/Go2.yml",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 2170,
+      "sha256_16": "31aa401280fead00",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/Go2.yml",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠊⡙⠂⢗⢷⡒⡋"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/Go3.json",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 0,
+      "sha256_16": "e3b0c44298fc1c14",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/Go3.json",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠿⡮⣶⠶⡦⣩⠟"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/googelgemidocindex.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 9276,
+      "sha256_16": "8991a2d26045044d",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/googelgemidocindex.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡾⢜⢤⢏⣟⡌⣒"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/languageserverextension.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 42949,
+      "sha256_16": "7bb597eb97142dde",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/languageserverextension.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣭⣫⠷⠧⠷⢎⣁"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/ProgrammaticLanguageFeatures.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 35821,
+      "sha256_16": "65184744404f56de",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/ProgrammaticLanguageFeatures.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠊⣙⠐⡋⢀⢿⣆"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/pyproject.toml",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 1578,
+      "sha256_16": "1313c892880d493d",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/pyproject.toml",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢄⣯⡖⣊⡰⡹⠨"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/rustlang.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 37,
+      "sha256_16": "520a60e3d30f3632",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/rustlang.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢭⢥⡧⣍⣽⠰⢔"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/TelemetryGo.yml",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 556,
+      "sha256_16": "2c8ed45e4dfec48d",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/TelemetryGo.yml",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠉⣞⣬⣨⠆⠱⠢"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/Untitled-5.json",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 429,
+      "sha256_16": "8510e25ea762a5c2",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/Untitled-5.json",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡜⢟⡪⢺⠋⣭⣾"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/Untitled-6.py",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 122,
+      "sha256_16": "00a1bdde5da2b1c4",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/Untitled-6.py",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣬⠕⣞⣙⢞⣜⡴"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/Untitled-7.json",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 355,
+      "sha256_16": "bb44ce524256a212",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/Untitled-7.json",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢕⣹⠮⠫⣖⠇⠳"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/Untitled-8.json",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 271,
+      "sha256_16": "fc99a7a7c6d60da1",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/Untitled-8.json",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡐⡡⡩⣴⣜⡊⡇"
+    },
+    {
+      "asset_path": "BluprintArchitecture/MCPAPISOFTWARE/Untitled-9.json",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 329,
+      "sha256_16": "b5a9e36d922480ba",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/MCPAPISOFTWARE/Untitled-9.json",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⢴⣪⡈⠝⠺⠏⢙"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Phoenix.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 30690,
+      "sha256_16": "edeb4994e1b37ccd",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Phoenix.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡳⠅⣺⡺⡠⠠⣎"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Phoenix.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 253788,
+      "sha256_16": "ad2fedf1e08c8c27",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Phoenix.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡱⡇⢩⡡⣴⢵⠇"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Phoenix_Config+Tetris+Front-Back-side-to-side.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 88521,
+      "sha256_16": "a2f135733281a29e",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Phoenix_Config+Tetris+Front-Back-side-to-side.txt",
+      "assigned_meridian": "M02",
+      "assigned_cit_crosspoint": "XPT_X01_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        4,
+        5
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⡥⡁⡁⡁⢁⣙⣥⣻⠒⠍⡄"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Purple3_re-establishingconnection-Integra OS Architecture Definition.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 47801,
+      "sha256_16": "9c5594c2a556af48",
+      "is_exact_duplicate": true,
+      "canonical_primary": "NewCurriculum2026/set2/TXTPurple3_re-establishingconnection-Integra OS Architecture Definition.txt",
+      "assigned_meridian": "M12",
+      "assigned_cit_crosspoint": "XPT_X11_Y03",
+      "mapped_ancillary": "ANC-01",
+      "cognitive_layers": [
+        0,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣮⣉⣉⣉⣜⡙⣕⣍⣜⡰⠦"
+    },
+    {
+      "asset_path": "BluprintArchitecture/PurpleSun_ Exploding Phoenix Lays the egg of a Dragon.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 122054,
+      "sha256_16": "d3710f5c9583465e",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/PurpleSun_ Exploding Phoenix Lays the egg of a Dragon.txt",
+      "assigned_meridian": "M08",
+      "assigned_cit_crosspoint": "XPT_X07_Y06",
+      "mapped_ancillary": "ANC-09",
+      "cognitive_layers": [
+        0,
+        1,
+        4
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⣥⠌⢈⣣⡃⢌⡹"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Rodin - Route Retrieval Methodology.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 44538,
+      "sha256_16": "399ace27247f91d6",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Rodin - Route Retrieval Methodology.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣮⡛⡲⢃⣙⢮⢛"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Rodin - Route Retrieval Methodology.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 312670,
+      "sha256_16": "065e53cb4f93e9ae",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Rodin - Route Retrieval Methodology.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⣦⣑⡚⠇⡽⣣⢝"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Seventh Form_ Flaming Thunder God.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 7232,
+      "sha256_16": "6877514730a88917",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Seventh Form_ Flaming Thunder God.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡔⣨⣾⠌⣱⡣⣑"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Seventh Form_ Flaming Thunder God.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 116946,
+      "sha256_16": "a3e45cd3b797d7e2",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Seventh Form_ Flaming Thunder God.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠤⣩⡹⠈⡃⠳⡘"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Shiva Action.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 13435,
+      "sha256_16": "e92de7ee1f2777a2",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Shiva Action.md",
+      "assigned_meridian": "M09",
+      "assigned_cit_crosspoint": "XPT_X08_Y07",
+      "mapped_ancillary": "ANC-06",
+      "cognitive_layers": [
+        2,
+        4,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⢧⢈⢈⢈⣐⢾⠼⢈⠟⡟⡘"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Shiva Action.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 209889,
+      "sha256_16": "328ab9bc15b25a5e",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Shiva Action.pdf",
+      "assigned_meridian": "M09",
+      "assigned_cit_crosspoint": "XPT_X08_Y07",
+      "mapped_ancillary": "ANC-06",
+      "cognitive_layers": [
+        2,
+        4,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⢧⢈⢈⢈⢀⡬⢍⣒⡁⠞⢱"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Sleep Cycles.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 82561,
+      "sha256_16": "a3732440d70e4e33",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Sleep Cycles.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡰⢾⡐⣰⣇⣁⢴"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Starfire cognitive identity.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 58194,
+      "sha256_16": "148217cadd76512c",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Starfire cognitive identity.pdf",
+      "assigned_meridian": "M08",
+      "assigned_cit_crosspoint": "XPT_X07_Y06",
+      "mapped_ancillary": "ANC-09",
+      "cognitive_layers": [
+        0,
+        1,
+        4
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⡱⣋⡟⢊⠷⢏⣔"
+    },
+    {
+      "asset_path": "BluprintArchitecture/StarfireIdentity.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 21921,
+      "sha256_16": "d00c8802f504372e",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/StarfireIdentity.md",
+      "assigned_meridian": "M08",
+      "assigned_cit_crosspoint": "XPT_X07_Y06",
+      "mapped_ancillary": "ANC-09",
+      "cognitive_layers": [
+        0,
+        1,
+        4
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⢶⣢⢤⢒⣊⠪⣚"
+    },
+    {
+      "asset_path": "BluprintArchitecture/StarfireIdentity.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 131778,
+      "sha256_16": "a64dbcd3c37a3181",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/StarfireIdentity.pdf",
+      "assigned_meridian": "M08",
+      "assigned_cit_crosspoint": "XPT_X07_Y06",
+      "mapped_ancillary": "ANC-09",
+      "cognitive_layers": [
+        0,
+        1,
+        4
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⠳⠔⠔⠔⣸⣄⡝⣉⢙⠘⡈"
+    },
+    {
+      "asset_path": "BluprintArchitecture/SystemsMapOCT1426.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 30583,
+      "sha256_16": "b4fa91ffad6ab0e5",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/SystemsMapOCT1426.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠫⡩⠊⢶⡓⡮⠤"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Template to connect  Integra components.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 189212,
+      "sha256_16": "0cd1f2b4dd8ab125",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Template to connect  Integra components.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡖⡉⣚⡜⢥⣙⢥"
+    },
+    {
+      "asset_path": "BluprintArchitecture/The Bridge_ Corpus Callosum.md",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 23483,
+      "sha256_16": "9c2db68a16bd2f2d",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/The Bridge_ Corpus Callosum.md",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡉⢤⠤⠓⡣⢥⡧"
+    },
+    {
+      "asset_path": "BluprintArchitecture/The Bridge_ Corpus Callosum.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 157775,
+      "sha256_16": "6e5bf0209da2fe4d",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/The Bridge_ Corpus Callosum.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡝⡤⠤⡓⡧⢵⡪"
+    },
+    {
+      "asset_path": "BluprintArchitecture/THE CYBERNETIC KERNEL FEEDBACK LOOP.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 630,
+      "sha256_16": "0b0d8b64307e6b14",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/THE CYBERNETIC KERNEL FEEDBACK LOOP.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡬⡇⡘⢒⣢⢴⡔"
+    },
+    {
+      "asset_path": "BluprintArchitecture/THE OMEGA HYPERVISOR TOPOLOGY.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 1080,
+      "sha256_16": "f81f677fbba72901",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/THE OMEGA HYPERVISOR TOPOLOGY.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⠪⣂⠥⢱⡳⢱⡎"
+    },
+    {
+      "asset_path": "BluprintArchitecture/THECELESTIALCONSTANTSGenius shit.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 202549,
+      "sha256_16": "8bd9f457370d2759",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/THECELESTIALCONSTANTSGenius shit.pdf",
+      "assigned_meridian": "M03",
+      "assigned_cit_crosspoint": "XPT_X02_Y08",
+      "mapped_ancillary": "ANC-04",
+      "cognitive_layers": [
+        4,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣥⣉⣉⣉⢭⢄⠛⢉⢼⢋⡺"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Theobald Acceleration Effect within the Integra O_S Architecture.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 346528,
+      "sha256_16": "03eddc6bf5a548b2",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Theobald Acceleration Effect within the Integra O_S Architecture.pdf",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡇⠍⢗⠄⣶⠘⡵"
+    },
+    {
+      "asset_path": "BluprintArchitecture/Theobald Acceleration Effect within the Integra O_S Architecture.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 37883,
+      "sha256_16": "a778654b01619c4c",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/Theobald Acceleration Effect within the Integra O_S Architecture.txt",
+      "assigned_meridian": "M06",
+      "assigned_cit_crosspoint": "XPT_X05_Y08",
+      "mapped_ancillary": "ANC-00",
+      "cognitive_layers": [
+        2,
+        3,
+        6
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣭⣉⣉⣉⡇⠭⢒⠤⣢⢘⠱"
+    },
+    {
+      "asset_path": "BluprintArchitecture/TXTUpdatedCelectialClocking Sysrem--org_Masterv.8_2P.txt",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 27492,
+      "sha256_16": "896af79db0585927",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/TXTUpdatedCelectialClocking Sysrem--org_Masterv.8_2P.txt",
+      "assigned_meridian": "M03",
+      "assigned_cit_crosspoint": "XPT_X02_Y08",
+      "mapped_ancillary": "ANC-04",
+      "cognitive_layers": [
+        4,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣥⣉⣉⣉⠞⣣⠍⣗⢕⠀⡍"
+    },
+    {
+      "asset_path": "BluprintArchitecture/UpdatedCelectialClocking Sysrem--org_Masterv.8_2P.pdf",
+      "lobe": "BluprintArchitecture",
+      "size_bytes": 256749,
+      "sha256_16": "a773ada0b16852ac",
+      "is_exact_duplicate": false,
+      "canonical_primary": "BluprintArchitecture/UpdatedCelectialClocking Sysrem--org_Masterv.8_2P.pdf",
+      "assigned_meridian": "M03",
+      "assigned_cit_crosspoint": "XPT_X02_Y08",
+      "mapped_ancillary": "ANC-04",
+      "cognitive_layers": [
+        4,
+        7
+      ],
+      "cit_braille_packet_16": "⡫⠮⠙⣕⡏⣥⣉⣉⣉⠣⢮⢃⠏⠕⡺⡞"
+    }
+  ]
+}

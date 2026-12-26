@@ -1,0 +1,103 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
+  "unit_id": "ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
+  "anc_id": "ANC-07",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190919,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X06_Y05",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
+    "stored_title": "ANC-07 Literary Elements Taxonomy, Metrical Tree Prosody, and Poetic Form Architecture",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠃⠧⠧⠧⠀⡦⢑⠏⣋⢃⠁",
+    "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M07/XPT_X06_Y05/QUAD_⠃⠧⠧⠧/XY_2218_2252",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "eJytVmFzGjkS/StdfLmkjhgYx7HX+4ngSY4UBhZwLtmbra5G04AWjTTV0mDYVP77lgQ4zt7dl939MmVLGnW/1++94Usr6GC4dQut/njwqnsNIx1YSA6QG67YBg8L2jvrqkMb7jmIVmRgIcwwFeddeWgD2RKmjoNW8M5JBX1RGx1YhUa41YaW18ahLmOR+XA0wQHm/fki7igdMJyux0Z0PDIYLm47nXHe+fkS858e+ovJbNgfde67151P0wV+6r7Bz92rzk8P/Tssmuymexmf2fXzZ+fTZ8yy3g1m2VWWCrFhHzQZrEmCDtpZ3PIh1ptNFth7/RpHD2O8uurhZPYWL6+68a1tD5sMs9YtfIl/+yBNBEUGvSIbX56S99CDnNaGYcTWA1kyh9+4hFVjzKvA+wDT+8HlTe/y5ofX8OKdDmoDs80hbCqtYODWNnUD2sK/morSDSX0ra7I+FuoGh8Z79SJbK2gOs8gCLOHnQd/sIFUZD8tvQQyzq69Lhnq41RWcSonnjV7eOGdtRzasCG9bdqw08aQZWO4DUtDdgs7Fs9t4For2PCeKg4sbVjFuae9l6lN2XBw53Zczf4i0tb0MI18q20s75+IymCwoYoNOwu8D0IqcAkbHQWnNumaJ3i1uEpbtopPSF9o79RGnHWNh7oxnuGf4IM4u+48Mm1hKWTVRts1rJjDyx8h1byEuaUtg3I2CPlYUB2UiWxxVTs5lopCjkd8ENJR9LQmbX2Axi5dY0su46na+TQsMiCsGvHa2YR4m+HuJkO3YzGUVDVwTW3YwzyQrLQktwSnnPmHh34TuJFOLoctbeAtlQ3wvhb2Xu8YFJUJ9aMOmzS5pw61An+oIkOHxL5y1fEtZ6Fk63U4HPnP8DuxrnRI3mOK6J2F6KX77g0kaNHrRtttIu5YLilqD8GBMuSTAE9SOg04wwxXjVVHMtDVqcB9vujjv4fzu8k9CO+YjP9unolkigIHFnHySjkRViFWfhrGc1DKlRx7grQTIftDtXRxeBVXTg4Xra9taAk9YuUaG84Rom6L4sGz+KL4QDtn4QNHfL4oJpbvRO+4KO7Yb4Ori2JoA6+FcNpIbRjnjX0rTCEKqSjG/DhoRLRqTFNl3exNUbxLpJ2Qf9vEGXuOMsaBk7rxRdEfD7B7jbldG+03OOWS1m59wPdCVUWCx8j0RfEtH/AcDPgUDHgfrXcR9iEyXwX1iD7EEMFA2mDW7SbqTzTjKZQxJfQ6CtL67x0m5+x55jBS4rw/x8UfnB1F4X98UjIe5YsfWQUn0TSWVXgeQ7Ww0mmAScPPtG3OHxdh7yxZxUlPPvbJem2xjMMRrMXtOO2n7C2F1u68mVZcxWvCaFilXeMt+5gyvYtuG1q6qlko6B3HtTfx/kCG4xmsoy5t4PgxCtJwlI8/A6tPFk0VdMk26HDAXcLZuoX/pOvPj1/a0OK1izd6ll0SBK60CanDbuqkJqFSryt8ZDp3vmxMRbgUzavYXvciu2pD61e2Vq9Y8JHiDc92OKUELqlsvi1S2LCl0/9fIwimCmMf+kSZctVS22NXx09vf7AYTsbY7+LdrP9+Msb5oj97N5zlOH2YTUc5RvsOJu/Hw8XwY453s+HHfJa+nULodVUb3qNXTmKB3sXVZS9LlcnwnmwpmlDYnI0RRMf8i7R9aXnXiOJzH+NB9xofepc4Gi7yWX/2GfNRfp+PF/PYwmw46I9wOskXw8E8iaNZ/soq/F+VxzO1cKkVhfRD5qT6uO6eXt38RQvEoPn7gPxvL/0XkrO3vofy54zW+vrL198BfLB4mA=="
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
+    "payload": {
+      "title": "ANC-07 Literary Elements Taxonomy, Metrical Tree Prosody, and Poetic Form Architecture",
+      "silo_id": "SILO_C_EAST",
+      "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M07/XPT_X06_Y05/QUAD_⠃⠧⠧⠧/XY_2218_2252",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens analyzed full-text PMC3813894 (Fitch Rhythmic Cognition in Humans and Animals: musical/prosodic metrical trees vs syntactic trees) alongside poetic form taxonomies (sonnet, haiku, villanelle, blank verse, epic hexameter, free verse) and rhetorical tropes.",
+        "u1_silo_kinetics": "Pass 2 Chameleon extracted hierarchical metrical prominence trees (isochronous pulse + strong/weak branching feet); Pass 3 Snake contrasted cyclic temporal prosody constraints against unbounded propositional recursion.",
+        "k2_v82_overlay": "Couples Starfire Protocol's Auteur/Erykah Badu expressive cadence with formal prosodic symmetry and compression density.",
+        "u2_1_structural_fit": "Seated on M07/M08 boundary linking formal syntax to classical poetics.",
+        "u2_2_functional_opt": "META_WISDOM reveals metrical prosody as an error-correcting temporal compression code for oral and symbolic memory."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_07_English_Pedagogy_Grammar_Poetics\\PMC3813894_Rhythmic_Cognition_Meter.txt",
+      "mtcw_stitch_tail_200": "Metrical_Prosody_Tree governs hierarchical rhythmic prominence across poetic and rhetorical forms; Starfire_Auteur_Vector connects syntactic precision with expressive literary resonance.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
+          "subject": "Metrical_Prosody_Tree",
+          "predicate": "governs",
+          "object": "hierarchical rhythmic prominence across poetic and rhetorical fo"
+        },
+        {
+          "source_id": "ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
+          "subject": "Starfire_Auteur_Vector",
+          "predicate": "connects",
+          "object": "syntactic precision with expressive literary resonance"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X06_Y05",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z3_EQUATORIAL:XPT_X06_Y05",
+      "cit_crosspoint_id": "XPT_X06_Y05",
+      "latitudinal_zone": "Z3_EQUATORIAL"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.98,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.98
+  }
+}

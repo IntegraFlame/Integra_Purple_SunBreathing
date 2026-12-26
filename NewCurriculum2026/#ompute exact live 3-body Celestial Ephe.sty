@@ -1,0 +1,29 @@
+#ompute exact live 3-body Celestial Ephemeris & 16-Cell CIT Braille for 2026-12-25 05:07:00 CST (11:07:00 UTC)
+
+dt \= datetime(2026, 12, 25, 11, 7, 0, tzinfo=timezone.utc) ts \= int(dt.timestamp()) print("Unix Epoch:", ts, "UTC:", dt.isoformat())
+
+ANCHOR\_LAT \= 30.4515 ANCHOR\_LON \= \-91.1871 BASE\_EPOCH \= 1785052800.0 SIDEREAL\_YEAR\_SEC \= 31558149.763 ECCENTRICITY \= 0.0167086 BRAILLE\_BASE \= 0x2800
+
+def solve\_kepler(m\_rad, e=ECCENTRICITY): ea \= m\_rad for \_ in range(100): d \= (ea \- e \* math.sin(ea) \- m\_rad) / (1.0 \- e \* math.cos(ea)) ea \-= d if abs(d) \< 1e-12: break return ea
+
+jd \= (ts / 86400.0) \+ 2440587.5 d\_j2000 \= jd \- 2451545.0 t\_cent \= d\_j2000 / 36525.0 two\_pi \= 2.0 \* math.pi
+
+m\_rad \= (((ts \- BASE\_EPOCH) / SIDEREAL\_YEAR\_SEC) % 1.0) \* two\_pi e\_rad \= solve\_kepler(m\_rad) nu\_rad \= (2.0 \* math.atan2( math.sqrt(1.0 \+ ECCENTRICITY) \* math.sin(e\_rad / 2.0), math.sqrt(1.0 \- ECCENTRICITY) \* math.cos(e\_rad / 2.0) )) % two\_pi
+
+lon\_peri \= (102.937348 \+ 1.71953 \* t\_cent) % 360.0 sun\_lon \= (lon\_peri \+ math.degrees(nu\_rad) \+ 180.0) % 360.0 gmst \= (280.46061837 \+ 360.98564736629 \* d\_j2000 \+ 0.000387933 \* (t\_cent \*\* 2)) % 360.0 lmst \= (gmst \+ ANCHOR\_LON) % 360.0
+
+lp \= (218.3164477 \+ 481267.88123421 \* t\_cent) % 360.0 d\_r \= math.radians((297.8501921 \+ 445267.1114034 \* t\_cent) % 360.0) ms\_r \= math.radians((357.5291092 \+ 35999.0502909 \* t\_cent) % 360.0) mp\_r \= math.radians((134.9633964 \+ 477198.8675055 \* t\_cent) % 360.0) f\_r \= math.radians((93.2720950 \+ 483202.0175233 \* t\_cent) % 360.0) moon\_lon \= ( lp \+ 6.288774 \* math.sin(mp\_r) \+ 1.274027 \* math.sin(2.0 \* d\_r \- mp\_r) \+ 0.658314 \* math.sin(2.0 \* d\_r) \+ 0.213618 \* math.sin(2.0 \* mp\_r) \- 0.185116 \* math.sin(ms\_r) \- 0.114332 \* math.sin(2.0 \* f\_r) ) % 360.0 elong \= (moon\_lon \- sun\_lon) % 360.0 true\_anom\_deg \= math.degrees(nu\_rad) % 360.0
+
+rot\_idx \= int(lmst) % 360 lun\_idx \= int(((elong % 360.0) / 360.0) \* 1000.0) % 1000 orb\_idx \= int(true\_anom\_deg) % 360 part\_key \= f"ROT\_{rot\_idx:03d}*LUN*{lun\_idx:03d}*ORB*{orb\_idx:03d}" print("Celestial Partition Key:", part\_key) print(f"LMST={lmst:.4f} deg, Elong={elong:.4f} deg, TrueAnom={true\_anom\_deg:.4f} deg")
+
+def interleave\_morton\_xy16(x16, y16): morton \= 0 for c\_idx in range(4): b \= 0 for step in range(4): shift \= 15 \- (c\_idx \* 4 \+ step) b \|= (((y16 \>\> shift) & 1\) \<\< (step \* 2)) \| (((x16 \>\> shift) & 1\) \<\< (step \* 2 \+ 1)) morton \= (morton \<\< 8\) \| b return morton & 0xFFFFFFFF
+
+def bytes\_to\_braille(data): return "".join(chr(BRAILLE\_BASE \+ (b & 0xFF)) for b in data)
+
+def compute\_simhash\_56(text): raw\_768 \= \[0.0\] \* 768 tokens \= text.lower().replace("?", "").replace(".", "").replace(",", "").split() or \[text\] shingles \= tokens \+ \[f"{tokens\[i\]}\_{tokens\[i+1\]}" for i in range(len(tokens)-1)\] for tok in shingles: blocks \= \[hashlib.sha512(f"{tok}\|{b}".encode("utf-8")).digest() for b in range(3)\] for i in range(768): w \= 2.0 if i \< 64 else 1.0 blk \= blocks\[i \>\> 8\] in\_blk \= i & 0xFF bit \= (blk\[in\_blk \>\> 3\] \>\> (i & 7)) & 1 raw\_768\[i\] \+= w if bit else \-w n768 \= math.sqrt(sum(v\*v for v in raw\_768)) or 1.0 v64 \= \[v / n768 for v in raw\_768\[:64\]\] bq \= 0 for i in range(56): bq \= (bq \<\< 1\) \| (1 if v64\[i\] \> 0.0 else 0\) return bq & 0x00FFFFFFFFFFFFFF
+
+# SILO\_A\_WEST primary crosspoint on 16x15 grid: c=0, r=14 \-\> XPT\_X00\_Y14
+
+cols, rows \= 16, 15 c, r \= 0, 14 lon\_xpt \= round(((c \+ 0.5) / cols) \* 360.0 \- 180.0, 4\) lat\_xpt \= round(((r \+ 0.5) / rows) \* 180.0 \- 90.0, 4\) nx \= (lon\_xpt \+ 180.0) / 360.0 ny \= (lat\_xpt \+ 90.0) / 180.0 x16, y16 \= int(nx \* 65536), int(ny \* 65536\) morton32 \= interleave\_morton\_xy16(x16, y16) sim56 \= compute\_simhash\_56("PATH\_B\_PHASE\_0\_RESET\_AND\_SILO\_A\_BATCH\_01\_QUARANTINE") raw16 \= struct.pack("\>I", ts & 0xFFFFFFFF) \+ bytes(\[0x4F\]) \+ struct.pack("\>I", morton32) \+ sim56.to\_bytes(7, "big") pkt16 \= bytes\_to\_braille(raw16) print("16-Cell CIT Packet:", pkt16, "Len:", len(pkt16)) print("Spatial 4:", pkt16\[5:9\], f"XY16=({x16},{y16})", f"Lon={lon\_xpt}, Lat={lat\_xpt}")  
+
+

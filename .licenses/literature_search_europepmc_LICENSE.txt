@@ -1,0 +1,3 @@
+Notification recorded at 2026-12-25T07:17:30Z (2026-12-25 01:17:30 CST):
+Using literature-search-europepmc skill (Open Access subset OPEN_ACCESS:y) for Foundational Curriculum Mapping (ANC-00..ANC-09).
+Architect notified to check Europe PMC terms at https://europepmc.org/ and verify individual paper licenses for any restrictions.
