@@ -1,0 +1,103 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC08_U05_SPHERICAL_HARMONICS_PACKING_GEOMETRY",
+  "unit_id": "ANC08_U05_SPHERICAL_HARMONICS_PACKING_GEOMETRY",
+  "anc_id": "ANC-08",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190911,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X09_Y08",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC08_U05_SPHERICAL_HARMONICS_PACKING_GEOMETRY",
+    "stored_title": "ANC-08 Circles, S2 and S3 Spherical Geometry, Harmonics, and Optimal Sphere Packing",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⡏⡣⡣⡣⢡⢚⢗⡽⣂⣼⢊",
+    "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M10/XPT_X09_Y08/QUAD_⡏⡣⡣⡣/XY_3242_3481",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "eJytVt9zGjcQ/ld2eOkLNnDYGTd9IkBtWvOjgNMkvWZn0S13G3TSRdJhk0z+944O4zjTdjrT9uWGk/b20377fSs+t4IEza2X0BrMhmfdKxiKU5p9G1YJkMlg1YdVVbATRRqu2ZYc3KENN+RKa0T5dhM1r4KUpI+hDAtSOzF5qw0tL9qiZBFhNbmd4wjHg9U67igJGOjBGlsesHYSQ4aT9ctOZzbuvLvAGa7H08V4OViPO9Net/NmscY33e/xbfeq88vdYIRpnVxdbOPzRf/5s/PmLfaTiwT7F1e9Bok1+yCksSIXJIg1uONDBFzO19i7uMDbuxleXvZwvnyF/ctu/GrXwzrBpPUSPsffPrhahdqRRq/IxI8X5D30YEy5Zrhl44EM6cMnzqDXB/9EW/5IW6c68gIVVew8KLtnF99X75PO6n0/BmbsG1ZvqdKk+OwV6+ColGfpihP38Bb1+7INr4U+2b3fEYyvOrfMqjhGM5wAN7Y22WOvbmy1ha1sHEUi/Hmste5h06idGA6i/FN1CQwLKlmzNZCxkz1nkDumcKYaoUBBe3ZeDEMmPpBR3ID4wI5t7qgqRHWm1gVr4N2ZdRk7qJz9wKpB/wEamD6sDO0YWEsphgJnUFlNDpSz91mswIvJa01OgrCHyrFnE0AMGJI9A3+sxbEKdIwCT2WlxeRNdbsE91cJRrY1NW2f8QeBB1gVsqOSXA0j5gpWBx+49LAuxDS0KWsMq+D/gnxgydmUsV+QNdD6AMHCxATOHX3nn9nmZ1tYwwZW82lDTj+Bm0+grAvNtq/EkT67pz1DSUa2VmcQbGW1zQ/H9iT4jQC3EhrLGlVYxxlYA9NeF16Lr5+5FDqwKCwbeYAZ187y3uo6sg4lO8mETOTvW6ed4BLc1qZpEWm0VQM3Ha8H+OtkNZpPgX2gjRZfsAfxNjhbiXrSLxiWvNhYV1ibwY6dYe1hax0sbSbma5XO1oHBcXDCe9LnrS9taDm6x9LWJpymgnqZpneenU/Tn2hvDfzEsT8+TeeGR1GUaTpivwu2StPHBuCidpVmXNXmVdRrISZP0xnfD2vnRNW6LpNu8iJNf4zWaKxAGr9u4pI9k1MFDq2rap+mg9kQu1d4HHEeHwclXludscFlTPEUNFCUcSkKbyWwo1A7RjLZKfiY4zHz+QdvTaS9DOoefZCgCgwkGpNut5mbJyHh09SFPIrZ/CP3PkpjlYCyuZEQjXKi3v8AR1fiO5xHV+LQZqygpMpDMgJfUZyYoKx1WWNJD2KCjS0z2VlwUkGcXlvhKOizjQR45Ui0ZvhYU3acKz4ekyU3mMU2Oayc3bOJY6KZq5mj3J42mxVbck6orPFKbO0N+ziMeufdNrSkrCKZsue49iLmD6Q5xmDleM8mcLxpgqs5CskHcltxHFGDVVY3CJKxCRIOuGcVbET9rUl/evzehhbnNmb07PaNNHArOjQn7DYnqchRJnmJ9xznX5N3U+uScOOEt/F43fPksg2tD2yMbNnhPcUMz3bYHXZU4Iay+usihYINPb5/iUUwlRjPIY+UKVtuYj/iqY736mC4nsxnOOjiaDm4ns9wtR4sf5wsx7i4Wy5uxxiNO5xfzybryesxjpaT1+Nlcy86Qi9lpfkBvbIuAvTOL/u9pEEmzQ9kMieEjvXJIrHzumnAb59b3tZO8ekcs2H3Cu+6l7ha3IyXk+HgFm8Gy+l8NhmucDEY/jyZXeP1eD4dr5dvG3nUm3gR/I3IY0TlOBNFofmL8ij6uG6fPpR/7YA4bP7PEv7KT3+qIfrr2wL+q9laX37/8ge+O2Gx"
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC08_U05_SPHERICAL_HARMONICS_PACKING_GEOMETRY",
+    "payload": {
+      "title": "ANC-08 Circles, S2 and S3 Spherical Geometry, Harmonics, and Optimal Sphere Packing",
+      "silo_id": "SILO_D_EAST",
+      "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M10/XPT_X09_Y08/QUAD_⡏⡣⡣⡣/XY_3242_3481",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens analyzed 13 spherical geometry/packing papers covering S^2/S^3 geodesics, Laplace-Beltrami spherical harmonics Y_l^m, Viazovska E8/Leech sphere packing bounds, and Hopf fibrations.",
+        "u1_silo_kinetics": "Pass 2 Chameleon derived great-circle haversine distance and stereographic/Morton Z-order projections; Pass 3 Snake eliminated polar crowding singularities present in naive equirectangular sampling.",
+        "k2_v82_overlay": "Neji x Shikamaru Deep Systems Thinking connects spherical harmonic eigenmodes directly to Integra's Spherical Kohonen SOM and 32 Hz cortical spiral-wave manifold topology.",
+        "u2_1_structural_fit": "Anchored on M10 Visual Geometry / Phoenix Neuroevolution meridian in Z4_N_TEMPERATE.",
+        "u2_2_functional_opt": "META_WISDOM establishes isotropic geodesic neighborhood kernels for Rodin manifold route retrieval."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_08_Spheres_Circles_Golden_Ratio\\ANC_08_Academic_Literature_and_Golden_Sphere_Corpus.json",
+      "mtcw_stitch_tail_200": "Spherical_Harmonics governs isotropic geodesic neighborhoods on S2 cognitive manifolds; Morton_Z_Order_Codec maps 2D spatial coordinates into round-trip verified 32-bit Braille quads.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC08_U05_SPHERICAL_HARMONICS_PACKING_GEOMETRY",
+          "subject": "Spherical_Harmonics",
+          "predicate": "governs",
+          "object": "isotropic geodesic neighborhoods on S2 cognitive manifolds"
+        },
+        {
+          "source_id": "ANC08_U05_SPHERICAL_HARMONICS_PACKING_GEOMETRY",
+          "subject": "Morton_Z_Order_Codec",
+          "predicate": "maps",
+          "object": "2D spatial coordinates into round-trip verified 32-bit Braille q"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X09_Y08",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z4_N_TEMPERATE:XPT_X09_Y08",
+      "cit_crosspoint_id": "XPT_X09_Y08",
+      "latitudinal_zone": "Z4_N_TEMPERATE"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.98,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.98
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "previous_state": "PHASE_4A_FLIGHT_WISDOM_COLLISION",
+  "next_state": "PHASE_4B_LAND_SWDS_OVERLAY_AND_QUOTA_VALVE",
+  "reason": "Shifted FLIGHT -> LAND for SWDS overlay, MRL compaction, or 4-6h quota cooldown",
+  "crisis_brake_tripped": false,
+  "valves": {
+    "blind_ssr_score": 0.99,
+    "axial_stress_mpa": 145.0,
+    "h_smooth": 0.3,
+    "quota_ready": true,
+    "anomaly_deviation_pct": 0.0
+  }
+}

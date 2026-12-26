@@ -1,0 +1,224 @@
+{
+  "wave": "PHOENIX_ENGINE_FORGE_LAND_WAVE_2",
+  "units_ingested": 10,
+  "atlas_receipts": [
+    {
+      "dataset_id": "ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
+      "archetype": "KNOWLEDGE_DOCUMENT",
+      "status": "ATLAS_INGEST_COMPLETED",
+      "crosspoint_id": null,
+      "tufte_lie_factor": 1.0,
+      "braille_16": "⡫⠮⠷⡄⠋⠚⠶⠶⠶⠦⡨⠕⡝⣢⡄⣪"
+    },
+    {
+      "dataset_id": "ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
+      "archetype": "KNOWLEDGE_DOCUMENT",
+      "status": "ATLAS_INGEST_COMPLETED",
+      "crosspoint_id": null,
+      "tufte_lie_factor": 1.0,
+      "braille_16": "⡫⠮⠷⡅⠋⡎⡣⡣⡣⡧⡨⡩⡊⣄⡖⡪"
+    },
+    {
+      "dataset_id": "ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
+      "archetype": "KNOWLEDGE_DOCUMENT",
+      "status": "ATLAS_INGEST_COMPLETED",
+      "crosspoint_id": null,
+      "tufte_lie_factor": 1.0,
+      "braille_16": "⡫⠮⠷⡆⠋⠳⠔⠔⠔⡨⣀⢿⠹⣛⣜⡞"
+    },
+    {
+      "dataset_id": "ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
+      "archetype": "KNOWLEDGE_DOCUMENT",
+      "status": "ATLAS_INGEST_COMPLETED",
+      "crosspoint_id": null,
+      "tufte_lie_factor": 1.0,
+      "braille_16": "⡫⠮⠷⡇⠋⠓⠶⠶⠶⢈⡨⢗⡹⣷⣨⡔"
+    },
+    {
+      "dataset_id": "ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
+      "archetype": "KNOWLEDGE_DOCUMENT",
+      "status": "ATLAS_INGEST_COMPLETED",
+      "crosspoint_id": null,
+      "tufte_lie_factor": 1.0,
+      "braille_16": "⡫⠮⠷⡈⠋⠧⠀⠀⠀⢀⣬⠩⡋⣩⠈⡎"
+    },
+    {
+      "dataset_id": "ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
+      "archetype": "KNOWLEDGE_DOCUMENT",
+      "status": "ATLAS_INGEST_COMPLETED",
+      "crosspoint_id": null,
+      "tufte_lie_factor": 1.0,
+      "braille_16": "⡫⠮⠷⡉⠋⠣⠅⠅⠅⠡⡰⠕⡴⣞⡀⡬"
+    },
+    {
+      "dataset_id": "ANC09_U16_ALICE_WONDERLAND_AND_LOOKING_GLASS",
+      "archetype": "KNOWLEDGE_DOCUMENT",
+      "status": "ATLAS_INGEST_COMPLETED",
+      "crosspoint_id": null,
+      "tufte_lie_factor": 1.0,
+      "braille_16": "⡫⠮⠷⡊⠋⡖⡲⡲⡲⠱⣎⣼⡲⣦⡱⡞"
+    },
+    {
+      "dataset_id": "ANC09_U17_FRANKENSTEIN_ASIMOV_ANIMATRIX_ETHICS",
+      "archetype": "KNOWLEDGE_DOCUMENT",
+      "status": "ATLAS_INGEST_COMPLETED",
+      "crosspoint_id": null,
+      "tufte_lie_factor": 1.0,
+      "braille_16": "⡫⠮⠷⡋⠋⠎⠢⠢⠢⡡⣢⠗⡝⢿⣍⣶"
+    },
+    {
+      "dataset_id": "ANC09_U18_MOCKINGBIRD_SHANNARA_DRAGON_ARCHETYPES",
+      "archetype": "KNOWLEDGE_DOCUMENT",
+      "status": "ATLAS_INGEST_COMPLETED",
+      "crosspoint_id": null,
+      "tufte_lie_factor": 1.0,
+      "braille_16": "⡫⠮⠷⡌⠋⠒⠶⠶⠶⣉⡼⣗⡚⢌⡹⢢"
+    },
+    {
+      "dataset_id": "ANC02_QUARANTINED_20YR_MACRO_CRUCIBLE",
+      "archetype": "ISOLATED_NODE",
+      "status": "ATLAS_INGEST_COMPLETED",
+      "crosspoint_id": null,
+      "tufte_lie_factor": 1.0,
+      "braille_16": "⡫⠮⠷⡎⢃⡴⡐⡐⡐⢙⢖⣴⡯⠰⡊⣁"
+    }
+  ],
+  "swds_handoff_wave2": {
+    "status": "SWDS_HANDOFF_COMPLETED",
+    "batch_id": "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003",
+    "batch_sha256": "fc14021b7d7dc457766a8f35",
+    "two_man_hmac_envelope": "CHESHIRE_CAT_ACK::fc14021b7d7dc457766a8f35::PHOENIX_FORCE_FLIGHT_AUTH",
+    "cwa_refined_weights": {
+      "w_analytical": 0.25,
+      "w_synthetic": 0.75,
+      "weight_sum": 1.0
+    },
+    "five_step_passes": [
+      "LABEL",
+      "MODIFY",
+      "TRACK",
+      "ORGANIZE",
+      "BLUEPRINT"
+    ],
+    "placed_count": 9,
+    "intra_ccid_links_wired": 0,
+    "monthly_dispersal": {
+      "branch_a_lexicon_project": {
+        "_id": "LEXICON_BATCH_HANDOFF_SWDS_DEEP_SLEEP_1798196561_003",
+        "lexicon_batch_id": "LEXICON_BATCH_HANDOFF_SWDS_DEEP_SLEEP_1798196561_003",
+        "handoff_batch_id": "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003",
+        "swds_phase": "SWDS_DEEP_SLEEP",
+        "entries_written": 9,
+        "total_lexicon_entries": 190,
+        "entry_ids": [
+          "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003::ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
+          "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003::ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
+          "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003::ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
+          "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003::ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
+          "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003::ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
+          "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003::ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
+          "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003::ANC09_U16_ALICE_WONDERLAND_AND_LOOKING_GLASS",
+          "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003::ANC09_U17_FRANKENSTEIN_ASIMOV_ANIMATRIX_ETHICS",
+          "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003::ANC09_U18_MOCKINGBIRD_SHANNARA_DRAGON_ARCHETYPES"
+        ],
+        "lexicon_jsonl_path": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\lexicon\\lexicon.jsonl",
+        "lexicon_zlib_path": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\lexicon\\lexicon.jsonl.zlib",
+        "raw_bytes": 228349,
+        "compressed_zlib_bytes": 31988,
+        "lexicon_sha256": "e61fa3f9042664ce83530f85f51f532418242a927211aabf899ec446f2b2316d",
+        "created_at": 1798196568.6623423
+      },
+      "branch_b_seed_package": {
+        "status": "SEED_PACKAGE_LINKED_AND_MONTHLY_SYNCED",
+        "package_id": "SEED_PKG_2026-12",
+        "upload_id": "MONTHLY_UPLOAD_2026-12",
+        "seed_package_sha256": "15dc7b7a8a13291510645a2e1a5870bc37b554f4e35a31f61d036502c3185274",
+        "seed_package_file": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\seed_packages\\SEED_PKG_2026-12.json",
+        "monthly_upload_file": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\monthly_uploads\\MONTHLY_UPLOAD_2026-12.json",
+        "hoard_link": {
+          "status": "LINKED_TO_THE_HOARD",
+          "raw_shards_dir": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\raw_shards",
+          "raw_shards_count": 454,
+          "sample_shard_ids": [
+            "CCID_1789757816",
+            "CCID_1789758714",
+            "CCID_1789760245",
+            "CCID_1789760246",
+            "CCID_1789760258",
+            "CCID_1789760297",
+            "CCID_1789761129",
+            "CCID_1789761130",
+            "CCID_1789761136",
+            "CCID_1789761269"
+          ],
+          "cold_vault_z1_count": 132,
+          "xv6_wal_exists": true,
+          "embedding_space": "gemini-embedding-2|768|asym-v1",
+          "hoard_mirror_collection_count": 189
+        },
+        "phoenix_link": {
+          "status": "LINKED_TO_PHOENIX_FORGE",
+          "libraries_dir": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\libraries",
+          "library_books_count": 5,
+          "library_books": [
+            "library_genesis_purple.md",
+            "library_phoenix_force_ccid_beta.md",
+            "library_quantitative_statistics_trading_2005_2026.md",
+            "library_swds_phase_g_local_sovereignty.md",
+            "library_swds_unified.md"
+          ],
+          "braille_atlas_nodes_count": 29,
+          "swds_handoff_batches_count": 21,
+          "last_swds_epoch": {
+            "generation": 2,
+            "timestamp": 1798071208.6327403,
+            "library_file": "kernel_memory/hoard/libraries/library_phoenix_force_ccid_beta.md",
+            "library_filename": "library_phoenix_force_ccid_beta.md",
+            "shards_consolidated": 508
+          },
+          "phoenix_instance_attached": true
+        },
+        "mongodb_sync_status": "WAITING_UNTIL_MONGODB_TRUE",
+        "mongodb_true": false,
+        "quarterly_save_state_id": "MONGODB_QUARTERLY_SAVE_STATE_2026_Q4",
+        "quarterly_save_state_path": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_quarterly_save_states\\MONGODB_QUARTERLY_SAVE_STATE_2026_Q4.json"
+      },
+      "branch_c_cold_vault": {
+        "hot_ram_hydrated_count": 9,
+        "hot_ram_node_ids": [
+          "ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
+          "ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
+          "ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
+          "ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
+          "ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
+          "ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
+          "ANC09_U16_ALICE_WONDERLAND_AND_LOOKING_GLASS",
+          "ANC09_U17_FRANKENSTEIN_ASIMOV_ANIMATRIX_ETHICS",
+          "ANC09_U18_MOCKINGBIRD_SHANNARA_DRAGON_ARCHETYPES"
+        ],
+        "cold_vault_shunted_count": 0,
+        "cold_vault_node_ids": [],
+        "cold_vault_dir": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\cold_vault_z1"
+      }
+    }
+  },
+  "seed_package_sync": {
+    "package_id": "SEED_PKG_2026-12",
+    "status": "SEED_PACKAGE_LINKED_AND_MONTHLY_SYNCED"
+  },
+  "quarterly_mongodb_save_state": {
+    "quarter_key": null,
+    "status": null,
+    "outer_inner_mirror_synced": false
+  },
+  "verification": {
+    "celestial_partition_key_3body": "ROT_168_LUN_554_ORB_350",
+    "boot_crosspoint_id": "XPT_X02_Y06",
+    "boot_coordinates": "30.4515°N, 91.1871°W",
+    "router_power_state": "P2_SWDS",
+    "phoenix_force_active": false,
+    "swds_state": "SLOW_WAVE_DEEP_SLEEP",
+    "elapsed_sleep_seconds": 13353.4,
+    "remaining_sleep_seconds": 4646.6
+  }
+}

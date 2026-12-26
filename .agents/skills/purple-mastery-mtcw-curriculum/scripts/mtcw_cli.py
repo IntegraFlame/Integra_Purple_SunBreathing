@@ -31,6 +31,8 @@ ANCHOR_LON = -91.1871
 ANCHOR_FORMATTED = "30.4515°N, 91.1871°W"
 ANCHOR_QUAD = "⢱⣻⠤⣽"
 BASE_EPOCH = 1785052800.0
+ALMANAC_ORBIT_REF_UNIX = 1767460500.0
+ALMANAC_ORBIT_PERIOD_SEC = 31558310.6
 SIDEREAL_YEAR_SEC = 31558149.763
 ECCENTRICITY = 0.0167086
 DIM_64 = 64
@@ -129,7 +131,7 @@ def _compute_3body_partition_key(epoch_sec: float, lon_deg: float = ANCHOR_LON) 
     t_cent = d_j2000 / 36525.0
     two_pi = 2.0 * math.pi
 
-    m_rad = (((now_u - BASE_EPOCH) / SIDEREAL_YEAR_SEC) % 1.0) * two_pi
+    m_rad = (((now_u - ALMANAC_ORBIT_REF_UNIX) / ALMANAC_ORBIT_PERIOD_SEC) % 1.0) * two_pi
     e_rad = m_rad
     for _ in range(100):
         delta = (e_rad - ECCENTRICITY * math.sin(e_rad) - m_rad) / (1.0 - ECCENTRICITY * math.cos(e_rad))

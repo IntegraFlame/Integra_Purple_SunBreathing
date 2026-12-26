@@ -1,0 +1,1462 @@
+{
+  "anc_id": "ANC-08",
+  "cit_crosspoint": "XPT_X09_Y09",
+  "meridian": "M10",
+  "golden_ratio_phi": 1.618033988749895,
+  "golden_angle_deg": 137.50776405,
+  "fibonacci_26": [
+    0,
+    1,
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    21,
+    34,
+    55,
+    89,
+    144,
+    233,
+    377,
+    610,
+    987,
+    1597,
+    2584,
+    4181,
+    6765,
+    10946,
+    17711,
+    28657,
+    46368,
+    75025
+  ],
+  "lucas_26": [
+    2,
+    1,
+    3,
+    4,
+    7,
+    11,
+    18,
+    29,
+    47,
+    76,
+    123,
+    199,
+    322,
+    521,
+    843,
+    1364,
+    2207,
+    3571,
+    5778,
+    9349,
+    15127,
+    24476,
+    39603,
+    64079,
+    103682,
+    167761
+  ],
+  "fibonacci_s2_lattice_120_nodes": [
+    {
+      "k": 0,
+      "lat_deg": 82.598,
+      "lon_deg": 0.0,
+      "xyz": [
+        0.12883,
+        0.0,
+        0.991667
+      ]
+    },
+    {
+      "k": 1,
+      "lat_deg": 77.1614,
+      "lon_deg": 137.5078,
+      "xyz": [
+        -0.163847,
+        0.150097,
+        0.975
+      ]
+    },
+    {
+      "k": 2,
+      "lat_deg": 73.4022,
+      "lon_deg": -84.9845,
+      "xyz": [
+        0.024973,
+        -0.284559,
+        0.958333
+      ]
+    },
+    {
+      "k": 3,
+      "lat_deg": 70.3334,
+      "lon_deg": 52.5233,
+      "xyz": [
+        0.204768,
+        0.267084,
+        0.941667
+      ]
+    },
+    {
+      "k": 4,
+      "lat_deg": 67.6684,
+      "lon_deg": -169.9689,
+      "xyz": [
+        -0.374159,
+        -0.066183,
+        0.925
+      ]
+    },
+    {
+      "k": 5,
+      "lat_deg": 65.276,
+      "lon_deg": -32.4612,
+      "xyz": [
+        0.352898,
+        -0.224485,
+        0.908333
+      ]
+    },
+    {
+      "k": 6,
+      "lat_deg": 63.0834,
+      "lon_deg": 105.0466,
+      "xyz": [
+        -0.117521,
+        0.437172,
+        0.891667
+      ]
+    },
+    {
+      "k": 7,
+      "lat_deg": 61.045,
+      "lon_deg": -117.4457,
+      "xyz": [
+        -0.223136,
+        -0.429634,
+        0.875
+      ]
+    },
+    {
+      "k": 8,
+      "lat_deg": 59.13,
+      "lon_deg": 20.0621,
+      "xyz": [
+        0.481959,
+        0.176011,
+        0.858333
+      ]
+    },
+    {
+      "k": 9,
+      "lat_deg": 57.3165,
+      "lon_deg": 157.5699,
+      "xyz": [
+        -0.499144,
+        0.206039,
+        0.841667
+      ]
+    },
+    {
+      "k": 10,
+      "lat_deg": 55.5885,
+      "lon_deg": -64.9224,
+      "xyz": [
+        0.239529,
+        -0.51186,
+        0.825
+      ]
+    },
+    {
+      "k": 11,
+      "lat_deg": 53.9334,
+      "lon_deg": 72.5854,
+      "xyz": [
+        0.176196,
+        0.56174,
+        0.808333
+      ]
+    },
+    {
+      "k": 12,
+      "lat_deg": 52.3415,
+      "lon_deg": -149.9068,
+      "xyz": [
+        -0.528604,
+        -0.306337,
+        0.791667
+      ]
+    },
+    {
+      "k": 13,
+      "lat_deg": 50.805,
+      "lon_deg": -12.3991,
+      "xyz": [
+        0.617221,
+        -0.135694,
+        0.775
+      ]
+    },
+    {
+      "k": 14,
+      "lat_deg": 49.3175,
+      "lon_deg": 125.1087,
+      "xyz": [
+        -0.374908,
+        0.533268,
+        0.758333
+      ]
+    },
+    {
+      "k": 15,
+      "lat_deg": 47.8736,
+      "lon_deg": -97.3835,
+      "xyz": [
+        -0.086201,
+        -0.665207,
+        0.741667
+      ]
+    },
+    {
+      "k": 16,
+      "lat_deg": 46.4688,
+      "lon_deg": 40.1242,
+      "xyz": [
+        0.526651,
+        0.443862,
+        0.725
+      ]
+    },
+    {
+      "k": 17,
+      "lat_deg": 45.0995,
+      "lon_deg": 177.632,
+      "xyz": [
+        -0.705275,
+        0.029165,
+        0.708333
+      ]
+    },
+    {
+      "k": 18,
+      "lat_deg": 43.7622,
+      "lon_deg": -44.8602,
+      "xyz": [
+        0.511929,
+        -0.509437,
+        0.691667
+      ]
+    },
+    {
+      "k": 19,
+      "lat_deg": 42.4542,
+      "lon_deg": 92.6475,
+      "xyz": [
+        -0.034081,
+        0.73703,
+        0.675
+      ]
+    },
+    {
+      "k": 20,
+      "lat_deg": 41.1729,
+      "lon_deg": -129.8447,
+      "xyz": [
+        -0.482279,
+        -0.577931,
+        0.658333
+      ]
+    },
+    {
+      "k": 21,
+      "lat_deg": 39.9162,
+      "lon_deg": 7.663,
+      "xyz": [
+        0.760134,
+        0.102275,
+        0.641667
+      ]
+    },
+    {
+      "k": 22,
+      "lat_deg": 38.6822,
+      "lon_deg": 145.1708,
+      "xyz": [
+        -0.640782,
+        0.44584,
+        0.625
+      ]
+    },
+    {
+      "k": 23,
+      "lat_deg": 37.4691,
+      "lon_deg": -77.3214,
+      "xyz": [
+        0.174198,
+        -0.774329,
+        0.608333
+      ]
+    },
+    {
+      "k": 24,
+      "lat_deg": 36.2754,
+      "lon_deg": 60.1863,
+      "xyz": [
+        0.400819,
+        0.699482,
+        0.591667
+      ]
+    },
+    {
+      "k": 25,
+      "lat_deg": 35.0996,
+      "lon_deg": -162.3059,
+      "xyz": [
+        -0.779449,
+        -0.248665,
+        0.575
+      ]
+    },
+    {
+      "k": 26,
+      "lat_deg": 33.9406,
+      "lon_deg": -24.7981,
+      "xyz": [
+        0.753119,
+        -0.34796,
+        0.558333
+      ]
+    },
+    {
+      "k": 27,
+      "lat_deg": 32.7972,
+      "lon_deg": 112.7096,
+      "xyz": [
+        -0.32452,
+        0.775425,
+        0.541667
+      ]
+    },
+    {
+      "k": 28,
+      "lat_deg": 31.6682,
+      "lon_deg": -109.7826,
+      "xyz": [
+        -0.288057,
+        -0.800873,
+        0.525
+      ]
+    },
+    {
+      "k": 29,
+      "lat_deg": 30.5529,
+      "lon_deg": 27.7252,
+      "xyz": [
+        0.76229,
+        0.400638,
+        0.508333
+      ]
+    },
+    {
+      "k": 30,
+      "lat_deg": 29.4502,
+      "lon_deg": 165.2329,
+      "xyz": [
+        -0.842022,
+        0.221954,
+        0.491667
+      ]
+    },
+    {
+      "k": 31,
+      "lat_deg": 28.3594,
+      "lon_deg": -57.2593,
+      "xyz": [
+        0.47593,
+        -0.74018,
+        0.475
+      ]
+    },
+    {
+      "k": 32,
+      "lat_deg": 27.2796,
+      "lon_deg": 80.2484,
+      "xyz": [
+        0.150538,
+        0.875939,
+        0.458333
+      ]
+    },
+    {
+      "k": 33,
+      "lat_deg": 26.2103,
+      "lon_deg": -142.2438,
+      "xyz": [
+        -0.709331,
+        -0.549346,
+        0.441667
+      ]
+    },
+    {
+      "k": 34,
+      "lat_deg": 25.1507,
+      "lon_deg": -4.736,
+      "xyz": [
+        0.902103,
+        -0.074737,
+        0.425
+      ]
+    },
+    {
+      "k": 35,
+      "lat_deg": 24.1002,
+      "lon_deg": 132.7717,
+      "xyz": [
+        -0.619886,
+        0.670079,
+        0.408333
+      ]
+    },
+    {
+      "k": 36,
+      "lat_deg": 23.0582,
+      "lon_deg": -89.7205,
+      "xyz": [
+        0.004489,
+        -0.920096,
+        0.391667
+      ]
+    },
+    {
+      "k": 37,
+      "lat_deg": 22.0243,
+      "lon_deg": 47.7873,
+      "xyz": [
+        0.622854,
+        0.686606,
+        0.375
+      ]
+    },
+    {
+      "k": 38,
+      "lat_deg": 20.9979,
+      "lon_deg": -174.705,
+      "xyz": [
+        -0.92961,
+        -0.086156,
+        0.358333
+      ]
+    },
+    {
+      "k": 39,
+      "lat_deg": 19.9784,
+      "lon_deg": -37.1972,
+      "xyz": [
+        0.748623,
+        -0.568179,
+        0.341667
+      ]
+    },
+    {
+      "k": 40,
+      "lat_deg": 18.9656,
+      "lon_deg": 100.3106,
+      "xyz": [
+        -0.169267,
+        0.930443,
+        0.325
+      ]
+    },
+    {
+      "k": 41,
+      "lat_deg": 17.9588,
+      "lon_deg": -122.1817,
+      "xyz": [
+        -0.506656,
+        -0.805127,
+        0.308333
+      ]
+    },
+    {
+      "k": 42,
+      "lat_deg": 16.9578,
+      "lon_deg": 15.3261,
+      "xyz": [
+        0.922503,
+        0.25282,
+        0.291667
+      ]
+    },
+    {
+      "k": 43,
+      "lat_deg": 15.962,
+      "lon_deg": 152.8339,
+      "xyz": [
+        -0.855384,
+        0.438969,
+        0.275
+      ]
+    },
+    {
+      "k": 44,
+      "lat_deg": 14.9712,
+      "lon_deg": -69.6584,
+      "xyz": [
+        0.335817,
+        -0.905809,
+        0.258333
+      ]
+    },
+    {
+      "k": 45,
+      "lat_deg": 13.9849,
+      "lon_deg": 67.8494,
+      "xyz": [
+        0.365867,
+        0.898743,
+        0.241667
+      ]
+    },
+    {
+      "k": 46,
+      "lat_deg": 13.0029,
+      "lon_deg": -154.6429,
+      "xyz": [
+        -0.880485,
+        -0.417278,
+        0.225
+      ]
+    },
+    {
+      "k": 47,
+      "lat_deg": 12.0247,
+      "lon_deg": -17.1351,
+      "xyz": [
+        0.934645,
+        -0.288161,
+        0.208333
+      ]
+    },
+    {
+      "k": 48,
+      "lat_deg": 11.0501,
+      "lon_deg": 120.3727,
+      "xyz": [
+        -0.496248,
+        0.84676,
+        0.191667
+      ]
+    },
+    {
+      "k": 49,
+      "lat_deg": 10.0787,
+      "lon_deg": -102.1196,
+      "xyz": [
+        -0.206712,
+        -0.962624,
+        0.175
+      ]
+    },
+    {
+      "k": 50,
+      "lat_deg": 9.1102,
+      "lon_deg": 35.3882,
+      "xyz": [
+        0.804963,
+        0.571808,
+        0.158333
+      ]
+    },
+    {
+      "k": 51,
+      "lat_deg": 8.1443,
+      "lon_deg": 172.896,
+      "xyz": [
+        -0.982315,
+        0.122424,
+        0.141667
+      ]
+    },
+    {
+      "k": 52,
+      "lat_deg": 7.1808,
+      "lon_deg": -49.5963,
+      "xyz": [
+        0.643086,
+        -0.755523,
+        0.125
+      ]
+    },
+    {
+      "k": 53,
+      "lat_deg": 6.2192,
+      "lon_deg": 87.9115,
+      "xyz": [
+        0.036229,
+        0.993454,
+        0.108333
+      ]
+    },
+    {
+      "k": 54,
+      "lat_deg": 5.2595,
+      "lon_deg": -134.5807,
+      "xyz": [
+        -0.698958,
+        -0.709263,
+        0.091667
+      ]
+    },
+    {
+      "k": 55,
+      "lat_deg": 4.3012,
+      "lon_deg": 2.927,
+      "xyz": [
+        0.995883,
+        0.05092,
+        0.075
+      ]
+    },
+    {
+      "k": 56,
+      "lat_deg": 3.3442,
+      "lon_deg": 140.4348,
+      "xyz": [
+        -0.769587,
+        0.635871,
+        0.058333
+      ]
+    },
+    {
+      "k": 57,
+      "lat_deg": 2.388,
+      "lon_deg": -82.0574,
+      "xyz": [
+        0.13806,
+        -0.989547,
+        0.041667
+      ]
+    },
+    {
+      "k": 58,
+      "lat_deg": 1.4325,
+      "lon_deg": 55.4503,
+      "xyz": [
+        0.566943,
+        0.823377,
+        0.025
+      ]
+    },
+    {
+      "k": 59,
+      "lat_deg": 0.4775,
+      "lon_deg": -167.0419,
+      "xyz": [
+        -0.974501,
+        -0.22423,
+        0.008333
+      ]
+    },
+    {
+      "k": 60,
+      "lat_deg": -0.4775,
+      "lon_deg": -29.5342,
+      "xyz": [
+        0.870032,
+        -0.492925,
+        -0.008333
+      ]
+    },
+    {
+      "k": 61,
+      "lat_deg": -1.4325,
+      "lon_deg": 107.9736,
+      "xyz": [
+        -0.308482,
+        0.950901,
+        -0.025
+      ]
+    },
+    {
+      "k": 62,
+      "lat_deg": -2.388,
+      "lon_deg": -114.5186,
+      "xyz": [
+        -0.414629,
+        -0.909036,
+        -0.041667
+      ]
+    },
+    {
+      "k": 63,
+      "lat_deg": -3.3442,
+      "lon_deg": 22.9891,
+      "xyz": [
+        0.919011,
+        0.389892,
+        -0.058333
+      ]
+    },
+    {
+      "k": 64,
+      "lat_deg": -4.3012,
+      "lon_deg": 160.4969,
+      "xyz": [
+        -0.939969,
+        0.332918,
+        -0.075
+      ]
+    },
+    {
+      "k": 65,
+      "lat_deg": -5.2595,
+      "lon_deg": -61.9953,
+      "xyz": [
+        0.467567,
+        -0.879192,
+        -0.091667
+      ]
+    },
+    {
+      "k": 66,
+      "lat_deg": -6.2192,
+      "lon_deg": 75.5124,
+      "xyz": [
+        0.248698,
+        0.962504,
+        -0.108333
+      ]
+    },
+    {
+      "k": 67,
+      "lat_deg": -7.1808,
+      "lon_deg": -146.9798,
+      "xyz": [
+        -0.831902,
+        -0.54066,
+        -0.125
+      ]
+    },
+    {
+      "k": 68,
+      "lat_deg": -8.1443,
+      "lon_deg": -9.472,
+      "xyz": [
+        0.976418,
+        -0.162907,
+        -0.141667
+      ]
+    },
+    {
+      "k": 69,
+      "lat_deg": -9.1102,
+      "lon_deg": 128.0357,
+      "xyz": [
+        -0.60838,
+        0.777691,
+        -0.158333
+      ]
+    },
+    {
+      "k": 70,
+      "lat_deg": -10.0787,
+      "lon_deg": -94.4565,
+      "xyz": [
+        -0.076503,
+        -0.981592,
+        -0.175
+      ]
+    },
+    {
+      "k": 71,
+      "lat_deg": -11.0501,
+      "lon_deg": 43.0512,
+      "xyz": [
+        0.717195,
+        0.669996,
+        -0.191667
+      ]
+    },
+    {
+      "k": 72,
+      "lat_deg": -12.0247,
+      "lon_deg": -179.441,
+      "xyz": [
+        -0.978011,
+        -0.009542,
+        -0.208333
+      ]
+    },
+    {
+      "k": 73,
+      "lat_deg": -13.0029,
+      "lon_deg": -41.9332,
+      "xyz": [
+        0.724849,
+        -0.651129,
+        -0.225
+      ]
+    },
+    {
+      "k": 74,
+      "lat_deg": -13.9849,
+      "lon_deg": 95.5745,
+      "xyz": [
+        -0.094261,
+        0.96577,
+        -0.241667
+      ]
+    },
+    {
+      "k": 75,
+      "lat_deg": -14.9712,
+      "lon_deg": -126.9177,
+      "xyz": [
+        -0.580278,
+        -0.772361,
+        -0.258333
+      ]
+    },
+    {
+      "k": 76,
+      "lat_deg": -15.962,
+      "lon_deg": 10.5901,
+      "xyz": [
+        0.945068,
+        0.176695,
+        -0.275
+      ]
+    },
+    {
+      "k": 77,
+      "lat_deg": -16.9578,
+      "lon_deg": 148.0978,
+      "xyz": [
+        -0.812039,
+        0.505493,
+        -0.291667
+      ]
+    },
+    {
+      "k": 78,
+      "lat_deg": -17.9588,
+      "lon_deg": -74.3944,
+      "xyz": [
+        0.255907,
+        -0.916211,
+        -0.308333
+      ]
+    },
+    {
+      "k": 79,
+      "lat_deg": -18.9656,
+      "lon_deg": 63.1134,
+      "xyz": [
+        0.427677,
+        0.843485,
+        -0.325
+      ]
+    },
+    {
+      "k": 80,
+      "lat_deg": -19.9784,
+      "lon_deg": -159.3789,
+      "xyz": [
+        -0.879607,
+        -0.330993,
+        -0.341667
+      ]
+    },
+    {
+      "k": 81,
+      "lat_deg": -20.9979,
+      "lon_deg": -21.8711,
+      "xyz": [
+        0.866398,
+        -0.347782,
+        -0.358333
+      ]
+    },
+    {
+      "k": 82,
+      "lat_deg": -22.0243,
+      "lon_deg": 115.6367,
+      "xyz": [
+        -0.401089,
+        0.835765,
+        -0.375
+      ]
+    },
+    {
+      "k": 83,
+      "lat_deg": -23.0582,
+      "lon_deg": -106.8556,
+      "xyz": [
+        -0.266795,
+        -0.880578,
+        -0.391667
+      ]
+    },
+    {
+      "k": 84,
+      "lat_deg": -24.1002,
+      "lon_deg": 30.6522,
+      "xyz": [
+        0.78529,
+        0.465385,
+        -0.408333
+      ]
+    },
+    {
+      "k": 85,
+      "lat_deg": -25.1507,
+      "lon_deg": 168.1599,
+      "xyz": [
+        -0.885935,
+        0.185728,
+        -0.425
+      ]
+    },
+    {
+      "k": 86,
+      "lat_deg": -26.2103,
+      "lon_deg": -54.3323,
+      "xyz": [
+        0.52313,
+        -0.728879,
+        -0.441667
+      ]
+    },
+    {
+      "k": 87,
+      "lat_deg": -27.2796,
+      "lon_deg": 83.1755,
+      "xyz": [
+        0.105613,
+        0.882483,
+        -0.458333
+      ]
+    },
+    {
+      "k": 88,
+      "lat_deg": -28.3594,
+      "lon_deg": -139.3168,
+      "xyz": [
+        -0.667315,
+        -0.573642,
+        -0.475
+      ]
+    },
+    {
+      "k": 89,
+      "lat_deg": -29.4502,
+      "lon_deg": -1.809,
+      "xyz": [
+        0.87035,
+        -0.027489,
+        -0.491667
+      ]
+    },
+    {
+      "k": 90,
+      "lat_deg": -30.5529,
+      "lon_deg": 135.6988,
+      "xyz": [
+        -0.616313,
+        0.601461,
+        -0.508333
+      ]
+    },
+    {
+      "k": 91,
+      "lat_deg": -31.6682,
+      "lon_deg": -86.7935,
+      "xyz": [
+        0.047607,
+        -0.84977,
+        -0.525
+      ]
+    },
+    {
+      "k": 92,
+      "lat_deg": -32.7972,
+      "lon_deg": 50.7143,
+      "xyz": [
+        0.532253,
+        0.650618,
+        -0.541667
+      ]
+    },
+    {
+      "k": 93,
+      "lat_deg": -33.9406,
+      "lon_deg": -171.7779,
+      "xyz": [
+        -0.821089,
+        -0.118643,
+        -0.558333
+      ]
+    },
+    {
+      "k": 94,
+      "lat_deg": -35.0996,
+      "lon_deg": -34.2702,
+      "xyz": [
+        0.676115,
+        -0.460699,
+        -0.575
+      ]
+    },
+    {
+      "k": 95,
+      "lat_deg": -36.2754,
+      "lon_deg": 103.2376,
+      "xyz": [
+        -0.184607,
+        0.784762,
+        -0.591667
+      ]
+    },
+    {
+      "k": 96,
+      "lat_deg": -37.4691,
+      "lon_deg": -119.2547,
+      "xyz": [
+        -0.387866,
+        -0.692453,
+        -0.608333
+      ]
+    },
+    {
+      "k": 97,
+      "lat_deg": -38.6822,
+      "lon_deg": 18.2531,
+      "xyz": [
+        0.741345,
+        0.244504,
+        -0.625
+      ]
+    },
+    {
+      "k": 98,
+      "lat_deg": -39.9162,
+      "lon_deg": 155.7609,
+      "xyz": [
+        -0.699366,
+        0.314882,
+        -0.641667
+      ]
+    },
+    {
+      "k": 99,
+      "lat_deg": -41.1729,
+      "lon_deg": -66.7314,
+      "xyz": [
+        0.297359,
+        -0.691502,
+        -0.658333
+      ]
+    },
+    {
+      "k": 100,
+      "lat_deg": -42.4542,
+      "lon_deg": 70.7764,
+      "xyz": [
+        0.242931,
+        0.696678,
+        -0.675
+      ]
+    },
+    {
+      "k": 101,
+      "lat_deg": -43.7622,
+      "lon_deg": -151.7158,
+      "xyz": [
+        -0.63599,
+        -0.342219,
+        -0.691667
+      ]
+    },
+    {
+      "k": 102,
+      "lat_deg": -45.0995,
+      "lon_deg": -14.2081,
+      "xyz": [
+        0.684286,
+        -0.173253,
+        -0.708333
+      ]
+    },
+    {
+      "k": 103,
+      "lat_deg": -46.4688,
+      "lon_deg": 123.2997,
+      "xyz": [
+        -0.378136,
+        0.575663,
+        -0.725
+      ]
+    },
+    {
+      "k": 104,
+      "lat_deg": -47.8736,
+      "lon_deg": -99.1925,
+      "xyz": [
+        -0.107157,
+        -0.662154,
+        -0.741667
+      ]
+    },
+    {
+      "k": 105,
+      "lat_deg": -49.3175,
+      "lon_deg": 38.3152,
+      "xyz": [
+        0.511462,
+        0.404149,
+        -0.758333
+      ]
+    },
+    {
+      "k": 106,
+      "lat_deg": -50.805,
+      "lon_deg": 175.823,
+      "xyz": [
+        -0.630283,
+        0.046031,
+        -0.775
+      ]
+    },
+    {
+      "k": 107,
+      "lat_deg": -52.3415,
+      "lon_deg": -46.6692,
+      "xyz": [
+        0.419242,
+        -0.44441,
+        -0.791667
+      ]
+    },
+    {
+      "k": 108,
+      "lat_deg": -53.9334,
+      "lon_deg": 90.8385,
+      "xyz": [
+        -0.008616,
+        0.588662,
+        -0.808333
+      ]
+    },
+    {
+      "k": 109,
+      "lat_deg": -55.5885,
+      "lon_deg": -131.6537,
+      "xyz": [
+        -0.375602,
+        -0.422253,
+        -0.825
+      ]
+    },
+    {
+      "k": 110,
+      "lat_deg": -57.3165,
+      "lon_deg": 5.854,
+      "xyz": [
+        0.537181,
+        0.055077,
+        -0.841667
+      ]
+    },
+    {
+      "k": 111,
+      "lat_deg": -59.13,
+      "lon_deg": 143.3618,
+      "xyz": [
+        -0.411716,
+        0.306193,
+        -0.858333
+      ]
+    },
+    {
+      "k": 112,
+      "lat_deg": -61.045,
+      "lon_deg": -79.1304,
+      "xyz": [
+        0.091293,
+        -0.475437,
+        -0.875
+      ]
+    },
+    {
+      "k": 113,
+      "lat_deg": -63.0834,
+      "lon_deg": 58.3773,
+      "xyz": [
+        0.237357,
+        0.385477,
+        -0.891667
+      ]
+    },
+    {
+      "k": 114,
+      "lat_deg": -65.276,
+      "lon_deg": -164.1149,
+      "xyz": [
+        -0.402275,
+        -0.114478,
+        -0.908333
+      ]
+    },
+    {
+      "k": 115,
+      "lat_deg": -67.6684,
+      "lon_deg": -26.6071,
+      "xyz": [
+        0.339728,
+        -0.170176,
+        -0.925
+      ]
+    },
+    {
+      "k": 116,
+      "lat_deg": -70.3334,
+      "lon_deg": 110.9006,
+      "xyz": [
+        -0.120063,
+        0.314402,
+        -0.941667
+      ]
+    },
+    {
+      "k": 117,
+      "lat_deg": -73.4022,
+      "lon_deg": -111.5916,
+      "xyz": [
+        -0.105117,
+        -0.265608,
+        -0.958333
+      ]
+    },
+    {
+      "k": 118,
+      "lat_deg": -77.1614,
+      "lon_deg": 25.9162,
+      "xyz": [
+        0.199859,
+        0.097116,
+        -0.975
+      ]
+    },
+    {
+      "k": 119,
+      "lat_deg": -82.598,
+      "lon_deg": 163.4239,
+      "xyz": [
+        -0.123476,
+        0.036754,
+        -0.991667
+      ]
+    }
+  ],
+  "downloaded_pdfs": [
+    "arxiv_1603.06307v1_Golden_Ratio_Fibonacci_Formulas.pdf"
+  ],
+  "paper_count": 13,
+  "papers": [
+    {
+      "source_db": "arXiv",
+      "id": "1812.02503v2",
+      "title": "Temperature dependence of the transition packing fraction of thermal jamming in a harmonic soft sphere system",
+      "published": "2018-12-06T12:51:40Z",
+      "authors": [
+        "Moumita Maiti",
+        "Michael Schmiedeberg"
+      ],
+      "primary_category": "cond-mat.soft",
+      "pdf_url": "https://arxiv.org/pdf/1812.02503v2",
+      "url": "https://arxiv.org/abs/1812.02503v2",
+      "doi": "10.1088/1361-648X/ab01e9",
+      "abstract": "The glassy dynamics of soft harmonic spheres is often mapped onto the dynamics of hard spheres by considering an effective diameter for the soft particles and therefore an effective packing fraction. While in this approach the thermal fluctuations within valleys of the energy landscape are covered, the crossing of energy barriers from one valley into another usually is neglected. Here we argue - motivated by studies of the glass transition based on explorations of the energy landscape - that the crossing of energy barriers can be attributed by an effective decrease of the glass transition packing fraction with increasing temperature T according to T^{0.2}. Furthermore, we reanalyzing data of soft sphere simulations. Since fitting scaling laws to simulation data always allows for some arbitrariness, we cannot prove based on the simulation data that our idea of a shift of the glass transition packing fraction due to barrier crossings is the only possible way to explain the discrepancies that have been observed previously. However, we show that a possible explanation of the simulation data is given by our approach to characterize the dynamics of soft spheres by both, the previously-considered temperature-dependent effective packing fraction due to the increase of the mean overlap between neighboring particles with stronger thermal fluctuations and the newly introduced increase of the glass transition packing with an increasing probability of barrier crossings."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "1603.06307v1",
+      "title": "The golden ratio, Fibonacci numbers and BBP-type formulas",
+      "published": "2016-03-21T01:53:58Z",
+      "authors": [
+        "Kunle Adegoke"
+      ],
+      "primary_category": "math.NT",
+      "pdf_url": "https://arxiv.org/pdf/1603.06307v1",
+      "url": "https://arxiv.org/abs/1603.06307v1",
+      "doi": null,
+      "abstract": "We derive interesting arctangent identities involving the golden ratio, Fibonacci numbers and Lucas numbers. Binary BBP-type formulas for the arctangents of certain odd powers of the golden ratio are also derived, for the first time in the literature. Finally we derive golden-ratio-base BBP-type formulas for some mathematical constants, including $π$, $\\log 2$, $\\logφ$ and $\\sqrt 2\\,\\arctan\\sqrt 2$. The $φ-$nary BBP-type formulas derived here are considerably simpler than similar results contained in earlier literature."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2303.13374v1",
+      "title": "Golden Ratio Base Expansions of the Logarithm and Inverse Tangent of Fibonacci and Lucas Numbers",
+      "published": "2023-03-19T15:36:33Z",
+      "authors": [
+        "Kunle Adegoke",
+        "Jaume Oliver Lafont"
+      ],
+      "primary_category": "math.NT",
+      "pdf_url": "https://arxiv.org/pdf/2303.13374v1",
+      "url": "https://arxiv.org/abs/2303.13374v1",
+      "doi": null,
+      "abstract": "Let $α=(1+\\sqrt 5)/2$, the golden ratio, and $β=-1/α=(1 - \\sqrt 5)/2$. Let $F_n$ and $L_n$ be the Fibonacci and Lucas numbers, defined by $F_n=(α^n -β^n)/\\sqrt 5$ and $L_n=α^n + β^n$, for all non-negative integers. We derive base~$α$ expansions of $\\log F_n$, $\\log L_n$, $\\arctan\\dfrac1{F_n}$ and $\\arctan\\dfrac1{L_n}$ for all positive integers $n$."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "1611.07384v1",
+      "title": "Fibonacci numbers and the golden ratio",
+      "published": "2016-11-22T16:10:27Z",
+      "authors": [
+        "Robert Schneider"
+      ],
+      "primary_category": "math.HO",
+      "pdf_url": "https://arxiv.org/pdf/1611.07384v1",
+      "url": "https://arxiv.org/abs/1611.07384v1",
+      "doi": null,
+      "abstract": "In this expository paper written to commemorate Fibonacci Day 2016, we discuss famous relations involving the Fibonacci sequence, the golden ratio, continued fractions and nested radicals, and show how these fit into a more general framework stemming from the quadratic formula."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2003.06234v1",
+      "title": "Balancing on the edge, the golden ratio, the Fibonacci sequence and their generalization",
+      "published": "2020-03-06T09:48:53Z",
+      "authors": [
+        "Gautam Dutta",
+        "Mitaxi Mehta",
+        "Praveen Pathak"
+      ],
+      "primary_category": "math.GM",
+      "pdf_url": "https://arxiv.org/pdf/2003.06234v1",
+      "url": "https://arxiv.org/abs/2003.06234v1",
+      "doi": null,
+      "abstract": "The golden ratio and Fibonacci numbers are found to occur in various aspects of nature. We discuss the occurrence of this ratio in an interesting physical problem concerning center of masses in two dimensions. The result is shown to be independent of the particular shape of the object. The approach taken extends naturally to higher dimensions. This leads to ratios similar to the golden ratio and generalization of the Fibonacci sequence. The hierarchy of these ratios with dimension and the limit as the dimension tends to infinity is discussed using the physical problem."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2512.22284v2",
+      "title": "On Fibonacci Ensembles: An Alternative Approach to Ensemble Learning Inspired by the Timeless Architecture of the Golden Ratio",
+      "published": "2025-12-25T07:05:47Z",
+      "authors": [
+        "Ernest Fokoué"
+      ],
+      "primary_category": "stat.ML",
+      "pdf_url": "https://arxiv.org/pdf/2512.22284v2",
+      "url": "https://arxiv.org/abs/2512.22284v2",
+      "doi": null,
+      "abstract": "Nature rarely reveals her secrets bluntly, yet in the Fibonacci sequence she grants us a glimpse of her quiet architecture of growth, harmony, and recursive stability \\citep{Koshy2001Fibonacci, Livio2002GoldenRatio}. From spiral galaxies to the unfolding of leaves, this humble sequence reflects a universal grammar of balance. In this work, we introduce \\emph{Fibonacci Ensembles}, a mathematically principled yet philosophically inspired framework for ensemble learning that complements and extends classical aggregation schemes such as bagging, boosting, and random forests \\citep{Breiman1996Bagging, Breiman2001RandomForests, Friedman2001GBM, Zhou2012Ensemble, HastieTibshiraniFriedman2009ESL}. Two intertwined formulations unfold: (1) the use of normalized Fibonacci weights -- tempered through orthogonalization and Rao--Blackwell optimization -- to achieve systematic variance reduction among base learners, and (2) a second-order recursive ensemble dynamic that mirrors the Fibonacci flow itself, enriching representational depth beyond classical boosting. The resulting methodology is at once rigorous and poetic: a reminder that learning systems flourish when guided by the same intrinsic harmonies that shape the natural world. Through controlled one-dimensional regression experiments using both random Fourier feature ensembles \\citep{RahimiRecht2007RFF} and polynomial ensembles, we exhibit regimes in which Fibonacci weighting matches or improves upon uniform averaging and interacts in a principled way with orthogonal Rao--Blackwellization. These findings suggest that Fibonacci ensembles form a natural and interpretable design point within the broader theory of ensemble learning."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "1904.10802v2",
+      "title": "Fibonacci, golden ratio, and vector bundles",
+      "published": "2019-04-22T23:22:03Z",
+      "authors": [
+        "Noah Giansiracusa"
+      ],
+      "primary_category": "math.AG",
+      "pdf_url": "https://arxiv.org/pdf/1904.10802v2",
+      "url": "https://arxiv.org/abs/1904.10802v2",
+      "doi": null,
+      "abstract": "There is a family of vector bundles over the moduli space of stable curves that, while first appearing in theoretical physics, has been an active topic of study for algebraic geometers since the 1990s. By computing the rank of the exceptional group $G_2$ case of these bundles in three different ways, we derive a family of summation formulas for Fibonacci numbers in terms of the golden ratio."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "1710.04729v2",
+      "title": "Analysis of Dark Matter Axion Clumps with Spherical Symmetry",
+      "published": "2017-10-12T21:41:22Z",
+      "authors": [
+        "Enrico D. Schiappacasse",
+        "Mark P. Hertzberg"
+      ],
+      "primary_category": "hep-ph",
+      "pdf_url": "https://arxiv.org/pdf/1710.04729v2",
+      "url": "https://arxiv.org/abs/1710.04729v2",
+      "doi": "10.1088/1475-7516/2018/01/037",
+      "abstract": "Recently there has been much interest in the spatial distribution of light scalar dark matter, especially axions, throughout the universe. When the local gravitational interactions between the scalar modes are sufficiently rapid, it can cause the field to re-organize into a BEC of gravitationally bound clumps. While these clumps are stable when only gravitation is included, the picture is complicated by the presence of the axion's attractive self-interactions, which can potentially cause the clumps to collapse. Here we perform a detailed stability analysis to determine under what conditions the clumps are stable. In this paper we focus on spherical configurations, leaving aspherical configurations for future work. We identify branches of clump solutions of the axion-gravity-self-interacting system and study their stability properties. We find that clumps that are (spatially) large are stable, while clumps that are (spatially) small are unstable and may collapse. Furthermore, there is a maximum number of particles that can be in a clump. We map out the full space of solutions, which includes quasi-stable axitons, and clarify how a recent claim in the literature of a new ultra-dense branch of stable solutions rests on an invalid use of the non-relativistic approximation. We also consider repulsive self-interactions that may arise from a generic scalar dark matter candidate, finding a single stable branch that extends to arbitrary particle number."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "1312.5753v1",
+      "title": "SOMz: photometric redshift PDFs with self organizing maps and random atlas",
+      "published": "2013-12-18T20:18:33Z",
+      "authors": [
+        "M. Carrasco Kind",
+        "R. J. Brunner"
+      ],
+      "primary_category": "astro-ph.IM",
+      "pdf_url": "https://arxiv.org/pdf/1312.5753v1",
+      "url": "https://arxiv.org/abs/1312.5753v1",
+      "doi": "10.1093/mnras/stt2456",
+      "abstract": "In this paper we explore the applicability of the unsupervised machine learning technique of Self Organizing Maps (SOM) to estimate galaxy photometric redshift probability density functions (PDFs). This technique takes a spectroscopic training set, and maps the photometric attributes, but not the redshifts, to a two dimensional surface by using a process of competitive learning where neurons compete to more closely resemble the training data multidimensional space. The key feature of a SOM is that it retains the topology of the input set, revealing correlations between the attributes that are not easily identified. We test three different 2D topological mapping: rectangular, hexagonal, and spherical, by using data from the DEEP2 survey. We also explore different implementations and boundary conditions on the map and also introduce the idea of a random atlas where a large number of different maps are created and their individual predictions are aggregated to produce a more robust photometric redshift PDF. We also introduced a new metric, the $I$-score, which efficiently incorporates different metrics, making it easier to compare different results (from different parameters or different photometric redshift codes). We find that by using a spherical topology mapping we obtain a better representation of the underlying multidimensional topology, which provides more accurate results that are comparable to other, state-of-the-art machine learning algorithms. Our results illustrate that unsupervised approaches have great potential for many astronomical problems, and in particular for the computation of photometric redshifts."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "1402.0201v1",
+      "title": "Density waves, dodecahedral geometry and structures of some spherical viral capsids",
+      "published": "2014-02-02T15:16:00Z",
+      "authors": [
+        "O. V. Konevtsova",
+        "S. B. Rochal",
+        "V. L. Lorman"
+      ],
+      "primary_category": "cond-mat.soft",
+      "pdf_url": "https://arxiv.org/pdf/1402.0201v1",
+      "url": "https://arxiv.org/abs/1402.0201v1",
+      "doi": null,
+      "abstract": "A pentagonal order formed by 360 proteins in the bovine papilloma viral capsid and structures of some smaller viral capsids are considered from a unified point of view based on the Landau crystallization theory. To simulate the capsid structures we map the planar pentagonal Penrose quasilattice (PPQ) constructed in the frames of the Landau theory onto a sphere through the dodecahedron nets of different sizes. Six different simplest nets containing from 60 to 360 positions occupied by proteins are proposed. Buckling of the initially planar capsid faces and a smooth conjugation of the protein orders at the adjacent faces are taken into account by means of two conditions imposed on the minimization of the capsid free energy. This conditional minimization results in two-component phason strain field, which describes the self-consistent reconstruction of quasicrystalline orders located at twelve faces of spherical dodecahedron. All six chiral structures obtained in this way are very similar to those of well-known spherical viral capsids. The theory proposed explains some general peculiarities of protein organization in capsids of small and medium-sized viruses."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2511.13570v1",
+      "title": "Electron Correlation by Exchange Mapping in Electronic Structure Calculations",
+      "published": "2025-11-17T16:37:32Z",
+      "authors": [
+        "Jerry L. Whitten"
+      ],
+      "primary_category": "physics.chem-ph",
+      "pdf_url": "https://arxiv.org/pdf/2511.13570v1",
+      "url": "https://arxiv.org/abs/2511.13570v1",
+      "doi": null,
+      "abstract": "A method for increasing the accuracy of configuration interaction (CI) calculations of molecules and other electronic systems is proposed. The energy defect of a given calculation is associated with the electron pair origin of configurations not yet generated and this defect is mapped onto the exchange interaction for the corresponding pair of spatial molecular orbitals. The orbitals can be of opposite spin and thus the contribution includes the self-energy and differs from fermion exchange due to antisymmetry. A single parameter multiplying the exchange integral, is determined from the exact thermodynamic energy of a few reference molecules. The value of the parameter depends on the basis and level of configuration interaction but is the same for all molecules. Calculated energies are compared with experimental thermodynamic data for a set of forty mainly organic molecules representing a wide range of bonding environments. Results are reported for two types of multi- reference CI calculations: 1) a triple-zeta basis plus d-type functions for C, N, O and F and an s, p basis for H, and 2) a severely truncated virtual space in which higher spherical harmonic basis functions are removed. The error of the initial CI calculations is large, however, including the exchange-based contribution brings calculated CI energies into much closer agreement with exact values."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2411.11834v2",
+      "title": "Absorbing state dynamics of stochastic gradient descent",
+      "published": "2024-11-18T18:53:15Z",
+      "authors": [
+        "Guanming Zhang",
+        "Stefano Martiniani"
+      ],
+      "primary_category": "cond-mat.stat-mech",
+      "pdf_url": "https://arxiv.org/pdf/2411.11834v2",
+      "url": "https://arxiv.org/abs/2411.11834v2",
+      "doi": null,
+      "abstract": "Stochastic gradient descent (SGD) is a fundamental tool for training deep neural networks across a variety of tasks. In self-supervised learning, different input categories map to distinct manifolds in the embedded neural state space. Accurate classification is achieved by separating these manifolds during learning, akin to a packing problem. We investigate the dynamics of ``neural manifold packing'' by employing a minimal model in which SGD is applied to spherical particles in physical space. In this model, SGD minimizes the system's energy (classification loss) by stochastically reducing overlaps between particles (manifolds). We observe that this process undergoes an absorbing phase transition, prompting us to use the framework of biased random organization (BRO), a nonequilibrium absorbing state model, to describe SGD behavior. We show that BRO dynamics can be approximated by those of particles with linear repulsive interactions under multiplicative anisotropic noise. Thus, for a linear repulsive potential and small kick sizes (learning rates), we find that BRO and SGD become equivalent, converging to the same critical packing fraction $φ_c \\approx 0.64$, despite the fundamentally different origins of their noise. This equivalence is further supported by the observation that, like BRO, near the critical point, SGD exhibits behavior consistent with the Manna universality class. Above the critical point, SGD exhibits a bias towards flatter minima of the energy landscape, reinforcing the analogy with loss minimization in neural networks."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2405.09453v1",
+      "title": "Kuramoto Oscillators and Swarms on Manifolds for Geometry Informed Machine Learning",
+      "published": "2024-05-15T15:48:11Z",
+      "authors": [
+        "Vladimir Jacimovic"
+      ],
+      "primary_category": "cs.LG",
+      "pdf_url": "https://arxiv.org/pdf/2405.09453v1",
+      "url": "https://arxiv.org/abs/2405.09453v1",
+      "doi": null,
+      "abstract": "We propose the idea of using Kuramoto models (including their higher-dimensional generalizations) for machine learning over non-Euclidean data sets. These models are systems of matrix ODE's describing collective motions (swarming dynamics) of abstract particles (generalized oscillators) on spheres, homogeneous spaces and Lie groups. Such models have been extensively studied from the beginning of XXI century both in statistical physics and control theory. They provide a suitable framework for encoding maps between various manifolds and are capable of learning over spherical and hyperbolic geometries. In addition, they can learn coupled actions of transformation groups (such as special orthogonal, unitary and Lorentz groups). Furthermore, we overview families of probability distributions that provide appropriate statistical models for probabilistic modeling and inference in Geometric Deep Learning. We argue in favor of using statistical models which arise in different Kuramoto models in the continuum limit of particles. The most convenient families of probability distributions are those which are invariant with respect to actions of certain symmetry groups."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
+  "unit_id": "ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
+  "anc_id": "ANC-07",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190918,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X10_Y06",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
+    "stored_title": "ANC-07 Progressive L-to-R English Reading Pedagogy, Orthography, Punctuation, and Generative Syntax",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠻⠔⠔⠔⠮⡊⠠⢪⠭⢄⢳",
+    "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M11/XPT_X10_Y06/QUAD_⠻⠔⠔⠔/XY_3584_2662",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "eJylVmuPIrcS/SsWn24kGB7z2mykSCz0MkQMEGCSnRtWpcJddNfiti3bzQxZ7X+PbGCXvTeKrnS/WGB316k651S5PzcCB0WNt6LRnw5anXsxd6Zw5D3vSUxawbQWItOFYl+KBWHOuhBzyrEwxaEpZi6UpnBoy0NTzGstQ42BjW4K1LkYkSaHIUZaHnTA10ZTNDwrA5xHxOV4MoMBZP3lKp5IDhDw1WhTHaB2HB8ZjFdv2+1p1v73DUxhlT3Os0V/lbUfu932h/kKPnQ78Ny5a//61B/Cuu69ud7EtXtzubY/PMP17Zsb6N3d9RISKfKBUYFFFzhmDDs6RMDFbAXdmxuYPE3h9rYLs8U7uL7txLd2Xah70Gu8FZ/jbx9cLUPtUIGXqOPLc/RedEWGhSIxIe2FP+hQkuc/KRfde3Hi2KIl54W3qHUk1JZGU8VS5CRNpLgpEqlUUet4RsJcUq1oG6I2josyCEtOkg01qhRS0IFawaHcpUiZoop0QHdoZ5N2P69VSGmhDCyFl7jdGnUEjaLZbyoKqbD2JHJSXHFIe1eRiboLScYdawos/dfae2JQYkWKjBYVWku5qIyzpVGmYIlK5OR4fwwewUomh06W6cyWDj21zrySsOh8pAelM95fFCJaP4tsEtdjOYHJ+Z9ESuFaLDXuSHBOOvCWKb+gLlFsQyk2JgRFmuTOp0QKdDnplsVQXpCD1YaLmsNBWMM6+FT8rgf7Nz0we3IKk2dGztQ69yKUJMY6UOFQTOiVpdGxnT6RDOJf7xxqWYquMFux/H24FNet09aQfbQDqh9SKs/3b34UkyjwA1XsbUmOLnI6k7LlKEs4HAXpwXeG3HJILa1laVxkQIvHzr3ILPtAVVTjINpHpL5GdQhJgIoc54xasBbf99sZpAfbaA82GhUYm0Aes1Uffh8vh7NH8VU7L3IK5CrW7GPWVa0Ct6JOQkVmUAnWOb2mSowT1pFkT0JjKqClUBc1FiSsM5UNQprKsjo58EtTNBy+QGVqHc6TQr5dr588Ob9e/4J7o8UvpHes/Xo90zR0vKf1ekh+F4xdr08qwbx2VhEsa/3OEYaSdbFeT+llUDvHslZ11ev07tbr91HghI4Kvh3CgjxF/8LAOFv79bo/HUDnHk4TE86TEkYOqwodzE1qmP/5wVPgq0/e6KhBFeQL+MBBlhCQFfQ6nVj9Oc7FQI6xWVPsQ//f4+Q8af6mubJJ8uHFpHg9d9jJ1XB2ddKQ/Pd9fJoa/zlMNolDx+Sjv1YliQeDLk/W8rGbiAsNeVTKgXVmTxq1jFfT50busDDnw7RjKioQpNFesqm9Jh+nUPeq0xQNruzp3ol7dzF+wNjt3oN1tCcdKF5AwdUUveQDui07iqjBSKMSwnGAhAPsSQYTUf9I4c/Lx6ZoUGFiRE/uONRgyyqkDDspE4sOcy4qeCE8Z76pVYWwcUzbmF7nqnfbFI1PpDVvycELxggXJ+QOOyxhg3n9bRNDSRpP/7/EIggriHnwiTJpqg3rY1bH67Y/WI1nU+h3YLjoj2ZTWK76i/fjRQbzp8V8kkHs5MFsNB2vxr9lMFyMf8sW6bp0CJ4rq+gVvDQuAnSvbq+7vYSMil5R544RHB17FBUEx1YlAf743PCmdpLOeUwHnXt46vYgm44m4+UDzLNhfzQbPcNssXqYjRb9+cMzLJ+nq/6H5I56E932zz6PD1pHOUsM6Xsm+j5umq8v/59N0Pjy8ctfXLUyOA=="
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
+    "payload": {
+      "title": "ANC-07 Progressive L-to-R English Reading Pedagogy, Orthography, Punctuation, and Generative Syntax",
+      "silo_id": "SILO_C_EAST",
+      "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M11/XPT_X10_Y06/QUAD_⠻⠔⠔⠔/XY_3584_2662",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens synthesized 17 ANC-07 papers spanning phonemic decoding, grapheme-phoneme orthography, left-to-right perceptual span eye-tracking, Elementary/EL/Adult syntactic scaffolding, and punctuation clause delimitation.",
+        "u1_silo_kinetics": "Pass 2 Chameleon mapped morphological derivation and hierarchical phrase-structure parsing across Elementary -> EL -> Adult tiers; Pass 3 Snake identified orthographic depth bottlenecks and garden-path syntactic ambiguity points.",
+        "k2_v82_overlay": "Grounds the Integra Lexicon Project (Branch 1 of SWDS 3-Branch Dispersal) and Y789 Left-Hemisphere syntactic parsing fidelity.",
+        "u2_1_structural_fit": "Anchored on M07 Epistemology / Y789 Analytical meridian in Z4_N_TEMPERATE.",
+        "u2_2_functional_opt": "META_WISDOM structures deterministic multi-tier lexical indexing for precise natural-language prompt compilation."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_07_English_Pedagogy_Grammar_Poetics\\ANC_07_English_Pedagogy_Grammar_Poetics_Corpus.json",
+      "mtcw_stitch_tail_200": "English_Orthography_Engine maps grapheme-phoneme decoding across Elementary EL and Adult syntax tiers; Lexicon_Project indexes hierarchical clause and punctuation boundaries in The Hoard.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
+          "subject": "English_Orthography_Engine",
+          "predicate": "maps",
+          "object": "grapheme-phoneme decoding across Elementary EL and Adult syntax"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X10_Y06",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z4_N_TEMPERATE:XPT_X10_Y06",
+      "cit_crosspoint_id": "XPT_X10_Y06",
+      "latitudinal_zone": "Z4_N_TEMPERATE"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.98,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.98
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
+  "unit_id": "ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
+  "anc_id": "ANC-06",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190916,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X08_Y06",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
+    "stored_title": "ANC-06 Eagle/Hawk Dual-Foveae Optics, Chameleon Accommodation, and Four-Clade Stereopsis",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⢳⢜⢜⢜⡯⣬⠧⣏⠷⢄⣦",
+    "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M09/XPT_X08_Y06/QUAD_⢳⢜⢜⢜/XY_2901_2662",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "eJytVltzGscS/itdVOWUUyXEgiQiOU8YcIJLXALIcY5X1dXMNtBmdmZrLkjY5f9+ahZhyUkqLzkvW9LsbF++SzdfGkGC5sZraPQm/WbWhSFtNLd+pYcdDCLp5lu7Z2KYVkGUP4P+lkrWbA30lLJlaQsKYs0ZkCngrY2u2ddUMCwCO7aVF984g4YXbVGKlGYxup3iAIe9xTK9URIw0KM1tjxgdJKu9EfL163WZNj67yVOcDkcz4bz3nLYGmc3rQ+zJX7IrvGPrNv67a43wDx2rlcX6XmjXj5bH/7Azk3Wxk6326kzsWYfhDRW5IKkqnHHh5RwPl1i+/ISb+8meHXVxun8DV5cZemrXRtjBzuN1/Al/e2DiypERxq9IpM+npH30D7iBrdsPJAhffjMBayj1s3AjwFm4/5l9/LiOuvCqzdkdh44AOlzmMVKNCy2VLEHUs56D532JfiKlbD/scZ1Nu5fXV10r28yeDWRcCBDpiD4D8yZChjurY6pnfrumNWWjPjSg11Dz0hJ+gUbP0KlowfaCxkoEsHrI8GOqmAdaAnsKETH56n92Maau50YTgL41nDnhRKUNcGRD1zAnl0QRbrptQSgchX9tlk5LigFJx9kU1IQBQVXYdu06+ZaWBd15Vvr5LM1gXSzqlGpyFhHpSjwgVai5XOtNaANifEB1LcKDG8oyJ6bOuEfWHO1tcHC2irSQC+VCq8eJGxtDOBfgJLyv4ua/WdQB6VtxWRAUWnjWtOGmyvHtBOzgUJ8RU7C4WeocbiAhaEdg3irKSGgrHPsK2sKNophTdpzs6SgtrAm0dExlLZgX8O76+D+uoN2z05TLcWBOFZBH2DjbDSFhwl/ko+1uO6hTAI5EqahYiclB3aQlHh2vJh8e/8dr1V0PkoAbdXu6NL64jf27kFMwRWnegOE6BwH+HiR/dD8KfvhHkopCs3NhNffgemDk92TVDr4nT/WElJDY6oqLiBYGGc30LdlRa7mCt6Lj6RhwtHZlVhtNwdowWIre4LhgaFkJ4WQOUXv4DoaldKSRlsdow+XPfx9tBhMx1A5u2cPgfyuWduHtCQX2jS6SMOGbcnBHcDGULFbW1d6KK2xWsJWFJAJW2er+lKtuSSPkycL2bPzDKxSoXU8xxspE5Ffz6Dh6AFLG004DTH1Os/vPDuf5+9obw28Y7MT4/N8anjgZM95PmC/C7bK85EJvHGEs+gqzbiI5o1jClsxmzyf8EM/Oicq6lh2sk43z98mbdQMkMbnlzhnz+TUFvvWVdHneW/Sx6yLL2DHI+z4EvY8f54weBwZ+DwyzsNjSBSUQT2gDxLUFgOJxk6W1eP6JCVcnoyHx3UB0bP/kzm/18/aupoCFTU5cGQ23FyLKZLVjtryP0MvDStM2wifthEZtbXuaI6nyZuUXW+tMuogTa9IMzzLEVY1ZO6QfKO4StlrYflkPpaNwSKR4rCWkSGj0lb80igcbezpZX1iS94QKmu8Ehu9YZ/GYvs8O4OGlFUan7LndNZN8QNpTnewcrxnEzitweAiJ9n4QG4tjlPWYJXVdQZJXpRwwD2rYFPWj3X40+P+DBq8sSmiZ7evocS16FBXmNWVJL4L2ZT4wHSqfBV1SbhywutUXnbeuTqDxic2Rtbs8IFShBdv2B12tMUVFfH5kMKWDT39/zU1wVRiqkOeIFO2XIk5VnVc+r3+cjSdYC/Dwbz3y3SCi2Vv/nY0H+Lsbj67HWLycX/6y2S0HL0f4mA+ej+c10vbEXopK82P6JV1KUH7/Oqi3akzk+ZHMoUTQsf6ZIjgpNI1AR+/NLyNTvGpjkk/6+JdO8N5b7aczrH/a288vB1OJzidLUf9BS6Ww/lwOluMFrU44uoTq/DPKk8X04oTRaH+JZVUnw7tt4//pQXShPn/dfIXO/2lgSd7fd/Dv/Na4+v91/8BT3yhYw=="
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
+    "payload": {
+      "title": "ANC-06 Eagle/Hawk Dual-Foveae Optics, Chameleon Accommodation, and Four-Clade Stereopsis",
+      "silo_id": "SILO_D_EAST",
+      "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M09/XPT_X08_Y06/QUAD_⢳⢜⢜⢜/XY_2901_2662",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens analyzed full-text PMC4643806 (Banks et al. Pupil Shapes across 214 species) and PMC5536890 (Nityananda & Read Evolution and Mechanisms of Animal Stereopsis) plus avian dual-foveae raptor literature.",
+        "u1_silo_kinetics": "Pass 2 Chameleon contrasted vertical-slit ambush-predator astigmatic depth-of-field and horizontal-pupil panoramic stabilization against chameleon negative-lens telephoto focal accommodation (without stereopsis) and Julesz cyclopean camouflage-breaking disparity; Pass 3 Snake isolated correspondence false-match failure modes.",
+        "k2_v82_overlay": "Directly grounds Neji[Eagle] macro-foveal perimeter scan, Neji[Hawk] dual-foveae pursuit lock, and Neji[Chameleon] independent turret [30%-70%] middle-out focal accommodation strike.",
+        "u2_1_structural_fit": "Mapped to M09 Comparative Visual Neurobiology / Shiva Eye meridian.",
+        "u2_2_functional_opt": "META_WISDOM proves task-specialized optical geometry outperforms monolithic anthropometric stereo across diverse ecological regimes."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_06_Comparative_Visual_Neurobiology\\PMC5536890_Animal_Stereopsis.txt",
+      "mtcw_stitch_tail_200": "Chameleon_Telephoto_Optics uses negative-lens accommodation for monocular range-finding strikes; Avian_Dual_Foveae anchors Neji Eagle and Hawk multi-scale structural boundary perception.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
+          "subject": "Chameleon_Telephoto_Optics",
+          "predicate": "uses",
+          "object": "negative-lens accommodation for monocular range-finding strikes"
+        },
+        {
+          "source_id": "ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
+          "subject": "Avian_Dual_Foveae",
+          "predicate": "anchors",
+          "object": "Neji Eagle and Hawk multi-scale structural boundary perception"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X08_Y06",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z4_N_TEMPERATE:XPT_X08_Y06",
+      "cit_crosspoint_id": "XPT_X08_Y06",
+      "latitudinal_zone": "Z4_N_TEMPERATE"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.99,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.99
+  }
+}

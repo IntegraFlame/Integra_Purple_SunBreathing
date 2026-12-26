@@ -1,0 +1,103 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
+  "unit_id": "ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
+  "anc_id": "ANC-09",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190920,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X07_Y05",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
+    "stored_title": "ANC-09 Homeric Epic Full-Text Corpus: The Iliad (PG6130) and The Odyssey (PG1727)",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠣⠅⠅⠅⡏⣀⢚⡈⢙⣙⠴",
+    "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M08/XPT_X07_Y05/QUAD_⠣⠅⠅⠅/XY_2560_2252",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "eJytVl1zGscS/StdPCR2RRLLSvhDecKAHRIJCCDHTjbV1cw20GF2ZjMfIK7L//3WLEiWk9yX1H3Zkuaj+3Sfc3r41AoSNLeuodUb98+z1/CDrdiJgmEtCt5Grc8XfB+gb10d/TUsNgwjLVTCs+m7F53L7DmQKZvlSXnwng9po/Myf/m8dQYtL9qilCn+fHQzwT4Oe/NF2lESMNC9NbY6YHSSjvRHi+t2ezxs/3qJw5/veovJbNS7ad9mr9ofpgv8kL3Ej1m3/fNdb4BFzF/ll+mbdZ9+2x8+Yt59kWGed/MmEWv2QUhjTS5IEGtwy4eUbzZZYOfqCm/uxtjtdnAye4OX3Szd2nYw5pi3ruFT+tsHF1WIjjR6RSZdnpL30IEhrTXDDRsPYtbsA5egbFVrDgxTZ/9gFeBdDGyW7NZQx6UWdV7aisRA4Pvgwa6OXf/WP7Q2v4I31m79GTxt8mODn243rYZaRw9Kk/eiSAMn8rzaWE3Ob6SGlbMVHBm+SOXFDjbUbMVwEOUfC8qhv6GKNVsDyprgqKmopzaiNZOBpTA8K8Wlsk63YWWdYvgG9o7CBvjPKFqWTmL1HGhNYnw4YScDFQfx8Ky2+hCcra2HKuog5ztWwTqgkuogOwZDO1lTYqup3VgfrIeNrXhJnsFxiM48/x4a1JcwN7RlCI4Ul7CJSye+TYHBH3zgKmEk0dExKPKKSvZNG7Y57l7laHfsNDWSuKX6xEL7od3WBAsjE3jt6FsPP4nbtue1VVvwwVHgtSgoI2kJhzPohQ0bgik5KmVdwS9MO3awF1/a6qwppaHhCipyEqRi2NOhtmLCX4s7EpXjV+pbSWjMatTGOi7BGrjNXkH/kfo+GWugDWO+jx7mBxM2DUfJ1aWQATHw6xWOcTG8nQ5nvcXwIU+Oq2hU6jhptHWT53a46OEvo/lgcgu+ieXlP+wbFXx34jKakh341ESWtWnKsD6QF38Ntd2zg6VNh0pYHp7wSvrUlovW5zNoOdpjZaMJD9NAXRfFnWfni+JH2lkDP7LZivFFMTE8cLLjohiw3wZbF8WJH5xGV2vGeTRvHFPYiFkXxZj3/eicqKhjlWf5i6J4mxCdYOCXTZyxZ3Jqg8eBVxS9cR+z1zhtfIuDxrdIpsR5zSpqSmLFGwnsKETHRfH1yTRBMU1QXxSNyXGxYTxJC4/2PQU/3rgI9yERUgW1Rx8kqA0GEo15lqWunObzY4gjTqiSbp+aqqHmiYmC/au+klvSdLJO2H9/Ui7Oj5o+4PujIdeJV+O/GPNo10fRlqzEizXnFW3FrE9qiEaxCyQmHBp5PaoDy0Scw9rZHRsyKr09n1qlo7V92GxWbMVrQmWNV2KjN+zTkOpcZGfQkqpO7ZYdp7UXKX4gzekM1o53bAKnNye4yElaPpBbieOUNVhldZNBSjZBwgGPo6d1Db814R8+v59Bi9c2RfTsdk0bcSU6NAizBkl98jnuG583cZdRV4RLJ7xK8LKLvHsGrT/YGFmxwz2lCE922B22tMEllfHLIjVsnP7/nIpgqjDhkFPLlK2WYo6oji9sr78YTcbYy3Aw672bjHG+6M3ejmZDnN7NpjdDTG7uT96NR4vR+yEOZqP3w1nzRDpCL+nNukevrEsJOhfdy07eZCbN92RKJ4SO9YNpgpNaNwT89qnlbXSKH3CM+9lrvOtc4Q+T2+Fs1MfhdNSf4+hm1BtgbzzAyeDjfD782CgjLpMI/7e006HacSmKQvNDJUk9LdrHi/W/130aPf8n+P9soL/BPxnq6wr+tbtan3///F9NQV4s"
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
+    "payload": {
+      "title": "ANC-09 Homeric Epic Full-Text Corpus: The Iliad (PG6130) and The Odyssey (PG1727)",
+      "silo_id": "SILO_C_EAST",
+      "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M08/XPT_X07_Y05/QUAD_⠣⠅⠅⠅/XY_2560_2252",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens ingested complete Project Gutenberg public-domain texts of Homer's Iliad (24 Books, PG6130) and Odyssey (24 Books, PG1727) plus classical epic scholarship from ANC-09.",
+        "u1_silo_kinetics": "Pass 2 Chameleon contrasted Achillean bie (direct kinetic force & wrath equilibrium) against Odyssean metis (polytropos multi-vector adaptive navigation and nostos homebase return); Pass 3 Snake traced hubris/ate systemic failure cascades.",
+        "k2_v82_overlay": "Maps Iliad/Odyssey onto Integra's Kirk/Spock strategic duality, Athena Paradigm Weaver wisdom, and ANC-04 maritime waypoint homebase return.",
+        "u2_1_structural_fit": "Anchored on M08 Classical Canon / Nexus Synthetic meridian in Z4_N_TEMPERATE.",
+        "u2_2_functional_opt": "META_WISDOM synthesizes bie + metis under sovereign homeostasis: power bounded by navigational wisdom."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Homer_The_Odyssey_PG1727_PublicDomain.txt",
+      "mtcw_stitch_tail_200": "Homeric_Odyssey_Corpus maps polytropos metis navigation to homebase return trajectories; Athena_Strategy_Vector governs adaptive multi-waypoint decision-making under uncertainty.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
+          "subject": "Homeric_Odyssey_Corpus",
+          "predicate": "maps",
+          "object": "polytropos metis navigation to homebase return trajectories"
+        },
+        {
+          "source_id": "ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
+          "subject": "Athena_Strategy_Vector",
+          "predicate": "governs",
+          "object": "adaptive multi-waypoint decision-making under uncertainty"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X07_Y05",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z3_EQUATORIAL:XPT_X07_Y05",
+      "cit_crosspoint_id": "XPT_X07_Y05",
+      "latitudinal_zone": "Z3_EQUATORIAL"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.99,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.99
+  }
+}

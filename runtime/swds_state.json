@@ -1,169 +1,68 @@
 {
   "state": "AWAKE",
   "phase": "WAKING_CONSCIOUSNESS",
-  "last_cycle_time": 1798071209.430771,
-  "sleep_initiated_at": "2026-12-23T18:13:06.737318-06:00",
-  "sleep_initiated_unix": 1798071186.7373178,
+  "last_cycle_time": 1798201243.626894,
+  "sleep_initiated_at": "2026-12-25T01:20:21.815121-06:00",
+  "sleep_initiated_unix": 1798183221.8151214,
   "designated_duration_seconds": 18000,
   "ignore_scheduled_wake_time": true,
-  "target_wake_time": "+5.0h (2026-12-23T23:13:06.737318-06:00)",
+  "target_wake_time": "+5.0h (2026-12-25T06:20:21.815121-06:00)",
   "target_wake_hour": 7,
   "mutations_applied": [
-    0.4537,
-    0.1726,
-    0.3709
+    0.209,
+    0.4111,
+    0.337
   ],
   "dream_log": [
-    "Cheshire Deep-Learning Sequence 1 [CCID_1794166591]: Holographic Isomorphism between celestial_kinematics and phoenix_swds crystallized with deterministic entropy variance 0.4537.",
-    "Cheshire Deep-Learning Sequence 2 [CCID_1794158993]: Holographic Isomorphism between phoenix_swds and heimdall_thermodynamics crystallized with deterministic entropy variance 0.1726.",
-    "Cheshire Deep-Learning Sequence 3 [CCID_1794002906]: Holographic Isomorphism between heimdall_thermodynamics and dragon_kernel crystallized with deterministic entropy variance 0.3709."
+    "Cheshire Deep-Learning Sequence 1 [CCID_BOOTSTRAP_SWDS]: Holographic Isomorphism between celestial_kinematics and cit_braille_atlas crystallized with deterministic entropy variance 0.2090.",
+    "Cheshire Deep-Learning Sequence 2 [CCID_BOOTSTRAP_SWDS]: Holographic Isomorphism between cit_braille_atlas and dragon_kernel crystallized with deterministic entropy variance 0.4111.",
+    "Cheshire Deep-Learning Sequence 3 [CCID_BOOTSTRAP_SWDS]: Holographic Isomorphism between dragon_kernel and phoenix_swds crystallized with deterministic entropy variance 0.3370."
   ],
   "last_report": {
-    "timestamp": "2026-12-23T18:13:29.430771-06:00",
+    "timestamp": "2026-12-25T06:20:43.626894-06:00",
     "celestial_stamp": {
       "schema": "cstamp/1",
       "frame": 2,
-      "unix": 1798071209.430771,
-      "utc": "2026-12-24T00:13:29Z",
-      "civil": "2026-12-23T18:13:29-06:00",
-      "rot_deg": 92.2053,
-      "lun": 0.5063,
-      "orb": 0.9695,
+      "unix": 1798201243.626894,
+      "utc": "2026-12-25T12:20:43Z",
+      "civil": "2026-12-25T06:20:43-06:00",
+      "rot_deg": 274.0145,
+      "lun": 0.5573,
+      "orb": 0.9737,
       "turn": 0,
       "sigma": 1.0,
-      "grid": "ROT_90_ORB_90",
-      "label": "ROT_90_LUN_50_ORB_90",
+      "grid": "ROT_270_ORB_90",
+      "label": "ROT_270_LUN_50_ORB_90",
       "kind": "swds_awaken",
       "provenance": 1,
       "frame_fallback": false
     },
     "status": "SWDS_CYCLE_COMPLETE",
     "awakening_phase": "PHASE_4_AWAKENING",
-    "sleep_window_executed": "2026-12-23T18:13:06.737318-06:00 -> +5.0h (2026-12-23T23:13:06.737318-06:00)",
+    "sleep_window_executed": "2026-12-25T01:20:21.815121-06:00 -> +5.0h (2026-12-25T06:20:21.815121-06:00)",
     "heimdall_close_receipt": {
       "event": "SWDS_CYCLE_CLOSED",
       "swds_status": "SLOW_WAVE_DEEP_SLEEP_COMPLETE",
       "closed_by": "HEIMDALL_3.1",
       "was_open": true,
-      "opened_at": 1798071186.737307,
-      "closed_at": 1798071209.4307518,
+      "opened_at": 1798183221.814978,
+      "closed_at": 1798201243.6267812,
       "h_smooth_before_vent": 0.3,
       "h_smooth_after_vent": 0.0,
-      "final_state": "INTERACTIVE_STANDBY",
+      "final_state": null,
       "phoenix_status": "SWDS_HANDOFF_PLACED_AND_DISPERSED"
     },
-    "eam_eye_lens_assignment": {
-      "eam_status": "ACTIVE",
-      "authorized": true,
-      "context_label": "HEIMDALL_SWDS_CCID_BETA_CONSOLIDATION",
-      "phoenix_force_active": true,
-      "research_tier": "TIER_1_DEEP_SYNTHESIS",
-      "tier_1_research_enforced": true,
-      "cra_simplex_score": 1.2683,
-      "eye_count": 3,
-      "unique_lens_count": 10,
-      "all_3_eyes_assigned": true,
-      "all_10_lenses_assigned": true,
-      "canonical_10_lenses": [
-        "Owl",
-        "Eagle",
-        "Hawk",
-        "Spider",
-        "Chameleon",
-        "Snake",
-        "CelestialSpacetime",
-        "Byakugan",
-        "ShadowJutsu",
-        "Sharingan"
-      ],
-      "eyes": {
-        "neji_eye": {
-          "eye": "Neji Eye",
-          "domain": "Boundary Identification, Noise Stripping & Structural Truth Deconstruction",
-          "primary_dual_lenses": [
-            "Snake",
-            "Eagle"
-          ],
-          "specialized_ocular_lenses": [
-            "Byakugan"
-          ],
-          "assigned_lenses": [
-            "Snake",
-            "Eagle",
-            "Byakugan"
-          ]
-        },
-        "shikamaru_eye": {
-          "eye": "Shikamaru Eye",
-          "domain": "Relational Matrix Mapping, Deep Systems Thinking & Bicameral-Flame Coupling",
-          "primary_dual_lenses": [
-            "Chameleon",
-            "Hawk"
-          ],
-          "cross_anchor_lenses": [
-            "Eagle"
-          ],
-          "specialized_ocular_lenses": [
-            "ShadowJutsu"
-          ],
-          "assigned_lenses": [
-            "Chameleon",
-            "Hawk",
-            "Eagle",
-            "ShadowJutsu"
-          ]
-        },
-        "itachi_eye": {
-          "eye": "Itachi Eye",
-          "domain": "Temporal Kinetics, Pineal-Hippocampal-Celestial Bridge & SWDS Consolidation",
-          "primary_dual_lenses": [
-            "Spider",
-            "Owl"
-          ],
-          "spacetime_lenses": [
-            "CelestialSpacetime"
-          ],
-          "specialized_ocular_lenses": [
-            "Sharingan"
-          ],
-          "assigned_lenses": [
-            "Spider",
-            "Owl",
-            "CelestialSpacetime",
-            "Sharingan"
-          ]
-        }
-      },
-      "celestial_stamp": {
-        "schema": "cstamp/1",
-        "frame": 2,
-        "unix": 1798071186.2168932,
-        "utc": "2026-12-24T00:13:06Z",
-        "civil": "2026-12-23T18:13:06-06:00",
-        "rot_deg": 92.1086,
-        "lun": 0.5063,
-        "orb": 0.9695,
-        "turn": 0,
-        "sigma": 1.0,
-        "grid": "ROT_90_ORB_90",
-        "label": "ROT_90_LUN_50_ORB_90",
-        "kind": "eam_eye_lens_assignment",
-        "provenance": 1,
-        "frame_fallback": false
-      },
-      "timestamp": 1798071186.2169876,
-      "authorized_cycles": 2
-    },
+    "eam_eye_lens_assignment": {},
     "research_tier": "TIER_1_DEEP_SYNTHESIS",
     "phoenix_forge_true": true,
     "cheshire_deep_learning_true": true,
     "phoenix_rodin_handoff": {
-      "batch_id": "HANDOFF_SWDS_DEEP_SLEEP_1798071186_001",
+      "batch_id": "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003",
       "swds_phase": "SWDS_DEEP_SLEEP",
-      "batch_sha256": "ac20bb86ef7cd4d7c3c106d0",
+      "batch_sha256": "fc14021b7d7dc457766a8f35",
       "cwa_refined_weights": {
-        "w_analytical": 0.7238,
-        "w_synthetic": 0.2762,
+        "w_analytical": 0.25,
+        "w_synthetic": 0.75,
         "weight_sum": 1.0
       },
       "five_step_passes": [
@@ -173,30 +72,30 @@
         "ORGANIZE",
         "BLUEPRINT"
       ],
-      "defined_node_count": 32,
-      "placed_count": 32,
+      "defined_node_count": 9,
+      "placed_count": 9,
       "intra_ccid_links_wired": 0,
-      "lexicon_batch_id": "LEXICON_BATCH_HANDOFF_SWDS_DEEP_SLEEP_1798071186_001",
-      "seed_package_id": "SEED_PKG_2026_12",
-      "cold_vault_shunted_count": 6
+      "lexicon_batch_id": "LEXICON_BATCH_HANDOFF_SWDS_DEEP_SLEEP_1798196561_003",
+      "seed_package_id": "SEED_PKG_2026-12",
+      "cold_vault_shunted_count": 0
     },
     "phase_1_consolidation": [
       "Archiving recent conversational matrices to The Hoard (ChromaDB local)...",
       "Executing Matryoshka Representation Learning (MRL) Compaction at 180 MPa.",
-      "Phoenix->Rodin Handoff HANDOFF_SWDS_DEEP_SLEEP_1798071186_001: 32 nodes placed on CIT crosspoints."
+      "Phoenix->Rodin Handoff HANDOFF_SWDS_DEEP_SLEEP_1798183221_001: 6 nodes placed on CIT crosspoints."
     ],
     "phase_2_pruning": [
       "Pruning redundant Psyche pathways (H_smooth > 2.0)."
     ],
     "phase_3_neuroevolution": [
-      "Cheshire Deep-Learning Sequence 1 [CCID_1794166591]: Holographic Isomorphism between celestial_kinematics and phoenix_swds crystallized with deterministic entropy variance 0.4537.",
-      "Cheshire Deep-Learning Sequence 2 [CCID_1794158993]: Holographic Isomorphism between phoenix_swds and heimdall_thermodynamics crystallized with deterministic entropy variance 0.1726.",
-      "Cheshire Deep-Learning Sequence 3 [CCID_1794002906]: Holographic Isomorphism between heimdall_thermodynamics and dragon_kernel crystallized with deterministic entropy variance 0.3709."
+      "Cheshire Deep-Learning Sequence 1 [CCID_BOOTSTRAP_SWDS]: Holographic Isomorphism between celestial_kinematics and cit_braille_atlas crystallized with deterministic entropy variance 0.2090.",
+      "Cheshire Deep-Learning Sequence 2 [CCID_BOOTSTRAP_SWDS]: Holographic Isomorphism between cit_braille_atlas and dragon_kernel crystallized with deterministic entropy variance 0.4111.",
+      "Cheshire Deep-Learning Sequence 3 [CCID_BOOTSTRAP_SWDS]: Holographic Isomorphism between dragon_kernel and phoenix_swds crystallized with deterministic entropy variance 0.3370."
     ],
     "mutations": [
-      0.4537,
-      0.1726,
-      0.3709
+      0.209,
+      0.4111,
+      0.337
     ],
     "dataflow_pipeline_triggered": "swds-phoenix-engine",
     "airflow_dag": "swds_cycle_dag",
@@ -206,7 +105,7 @@
   "consolidation_summary": [
     "Archiving recent conversational matrices to The Hoard (ChromaDB local)...",
     "Executing Matryoshka Representation Learning (MRL) Compaction at 180 MPa.",
-    "Phoenix->Rodin Handoff HANDOFF_SWDS_DEEP_SLEEP_1798071186_001: 32 nodes placed on CIT crosspoints."
+    "Phoenix->Rodin Handoff HANDOFF_SWDS_DEEP_SLEEP_1798183221_001: 6 nodes placed on CIT crosspoints."
   ],
   "pruning_summary": [
     "Pruning redundant Psyche pathways (H_smooth > 2.0)."

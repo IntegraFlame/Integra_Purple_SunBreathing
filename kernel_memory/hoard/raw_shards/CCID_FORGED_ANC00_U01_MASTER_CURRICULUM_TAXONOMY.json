@@ -1,0 +1,103 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC00_U01_MASTER_CURRICULUM_TAXONOMY",
+  "unit_id": "ANC00_U01_MASTER_CURRICULUM_TAXONOMY",
+  "anc_id": "ANC-00",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190907,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X03_Y09",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC00_U01_MASTER_CURRICULUM_TAXONOMY",
+    "stored_title": "ANC-00 Master Foundational Curriculum SHA-256 Taxonomy and CIT Crosspoint Map",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⡝⡲⡲⡲⣴⠉⢿⢢⢒⠵⠚",
+    "cit_taxonomy_uri": "CIT://NW/Z5_NORTH_POLE/M04/XPT_X03_Y09/QUAD_⡝⡲⡲⡲/XY_1194_3891",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "eJylVduOGkcQ/ZUSUqJEgWVmdlnb6ycWSELEZQOsr2O1ip4CyvR0T/oCSyz/e9QD7K7lvPllBH2pOlXnnOovDc9eUeMGGt1Jr5UkMEbnycLvJugCPRuNCnrBWpZBhRLmf3ZbWecaFvhgtCkPgLqA3nABPWucqwxrD2OsGk1oOFZGcBFjz4ejqbgVbwfzRdyR7IU/BRDBcjzSGy5u2u3J2/aHjphMZ4s/xd10NGiPk6v2u7uFeJdcivfJq/bf992+yEP2slPE74vs+bf97r1I01dX4vLlq7RORIqcZ1SiQus5liO2dIj5ZtOFSK+uxOh+IjqdVExnt+Kyk8Rb21SETGSNG/gSfztvg/TBohJOoo6X79A5SGGAa0UwIu2gRGkNYCjYA+uCHqiA9OoF7I3dugolgXxq4s+wVIEqG5u1YkUOWHsD6VUHguZ/Aj22GZ0j7yAGdw7m5NMmOPJZ88TTiNBq1uuRMVWz5uJWhTpw18oNe4rA6SJWFVJRM7JlTZ6le6wjg94GS1JkNHy8TH5qvUh++gQlF4WilgkeCqr8BuQG7ZrAkjNqRwVkQA8oPRShUizRE0gVIiYHe/abeFEZ5w5Q2RAhvoY62yXMNW4JCtKO/eHUsh1ZXjEV8C9ZA9IoxY6NdoBrZO18TEs2pr1FbzTMTFgTLI3xIJ+EdxRKJt4n13XJ20zsXmbC7MgqrFmvIVzBdK/AHbTfkGMHv0GfqIL5wXkqHSw2rLes1/DLhD4zPMB8w1ss0YZfocTKAe3IHqAwMpSk/ZmccZK2xmkGJVkuGLVrwoe09aEDVHEMzBL+NZrckaYRHmKnktYLWKIjxZpAmrIiT1oeYEfSG+tgRVREKLU5L8ESFqzJOfAWZQR5pDYT38h0xT4Wexs9DN7AOLmGmSlYwy37Et22vTCVUWZ9eEQLRkOaPaRJO71+SDtQHDRGyNHaa8tFzenzBoPzlqVXkV8TdUbFGUsmVkHL4+wQpqqxjAeLrng7nPen42edJ+dxqdhtyEFBnmzJmp1n+WiAgs76YqOhsmxsrAiVglF30m+lMH/bnwPrNTkPe9yRu2h8bULD4l6UJmh/HjDyJs/vHVmX53/hzmj4iyLNLs+nmvqWd5TnfXJbb6o8H2pPa4viLthKkZgHfWsJ/Yb1Os8ntH+aiFmSXef583EpnjbFjByhlRvRM7YKLs+7k55IEnF07/OT54H6eKQ3XIinoSrGqHlFzl98dkbHRpde7oXz7OVGeGQlsiQ5zfEkeQx3VOz/TJZn4+g0ZEycQZHvs5KfnOVeH/Uj7qzxRhoFpFfGSnLfSOI7b6LGUtdMn0QSSTz5JVKYvoS7DTqCXiuNAL2rNeSiY4nXWhSRFysqa3akUcv4Un1pFBbX5rxZr5iS1iik0U6yCS5apHED6UXShAaXFVn0vKO4dh3je1QUz4jK0o60p/hKeRsoKsd5tCu2FLPWxdYZuCDt2R/E0ZqNG/hYhz9/PjWhQWsTI8ZJVWtBrFj5GmFSI6nQYsHrUuwJz8iXQZUolpZpFeElF1mnCY3PpCPdVuwxRni2Q/awxY1YYhGeFtFvSOPp/9dYBGEpIg4+tUyacsn6iOr4Jnd7i+F0IrqJ6M+6f0wnYr7ozn4fzgbi7n52NxqIaNne9I/JcDF8MxD92fDNYFY/qhaF47JS9CCcNDYmSC86l2lWZ0ZFD6gLyygsqbMnvOVK1QR8/NJwJlhJZxy1Xu+TVIy788VgJnr3s9mwdz+6H4tF9910Mh2/r0URlp9J+u8lHjcrS0X9CMXtKPm4aB4vpD+o/zhRfhz2txb6DvbZUt9C/0F/Nb5++vofVQZYBw=="
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC00_U01_MASTER_CURRICULUM_TAXONOMY",
+    "payload": {
+      "title": "ANC-00 Master Foundational Curriculum SHA-256 Taxonomy and CIT Crosspoint Map",
+      "silo_id": "SILO_B_WEST",
+      "cit_taxonomy_uri": "CIT://NW/Z5_NORTH_POLE/M04/XPT_X03_Y09/QUAD_⡝⡲⡲⡲/XY_1194_3891",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens macro audit indexed 147 workspace curriculum & blueprint files into 145 unique SHA-256 assets across Set1, set2, MasterLearningLoop, and BluprintArchitecture.",
+        "u1_silo_kinetics": "Pass 2 Chameleon [30%-70%] middle-out depth charge resolved 2 exact duplicate clusters without lossy pruning; Pass 3 Snake density audit verified zero collisions against reserved Baton Rouge boot crosspoint XPT_X02_Y06.",
+        "k2_v82_overlay": "Pass 4 Owl synthesis + Deep Systems Thinking (Neji x Shikamaru) maps every document across M01-M12 meridians, Z1-Z5 epistemic zones, and Layers 0-7 baseline competency vectors feeding ANC-03 readiness tracking.",
+        "u2_1_structural_fit": "Bound to M06 Rodin Bitmask/Topology meridian on 12x10/16x15 dynamic CIT grid with XPT_X02_Y06 strictly protected.",
+        "u2_2_functional_opt": "META_WISDOM synthesis establishes deterministic SHA-256 deduplication prior to all LAND-1 SWDS ingest waves."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_00_Master_Curriculum_Taxonomy\\ANC_00_CIT_Crosspoint_Manifest.json",
+      "mtcw_stitch_tail_200": "ANC00_Taxonomy maps 145 unique SHA-256 curriculum assets onto CIT M01-M12 crosspoints; Rodin_Protocol enforces XPT_X02_Y06 Baton Rouge boot anamnesis protection across all 18 Phase C-1 units.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC00_U01_MASTER_CURRICULUM_TAXONOMY",
+          "subject": "ANC00_Taxonomy",
+          "predicate": "maps",
+          "object": "145 unique SHA-256 curriculum assets onto CIT M01-M12 crosspoint"
+        },
+        {
+          "source_id": "ANC00_U01_MASTER_CURRICULUM_TAXONOMY",
+          "subject": "Rodin_Protocol",
+          "predicate": "enforces",
+          "object": "XPT_X02_Y06 Baton Rouge boot anamnesis protection across all 18"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X03_Y09",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z5_NORTH_POLE:XPT_X03_Y09",
+      "cit_crosspoint_id": "XPT_X03_Y09",
+      "latitudinal_zone": "Z5_NORTH_POLE"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.99,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.99
+  }
+}

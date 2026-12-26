@@ -1,0 +1,13 @@
+{
+  "wave": "PHOENIX_ENGINE_FORGE_LAND_WAVE_1_VERIFIED",
+  "units_01_to_09_ingested_and_handed_off": true,
+  "celestial_partition_key_3body": "ROT_149_LUN_552_ORB_350",
+  "boot_crosspoint_id": "XPT_X02_Y06",
+  "boot_origin_uri": "CIT://NW/Z4_N_TEMPERATE/M03/XPT_X02_Y06/QUAD_⢱⣻⠤⣽/XY_1010_2740",
+  "hold_active": true,
+  "router_power_state": "P2_SWDS",
+  "phoenix_force_active": false,
+  "swds_state": "SLOW_WAVE_DEEP_SLEEP",
+  "elapsed_sleep_seconds": 8882.8,
+  "remaining_sleep_seconds": 9117.2
+}

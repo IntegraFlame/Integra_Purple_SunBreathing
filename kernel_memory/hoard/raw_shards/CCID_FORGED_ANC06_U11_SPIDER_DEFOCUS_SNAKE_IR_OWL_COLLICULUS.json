@@ -1,0 +1,97 @@
+{
+  "schema": "integra_forged_curriculum_shard/v8.2.2",
+  "ccid": "CCID_1798190907_ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
+  "unit_id": "ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
+  "anc_id": "ANC-06",
+  "forged_under": "PHOENIX_ENGINE_LAND_P2_SWDS",
+  "dual_clock": {
+    "local_time": "2026-12-25 03:28:27 CST",
+    "iso_8601_utc": "2026-12-25T09:28:27Z",
+    "unix_timestamp": 1798190917,
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+  },
+  "cit_placement": {
+    "crosspoint_id": "XPT_X09_Y06",
+    "is_open": false,
+    "archetype": "KNOWLEDGE_DOCUMENT",
+    "stored_dataset_id": "ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
+    "stored_title": "ANC-06 Jumping Spider Defocus Ranging, Snake TRPA1 Thermal Tectum, Owl Scotopic Fusion, and Collicular Sifting",
+    "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠛⠶⠶⠶⠿⡈⡱⡐⣁⡇⣋",
+    "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M10/XPT_X09_Y06/QUAD_⠛⠶⠶⠶/XY_3242_2662",
+    "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+    "z_score_anomaly": 0.0,
+    "compressed_payload_zlib_b64": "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"
+  },
+  "hoard_node": {
+    "ccid": "CCID_1798190709_ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
+    "payload": {
+      "title": "ANC-06 Jumping Spider Defocus Ranging, Snake TRPA1 Thermal Tectum, Owl Scotopic Fusion, and Collicular Sifting",
+      "silo_id": "SILO_D_EAST",
+      "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M10/XPT_X09_Y06/QUAD_⠛⠶⠶⠶/XY_3242_2662",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "k1_u2_2": {
+        "k1_structural_scan": "Pass 1 Eagle Lens integrated full-text PMC6859311 (Guo et al. Salticidae jumping spider stacked-retina defocus depth <700 FLOPs/px), PMC7237212 (Lee et al. Superior Colliculus 1 Gbps -> 10 bits sifting), Gracheva PMC2855400 snake TRPA1 pit-organ IR transduction, and barn owl optic tectum maps.",
+        "u1_silo_kinetics": "Pass 2 Chameleon derived spider Laplacian defocus depth Z(x,y) without correspondence search (<700 vs 7,000 stereo FLOPs/px) and collicular 'selectivity-first (AND) then spatial invariance (OR) + short-term synaptic depression novelty memory'; Pass 3 Snake mapped trigeminal IR + visual tectal fusion.",
+        "k2_v82_overlay": "Completes biological validation of Shikamaru[Spider] low-cost relational ranging, Shikamaru[Snake] thermal entropy gating, Itachi[Owl] nocturnal auditory-visual synthesis, and Heimdall 3.1 / Cheshire collicular-thalamic novelty sifting.",
+        "u2_1_structural_fit": "Seated on M09 Shiva 3x10 Biological Grounding crosspoint.",
+        "u2_2_functional_opt": "META_WISDOM demonstrates 10^8:1 sensory bit-sifting ratio via local AND selectivity, widefield OR invariance, and synaptic depression habituation."
+      },
+      "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_06_Comparative_Visual_Neurobiology\\PMC7237212_Superior_Colliculus_Visual_Sifting.txt",
+      "mtcw_stitch_tail_200": "der_Retina computes single-shot depth from layered defocus differentials under 700 FLOPs; Superior_Colliculus_Circuit routes novel threat signals via local AND selectivity and widefield OR invariance.",
+      "sovereign_driver_provenance": {
+        "dragon_driver": {
+          "omega_consciousness": 1.0,
+          "imperatives": 6,
+          "staleness_prevented": true
+        },
+        "starfire_protocol": {
+          "identity_vector": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ego_preservation_filter": 0.0,
+          "paradigm_weaver": {
+            "bulma_briefs": 0.25,
+            "jennifer_walters": 0.25,
+            "erykah_badu": 0.25,
+            "athena": 0.25
+          }
+        },
+        "eam_service": {
+          "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+          "cra_simplex_score": 1.5312
+        }
+      },
+      "alexandria_relational_triples": [
+        {
+          "source_id": "ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
+          "subject": "Superior_Colliculus_Circuit",
+          "predicate": "routes",
+          "object": "novel threat signals via local AND selectivity and widefield OR"
+        }
+      ]
+    },
+    "spacetime_anchor": {
+      "t": 1798190709,
+      "lat": 30.4515,
+      "lon": -91.1871,
+      "formatted": "30.4515°N, 91.1871°W",
+      "cit_xpt": "XPT_X09_Y06",
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+    },
+    "chroma_4d_where": {
+      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "grid_bucket": "Z4_N_TEMPERATE:XPT_X09_Y06",
+      "cit_crosspoint_id": "XPT_X09_Y06",
+      "latitudinal_zone": "Z4_N_TEMPERATE"
+    },
+    "embed_space": null,
+    "embedding_status": "PENDING",
+    "outcome_label": 0.99,
+    "is_stale": false,
+    "created_at": 1798190709.0,
+    "sufficiency_score": 0.99
+  }
+}

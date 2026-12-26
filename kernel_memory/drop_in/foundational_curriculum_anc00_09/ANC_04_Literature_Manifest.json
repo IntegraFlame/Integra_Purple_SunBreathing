@@ -1,0 +1,366 @@
+{
+  "anc_id": "ANC-04",
+  "cit_crosspoint": "XPT_X02_Y08",
+  "meridian": "M03",
+  "downloaded_pdfs": [
+    "arxiv_2007.03403v1_Relativistic_Clock_Comparison.pdf",
+    "arxiv_2406.00336v1_Earth_Moon_3Body_Transfers.pdf"
+  ],
+  "paper_count": 23,
+  "papers": [
+    {
+      "source_db": "arXiv",
+      "id": "2007.03403v1",
+      "title": "Relativistic tidal effects on clock-comparison experiments",
+      "published": "2020-07-07T13:11:25Z",
+      "authors": [
+        "Cheng-Gang Qin",
+        "Yu-Jie Tan",
+        "Cheng-Gang Shao"
+      ],
+      "primary_category": "gr-qc",
+      "pdf_url": "https://arxiv.org/pdf/2007.03403v1",
+      "url": "https://arxiv.org/abs/2007.03403v1",
+      "doi": "10.1088/1361-6382/ab01ae",
+      "abstract": "We consider the relativistic tidal effects on frequency shift of clock-comparison experiments. The relativistic formulation for frequency shift and time transfer is derived in the gravitational field of a tidal, axisymmetric, and rotating Earth. With the help of Love numbers describing the tidal response of solid Earth, we formulize the mathematical connection between tidal effects from the ground-based clock-comparison experiments and the local gravity tides from the gravimeters, which in turn provides us an approach to eliminate tidal influences on clock comparison with the local gravity tides data. Moreover, we develop a method of the perturbed Kepler orbit to determine relativistic effects of clock comparison for space missions, which allows more precise calculations comparing to the conventional method of unperturbed Kepler orbit. With this perturbed method, it can give the perturbation of relativistic effects due to the orbital changes under the influences of tidal forces, Earth's oblateness etc. In addition, as the applications of our results, we simulate tidal effects in frequency shift for the clock comparison on the ground and also give some estimates for TianQin mission and GPS."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "1203.1816v2",
+      "title": "Relativity, GPS, and the Validity of Common View Synchronization",
+      "published": "2012-03-07T17:47:03Z",
+      "authors": [
+        "Eric L. Michelsen"
+      ],
+      "primary_category": "physics.class-ph",
+      "pdf_url": "https://arxiv.org/pdf/1203.1816v2",
+      "url": "https://arxiv.org/abs/1203.1816v2",
+      "doi": null,
+      "abstract": "We show here that Common View Synchronization is valid to synchronize distant clocks. We describe the relativistic physics, noting that a prerequisite for synchronization is the existence of a space-time with a stationary metric. The analysis shows that there are no Special Relativistic effects that need be included in the synchronization method, beyond those in a standard GPS clock. In particular, synchronizing a ground clock to the GPS satellite does not make that clock keep time in the reference frame of the satellite. Symmetries are very helpful in analyzing the behavior. We briefly describe some practical considerations in synchronizing distant earth clocks, such as antenna cabling and variations in receiver electronics, and how Common View Synchronization accommodates them."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2312.12752v1",
+      "title": "Multi-messenger astronomy in the new physics modality with GPS constellation",
+      "published": "2023-12-20T04:20:15Z",
+      "authors": [
+        "Arko P. Sen",
+        "Kalia Pfeffer",
+        "Paul Ries",
+        "Geoffrey Blewitt",
+        "Andrei Derevianko"
+      ],
+      "primary_category": "astro-ph.IM",
+      "pdf_url": "https://arxiv.org/pdf/2312.12752v1",
+      "url": "https://arxiv.org/abs/2312.12752v1",
+      "doi": "10.1088/1742-6596/2889/1/012003",
+      "abstract": "We explore a novel, exotic physics, modality in multi-messenger astronomy. We are interested in exotic fields emitted by the mergers and their direct detection with a network of atomic clocks. We specifically focus on the rubidium clocks onboard satellites of the Global Positioning System. Bursts of exotic fields may be produced during the coalescence of black hole singularities, releasing quantum gravity messengers. To be detectable such fields must be ultralight and ultra-relativistic and we refer to them as exotic low-mass fields (ELFs). Since such fields possess non-zero mass, the ELF bursts lag behind the gravitational waves emitted by the very same merger. Then the gravitational wave observatories provide a detection trigger for the atomic clock networks searching for the feeble ELF signals. ELFs would imprint an anti-chirp transient across the sensor network. ELFs can be detectable by atomic clocks if they cause variations in fundamental constants. We report our progress in the development of techniques to search for ELF bursts with clocks onboard GPS satellites. We focus on the binary neutron star merger GW170817 of August 17, 2017. We find an intriguing excess in the clock noise post LIGO gravitational wave trigger. Potentially the excess noise could be explained away by the increased solar electron flux post LIGO trigger."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "1110.2685v4",
+      "title": "Measuring Time of Flight Using Satellite-Based Clocks",
+      "published": "2011-10-12T15:47:03Z",
+      "authors": [
+        "Ronald A. J. van Elburg"
+      ],
+      "primary_category": "physics.gen-ph",
+      "pdf_url": "https://arxiv.org/pdf/1110.2685v4",
+      "url": "https://arxiv.org/abs/1110.2685v4",
+      "doi": null,
+      "abstract": "Considering the OPERA neutrino-velocity measurement from the point of view of a GPS satellite we find that the detector at Gran Sasso has a velocity component in the order of $10^{-5}c$ towards the neutrino emission location at CERN. On GPS-receivers this translates into first-order Doppler terms, therefore a correction is required for, among other things, this ephemeris-and-location-dependent relativistic effect. To ensure correct time-of-flight measurements using satellite-based clocks we propose to extend their calibration procedures with an explicit check on these relativistic corrections."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "gr-qc/0507121v3",
+      "title": "Introducing Relativity in Global Navigation Satellite Systems",
+      "published": "2005-07-28T19:11:27Z",
+      "authors": [
+        "J. -F. Pascual-Sanchez"
+      ],
+      "primary_category": "gr-qc",
+      "pdf_url": "https://arxiv.org/pdf/gr-qc/0507121v3",
+      "url": "https://arxiv.org/abs/gr-qc/0507121v3",
+      "doi": "10.1002/andp.200610229",
+      "abstract": "Today, the Global Navigation Satellite Systems, used as global positioning systems, are the GPS and the GLONASS. They are based on a Newtonian model and hence they are only operative when several relativistic effects are taken into account. The most important relativistic effects (to order 1/c^2) are: the Einstein gravitational blue shift effect of the satellite clock frequency (Equivalence Principle of General Relativity) and the Doppler red shift of second order, due to the motion of the satellite (Special Relativity). On the other hand, in a few years the Galileo system will be built, copying the GPS system unless an alternative project is designed. In this work, it will be also shown that the SYPOR project, using fully relativistic concepts, is an alternative to a mere copy of the GPS system. According to this project, the Galileo system would be exact and there would be no need for relativistic corrections."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2602.15296v1",
+      "title": "GPS constellation search for exotic physics messengers coincident with the binary neutron star merger GW170817",
+      "published": "2026-02-17T01:40:17Z",
+      "authors": [
+        "Arko P. Sen",
+        "Geoffrey Blewitt",
+        "Andrey Sarantsev",
+        "Paul Ries",
+        "Andrei Derevianko"
+      ],
+      "primary_category": "astro-ph.IM",
+      "pdf_url": "https://arxiv.org/pdf/2602.15296v1",
+      "url": "https://arxiv.org/abs/2602.15296v1",
+      "doi": null,
+      "abstract": "The Global Positioning System (GPS) includes a continuously operating, planet-scale network of atomic clocks that, beyond navigation and time dissemination, enables precision tests of fundamental physics. Here we use GPS carrier phase archival data to perform a retrospective search for exotic low-mass fields (ELFs) that might be emitted by the binary neutron-star merger GW170817, complementing gravitational wave and electromagnetic modalitiesnin multi-messenger astronomy. Such ultra-relativistic fields would imprint a dispersive, anti-chirp signature in clock-frequency time series, delayed with respect to the LIGO-Virgo gravitational wave detection. We construct network-median pseudo-frequency data from eighteen Rb satellite clocks referenced to a terrestrial hydrogen maser and conduct a template-bank search spanning ELF pulse duration, arrival delay, and characteristic frequency. No statistically significant signal is observed after accounting for noise statistics and template-bank trials. We derive 95\\% confidence-level lower bounds on the interaction energy scale $Λ_α$ of quadratic couplings driving variations in electromagnetic fine-structure constant. These limits improve upon existing astrophysical and gravity-test constraints across the ELF-energy range $\\approx10^{-18}$--$10^{-14}\\,\\mathrm{eV}$. This demonstrates that mature global satellite-clock networks provide an observational capability for retrospective, multi-messenger searches for new physics using decades of archival timing data."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "0901.0068v4",
+      "title": "The Principle and Application of Maser Navigation",
+      "published": "2008-12-31T06:53:24Z",
+      "authors": [
+        "Jiang Dong"
+      ],
+      "primary_category": "physics.gen-ph",
+      "pdf_url": "https://arxiv.org/pdf/0901.0068v4",
+      "url": "https://arxiv.org/abs/0901.0068v4",
+      "doi": null,
+      "abstract": "The traditional celestial navigation system (CNS) is used the moon, stars, and planets as celestial guides. Then the star tracker (i.e. track one star or planet or angle between it) and star sensor (i.e. sense many star simultaneous) be used to determine the attitude of the spacecraft. Pulsar navigation also be introduced to CNS. Maser is another interested celestial in radio astronomy which has strong flux density as spectral line. Now we analysis the principle of maser navigation which base on measuring Doppler shift frequency spectra and the feasibility that use the exist instrument. We give the navigation equations of maser-based navigation system and discuss the integrated navigation use maser, then give the perspective in the Milky Way and the intergalatic. Our analysis show that use one meter antenna can achieve tens of meters position accuracy which better than today's star sensor. After integrated with maser navigation, pulsar navigation and star sensor in CNS and inertial navigation system, is it not only increase the reliability and redundancy of navigation or guiding system but also can less or abolish the depend of Global Navigation Satellite System (GNSS) which include GPS, GRONSS, Galileo and BeiDou et al. Maser navigation can give the continuous position in deep space, that means we can freedom fly successfully in the Milky Way which use celestial navigation that include maser, pulsar and traditional star sensor. Maser as nature beacon in the universe will make human freely fly in the space of the Milky Way, even outer of it. That is extraordinary in the human evolution to type III of Kardashev civilizations."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2408.15765v1",
+      "title": "Conceptual Design on the Field of View of Celestial Navigation Systems for Maritime Autonomous Surface Ships",
+      "published": "2024-08-28T12:57:46Z",
+      "authors": [
+        "Kouki Wakita",
+        "Fuyuki Hane",
+        "Takeshi Sekiguchi",
+        "Shigehito Shimizu",
+        "Shinji Mitani",
+        "Youhei Akimoto"
+      ],
+      "primary_category": "cs.RO",
+      "pdf_url": "https://arxiv.org/pdf/2408.15765v1",
+      "url": "https://arxiv.org/abs/2408.15765v1",
+      "doi": null,
+      "abstract": "In order to understand the appropriate field of view (FOV) size of celestial automatic navigation systems for surface ships, we investigate the variations of measurement accuracy of star position and probability of successful star identification with respect to FOV, focusing on the decreasing number of observable star magnitudes and the presence of physically covered stars in marine environments. The results revealed that, although a larger FOV reduces the measurement accuracy of star positions, it increases the number of observable objects and thus improves the probability of star identification using subgraph isomorphism-based methods. It was also found that, although at least four objects need to be observed for accurate identification, four objects may not be sufficient for wider FOVs. On the other hand, from the point of view of celestial navigation systems, a decrease in the measurement accuracy leads to a decrease in positioning accuracy. Therefore, it was found that maximizing the FOV is required for celestial automatic navigation systems as long as the desired positioning accuracy can be ensured. Furthermore, it was found that algorithms incorporating more than four observed celestial objects are required to achieve highly accurate star identification over a wider FOV."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2209.02371v1",
+      "title": "The beginning of celestial navigation",
+      "published": "2022-09-06T10:49:16Z",
+      "authors": [
+        "Gabriele Vanin"
+      ],
+      "primary_category": "physics.hist-ph",
+      "pdf_url": "https://arxiv.org/pdf/2209.02371v1",
+      "url": "https://arxiv.org/abs/2209.02371v1",
+      "doi": null,
+      "abstract": "The use of the observed positions of celestial bodies to determine the location of a navigator and to direct vessels, was an aspiration of ancient seafarers. Various peoples, in the Mediterranean as much as in the Indian Ocean, in China as much as in the Pacific, looked up to the sky as a guide for ships, but there is no convincing evidence this was achieved until the Modern Age. It was not before the Modern Age that two techniques were developed by the Portuguese, the measurement of the altitude of the North Star and that of the meridian altitude of the Sun, which, adapted and simplified for the use of sailors, enabled them to achieve good accuracy at least as far as the measurement of latitude was concerned. To this end, instruments that had already been used by astronomers for several centuries were also adapted and simplified: the quadrant, the astrolabe and, later, the cross-staff."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "0812.2635v3",
+      "title": "Pulsar Navigation in the Solar System",
+      "published": "2008-12-14T19:05:39Z",
+      "authors": [
+        "Jiang Dong"
+      ],
+      "primary_category": "astro-ph",
+      "pdf_url": "https://arxiv.org/pdf/0812.2635v3",
+      "url": "https://arxiv.org/abs/0812.2635v3",
+      "doi": null,
+      "abstract": "The X-ray Navigation and Autonomous position Verification (XNAV) is tested which use the Crab pulsar under the Space Test Program that use starlight refraction. It provide the way that the spacecraft could autonomously determine its position with respect to an inertial origin. Now we analysis the sensitivity of the exist instrument and the signal process that use radio pulsar navigation and discuss the integrated navigation which use radio pulsar, then give the different navigation mission analysis and design process basically which include the space, the airborne, the ship and the land of the planet or the lunar. Our analysis show that we will have the stability profile (signal-to-noise is 5) that use a 2 meters antenna observe some strong sources of radio pulsar in 36 minutes which based on the today's technology. So the pulsar navigation can give the continuous position in deep space, hat means we can freedom fly successfully in the solar system use celestial navigation that include pulsar and traditional star sensor. It also can less or abolish the dependence to Global Navigation Satellite System (GNSS) which include GPS, GRONSS, Galileo and BeiDou et al."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2301.11130v2",
+      "title": "Overcoming Inverse-square Law of Gravitation and Luminosity for Interstellar Hyperspace Navigation by Celestial Objects",
+      "published": "2023-01-23T05:08:43Z",
+      "authors": [
+        "Nghi C. Nguyen"
+      ],
+      "primary_category": "physics.gen-ph",
+      "pdf_url": "https://arxiv.org/pdf/2301.11130v2",
+      "url": "https://arxiv.org/abs/2301.11130v2",
+      "doi": null,
+      "abstract": "In this paper, we propose novel methods to increase total luminosity and decrease error propagation during subluminal or luminal interstellar transits by navigation with star maps. We demonstrate with theoretical and simulation models in first order approximation results that are correlated to eccentric and concentric of light bands, ebbing and ascending of light streaks, and centric of celestial distance. Finally our models show that both near-field and far-field celestial objects enhance error correction and navigation vectors even when the traveling speed is approaching the speed-of-light. We demonstrate that our method of varying a spaceship's primary axis rotational rate and angle of approach are superior than traveling at a straight line, especially when the traveling speed is approaching or exceeding the speed of light."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "1304.3213v1",
+      "title": "The AuScope Geodetic VLBI Array",
+      "published": "2013-04-11T06:45:13Z",
+      "authors": [
+        "J. E. J. Lovell",
+        "J. N. McCallum",
+        "P. B. Reid",
+        "P. M. McCulloch",
+        "B. E. Baynes",
+        "J. M. Dickey"
+      ],
+      "primary_category": "astro-ph.IM",
+      "pdf_url": "https://arxiv.org/pdf/1304.3213v1",
+      "url": "https://arxiv.org/abs/1304.3213v1",
+      "doi": "10.1007/s00190-013-0626-3",
+      "abstract": "The AuScope geodetic Very Long Baseline Interferometry array consists of three new 12 m radio telescopes and a correlation facility in Australia. The telescopes at Hobart (Tasmania), Katherine (Northern Territory) and Yarragadee (Western Australia) are co-located with other space geodetic techniques including Global Navigation Satellite Systems (GNSS) and gravity infrastructure, and in the case of Yarragadee, Satellite Laser Ranging (SLR) and Doppler Orbitography and Radiopositioning Integrated by Satellite (DORIS) facilities. The correlation facility is based in Perth (Western Australia). This new facility will make significant contributions to improving the densification of the International Celestial Reference Frame in the Southern Hemisphere, and subsequently enhance the International Terrestrial Reference Frame through the ability to detect and mitigate systematic error. This, combined with the simultaneous densification of the GNSS network across Australia will enable the improved measurement of intraplate deformation across the Australian tectonic plate. In this paper we present a description of this new infrastructure and present some initial results, including telescope performance measurements and positions of the telescopes in the International Terrestrial Reference Frame. We show that this array is already capable of achieving centimetre precision over typical long-baselines and that network and reference source systematic effects must be further improved to reach the ambitious goals of VLBI2010."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2406.00336v1",
+      "title": "Multiple-arc optimization of low-thrust earth-moon orbit transfers leveraging implicit costate transformation",
+      "published": "2024-06-01T07:23:59Z",
+      "authors": [
+        "Alessandro Beolchi",
+        "Mauro Pontani",
+        "Chiara Pozzi",
+        "Elena Fantino"
+      ],
+      "primary_category": "astro-ph.EP",
+      "pdf_url": "https://arxiv.org/pdf/2406.00336v1",
+      "url": "https://arxiv.org/abs/2406.00336v1",
+      "doi": "10.1016/j.actaastro.2024.04.030",
+      "abstract": "This work focuses on minimum-time low-thrust orbit transfers from a prescribed low Earth orbit to a specified low lunar orbit. The well-established indirect formulation of minimum-time orbit transfers is extended to a multibody dynamical framework, with initial and final orbits around two distinct primaries. To do this, different representations, useful for describing orbit dynamics, are introduced, i.e., modified equinoctial elements (MEE) and Cartesian coordinates (CC). Use of two sets of MEE, relative to either Earth or Moon, allows simple writing of the boundary conditions about the two celestial bodies, but requires the formulation of a multiple-arc trajectory optimization problem, including two legs: (a) geocentric leg and (b) selenocentric leg. In the numerical solution process, the transition between the two MEE representations uses CC, which play the role of convenient intermediate, matching variables. The multiple-arc formulation at hand leads to identifying a set of intermediate necessary conditions for optimality, at the transition between the two legs. This research proves that a closed-form solution to these intermediate conditions exists, leveraging implicit costate transformation. As a result, the parameter set for an indirect algorithm retains the reduced size of the typical set associated with a single-arc optimization problem. The indirect heuristic technique, based on the joint use of the necessary conditions and a heuristic algorithm (i.e., differential evolution in this study) is proposed as the numerical solution method, together with the definition of a layered fitness function, aimed at facilitating convergence. The minimum-time trajectory of interest is sought in a high-fidelity dynamical framework, with the use of planetary ephemeris and the inclusion of the simultaneous gravitational action of Sun, Earth, and Moon, along the entire transfer path."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "1108.5546v1",
+      "title": "The INPOP10a planetary ephemeris and its applications in fundamental physics",
+      "published": "2011-08-29T14:05:32Z",
+      "authors": [
+        "A. Fienga",
+        "J. Laskar",
+        "P. Kuchynka",
+        "H. Manche",
+        "G. Desvignes",
+        "M. Gastineau"
+      ],
+      "primary_category": "astro-ph.EP",
+      "pdf_url": "https://arxiv.org/pdf/1108.5546v1",
+      "url": "https://arxiv.org/abs/1108.5546v1",
+      "doi": "10.1007/s10569-011-9377-8.",
+      "abstract": "Compared to the previous INPOP versions, the INPOP10a planetary and lunar ephemeris has several improvements. For the planets of our solar system, no big change was brought in the dynamics but improvements were implemented in the fitting process, the data sets used in the fit and in the selection of fitted parameters. We report here the main characteristics of the planetary part of INPOP10a like the fit of the product of the Solar mass with the gravitational constant (GM$_{\\odot}$) instead of the astronomical unit. Determinations of PPN parameters as well as adjustments of the Sun J2 and of asteroid masses are also presented. New advances of nodes and perihelia of planets were also estimated and are given here. As for INPOP08, INPOP10a provides to the user, positions and velocities of the planets, the moon, the rotation angles of the Earth and the Moon as well as TT-TDB chebychev polynomials at http://www.imcce.fr/inpop"
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2303.16246v1",
+      "title": "ASSIST: An Ephemeris-Quality Test Particle Integrator",
+      "published": "2023-03-28T18:51:22Z",
+      "authors": [
+        "Matthew J. Holman",
+        "Arya Akmal",
+        "Davide Farnocchia",
+        "Hanno Rein",
+        "Matthew J. Payne",
+        "Robert Weryk"
+      ],
+      "primary_category": "astro-ph.EP",
+      "pdf_url": "https://arxiv.org/pdf/2303.16246v1",
+      "url": "https://arxiv.org/abs/2303.16246v1",
+      "doi": null,
+      "abstract": "We introduce ASSIST, a software package for ephemeris-quality integrations of test particles. ASSIST is an extension of the REBOUND framework and makes use of its IAS15 integrator to integrate test particle trajectories in the field of the Sun, Moon, planets, and 16 massive asteroids, with the positions of the masses coming from the JPL DE441 ephemeris and its associated asteroid perturber file. The package incorporates the most significant gravitational harmonics and general relativistic corrections. ASSIST also accounts for position- and velocity-dependent non-gravitational effects. The first order variational equations are included for all terms to support orbit fitting and covariance mapping. This new framework is meant to provide an open-source package written in a modern language to enable high-precision orbital analysis and science by the small body community. ASSIST is open source, freely distributed under the GNU General Public license, version 3."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2612.20359v1",
+      "title": "Reachability Informed Solar Sailing in the Earth-Moon System",
+      "published": "2026-12-13T02:00:52Z",
+      "authors": [
+        "Zachary K. Funke",
+        "Marcus J. Holzinger"
+      ],
+      "primary_category": "math.OC",
+      "pdf_url": "https://arxiv.org/pdf/2612.20359v1",
+      "url": "https://arxiv.org/abs/2612.20359v1",
+      "doi": null,
+      "abstract": "The cislunar region is known to be efficiently navigable for low-thrust spacecraft, but the extent to which this generalizes to underactuated solar sail thrust is not yet well understood. We propose using reachable set contours to make comparisons between electric and solar sail propulsion, support sailcraft design trades, and identify transfer geometry. The simulated dynamics use an ephemeris Sun-Earth-Moon gravity field with attitude-constrained ideal and optical sail force models. Reachable set contours are recovered through pseudo-arclength continuation along closed extremal fibers; their enclosed areas are measured and visualized. The presented methodology explores instrumentation to extend the time horizon to the month-long synodic period, offering insights into both the global morphology of the reachable set and a variety of attainable motion archetypes contained within. The results suggest a compelling advantage for steeper admissible control angles that are often associated with smaller form-factor solar sails."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2508.18111v1",
+      "title": "New and updated long-periodic terms in harmonic development of the Earth tide-generating potential",
+      "published": "2025-08-25T15:19:12Z",
+      "authors": [
+        "Sergey M. Kudryavtsev",
+        "Rodolfo G. Cionco"
+      ],
+      "primary_category": "astro-ph.EP",
+      "pdf_url": "https://arxiv.org/pdf/2508.18111v1",
+      "url": "https://arxiv.org/abs/2508.18111v1",
+      "doi": null,
+      "abstract": "We present a new harmonic development of the long-periodic band of the Earth tide-generating potential (TGP). It updates the corresponding part of the previous TGP expansion, KSM03 (Kudryavtsev, J. Geodesy, 77:829, 2004), and includes 38 terms of period longer than $\\simeq$18 years (yr) and amplitude not less than $10^{-8}~{\\rm m}^2\\,{\\rm s}^{-2}$. The development is made through a modified spectral analysis of the TGP numerical values tabulated over more than 30,000 yr (13,200~BC--17,191~AD). The latest JPL NASA's long-term numerical ephemeris DE441 (Park et al., Astron. J., 161:105, 2021) is used as the source of the Moon, the Sun and major planets coordinates. For comparison, the KSM03 series were done on the basis of an older DE406 ephemeris (Standish, JPL IOM 312.F, 1998) and over a shorter time interval of 2000 yr (1000--3000). As a result of using an extended time span several new long-periodic waves in the Earth TGP are found and most of other terms are updated. In particular, a relatively large term of amplitude of $3\\times 10^{-5}~{\\rm m}^2\\,{\\rm s}^{-2}$ and period of $\\simeq$7.4~kyr is revealed. Several new waves of period close to 18.61 yr (the period of the lunar nodal cycle, LNC) are separated from the main LNC term. The effect of the general precession in longitude (of $\\simeq$25.7~kyr period) on the Earth TGP for the first time is evaluated. As a result, a number of updated TGP terms include the precession rate in their arguments. A new catalogue of the long-periodic terms in the Earth TGP spectrum in both standard HW95 and KSM03 format is released."
+    },
+    {
+      "source_db": "arXiv",
+      "id": "2509.18511v1",
+      "title": "Lunar Time Ephemeris $\\texttt{LTE440}$: definitions, algorithm and performance",
+      "published": "2025-09-23T01:18:28Z",
+      "authors": [
+        "Xu Lu",
+        "Tian-Ning Yang",
+        "Yi Xie"
+      ],
+      "primary_category": "astro-ph.IM",
+      "pdf_url": "https://arxiv.org/pdf/2509.18511v1",
+      "url": "https://arxiv.org/abs/2509.18511v1",
+      "doi": "10.1051/0004-6361/202557345",
+      "abstract": "Robotic and human activities in the cislunar space are expected to rapidly increase in the future. Modeling, jointly analysis and sharing of time measurements made in the vicinity of the Moon might indispensably demand calculating a lunar time scale and transforming it into other time scales. For users, we present a ready-to-use software package of Lunar Time Ephemeris $\\texttt{LTE440}$ that can calculate the Lunar Coordinate Time (TCL) and its relations with the Barycentric Coordinate Time (TCB) and the Barycentric Dynamical Time (TDB). According to the International Astronomical Union Resolutions on relativistic time scales, we numerically calculate the relativistic time-dilation integral in the transformation between TCL and TCB/TDB with the JPL ephemeris DE440 including the gravitational contributions from the Sun, all planets, the main belt asteroids and the Kuiper belt objects, and export data files in the SPICE format. At a conservative estimate, $\\texttt{LTE440}$ has an accuracy better than 0.15 ns before 2050 and a numerical precision at the level of 1 ps over its entire time span. The secular drifts between the coordinate times in $\\texttt{LTE440}$ are respectively estimated as $\\langle \\mathrm{d}\\,\\mathrm{TCL}/\\mathrm{d}\\,\\mathrm{TCB}\\rangle=1-1.482\\,536\\,216\\,7\\times10^{-8}$ and $\\langle \\mathrm{d}\\,\\mathrm{TCL}/\\mathrm{d}\\,\\mathrm{TDB}\\rangle=1+6.798\\,355\\,24\\times10^{-10}$. Its most significant periodic variations are an annual term with amplitude of 1.65 ms and a monthly term with amplitude of 126 $μ$s. $\\texttt{LTE440}$ might satisfy most of current needs and is publicly available."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "id": "PMC13026546",
+      "title": "The Kaiona Framework: Centering Hawaiian and Pasifika Community in Defining, Measuring, and Promoting Health and Well-Being.",
+      "published": "2026-03-22",
+      "authors": [
+        "Ferenchak KS, Garcia BK, Maunakea-Forth JK, Jay CV, Pule I, Enos E, Fukuda KL, Engle A, Cruz CK, Keleb M, Raza-Furtado A, Spahn Naihe A, Aoki A, Ewaliko F, Schnackenberg UON, Akiyama KMCD, Panui AM, Chang KK, Okihiro M."
+      ],
+      "journal": null,
+      "url": "https://europepmc.org/article/MED/41899779",
+      "doi": "10.3390/ijerph23030402",
+      "abstract": "The place and people of Wai'anae, Hawai'i, are rich in connection with '<i>āina</i> (natural environment) and culture. Counter to this strengths-based approach, metrics and narratives imposed by outside systems assess many communities like ours as \"sick\", \"poor\", or \"unwell\". This paper details our community's approach to defining \"well-being\" around the values specific to our place, overseen by a council of community leaders with decades of experience supporting youth. The development was a mixed methods process including formal focus groups, informal community conversations, review of existing models, and collaboration with a professional artist. Centering community was the priority through each phase, engaging youth, parents, cultural practitioners, healthcare providers, and educators. Our community built the Kaiona Framework around the <i>mo'olelo</i> (traditional story) of Kaiona who helps the lost find home through empathy and compassion. Well-being is grounded in connection to, in relationship with, and in service to <i>'āina</i>. The child is at the center of our work, but inseparable from the family, community, and wider nation of people. Wellness comprises four values vital to our community: <i>mauli ola</i>, a balanced state of physical, mental, emotional, spiritual, and environmental health; <i>waiwai</i>, abundance and prosperity; <i>pilina</i>, mutually sustaining relationships; and <i>ea</i>, self-determination and agency."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "id": "PMC13017988",
+      "title": "Animal navigation without mental representation.",
+      "published": "2023-10-07",
+      "authors": [
+        "van Woerkum B."
+      ],
+      "journal": null,
+      "url": "https://europepmc.org/article/MED/41909820",
+      "doi": "10.1007/s11097-023-09940-z",
+      "abstract": "Do animals require rich internal representations, such as cognitive maps, to navigate complex environments? Some researchers believe so, as they argue that sensory information is \"too poor\" to account for animals' wayfinding abilities. However, this assumption is debatable, as James J. Gibson showed. Gibson proposed that wayfinding involves detecting information about environmental structure over time and used the concepts of \"vistas\" and \"transitions\" to explain terrestrial navigation. While these concepts may not apply universally to animal navigation, they highlight the importance of exploiting stable environmental structures for wayfinding. By searching for species-relative environmental structures, we may gain insight into the navigational abilities of different nonhuman animals, while recognizing the unique evolutionary histories and ecological contexts that have shaped these abilities."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "id": "PMC10255592",
+      "title": "Human Settlement and Landscape Anthropization of Remote Oceanic Islands: A Comparison between Rapa Nui (Pacific Ocean) and the Azores (Atlantic Ocean).",
+      "published": "2023-05-24",
+      "authors": [
+        "Rull V."
+      ],
+      "journal": null,
+      "url": "https://europepmc.org/article/MED/37299069",
+      "doi": "10.3390/plants12112089",
+      "abstract": "The flora and vegetation of oceanic islands have been deeply affected by human settlement and further landscape modifications during prehistoric and historical times. The study of these transformations is of interest not only for understanding how current island biotas and ecological communities have been shaped but also for informing biodiversity and ecosystem conservation. This paper compares two oceanic insular entities of disparate geographical, environmental, biological, historical and cultural characteristics-Rapa Nui (Pacific Ocean) and the Azores Islands (Atlantic Ocean)-in terms of human settlement and further landscape anthropization. The similarities and differences between these islands/archipelagos are discussed considering their permanent colonization, the possibility of earlier settlements, the removal of the original forests and the further landscape transformations leading to either full floristic/vegetational degradation (Rapa Nui) or major replacement (Azores). This comparison uses evidence from varied disciplines, notably paleoecology, archaeology, anthropology and history, to obtain a holistic view of the development of the respective socioecological systems from a human ecodynamic perspective. The most relevant issues still to be resolved are identified and some prospects for future research are suggested. The cases of Rapa Nui and Azores Islands may help set a conceptual basis for ocean-wide global comparisons among oceanic islands/archipelagos."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "id": "PMC7085740",
+      "title": "Recent Advances in Indoor Localization via Visible Lights: A Survey.",
+      "published": "2020-03-03",
+      "authors": [
+        "Rahman ABMM, Li T, Wang Y."
+      ],
+      "journal": null,
+      "url": "https://europepmc.org/article/MED/32138305",
+      "doi": "10.3390/s20051382",
+      "abstract": "Because of the limitations of the Global Positioning System (GPS) in indoor scenarios, various types of indoor positioning or localization technologies have been proposed and deployed. Wireless radio signals have been widely used for both communication and localization purposes due to their popular availability in indoor spaces. However, the accuracy of indoor localization based purely on radio signals is still not perfect. Recently, visible light communication (VLC) has made use of electromagnetic radiation from light sources for transmitting data. The potential for deploying visible light communication for indoor localization has been investigated in recent years. Visible-light-based localization enjoys low deployment cost, high throughput, and high security. In this article, the most recent advances in visible-light-based indoor localization systems have been reviewed. We strongly believe that visible-light-based localization will become a low-cost and feasible complementary solution for indoor localization and other smart building applications."
+    },
+    {
+      "source_db": "EuropePMC_OpenAccess",
+      "id": "PMC7159716",
+      "title": "Abstracts of the 2013 Annual Meeting of the American College of Rheumatology. October 25-30, 2013. San Diego, California, USA.",
+      "published": "2013-10-01",
+      "authors": [
+        ""
+      ],
+      "journal": null,
+      "url": "https://europepmc.org/article/MED/24085684",
+      "doi": "10.1002/art.38216",
+      "abstract": ""
+    }
+  ]
+}

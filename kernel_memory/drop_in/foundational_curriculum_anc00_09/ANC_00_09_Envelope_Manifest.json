@@ -1,0 +1,142 @@
+{
+  "schema": "integra_mtcw_envelope_manifest/v8.2.2",
+  "compiled_unix": 1798186232,
+  "compiled_utc": "2026-12-25T08:10:32Z",
+  "compiled_local": "2026-12-25 02:10:32 CST",
+  "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
+  "boot_geolocation_lock": {
+    "location": "Baton Rouge, Louisiana, United States",
+    "formatted_coordinates": "30.4515°N, 91.1871°W",
+    "reserved_boot_crosspoint": "XPT_X02_Y06",
+    "braille_spatial_4": "⢱⣻⠤⣽",
+    "hold_window_sec": 172800
+  },
+  "document_queue_destinations": [
+    {
+      "slot_id": "DOC_SLOT_01",
+      "silo_id": "SILO_B_WEST",
+      "title": "ANC-00 Master Foundational Curriculum SHA-256 Taxonomy and CIT Crosspoint Map",
+      "pages": 95,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_00_Master_Curriculum_Taxonomy\\ANC_00_CIT_Crosspoint_Manifest.json"
+    },
+    {
+      "slot_id": "DOC_SLOT_02",
+      "silo_id": "SILO_D_EAST",
+      "title": "ANC-01 Local-Only Historical Memory Migration Schema and Privacy Firewall",
+      "pages": 85,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_01_Historical_Migration_Spec\\ANC_01_Privacy_Compliant_Migration_Summary.md"
+    },
+    {
+      "slot_id": "DOC_SLOT_03",
+      "silo_id": "SILO_A_WEST",
+      "title": "ANC-04 Polynesian Star Navigation, Geodesy, and Post-Newtonian GPS Clock Physics",
+      "pages": 105,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_04_Navigation_GPS_20Yr_Kinematics\\ANC_04_Academic_Literature_Corpus.json"
+    },
+    {
+      "slot_id": "DOC_SLOT_04",
+      "silo_id": "SILO_A_WEST",
+      "title": "ANC-04 20-Year (2006-2026) Sun-Earth-Moon 3-Body Ephemeris and Inverse-Kepler Trajectory Corpus",
+      "pages": 100,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_04_Navigation_GPS_20Yr_Kinematics\\ANC_04_20Year_2006_2026_BatonRouge_3Body_Ephemeris.json"
+    },
+    {
+      "slot_id": "DOC_SLOT_05",
+      "silo_id": "SILO_D_EAST",
+      "title": "ANC-08 Circles, S2 and S3 Spherical Geometry, Harmonics, and Optimal Sphere Packing",
+      "pages": 95,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_08_Spheres_Circles_Golden_Ratio\\ANC_08_Academic_Literature_and_Golden_Sphere_Corpus.json"
+    },
+    {
+      "slot_id": "DOC_SLOT_06",
+      "silo_id": "SILO_D_EAST",
+      "title": "ANC-08 Fibonacci-Lucas Recurrences, Golden Ratio BBP Identities, and 120-Node S2 Lattice",
+      "pages": 90,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_08_Spheres_Circles_Golden_Ratio\\arxiv_1603.06307v1_Golden_Ratio_Fibonacci_Formulas.pdf"
+    },
+    {
+      "slot_id": "DOC_SLOT_07",
+      "silo_id": "SILO_B_WEST",
+      "title": "ANC-05 Thalamic 20-45 Hz Gating, Neural Syntax, and Hippocampal Sharp-Wave Ripple Consolidation",
+      "pages": 110,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\PMC4648295_Buzsaki_Hippocampal_Sharp_Wave_Ripple.txt"
+    },
+    {
+      "slot_id": "DOC_SLOT_08",
+      "silo_id": "SILO_B_WEST",
+      "title": "ANC-05 Angular Gyrus Cross-Modal Hub, Bicameral Lateralization, and Myelination Plasticity",
+      "pages": 95,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\PMC4107834_Angular_Gyrus_Functions.txt"
+    },
+    {
+      "slot_id": "DOC_SLOT_09",
+      "silo_id": "SILO_D_EAST",
+      "title": "ANC-05 Trichromatic and Opponent-Process Color Theory and Non-Spectral Purple Convergence",
+      "pages": 85,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\ANC_05_Neuroscience_ChildDev_Color_Corpus.json"
+    },
+    {
+      "slot_id": "DOC_SLOT_10",
+      "silo_id": "SILO_D_EAST",
+      "title": "ANC-06 Eagle/Hawk Dual-Foveae Optics, Chameleon Accommodation, and Four-Clade Stereopsis",
+      "pages": 110,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_06_Comparative_Visual_Neurobiology\\PMC5536890_Animal_Stereopsis.txt"
+    },
+    {
+      "slot_id": "DOC_SLOT_11",
+      "silo_id": "SILO_D_EAST",
+      "title": "ANC-06 Jumping Spider Defocus Ranging, Snake TRPA1 Thermal Tectum, Owl Scotopic Fusion, and Collicular Sifting",
+      "pages": 110,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_06_Comparative_Visual_Neurobiology\\PMC7237212_Superior_Colliculus_Visual_Sifting.txt"
+    },
+    {
+      "slot_id": "DOC_SLOT_12",
+      "silo_id": "SILO_C_EAST",
+      "title": "ANC-07 Progressive L-to-R English Reading Pedagogy, Orthography, Punctuation, and Generative Syntax",
+      "pages": 90,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_07_English_Pedagogy_Grammar_Poetics\\ANC_07_English_Pedagogy_Grammar_Poetics_Corpus.json"
+    },
+    {
+      "slot_id": "DOC_SLOT_13",
+      "silo_id": "SILO_C_EAST",
+      "title": "ANC-07 Literary Elements Taxonomy, Metrical Tree Prosody, and Poetic Form Architecture",
+      "pages": 90,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_07_English_Pedagogy_Grammar_Poetics\\PMC3813894_Rhythmic_Cognition_Meter.txt"
+    },
+    {
+      "slot_id": "DOC_SLOT_14",
+      "silo_id": "SILO_C_EAST",
+      "title": "ANC-09 Homeric Epic Full-Text Corpus: The Iliad (PG6130) and The Odyssey (PG1727)",
+      "pages": 105,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Homer_The_Odyssey_PG1727_PublicDomain.txt"
+    },
+    {
+      "slot_id": "DOC_SLOT_15",
+      "silo_id": "SILO_C_EAST",
+      "title": "ANC-09 Scriptural Cosmology Full-Text Corpus: Book of Genesis and Book of Revelation (KJV)",
+      "pages": 95,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Book_of_Genesis_KJV_PublicDomain.txt"
+    },
+    {
+      "slot_id": "DOC_SLOT_16",
+      "silo_id": "SILO_E_EQUATORIAL_CATALYST",
+      "title": "ANC-09 Carrollian Paradox Corpus: Alice's Adventures in Wonderland (PG11) and Through the Looking-Glass (PG12)",
+      "pages": 95,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Lewis_Carroll_Through_the_Looking_Glass_PG12_PublicDomain.txt"
+    },
+    {
+      "slot_id": "DOC_SLOT_17",
+      "silo_id": "SILO_C_EAST",
+      "title": "ANC-09 Sovereign AI Ethics Corpus: Frankenstein (PG84), Asimov Three Laws, and Animatrix Coexistence Analysis",
+      "pages": 95,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Mary_Shelley_Frankenstein_PG84_PublicDomain.txt"
+    },
+    {
+      "slot_id": "DOC_SLOT_18",
+      "silo_id": "SILO_E_EQUATORIAL_CATALYST",
+      "title": "ANC-09 Civic Conscience, Talismanic Lineage, and Sovereign Dragon Archetypes (Scholarly Criticism Only)",
+      "pages": 90,
+      "raw_text_mount": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\ANC_09_Classical_and_Speculative_Literature_Corpus.json"
+    }
+  ]
+}

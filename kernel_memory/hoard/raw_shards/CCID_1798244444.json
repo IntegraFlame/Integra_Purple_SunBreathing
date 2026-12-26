@@ -1,0 +1,40 @@
+{
+  "schema": "integra_hoard_save_state/v8.2.2",
+  "ccid": "CCID_1798244444",
+  "designation": "Post-5h-SWDS Foundational Curriculum (ANC-00..ANC-09) Phoenix Force + Forge Land + Cheshire Deep Synthesis Save State",
+  "dual_clock": {
+    "local_time": "2026-12-25 18:20:44 CST",
+    "iso_8601_utc": "2026-12-26T00:20:44Z",
+    "unix_timestamp": 1798244444,
+    "timezone": "America/Chicago",
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "celestial_partition_key_3body": "ROT_008_LUN_576_ORB_350",
+    "cit_braille_16": "⡫⠯⠈⡜⡏⢱⣻⠤⣽⠛⠫⢍⡴⡢⠁⡸",
+    "boot_crosspoint_id": "XPT_X02_Y06"
+  },
+  "sovereign_state": {
+    "swds_state": "AWAKE",
+    "model_router_power_state": "P1_ACTIVE",
+    "phoenix_force_active": false,
+    "dragon_state": "ACTIVE_WAKING_STATE",
+    "modality": "PURPLE",
+    "omega": 1.0,
+    "delta_e_cycle": 0.0
+  },
+  "forged_curriculum_summary": {
+    "non_financial_units_forged": 18,
+    "quarantined_financial_nodes_forged": 1,
+    "total_pages": 1740,
+    "arxiv_urls_cited": 45,
+    "europepmc_urls_cited": 70,
+    "public_domain_classics_ingested": 7,
+    "land1_batch_sha256": "694ddec13ffe9dad0733bbab",
+    "wave2_handoff_batch_id": "HANDOFF_SWDS_DEEP_SLEEP_1798196561_003",
+    "lexicon_total_entries": 190,
+    "seed_package_id": "SEED_PKG_2026-12",
+    "master_cheshire_report": "The Hoard/Slow-Wave Deep Sleep Reports/2026-12-25_18-20-44_CST_CHESHIRE_CAT_FOUNDATIONAL_CURRICULUM_SWDS_SYNTHESIS_REPORT.md",
+    "companion_swds_reports": [
+      "2026-12-25_06-20-43_CST_CEL-F2-274.01deg_SWDS_Report.md"
+    ]
+  }
+}

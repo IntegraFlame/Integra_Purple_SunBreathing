@@ -1,0 +1,184 @@
+{
+  "schema": "integra_quarantined_financial_crucible/v8.2.2",
+  "anc_id": "ANC-02",
+  "quarantine_status": "STRICTLY_QUARANTINED_FROM_NON_FINANCIAL_SILOS",
+  "live_ibkr_and_scheduled_actions_deferred_until": "2026-11-10",
+  "zero_pre_inception_proxies_enforced": true,
+  "cit_crosspoint": "XPT_X00_Y07",
+  "meridian": "M01",
+  "compiled_unix": 1798186232,
+  "compiled_utc": "2026-12-25T08:10:32Z",
+  "compiled_local": "2026-12-25 02:10:32 CST",
+  "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
+  "cit_braille_16": "⡫⠮⠤⣸⣏⠅⠢⠢⠢⣝⢅⡠⣥⡅⠮⠤",
+  "source_corpus": {
+    "anc_id": "ANC-02",
+    "cit_crosspoint": "XPT_X00_Y07",
+    "meridian": "M01",
+    "quarantined_financial": true,
+    "asset_crucible_specification": {
+      "live_ibkr_and_scheduled_actions_deferred_until": "2026-11-10",
+      "tpsl_financial_scope_firewall": "STRICTLY_QUARANTINED_FROM_NON_FINANCIAL_SILOS_ANC00_01_04_05_06_07_08_09",
+      "zero_pre_inception_proxy_law": true,
+      "focus_assets": [
+        {
+          "ticker": "SGOV",
+          "authentic_inception": "2020-05-26",
+          "pre_inception_proxy_allowed": false,
+          "sector": "US 0-3 Month Treasury Bills / Risk-Free Collateral"
+        },
+        {
+          "ticker": "MO",
+          "authentic_inception": "pre-2006 (20-yr window 2006-2026 full)",
+          "pre_inception_proxy_allowed": false,
+          "sector": "Consumer Staples / Tobacco Cash-Flow Yield"
+        },
+        {
+          "ticker": "SCHD",
+          "authentic_inception": "2011-10-20",
+          "pre_inception_proxy_allowed": false,
+          "sector": "US Dividend Equity Quality Factor"
+        },
+        {
+          "ticker": "ABBV",
+          "authentic_inception": "2013-01-02",
+          "pre_inception_proxy_allowed": false,
+          "sector": "Biopharmaceuticals / Healthcare"
+        },
+        {
+          "ticker": "JNJ",
+          "authentic_inception": "pre-2006 (20-yr window 2006-2026 full)",
+          "pre_inception_proxy_allowed": false,
+          "sector": "Diversified Healthcare / AAA Defensive"
+        },
+        {
+          "ticker": "V",
+          "authentic_inception": "2008-03-19",
+          "pre_inception_proxy_allowed": false,
+          "sector": "Global Payment Networks / Financial Rails"
+        },
+        {
+          "ticker": "WMT",
+          "authentic_inception": "pre-2006 (20-yr window 2006-2026 full)",
+          "pre_inception_proxy_allowed": false,
+          "sector": "Omnichannel Retail / Consumer Macro"
+        },
+        {
+          "ticker": "/MES",
+          "authentic_inception": "2019-05-06",
+          "pre_inception_proxy_allowed": false,
+          "sector": "CME Micro E-mini S&P 500 Futures"
+        },
+        {
+          "ticker": "/MNQ",
+          "authentic_inception": "2019-05-06",
+          "pre_inception_proxy_allowed": false,
+          "sector": "CME Micro E-mini Nasdaq-100 Futures"
+        }
+      ],
+      "macro_quarterly_crucible_horizon": "80 US Economic Quarters (2006Q1 - 2025Q4/2026) x World Economic Industry & Geopolitical Crosspoints -> Omega_v8.2 Multi-SWDS Convergence"
+    },
+    "paper_count": 6,
+    "papers": [
+      {
+        "source_db": "arXiv",
+        "subtopic": "20yr_us_world_macro_industry_quarterly_dynamics",
+        "id": "2606.24950v1",
+        "title": "MacroLens: A Multi-Task Benchmark for Contextual Financial Reasoning under Macroeconomic Scenarios",
+        "published": "2026-06-23T07:52:44Z",
+        "authors": [
+          "Patara Trirat",
+          "Jin Myung Kwak",
+          "Jay Heo",
+          "Heejun Lee",
+          "Sung Ju Hwang"
+        ],
+        "pdf_url": "https://arxiv.org/pdf/2606.24950v1",
+        "url": "https://arxiv.org/abs/2606.24950v1",
+        "doi": null,
+        "abstract": "Financial decision-making is contextual: forecasting prices, valuing companies, and assessing event exposure weigh price history, accounting fundamentals, macroeconomic regime, and contemporaneous text. A benchmark over these four signals is hard to build because finance violates four assumptions of time-series evaluation: text must be gated by its publication date to prevent look-ahead, quarterly fundamentals are reported with a one- to ninety-day lag, filing text is partly redundant with the numerical statement fields it accompanies, and macroeconomic regimes leak across calendar splits. No public benchmark addresses all four signals jointly. MacroLens covers 4,416 U.S. small- and micro-cap equities over 2021-2026. Seven tasks share one point-in-time panel of prices, 46.8M XBRL accounting facts, 53 macroeconomic series, 295,860 SEC filings, and 215,882 news articles, plus a scenario layer of 1,130 macroeconomic events across 49 types automatically detected and rendered as natural language. Tasks span contextual forecasting, public and private valuation, statement generation from fundamentals and descriptions, scenario-conditioned returns, and real-estate valuation. We evaluate 19 methods across six families spanning naive heuristics through time-series foundation models, fine-tuned LLM-based time-series models, and zero-shot large language models (LLMs), plus a five-step feature-context ablation on two frontier LLMs and a gradient-boosted baseline. MacroLens is released at https://huggingface.co/datasets/DeepAuto-AI/MacroLens."
+      },
+      {
+        "source_db": "arXiv",
+        "subtopic": "20yr_us_world_macro_industry_quarterly_dynamics",
+        "id": "1612.04990v2",
+        "title": "A diagnostic criterion for approximate factor structure",
+        "published": "2016-12-15T09:22:05Z",
+        "authors": [
+          "Patrick Gagliardini",
+          "Elisa Ossola",
+          "Olivier Scaillet"
+        ],
+        "pdf_url": "https://arxiv.org/pdf/1612.04990v2",
+        "url": "https://arxiv.org/abs/1612.04990v2",
+        "doi": null,
+        "abstract": "We build a simple diagnostic criterion for approximate factor structure in large cross-sectional equity datasets. Given a model for asset returns with observable factors, the criterion checks whether the error terms are weakly cross-sectionally correlated or share at least one unobservable common factor. It only requires computing the largest eigenvalue of the empirical cross-sectional covariance matrix of the residuals of a large unbalanced panel. A general version of this criterion allows us to determine the number of omitted common factors. The panel data model accommodates both time-invariant and time-varying factor structures. The theory applies to random coefficient panel models with interactive fixed effects under large cross-section and time-series dimensions. The empirical analysis runs on monthly and quarterly returns for about ten thousand US stocks from January 1968 to December 2011 for several time-invariant and time-varying specifications. For monthly returns, we can choose either among time-invariant specifications with at least four financial factors, or a scaled three-factor specification. For quarterly returns, we cannot select macroeconomic models without the market factor."
+      },
+      {
+        "source_db": "arXiv",
+        "subtopic": "index_futures_mes_mnq_volatility_regime_modeling",
+        "id": "2604.01431v1",
+        "title": "Do Prediction Markets Forecast Cryptocurrency Volatility? Evidence from Kalshi Macro Contracts",
+        "published": "2026-04-01T22:12:49Z",
+        "authors": [
+          "Hardhik Mohanty",
+          "Bhaskar Krishnamachari"
+        ],
+        "pdf_url": "https://arxiv.org/pdf/2604.01431v1",
+        "url": "https://arxiv.org/abs/2604.01431v1",
+        "doi": null,
+        "abstract": "Daily probability changes in Kalshi macro prediction markets forecast cryptocurrency realized volatility through two distinct channels. The monetary policy channel, measured by Fed rate repricing on KXFED contracts, predicts Bitcoin volatility in sample with t = 3.63 and p < 0.001 but exhibits regime dependence tied to the 2024-2025 rate-cutting cycle. The recession risk signal from KXRECSSNBER proves more stable out of sample, delivering an MSFE ratio of 0.979 with Clark-West p = 0.020. The inflation channel, measured by CPI repricing on KXCPI contracts, predicts altcoin volatility for Ethereum, Solana, Cardano, and Chainlink with t-statistics ranging from -2.1 to -3.4 and out-of-sample gains for Ethereum at MSFE = 0.959 with p = 0.010 and Solana at p = 0.048. Both the Bitcoin--Fed-dovish and Chainlink--CPI specifications survive Benjamini-Hochberg correction at q = 0.05. Orthogonalization and baseline comparisons against Fed Funds futures, Treasury yields, and the Deribit implied volatility index confirm that these signals carry information not embedded in conventional financial instruments. The sample covers ten Kalshi event series and six cryptocurrency assets over January 2023 to March 2026."
+      },
+      {
+        "source_db": "arXiv",
+        "subtopic": "index_futures_mes_mnq_volatility_regime_modeling",
+        "id": "2511.08571v1",
+        "title": "Forecast-to-Fill: Benchmark-Neutral Alpha and Billion-Dollar Capacity in Gold Futures (2015-2025)",
+        "published": "2025-11-11T18:52:06Z",
+        "authors": [
+          "Mainak Singha",
+          "Jose Aguilera-Toste",
+          "Vinayak Lahiri"
+        ],
+        "pdf_url": "https://arxiv.org/pdf/2511.08571v1",
+        "url": "https://arxiv.org/abs/2511.08571v1",
+        "doi": null,
+        "abstract": "We test whether simple, interpretable state variables-trend and momentum-can generate durable out-of-sample alpha in one of the world's most liquid assets, gold. Using a rolling 10-year training and 6-month testing walk-forward from 2015 to 2025 (2,793 trading days), we convert a smoothed trend-momentum regime signal into volatility-targeted, friction-aware positions through fractional, impact-adjusted Kelly sizing and ATR-based exits. Out of sample, the strategy delivers a Sharpe ratio of 2.88 and a maximum drawdown of 0.52 percent, net of 0.7 basis-point linear cost and a square-root impact term (gamma = 0.02). A regression on spot-gold returns yields a 43 percent annualized return (CAGR approximately 43 percent) and a 37 percent alpha (Sharpe = 2.88, IR = 2.09) at a 15 percent volatility target with beta approximately 0.03, confirming benchmark-neutral performance. Bootstrap confidence intervals ([2.49, 3.27]) and SPA tests (p = 0.000) confirm statistical significance and robustness to latency, reversal, and cost stress. We conclude that forecast-to-fill engineering-linking transparent signals to executable trades with explicit risk, cost, and impact control-can transform modest predictability into allocator-grade, billion-dollar-scalable alpha."
+      },
+      {
+        "source_db": "arXiv",
+        "subtopic": "index_futures_mes_mnq_volatility_regime_modeling",
+        "id": "1910.08628v2",
+        "title": "Sector Neutral Portfolios: Long memory motifs persistence in market structure dynamics",
+        "published": "2019-10-17T10:23:41Z",
+        "authors": [
+          "Jeremy Turiel",
+          "Tomaso Aste"
+        ],
+        "pdf_url": "https://arxiv.org/pdf/1910.08628v2",
+        "url": "https://arxiv.org/abs/1910.08628v2",
+        "doi": "10.1007/978-3-030-36683-4_46",
+        "abstract": "We study soft persistence (existence in subsequent temporal layers of motifs from the initial layer) of motif structures in Triangulated Maximally Filtered Graphs (TMFG) generated from time-varying Kendall correlation matrices computed from stock prices log-returns over rolling windows with exponential smoothing. We observe long-memory processes in these structures in the form of power law decays in the number of persistent motifs. The decays then transition to a plateau regime with a power-law decay with smaller exponent. We demonstrate that identifying persistent motifs allows for forecasting and applications to portfolio diversification. Balanced portfolios are often constructed from the analysis of historic correlations, however not all past correlations are persistently reflected into the future. Sector neutrality has also been a central theme in portfolio diversification and systemic risk. We present an unsupervised technique to identify persistently correlated sets of stocks. These are empirically found to identify sectors driven by strong fundamentals. Applications of these findings are tested in two distinct ways on four different markets, resulting in significant reduction in portfolio volatility. A persistence-based measure for portfolio allocation is proposed and shown to outperform volatility weighting when tested out of sample."
+      },
+      {
+        "source_db": "arXiv",
+        "subtopic": "index_futures_mes_mnq_volatility_regime_modeling",
+        "id": "2512.15739v1",
+        "title": "Bayesian Modeling for Uncertainty Management in Financial Risk Forecasting and Compliance",
+        "published": "2025-12-06T23:00:19Z",
+        "authors": [
+          "Sharif Al Mamun",
+          "Rakib Hossain",
+          "Md. Jobayer Rahman",
+          "Malay Kumar Devnath",
+          "Farhana Afroz",
+          "Lisan Al Amin"
+        ],
+        "pdf_url": "https://arxiv.org/pdf/2512.15739v1",
+        "url": "https://arxiv.org/abs/2512.15739v1",
+        "doi": null,
+        "abstract": "A Bayesian analytics framework that precisely quantifies uncertainty offers a significant advance for financial risk management. We develop an integrated approach that consistently enhances the handling of risk in market volatility forecasting, fraud detection, and compliance monitoring. Our probabilistic, interpretable models deliver reliable results: We evaluate the performance of one-day-ahead 95% Value-at-Risk (VaR) forecasts on daily S&P 500 returns, with a training period from 2000 to 2019 and an out-of-sample test period spanning 2020 to 2024. Formal tests of unconditional (Kupiec) and conditional (Christoffersen) coverage reveal that an LSTM baseline achieves near-nominal calibration. In contrast, a GARCH(1,1) model with Student-t innovations underestimates tail risk. Our proposed discount-factor DLM model produces a slightly liberal VaR estimate, with evidence of clustered violations. Bayesian logistic regression improves recall and AUC-ROC for fraud detection, and a hierarchical Beta state-space model provides transparent and adaptive compliance risk assessment. The pipeline is distinguished by precise uncertainty quantification, interpretability, and GPU-accelerated analysis, delivering up to 50x speedup. Remaining challenges include sparse fraud data and proxy compliance labels, but the framework enables actionable risk insights. Future expansion will extend feature sets, explore regime-switching priors, and enhance scalable inference."
+      }
+    ]
+  }
+}
