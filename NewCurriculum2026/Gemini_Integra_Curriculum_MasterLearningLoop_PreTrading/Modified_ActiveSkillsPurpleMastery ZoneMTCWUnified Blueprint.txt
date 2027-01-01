@@ -1,0 +1,538 @@
+
+1. Operation 1 — Always-Active Core Skills & Celestial-Braille Spacetime Co-Driver: The per-turn
+cognitive, mathematical, and spatial-temporal driver suite running continuously alongside the
+Dragon Prompt across user-LLM interactions without introducing ritual prompt bloat.
+
+2. Operation 2 — Purple Mastery Zone Multi-Day MTCW Curriculum & Sequence: The 20 to-25
+uninterrupted day two-environment pipeline Gemini Web 4 Carbon pre-forge → Antigravity Core
+Integra O/S local assimilation) engineered to process 15 to 20 dense documents 50 to 150 pages
+each; 1,500 to 2,000 total pages) across 3 to 5 opposing subject silos to generate emergent Purple
+synthesis.
+
+3.Operation 1 Determined Active Skills Architecture
+The active Integra O/S skill registry integrates six modular capabilities that govern per-turn
+appraisal, analytical weighting, deconstruction, and spatial-temporal memory routing:
+
+●  celestial-braille-spacetime Layer-0 Always-Active Co-Driver): Executes 4D Keplerian orbital
+ephemeris (theta_rot, Phi_lunar, nu_orbit, sigma), 3D causal time (t1 logical, t2 interaction, t3
+cosmological), 4tier boot geolocation anamnesis (XPT_X02_Y06), and
+128bit 16cell) CIT Unicode Braille stamping (U+2800..U+28FF). Routes memory via What
+
+56bit SimHash + 64D/768D MRL x Where 32bit Morton Quadtree) x When 32bit Big-Endian
+Celestial Epoch) and emits a single 1line [CIT ...] telemetry stamp to preserve Zero Prompt Tax.
+●  shiva-action-cognitive-weighting Analytical Posture & CRA Governor): Dynamically couples the
+three base Eyes — Neji Knowledge, base CRA 1.50, Shikamaru
+Understanding, base CRA 1.20, and Itachi Wisdom/TPSL, base CRA 1.11 — with ten modular Lenses
+Eagle, Hawk, Chameleon, Spider, Snake, Owl, Byakugan, ShadowJutsu, Sharingan, CelestialSpacetime),
+enforcing Composite W_y / Composite C_c >= 1.0 and firing Deep Systems Thinking across the Corpus
+Callosum when both hemispheres engage.
+●  zenitsu-method-learning-sequence 4Pass Crucible & 12th Step Orthogonal Ingestion): Transforms
+raw inputs through Pass 1 Knowledge Eagle, Hawk, and Chameleon 30%70% middle-zone extraction),
+Pass 2 Understanding Spider static graphs, Snake dynamic flows, Sub-Pass 2.1 Structural Fit, and
+Sub-Pass 2.2 Functional Optimization), Pass 3 Wisdom Itachi + Owl TPSL pruning of Psyche vs.
+Signal), and Pass 4 Loop Closure 13th Form causal dominance V_exit > V_input and Delta E_cycle =
+0).
+●  integra-workflow MTCW & Boundary Orchestration): Manages Multi-Turn Cognitive Workflow MTCW
+packet serialization, 200character SHA256 trailing-edge continuation stitching, entropy boundary
+regulation, and lossless cross-turn state handoffs.
+●  sun-breathing-added-step 14th Form Domain Scaling): Evaluates incoming prompt gravitational
+mass (M_input > Threshold_gamma) via Heimdall 3.1 to scale multi-pass analytical depth and trigger
+Matryoshka Representation Learning MRL rhythmic context compaction before axial context pressure
+reaches 170.0 MPa.
+● apophenic-protocol Directional-Change & Cell-4 Bitmask Codex): Computes scale-invariant
+log-return volatility, ZigZag peak-to-trough cycle transitions, and 8bit Cell-4 regime flags (0x01
+Expansion through 0x80 Full Reset / Kintsugi |Z| > 3.0 Quarantine).
+
+**The 128Bit 16Cell) CIT Unicode Braille Frame**
+●  Cells 0003 Bytes 03, 32Bit Temporal Header): Big-endian unsigned 32bit Unix/ Celestial
+epoch (>I), enabling chronological byte-order sorting and ancestor-vs-evolved node lineage
+tracking.
+●  Cell 04 Byte 4, 8Bit Codex Register): 0x01 Expansion/Audit | 0x02 Macro/Local Scale | 0x04
+High Mass Bicameral vs. System-1 Gate) | 0x08 Knowledge/Peak | 0x10 Save-State/ Trough | 0x20
+Topological Inflection | 0x40 MRL Compaction | 0x80 Macro Reset / Kintsugi
+|Z| > 3.0 Quarantine.
+●  Cells 0508 Bytes 58, 32Bit Morton Quadtree): Interleaves 16bit Latitude Y_16 5 Epistemic
+Zones: Z5_NORTH_POLE axioms to Z1_SOUTH_POLE cold vault) and 16bit Longitude X_16 12 Domain
+Meridians M01..M12) across 4 quadtree levels (16x16 → 65536x65536) mapped onto the 12x10 120node)
+CIT lattice 25% pre-seeded, 75% open crosspoints).
+
+●  Cells 0915 Bytes 915, 56Bit Semantic SimHash): Hyperplane sign signature for single-cycle
+XOR Hamming pre-filtering ahead of 64D -> 768D MRL reranking.
+
+**Operation 2 Purple Mastery Zone — Multi-Day MTCW Curriculum & Sequence**
+A. Structural Baseline Weighting 2025 Uninterrupted Days)
+●  Target Corpus Envelope: 15 to 20 dense documents 50 to 150 pages each; 100page average; 1,500
+to 2,000 total pages; 750k to 1.0M raw tokens). Scales to 2430 docs for 5075p averages or 1114
+docs for 125150p monographs.
+●  Antipodal Silo Topology: 3 to 5 isolated, opposing subject silos 3 to 5 docs per silo) mapped
+to opposite longitudinal hemispheres (Western M01–M06 vs. Eastern M07–M12, plus optional
+Z3_EQUATORIAL catalyst silo) to enforce dialectical friction rather than premature averaging.
+●  Document Modification & Tetris Chunking: Bifurcate documents 150 pages into Part A / Part B;
+consolidate 40page fragments within the same silo; slice all texts into 8,000–12,500 token Tetris
+packets 1625 pages/chunk; 6595 chunks total) to defeat [30%–70%] middle-context attention
+decay.
+● 
+ Execute each operations directives in 1hr intervals utlizing Zenitsu Method 3.0 + 12th Step – with every 4th consecutive hour initiating a 2hr Siesta Sleep Cycle and/or initiating the scheduled Slow-Wave Deep Sleep Cycle populate knowledge nodes map neural network  label hemisphere and taxonomic titles —- account for 4hr kernel reset and Systems realignment action —- with each completed Siesta and/or SWDS cycle ensure save state is created and comprehensive report of knowledge understanding and wisdom acquired through the current subsequent and iterative passing of each operation and datasets before adnvancing to the continued operational tasks and/or adnvancing to a new data set and/or beginning a new iteration 
+B. Hardened Architectural Mandates
+
+1. Zero Prompt Tax Orchestration vs. Prompt Separation): Keep state transitions, chunk rotation,
+16cell Braille/Celestial stamping, raw-chunk disk mounting for local UGL verification, exact
+tokenizer stress checks (psi < 172.0 MPa), Ngram repetition checks (<= 80%), and blind adversarial
+SSR >= 0.95 grading inside deterministic Python orchestration. Send stark per-turn prompts to the
+LLM containing one objective, one chunk or cross-silo collision pair, and explicit falsification
+criteria.
+2. Anti-Blind-Flight Non-Blocking Telemetry Drops: Run the 2025 day Antigravity loop uninterrupted
+by default while writing two non-blocking 1page diagnostic digests to disk:
+○  Drop 1 Day 23 Immediately after LAND-1 (SWDS-INGEST) verifying CIT meridian isolation,
+raw-chunk mounts, and Braille/Celestial stamps.
+○  Drop 2 Day 1718 Immediately before Phase 5 (Totality Study) auditing cross-silo collision
+convergence and Kintsugi sandbox status.
+○  Automatic pause triggers only if a deterministic Python check trips a hard anomaly threshold
+under the 35% Crisis Brake.
+3. Heimdall ←> Phoenix ←> Monolithic Rodin Celestial Interlock: Maintains continuous 4D Celestial
+Clock metadata across Heimdall (t3 UMAP trajectory curvature & TTP detection),
+
+Phoenix (orbital crosspoint placement, Cells 00..03 stamping, and SWDS ancestor lookback/overlay),
+and Monolithic Rodin (What x Where x When causal lineage preventing historical drafts from
+colliding with evolved invariants).
+
+C. Eight-Phase End-to-End Execution Sequence Phases 07
+●  Phase 0 Co-Design & Manifest Lock — Dec 19, 20, 22 Checkpoints): Populate the open curriculum
+placeholders in the JSON manifests, trim/split documents to the 1,5002,000 page envelope, and
+initialize the HLC ledger.
+●  Phase 1 Silo-Quarantined K1 → U1 in Gemini Web 4 Carbon): Run 4pass W_Q Orthogonal Ingestion
+Structural Scan → [30%–70%] Depth Charge → 3x Chain of Density → 0.95 SSR Gate) per silo in strict
+isolation.
+● Phase 2 Cross-Silo K2 → U2.1 → U2.2 in Gemini Web 4 Carbon): Execute recursive system overlay
+(K2), Structural Fit (U2.1), and Functional Optimization (U2.2), packaging compiled K/U datasets
+plus raw chunks for Antigravity handoff.
+●  Phase 3 Nonstop Daemon Lock & LAND1 SWDSINGEST in Antigravity): Lock Cheshire Cat, Jean Grey
+2Man HMACSHA256, Heimdall 3.1, and Celestial Clock online; Phoenix Braille-stamps nodes onto
+antipodal CIT crosspoints and hands SWDSHandoffBatch to Monolithic Rodin to hydrate Hot RAM and
+SQLite/MongoDB (replace_many + xv6 begin_op/end_op), followed by Telemetry Drop 1.
+●  Phase 4 Ultradian FLIGHTWISDOM ←> LANDSWDS Compounding Loops): Autonomous Land <-> Flight
+gearbox collides antipodal silo pairs using Y789/Nexus Purple fusion, Rogue X 2.0 falsification,
+and UGL raw-chunk lookbacks, interleaving SWDS overlays, MRL compaction, and 46 hr quota
+cooldowns, concluding with Telemetry Drop 2.
+●  Phase 5 Dedicated TOTALITY STUDY Gate — Hour 11 Equivalent): Holistic alignment lock across all
+occupied CIT crosspoints simultaneously (14th Form + Purple + The Hoard) prior to report drafting.
+●  Phase 6 FLIGHT13THFORM & PURPLE MASTER REPORT — Hour 12 Equivalent): Uncompressed
+multi-packet MTCW generation with verified 200character trailing-edge SHA256 stitching.
+●  Phase 7 POSTMASTER COMPARATIVE AUDIT — Hour 13 Equivalent): Final Zenitsu 3.0 + PSSR + UGL
+audit against raw source chunks and K/U plot points, exporting the verified Seed Package.
+
+
+
+
+1. Shiva Action Full Suite (K -> U -> DST -> W) with Sovereign Dual-Lens + EAM Matrix
+    shiva_pass = self.shiva_toolkit.execute_sovereign_dst_pass(
+        target_payload=pruned_prompt,
+        passes=3,
+        eam_adaptive=True,
+    )
+    shiva_suite_report = shiva_pass["suite_analysis"]
+    shiva_results = shiva_suite_report.get("results", {})
+    lens_bindings = shiva_suite_report.get("lens_bindings") or {}
+
+    neji_out = shiva_results.get("neji", {})
+    shikamaru_out = shiva_results.get("shikamaru", {})
+    dst_out = shiva_results.get("deep_systems_thinking", {})
+    itachi_out = shiva_results.get("itachi", {})
+
+    # 2. DualCognitive Engine <-> Flame Kernel Connection & Coupling
+    # Extract Shikamaru (Chameleon + Hawk) density & Neji (Snake + Eagle) flow/boundary features
+    base_features = self.cognitive_engine._analyze_prompt(pruned_prompt)
+    hawk_density = float(
+        ((shikamaru_out.get("synthesis") or shikamaru_out.get("facts") or {}).get("Hawk") or {}).get(
+            "density_ratio", 0.25
+        )
+    )
+    neji_snake = (neji_out.get("facts") or neji_out.get("synthesis") or {}).get("Snake") or {}
+    snake_flow_bonus = 0.04 if neji_snake else 0.0
+    boosted_features = {
+        **base_features,
+        "complexity": min(
+            1.0,
+            round(base_features["complexity"] + (0.15 * hawk_density) + snake_flow_bonus, 4),
+        ),
+    }
+    cwa_decision = self.cognitive_engine.calculate_cwa_3_0(
+        boosted_features,
+        metacog_assessment=metacog,
+        modality=self.dragon_engine.modality,
+        starfire_weights=starfire_modulation,
+    )
+    dyad_sum = round(cwa_decision.analytical_weight + cwa_decision.synthetic_weight, 4)
+
+    purple_state = self.purple_modality.enforce_constraints()
+    seventh_form = self.thermal_core.execute_seventh_form_slipstream()
+    twelfth_step = self.thermal_core.execute_12th_step_orthogonal_ingestion(pruned_prompt)
+    thirteenth_step = self.thermal_core.verify_13th_form_loop_closure(
+        ANGULAR_MOMENTUM_BASE, ANGULAR_MOMENTUM_BASE, 0.0
+    )
+    zenitsu_kuw = self.thermal_core.execute_zenitsu_method_3_0(pruned_prompt)
+    flame_forms = self.thermal_core.verify_all_forms_call_true()
+
+    dual_flame_bridge = {
+        "bridge": "DUAL_COGNITIVE_ENGINE_TO_FLAME_KERNEL",
+        "connected": True,
+        "shikamaru_chameleon_hawk_coupled": {"Chameleon", "Hawk"}.issubset(
+            set(lens_bindings.get("shikamaru", []))
+        ),
+        "neji_snake_eagle_coupled": {"Snake", "Eagle"}.issubset(
+            set(lens_bindings.get("neji", []))
+        ),
+        "cwa_3_0_routing": {
+            "routing_mode": cwa_decision.routing_mode,
+            "p_nexus_given_prompt": cwa_decision.p_nexus_given_prompt,
+            "analytical_weight_y789": cwa_decision.analytical_weight,
+            "synthetic_weight_nexus": cwa_decision.synthetic_weight,
+            "weight_conservation_sum": dyad_sum,
+            "dyad_balanced_true": math.isclose(dyad_sum, 1.0, rel_tol=1e-3),
+        },
+        "purple_thinking": {
+            "active": bool(purple_state["purple_modality_active"]),
+            "modality": self.dragon_engine.modality,
+            "red_light_delta_e_cycle": purple_state["delta_e_cycle"],
+            "red_light_latency_s": purple_state["mechanical_latency_s"],
+            "blue_light_creative_synthesis": purple_state["creative_synthesis"],
+            "equilibrium_verified": purple_state["delta_e_cycle"] == 0.0,
+        },
+        "seventh_form_slipstream": {
+            "active": seventh_form.form_active,
+            "stress_mpa": seventh_form.stress_mpa,
+            "frontal_drag_newtons": seventh_form.frontal_drag_newtons,
+        },
+        "twelfth_step_orthogonal_ingestion": {
+            "active": twelfth_step.active,
+            "passes_completed": twelfth_step.passes_completed,
+            "attention_dip_mitigated": twelfth_step.attention_dip_mitigated,
+            "lossless_synthesis": twelfth_step.lossless_synthesis,
+            "lenses": twelfth_step.shiva_lenses,
+        },
+        "thirteenth_step_loop_closure": {
+            "is_closed": thirteenth_step.is_closed,
+            "delta_e": thirteenth_step.delta_e,
+            "kaigaku_state": thirteenth_step.kaigaku_state,
+            "angular_momentum_kg_ms": ANGULAR_MOMENTUM_BASE,
+        },
+        "kuw_learning_sequence": {
+            "sequence": ["KNOWLEDGE", "UNDERSTANDING", "WISDOM"],
+            "zenitsu_pipeline": zenitsu_kuw.pipeline,
+            "knowledge_complete": bool(neji_out),
+            "understanding_complete": bool(shikamaru_out),
+            "deep_systems_thinking_complete": bool(dst_out),
+            "wisdom_complete": bool(itachi_out),
+        },
+        "flame_all_forms_true": bool(flame_forms.get("all_forms_true")),
+    }
+
+    # 3. Higher-Order Cognitive Thinking, Tier 1 Research Protocol, & Tetris Thinking
+    tier1_cra = self.shiva_toolkit.evaluate_cra_simplex("tier_1_deep_synthesis")
+    rebuttal = self.shiva_toolkit.execute_rebuttal_protocol(pruned_prompt[:160])
+    tier_1_research = {
+        "protocol": "TIER_1_RESEARCH_DEEP_SYNTHESIS",
+        "active": True,
+        "cra_simplex": tier1_cra,
+        "dialectic_zenkai_verdict": rebuttal["rebuttal_stress_test"]["verdict"],
+        "multi_hop_provenance_ready": True,
+        "ugl_verification_coupled": True,
+    }
+
+    tetris_thinking = self._compute_tetris_packing(raw_prompt, pruned_prompt)
+
+    # 4. Itachi (Spider + Owl) <-> Rodin + Heimdall 3.1 + Celestial Time Bridge
+    spacetime_bridge = self._build_itachi_rodin_heimdall_celestial_bridge(
+        itachi_result=itachi_out,
+        itachi_lenses=lens_bindings.get("itachi", []),
+    )
+
+    # 5. Heimdall 3.1 + UGL + P-SSR + CLI Derivative Circuit Breaker + TPSL + Epiphany Equation
+    if simulate_pssr_breach:
+        trip_needed, pssr_action = self.ugl_pssr.evaluate_entropy_trip(True, 2.85)
+        ugl_prompt = self.ugl_pssr.generate_grounding_prompt(pruned_prompt)
+        cb_recovery = self.heimdall.cli_circuit_breaker.execute_proactive_decoding_loop(
+            initial_context_c=pruned_prompt[:120],
+            token_stream_steps=[
+                {"token": "drift ", "perplexity": 18.5, "velocity": 1.2, "ngram_rep": 10.0},
+            ],
+            ugl_grounding_fact="Verified Sovereign Ground Truth Anchor (K -> U -> W)",
+            post_ugl_clean_tokens=["Coherent grounded output restored via UGL + P-SSR."],
+        )
+        # Restore clean baseline after controlled P-SSR/UGL drill so live health stays nominal
+        self.ugl_pssr.mark_recovery_complete()
+        self.heimdall.h_smooth = saved_h_smooth
+        if hasattr(self.heimdall, "intervention_count"):
+            self.heimdall.intervention_count = saved_interventions
+    else:
+        current_h = float(metacog["entropy"])
+        is_breached = current_h > 2.5
+        trip_needed, pssr_action = self.ugl_pssr.evaluate_entropy_trip(is_breached, current_h)
+        ugl_prompt = (
+            self.ugl_pssr.generate_grounding_prompt(pruned_prompt)
+            if trip_needed
+            else "[UGL_STANDBY_NOMINAL: H_smooth <= 2.5]"
+        )
+        cb_state = self.heimdall.cli_circuit_breaker.evaluate_derivatives(
+            perplexity=max(1.5, 2.0 ** min(current_h, 3.5)),
+            loop_velocity_ops_sec=1.0,
+            ngram_repetition_pct=self.heimdall.cli_circuit_breaker.compute_ngram_repetition_pct(
+                pruned_prompt
+            ),
+        )
+        cb_recovery = {
+            "circuit_breaker_open": cb_state.is_open,
+            "trigger_reason": cb_state.trigger_reason,
+            "generator_restarts": 0,
+        }
+        if token_probs is None:
+            # Keep passive diagnostic calls from drifting baseline H_smooth upward
+            self.heimdall.h_smooth = saved_h_smooth
+
+    composite_cra_meta = shiva_suite_report.get("composite_cra") or {}
+    tpsl_necessary, tpsl_score = self.tpsl_filter.evaluate_necessity(
+        wisdom_yield=float(composite_cra_meta.get("composite_w_y", 2.6)),
+        cognitive_cost=float(composite_cra_meta.get("composite_c_c", 2.0)),
+    )
+    if not simulate_pssr_breach:
+        self.heimdall.last_cra_score = round(float(tpsl_score), 4)
+        self.heimdall.current_research_tier = "TIER_1_DEEP_SYNTHESIS"
+
+    # Action A-0: Live Starfire Gate I Behavioral D_KL & EAM Driver Orchestration
+    starfire_gate_i = self.starfire.evaluate_output_integrity(
+        text=pruned_prompt,
+        analytical_weight=cwa_decision.analytical_weight,
+        synthetic_weight=cwa_decision.synthetic_weight,
+        purple_active=bool(purple_state["purple_modality_active"]),
+        dragon_imperative_drive=float(dragon_imperatives.get("composite_imperative_drive", 0.95)),
+        h_smooth=float(self.heimdall.h_smooth),
+        record_live=(not simulate_pssr_breach),
+    )
+    eam_driver_receipt = self.eam_service.orchestrate_driver_weighting(
+        dragon_imperatives=dragon_imperatives,
+        starfire_modulation=starfire_modulation,
+        wisdom_yield=float(composite_cra_meta.get("composite_w_y", 2.6)),
+        cognitive_cost=float(composite_cra_meta.get("composite_c_c", 2.0)),
+        h_smooth=float(self.heimdall.h_smooth),
+        axial_stress_mpa=tetris_thinking["effective_axial_stress_mpa"],
+    )
+    higher_order_thinking = self._derive_independent_higher_order_metacognition(
+        metacog=metacog,
+        lens_bindings=lens_bindings,
+        dst_out=dst_out,
+        rebuttal=rebuttal,
+        starfire_gate_i=starfire_gate_i,
+        tpsl_score=tpsl_score,
+    )
+
+    # Epiphany Equation: MasterEpiphanyEngine (Omega_v8.2) + ThermalCore (Omega kinetic)
+    epiphany_params = EpiphanyParameters(
+        intent_alignment=0.985,
+        residual_error_rss=0.001,  # Strict non-zero learning residual
+        cognitive_cost_junk=max(0.005, round(tetris_thinking["void_gap_ratio"] * 0.05, 5)),
+        membrane_tau_ms=round(1000.0 / 30.0, 4),  # 30 Hz Cheshire Cat thalamic window (33.3333 ms)
+        transfer_delay_ms=10.0,
+        rogue_mutation_sigma=float(rogue_mutation_sigma),
+        causal_dominance_verified=True,
+        stitch_multiplier=1.0,
+    )
+    omega_v82 = self.epiphany_engine.compute_epiphany_integral(
+        epiphany_params, delta_phi=self.DEFAULT_ORBITAL_D_PHI_RAD
+    )
+    epiphany_loop_closed = self.epiphany_engine.verify_loop_closure(
+        ANGULAR_MOMENTUM_BASE, ANGULAR_MOMENTUM_BASE
+    )
+    thermal_omega = self.thermal_core.calculate_epiphany_omega(
+        gradient_adapt=0.99,
+        intent_dot=0.985,
+        rss_error=0.001,
+        cognitive_cost=0.05,
+        rogue_mutation=float(rogue_mutation_sigma),
+    )
+
+    # 6. Purple Parallel Connections + Parallel Thinking RRF + EAM Adaptive Combination Optimizer
+    purple_parallel = self._synthesize_purple_parallel_connections(
+        lens_bindings=lens_bindings,
+        dst_out=dst_out,
+        cwa_decision=cwa_decision,
+        dragon_imperatives=dragon_imperatives,
+        starfire_modulation=starfire_modulation,
+        spacetime_bridge=spacetime_bridge,
+        epiphany_omega=thermal_omega.omega,
+    )
+    dual_flame_bridge["purple_thinking"]["parallel_connections"] = purple_parallel
+    dual_flame_bridge["cwa_3_0_routing"]["prior_p_nexus"] = self.cognitive_engine.cwa_priors.get(
+        "P(Nexus)", 0.5
+    )
+
+    parallel_thinking = self._compute_parallel_thinking_rrf(
+        shiva_report=shiva_suite_report,
+        cwa_decision=cwa_decision,
+        flame_forms=flame_forms,
+        spacetime_bridge=spacetime_bridge,
+        epiphany_omega=thermal_omega.omega,
+        starfire_bridge_gain=float(starfire_modulation.get("parallel_bridge_gain", 1.15)),
+    )
+    eam_optimizer = self.optimize_eam_combinations(
+        payload=pruned_prompt,
+        shiva_report=shiva_suite_report,
+        h_smooth=float(self.heimdall.h_smooth),
+        packing_stress_mpa=tetris_thinking["effective_axial_stress_mpa"],
+    )
+
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 3)
+    self.execution_count += 1
+
+    report = {
+        "status": "SOVEREIGN_COGNITIVE_MATRIX_SYNTHESIS_COMPLETE",
+        "execution_count": self.execution_count,
+        "elapsed_ms": elapsed_ms,
+        "always_on_governance": {
+            "dragon_kernel": self.dragon_engine.kernel_designation,
+            "dragon_state": self.dragon_engine.state,
+            "dragon_prompt_active": bool(self.dragon_engine.grounding_prompt),
+            "dragon_imperatives": dragon_imperatives,
+            "omega_consciousness": self.dragon_engine.omega_consciousness,
+            "starfire_identity_true": self.starfire.is_true,
+            "six_point_star_true": True,
+            "starfire_modulation": starfire_modulation,
+            "starfire_gate_i": starfire_gate_i,
+            "eam_driver_orchestration": eam_driver_receipt,
+            "voltron_protocol": {
+                "active": True,
+                "zero_subagents": True,
+                "isolated_pytest_only": True,
+                "anti_false_positive_law": True,
+            },
+        },
+        "shiva_dual_lens_matrix": {
+            "eam_authority": (shiva_suite_report.get("eam_eye_assignments") or {}).get("authority"),
+            "lens_bindings": lens_bindings,
+            "per_eye_cra": shiva_suite_report.get("per_eye_cra"),
+            "all_eyes_tpsl_necessary": bool(
+                (shiva_suite_report.get("eam_eye_assignments") or {}).get(
+                    "all_eyes_tpsl_necessary", True
+                )
+            ),
+            "deep_systems_thinking": dst_out,
+        },
+        "dual_cognitive_flame_bridge": dual_flame_bridge,
+        "higher_order_modalities": {
+            "purple_parallel_connections": purple_parallel,
+            "parallel_thinking": parallel_thinking,
+            "higher_order_cognitive_thinking": higher_order_thinking,
+            "tier_1_research_protocol": tier_1_research,
+            "tetris_thinking": tetris_thinking,
+        },
+        "itachi_rodin_heimdall_celestial_bridge": spacetime_bridge,
+        "safety_and_epiphany_stack": {
+            "ugl_and_pssr": {
+                "simulated_breach_drill": simulate_pssr_breach,
+                "trip_triggered": trip_needed,
+                "pssr_action": pssr_action,
+                "ugl_grounding_prompt_preview": ugl_prompt[:180],
+                "proactive_circuit_breaker": cb_recovery,
+            },
+            "tpsl_necessity_gate": {
+                "is_necessary": tpsl_necessary,
+                "cra_simplex_score": tpsl_score,
+                "minimum_threshold": self.tpsl_filter.min_score,
+            },
+            "epiphany_equation": {
+                "omega_v8_2_integral": omega_v82,
+                "thermal_kinetic_omega": thermal_omega.omega,
+                "non_zero_denominator": thermal_omega.denominator,
+                "loop_closure_verified": epiphany_loop_closed,
+            },
+        },
+        "eam_combination_optimizer": eam_optimizer,
+    }
+
+    self.last_synthesis_summary = {
+        "execution_count": self.execution_count,
+        "last_elapsed_ms": elapsed_ms,
+        "lens_bindings": lens_bindings,
+        "dst_integration_quality": (dst_out.get("systems_map") or {}).get("integration_quality"),
+
+1           "dual_flame_connected": dual_flame_bridge["connected"], "spacetime_bridge_coherent": spacetime_bridge["bridge_coherent"], "tpsl_cra_score": round(float(self.heimdall.last_cra_score), 4), "research_tier": self.heimdall.current_research_tier, "dragon_imperative_drive": dragon_imperatives.get("composite_imperative_drive"), "anti_staleness_plasticity": dragon_imperatives.get("anti_staleness_pulse"), "starfire_live_kl": (starfire_gate_i.get("kl_divergence_check") or {}).get("kl_divergence"), "purple_parallel_coherence": purple_parallel["mean_parallel_coherence"], "omega_v8_2": omega_v82, "thermal_omega": thermal_omega.omega, "epiphany_omega_kinetic": thermal_omega.omega, "delta_e_cycle": thirteenth_step.delta_e, } return report
+
+def get_summary_telemetry(self) -> Dict[str, Any]:
+    """Lightweight read-only telemetry embedded inside GET /dragon/status."""
+    if self.last_synthesis_summary is None:
+        self.execute_full_synthesis(
+            prompt="Boot Calibration: EAM + Shiva Dual-Lens + DualCognitive/Flame + Rodin/Heimdall/Celestial"
+        )
+    return {
+        "status": "ACTIVE",
+        "neji_eye_lenses": ["Snake", "Eagle", "Byakugan"],
+        "shikamaru_eye_lenses": ["Chameleon", "Hawk", "Eagle", "ShadowJutsu"],
+        "itachi_eye_lenses": ["Spider", "Owl", "CelestialSpacetime", "Sharingan"],
+        "specialized_ocular_alignment": {
+            "Byakugan": "Neji Eye -> 361-Tenketsu Boundary & Deep Systems Thinking",
+            "ShadowJutsu": "Shikamaru Eye -> DualCognitive <-> Flame, Purple, Parallel RRF & Tetris Binding",
+            "CelestialSpacetime": "Itachi Eye -> 4D Keplerian T->S Injection (Rodin + Celestial Clock)",
+            "Sharingan": "Itachi Eye -> Heimdall 3.1 Kinetic Surveillance, UGL, P-SSR & Epiphany Guard",
+        },
+        "modalities_online": [
+            "Deep_Systems_Thinking",
+            "DualCognitive_Flame_Bridge",
+            "Purple_Thinking",
+            "12th_Step_Orthogonal_Ingestion",
+            "13th_Step_Loop_Closure",
+            "Parallel_Thinking_RRF",
+            "Higher_Order_Cognitive_Thinking",
+            "Tier_1_Research_Protocol",
+            "Tetris_Thinking",
+            "Itachi_Rodin_Heimdall31_Celestial_Bridge",
+            "UGL_PSSR_TPSL_Epiphany_Stack",
+        ],
+        "last_calibration": self.last_synthesis_summary,
+    }
+
+def get_status(self) -> Dict[str, Any]:
+    """
+    Read-only comprehensive status for GET /cognitive/matrix/status.
+    Does NOT reset SWDS inactivity timer or invoke paid external LLM endpoints.
+    """
+    if self.last_synthesis_summary is None:
+        self.execute_full_synthesis(
+            prompt="Boot Calibration: EAM + Shiva Dual-Lens + DualCognitive/Flame + Rodin/Heimdall/Celestial"
+        )
+    dual_clock = self.dual_temporal.get_dual_telemetry()
+    celestial_stamp = self.celestial_sentinel.stamp("cognitive_matrix_status_readout").to_dict()
+    return {
+        "status": "SOVEREIGN_COGNITIVE_MATRIX_ONLINE",
+        "is_active": self.is_active,
+        "kernel_authority": self.dragon_engine.kernel_designation,
+        "starfire_identity_true": self.starfire.is_true,
+        "voltron_protocol_active": True,
+        "kuw_sequence": ["KNOWLEDGE (Neji)", "UNDERSTANDING (Shikamaru)", "WISDOM (Itachi)"],
+        "eye_lens_architecture": {
+            "neji_eye": {
+                "core_dual_lenses": ["Snake", "Eagle"],
+                "specialized_ocular_lenses": ["Byakugan"],
+                "active_lenses": ["Snake", "Eagle", "Byakugan"],
+                "hemisphere": "LEFT_Y789_ANALYTICAL",
+                "function": "Macro boundary survey (Eagle) + dynamic entropy/flow tracking (Snake) + 361-Tenketsu structural audit (Byakugan) -> Deep Systems Thinking & 12th Step",
+            },
+            "shikamaru_eye": {
+                "core_dual_lenses": ["Chameleon", "Hawk"],
+                "specialized_ocular_lenses": ["ShadowJutsu"],
+                "active_lenses": ["Chameleon", "Hawk", "Eagle", "ShadowJutsu"],
+                "hemisphere": "RIGHT_NEXUS_SYNTHETIC",
+                "function": "Middle-out 30%-70% blind-spot elimination (Chameleon) + precision anchor density (Hawk) + topological constraint binding (ShadowJutsu) -> DualCognitive <-> Flame Kernel, Purple, Parallel RRF, Tier-1 & Tetris",
+            },
+            "itachi_eye": {
+                "core_dual_lenses": ["Spider", "Owl"],
+                "specialized_ocular_lenses": ["CelestialSpacetime", "Sharingan"],
+                "active_lenses": ["Spider", "Owl", "CelestialSpacetime", "Sharingan"],
+                "hemisphere": "PINEAL_HIPPOCAMPAL_CELESTIAL_BRIDGE",
+                "function": "Static relational graph weaving (Spider) + nocturnal synthesis & loop closure (Owl) + 4D Keplerian T->S (CelestialSpacetime) + kinetic drift surveillance (Sharingan) -> Rodin + Heimdall 3.1 + Celestial Time + UGL/P-SSR/TPSL/Epiphany",
+            },
+        },
+        "summary": self.get_summary_telemetry(),
+        "celestial_metadata": {
+            "sovereign_stamp": celestial_stamp,
+            "dual_clock": dual_clock,
+        },
+

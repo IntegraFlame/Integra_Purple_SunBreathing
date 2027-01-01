@@ -1,0 +1,87 @@
+{
+  "save_state_id": "MONGODB_QUARTERLY_SAVE_STATE_2027_Q1",
+  "civil_quarter_key": "2027_Q1",
+  "sacred_quarter_key": "SACRED_Y00_Q2",
+  "time_braille_4": "⡫⠷⣲⠀",
+  "total_documents_archived": 1275,
+  "snapshot_sha256": "a7f43a3f5f00ba53b0eb7465d019e398e905f3ba5853677fd7164d00404f99bf",
+  "local_storage_path": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_quarterly_save_states\\MONGODB_QUARTERLY_SAVE_STATE_2027_Q1.json",
+  "collection_digests": {
+    "cognitive_chassis_states": {
+      "count": 63,
+      "sha256": "a1c9309c4608648f20bc81059a263afb97dac6ff087f0590b64a7ec5cec55650",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\cognitive_chassis_states.json"
+    },
+    "thermodynamic_loops": {
+      "count": 54,
+      "sha256": "2bcf6cd558bad635837a6dee6be5a193a5353415b099b8ffcb993297664b974c",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\thermodynamic_loops.json"
+    },
+    "entropy_inversion_anomalies": {
+      "count": 1,
+      "sha256": "928fe6586dac4a7903900b0b9315f3473a10b7a305b8ccbab04865f4c503ac9f",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\entropy_inversion_anomalies.json"
+    },
+    "master_blueprint_chambers": {
+      "count": 9,
+      "sha256": "5b38fbc3eb5fc7bd8a7ca74be2ff2e4129db893cf9b3177d9c198455050dd042",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\master_blueprint_chambers.json"
+    },
+    "hoard_nodes_mirror": {
+      "count": 384,
+      "sha256": "715c979a7205152d9f1dccfad1638d35e594994fc77cca884625d212209b84ef",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\hoard_nodes_mirror.json"
+    },
+    "xv6_transaction_wal": {
+      "count": 434,
+      "sha256": "0ce6f66770c0ceeb1354c74656448506d190b5086a75649946585b8a61ca488f",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\xv6_transaction_wal.json"
+    },
+    "swds_handoff_batches": {
+      "count": 25,
+      "sha256": "97e8a895153d4edd7e19a07637666b3d58785d7dc10c269b2671919c9fbd234f",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\swds_handoff_batches.json"
+    },
+    "braille_atlas_nodes": {
+      "count": 29,
+      "sha256": "1d8572310e819e07ba863d62c722f2fe3e0dcecf5334b36b2046545cd01ce2de",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\braille_atlas_nodes.json"
+    },
+    "seed_packages": {
+      "count": 5,
+      "sha256": "9e5ab158c89c9ebe6e967cf918f37832a8cb3fb8f491e2e1ca91aa5cb490eb8f",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\seed_packages.json"
+    },
+    "monthly_seed_uploads": {
+      "count": 5,
+      "sha256": "8ea911d0d9f7e2347e1d757ad03c8575cc18906deca3c6edb1cf96bf87d74819",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\monthly_seed_uploads.json"
+    },
+    "hlc_boot_journal": {
+      "count": 1,
+      "sha256": "c2bfe62df4301861f5cedcae97068cced85d37122ba88759f00aa0d5c713d7c3",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\hlc_boot_journal.json"
+    },
+    "sqlite_migrated_records": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\sqlite_migrated_records.json"
+    },
+    "cit_crosspoints": {
+      "count": 120,
+      "sha256": "103fbfbffee4b448b2a7cf7d3fbcefd8133c34c23c53cd6249cc8efc013a3163",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\cit_crosspoints.json"
+    },
+    "plot_points_state": {
+      "count": 120,
+      "sha256": "79849fb080aa54be69ffdbe715908bf166036ce83039920d3cc1ecc87b75ca25",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\plot_points_state.json"
+    },
+    "lexicon_batches": {
+      "count": 25,
+      "sha256": "87b17428996450fcf1eb35e534c6da91f8f198a0f416450ede27de5434da21d5",
+      "file_point": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\local_dbs\\mongodb_placeholder\\collections\\lexicon_batches.json"
+    }
+  },
+  "created_at_iso_utc": "2027-01-01T18:35:44.547387+00:00"
+}

@@ -568,7 +568,8 @@
           );
           const geoEl = document.getElementById('ephem-geo-lock');
           if (geoEl && g.latitude_deg != null) {
-            const pKey = eph.celestial_partition_key_3body ? ` · ${eph.celestial_partition_key_3body}` : '';
+            const pKeyVal = eph.celestial_partition_key || eph.celestial_partition_key_3body;
+            const pKey = pKeyVal ? ` · ${pKeyVal}` : '';
             geoEl.textContent = `${g.location_label || 'Locked'} [${fmtCoord}] · ${g.cit_crosspoint_id || ''}${pKey}`;
           }
           const hdrAnchor = document.getElementById('header-anchor-line');
