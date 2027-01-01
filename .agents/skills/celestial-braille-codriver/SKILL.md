@@ -22,11 +22,12 @@ Anchor the analysis in a deterministic temporal and WGS-84 geographic reference 
 - Reference the baseline Sovereign Geolocation Seed (**Baton Rouge, Louisiana** `30.4515°N, 91.1871°W` / `30.4515°, -91.1871°`, `XY_16 = (16167, 43855)`, `XY_12 = (1010, 2740)`, `QUAD_⢱⣻⠤⣽` [`0xb1fb24fd`]) and reserved crosspoint `XPT_X02_Y06` within a `25.0 km` local tolerance (locking local hosts such as Baker `30.5888°N, 91.1673°W` at `15.40 km` and Zachary `30.6485°N, 91.1565°W` at `22.13 km` cleanly to `XPT_X02_Y06` without Zenkai snap-back).
 - Enforce the **48-hour (`172,800 s` / `2.005476` sidereal rotations) boot-ping persistence hold** (`TIER_2_HOARD_HLC_48H_ROTATIONAL_HOLD`) in `hlc_boot_journal` before any external Tier-1 / Google Maps re-ping.
 - Compute observer ECEF, ECI, and tangential rotational velocity strictly on the WGS-84 ellipsoid ($N(\phi) = a / \sqrt{1 - e^2 \sin^2 \phi}$; `1,444.642 km/h` at Baton Rouge, LA).
-- Derive the **3-Body Ephemeris** partition key `ROT_xxx_LUN_xxx_ORB_xxx` from:
-  - `ROT`: Local Mean Sidereal Time (`int(lmst_deg) % 360`, 3 digits).
-  - `LUN`: Geocentric Sun-Moon ecliptic elongation ratio (`int((elongation_deg / 360.0) * 1000)`, 3 digits).
+- Derive the canonical **Active Frame 3 (`baton_rouge_almanac_48h`, `-91.1871`) + Keplerian True Anomaly** partition key `ROT_xxx_LUN_xxx_ORB_xxx` from:
+  - `ROT`: Active Frame 3 Earth rotation (`int(earth_rotation_deg) % 360`, 3 digits).
+  - `LUN`: Active Frame 3 lunar cycle ratio (`int(lunar_cycle_ratio * 1000) % 1000`, 3 digits).
   - `ORB`: Keplerian solar/Earth true anomaly (`int(true_anomaly_deg) % 360`, 3 digits).
-- Apply the **6-Stage First-Principles Trajectory Math** (`Look-Backward` & `Look-Forward`) using unrounded `float64` radians (`mean_anomaly_rad`, `eccentric_anomaly_rad`, `true_anomaly_rad`): recover exact Time & Point of Origin via closed-form inverse Kepler ($E \to M = E - e\sin E \to \hat{t}_{\text{origin}}$, $< 10^{-6}\,\text{s}$ error) and project future trajectories via Newton-Raphson propagation ($M(t+\Delta t) \to E \to \nu$), preserving immutable `Frame 1`/`Frame 2` (`-91.1673`) history alongside staged `Frame 3` (`baton_rouge_almanac_48h`, `anchor_lon: -91.1871`).
+  (The pure 3-Body Ephemeris `LMST/Elongation/TrueAnom` key remains exposed alongside as diagnostic `celestial_partition_key_3body`.)
+- Apply the **6-Stage First-Principles Trajectory Math** (`Look-Backward` & `Look-Forward`) using unrounded `float64` radians (`mean_anomaly_rad`, `eccentric_anomaly_rad`, `true_anomaly_rad`): recover exact Time & Point of Origin via closed-form inverse Kepler ($E \to M = E - e\sin E \to \hat{t}_{\text{origin}}$, $< 10^{-6}\,\text{s}$ error) and project future trajectories via Newton-Raphson propagation ($M(t+\Delta t) \to E \to \nu$), preserving immutable `Frame 1`/`Frame 2` (`-91.1673`) history alongside active `Frame 3` (`baton_rouge_almanac_48h`, `anchor_lon: -91.1871`).
 
 ### 2. Classify Task Scale and Archetype (`Cell 04`)
 
@@ -56,4 +57,4 @@ Map the topic onto the `12 x 10` CIT crosspoint grid (`120` crosspoints for `<= 
 
 - **Single-File Markdown Only:** Do not bundle executable scripts into this skill so it remains compatible with chat environments.
 - **Avoid Verbose Headers:** Keep the coordinate stamp to one line unless the user explicitly asks for a full diagnostic table.
-- **Held EOD Switchover Compatibility:** `ROT_xxx_LUN_xxx_ORB_xxx` partition keys remain compatible with the held EOD SWDS Frame `2` + True Anomaly switchover (`TODO_EOD_SWDS_FRAME2_TRUE_ANOMALY_SWITCH`) without remapping plotted CIT crosspoints.
+- **Active Frame 3 + True Anomaly Switchover Complete:** `TODO_EOD_SWDS_FRAME2_TRUE_ANOMALY_SWITCH` is active (`active_frame: 3`, `baton_rouge_almanac_48h`, `anchor_lon: -91.1871`); existing plotted CIT crosspoints and historical `ROT_xxx_LUN_xxx_ORB_xxx` metadata require zero remapping.

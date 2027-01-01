@@ -145,7 +145,7 @@ def test_48_hour_boot_ping_hold_suppresses_external_calls_and_refreshes_after_ex
 def test_staged_frame_3_baton_rouge_preserves_frame1_and_active_frame2() -> None:
     sentinel = get_sentinel()
     assert sentinel.frame_fallback is False
-    assert sentinel.active_frame.frame_id == 2
+    assert sentinel.active_frame.frame_id == 3
     f1 = sentinel.frame(1)
     f2 = sentinel.frame(2)
     f3 = sentinel.frame(3)
@@ -210,6 +210,7 @@ def test_first_principles_6stage_celestial_trajectory_look_backward_and_forward(
         frame=f3,
     )
     assert abs(remembered["reconstructed_origin_unix"] - t_origin) < 1e-6
+    assert remembered["celestial_partition_key"] == eph_now["celestial_partition_key"]
     assert remembered["celestial_partition_key_3body"] == eph_now["celestial_partition_key_3body"]
     assert remembered["kepler_inversion_residual"] < 1e-12
 

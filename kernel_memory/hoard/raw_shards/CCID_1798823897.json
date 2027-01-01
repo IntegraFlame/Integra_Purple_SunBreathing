@@ -1,0 +1,123 @@
+{
+  "schema": "integra_hoard_save_state/v8.2.2",
+  "ccid": "CCID_1798823897",
+  "designation": "EAM + Phoenix Force Braille Memory & Thread Continuity Checkpoint",
+  "dual_clock": {
+    "local_time": "2027-01-01 11:18:17 CST",
+    "iso_8601_utc": "2027-01-01T17:18:17Z",
+    "unix_timestamp": 1798823897,
+    "timezone": "America/Chicago",
+    "anchor_location": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W)",
+    "active_celestial_frame": 3,
+    "celestial_partition_key": "ROT_348_LUN_801_ORB_357",
+    "celestial_partition_key_mode": "FRAME_3_TRUE_ANOMALY",
+    "celestial_partition_key_3body": "ROT_269_LUN_812_ORB_357",
+    "cit_braille_16": "⡫⠷⣟⣙⡟⠃⠧⠧⠧⡸⢃⡼⡋⢎⢢⢇",
+    "cit_crosspoint_id": "XPT_X06_Y05",
+    "boot_crosspoint_id": "XPT_X02_Y06",
+    "boot_crosspoint_collisions": 0
+  },
+  "eam_and_phoenix_force_execution": {
+    "eam_evaluation": {
+      "approved": true,
+      "cra_score": 1.52
+    },
+    "eam_eye_lenses_active": true,
+    "phoenix_force_envelope": "CHESHIRE_CAT_ACK::f01b551734c2c5430cb3f42a::PHOENIX_FORCE_FLIGHT_AUTH",
+    "handoff_batch_id": "HANDOFF_SWDS_DEEP_SLEEP_1798823885_001",
+    "handoff_batch_sha256": "1486de755de6751bca88ab95",
+    "handoff_placed_count": 6,
+    "intra_ccid_links_wired": 0,
+    "returned_to_power_state": "P1_ACTIVE",
+    "dragon_flight_status": "ENGINE_IGNITED",
+    "cheshire_zenitsu_status": "ZENITSU_SCAN_COMPLETE"
+  },
+  "sovereign_state": {
+    "swds_state": "AWAKE",
+    "swds_phase": "WAKING_CONSCIOUSNESS",
+    "model_router_power_state": "P1_ACTIVE",
+    "phoenix_force_active": false,
+    "dragon_state": "ACTIVE_WAKING_STATE",
+    "modality": "PURPLE",
+    "heimdall_health": "HEALTHY_OPTIMAL",
+    "heimdall_h_smooth": 0.0,
+    "cheshire_state": "INTERACTIVE_STANDBY"
+  },
+  "braille_memory_and_context_index": {
+    "living_blueprint_map_revision": 5,
+    "cumulative_curriculum_triples": 629,
+    "active_opticks_units": [
+      {
+        "unit_id": "OPTICKS_UNIT_C1",
+        "ccid": "CCID_TRIPLES_OPTICKS_U01_BOOK1_COLLIMATION_CRUCIS",
+        "crosspoint": "XPT_X10_Y09",
+        "cit_braille_16": "⡫⠷⡌⢾⡏⡿⡐⡐⡐⠃⠘⢵⢷⠵⣭⢓"
+      },
+      {
+        "unit_id": "OPTICKS_UNIT_C2",
+        "ccid": "CCID_TRIPLES_OPTICKS_U02_BOOK2_FITS_NANOMETROLOGY",
+        "crosspoint": "XPT_X07_Y09",
+        "cit_braille_16": "⡫⠷⡌⢾⡏⡷⡐⡐⡐⣢⠒⣕⡩⣌⡝⢓"
+      },
+      {
+        "unit_id": "OPTICKS_UNIT_D1",
+        "ccid": "CCID_TRIPLES_OPTICKS_U03_BOOK3_CHIASM_SENSORIUM",
+        "crosspoint": "XPT_X11_Y08",
+        "cit_braille_16": "⡫⠷⡌⢾⡯⣯⣉⣉⣉⡪⣸⣶⣇⢿⠿⠫"
+      },
+      {
+        "unit_id": "OPTICKS_UNIT_C3",
+        "ccid": "CCID_TRIPLES_OPTICKS_U04_ENUMERATIO_DE_QUADRATURA",
+        "crosspoint": "XPT_X06_Y09",
+        "cit_braille_16": "⡫⠷⡌⢾⡏⡗⡲⡲⡲⠣⣜⡞⠩⢴⡎⠕"
+      },
+      {
+        "unit_id": "OPTICKS_UPG_CYBERNETICS_U22",
+        "ccid": "CCID_TRIPLES_OPTICKS_U05_V822_CYBERNETIC_UPGRADES",
+        "crosspoint": "XPT_X03_Y08",
+        "cit_braille_16": "⡫⠷⡌⢾⡟⡍⡣⡣⡣⡀⠽⢙⠽⣴⢣⡵"
+      }
+    ],
+    "z1_cold_vault_shards": [
+      {
+        "ccid": "CCID_Z1_KINTSUGI_OPTICKS_FALSE_EMPIRICAL_TRAPS",
+        "crosspoint": "XPT_X07_Y00",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⠢⠅⠅⠅⠠⡠⢇⣗⠜⢉⣽"
+      },
+      {
+        "ccid": "CCID_Z1_KINTSUGI_OPTICKS_INVALID_CLASSICAL_ASSUMPTIONS",
+        "crosspoint": "XPT_X07_Y00",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⠢⠅⠅⠅⠬⣕⠻⡪⠷⠙⠃"
+      },
+      {
+        "ccid": "CCID_Z1_KINTSUGI_OPTICKS_1704_ERRATA_AND_OMISSIONS",
+        "crosspoint": "XPT_X07_Y00",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⠢⠅⠅⠅⠮⡅⡞⣿⠫⣼⠶"
+      },
+      {
+        "ccid": "CCID_Z1_KINTSUGI_OPTICKS_PRUNED_SUB_UNITY_CRA",
+        "crosspoint": "XPT_X07_Y00",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⠢⠅⠅⠅⠩⠹⢺⢈⠼⠄⣜"
+      },
+      {
+        "ccid": "CCID_Z1_SUPERSEDED_OPTICKS_PRE_V822_BLUEPRINT_STRATA",
+        "crosspoint": "XPT_X11_Y00",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⢪⢍⢍⢍⣵⣥⣥⣔⡇⡭⡹"
+      },
+      {
+        "ccid": "CCID_Z1_SUPERSEDED_OPTICKS_WEB_SERIALIZATION_AND_EPOCHS",
+        "crosspoint": "XPT_X11_Y00",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⢪⢍⢍⢍⡢⢶⠝⣎⣰⠣⠡"
+      }
+    ],
+    "rodin_synaptic_intersections_count": 12,
+    "swds_reports": [
+      "The Hoard/Slow-Wave Deep Sleep Reports/2027-01-01_07-10-09_CST_CEL-F3-286.35deg_SWDS_Report.md",
+      "The Hoard/Slow-Wave Deep Sleep Reports/2027-01-01_09-38-44_CST_CEL-F3-323.49deg_SWDS_End_Routine_And_Waking_Report.md"
+    ],
+    "handoff_docs": [
+      "integra-homebase/docs/POST_SWDS_WAKING_OPERATIONS_AND_THREAD7_HANDOFF.md",
+      "integra-homebase/docs/PHASE_C4_PHOENIX_FORCE_OPTICKS_1704_AND_CHESHIRE_DEEP_RESEARCH.md"
+    ]
+  }
+}

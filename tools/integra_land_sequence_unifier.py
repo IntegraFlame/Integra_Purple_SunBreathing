@@ -350,7 +350,7 @@ class IntegraLandSequenceUnifier:
         )
 
         step_6_1_ok = (
-            stamp_a.frame == 2
+            stamp_a.frame == 3
             and stamp_b.unix >= stamp_a.unix
             and hlc_vec_b[0] > hlc_vec_a[0]
             and abs(spiral_state["spiral_freq_hz"] - 32.0) < 1e-9

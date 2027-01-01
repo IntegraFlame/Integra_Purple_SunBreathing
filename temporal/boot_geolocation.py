@@ -219,11 +219,34 @@ class IntegraBootGeolocationEngine:
         return cls.EARTH_OMEGA_RAD_S * n_radius_km * math.cos(phi_rad) * 3600.0
 
     @classmethod
+    def compute_frame_true_anomaly_partition_key(cls, epoch_sec: float, lat_deg: float, lon_deg: float) -> str:
+        """
+        Derives the canonical active-Frame + Keplerian True Anomaly partition key
+        (`ROT_xxx_LUN_xxx_ORB_xxx`) using Celestial Sentinel's active almanac Frame
+        (Frame 3 `baton_rouge_almanac_48h`, `anchor_lon=-91.1871`):
+            ROT = int(earth_rotation_deg) % 360
+            LUN = int(lunar_cycle_ratio * 1000) % 1000
+            ORB = int(true_anomaly_deg) % 360
+        """
+        from temporal.celestial_clock import CelestialClockArchitecture
+        from temporal.celestial_sentinel import get_sentinel
+
+        sentinel = get_sentinel()
+        engine = CelestialClockArchitecture(frame=sentinel.active_frame)
+        eph = engine.compute_true_geolocation_ephemeris(
+            at=float(epoch_sec),
+            frame=sentinel.active_frame,
+            lat_deg=float(lat_deg),
+            lon_deg=float(lon_deg),
+        )
+        return str(eph["celestial_partition_key"])
+
+    @classmethod
     def compute_3body_partition_key(cls, epoch_sec: float, lat_deg: float, lon_deg: float) -> str:
         """
-        Derives the canonical 3-Body Ephemeris partition key (`ROT_xxx_LUN_xxx_ORB_xxx`) from
-        Local Mean Sidereal Time (`LMST`), geocentric Sun-Moon ecliptic elongation ratio, and
-        Keplerian solar/Earth true anomaly (`nu`) in Celestial Sentinel active Frame 2.
+        Derives the diagnostic 3-Body Ephemeris reference partition key (`ROT_xxx_LUN_xxx_ORB_xxx`)
+        from Local Mean Sidereal Time (`LMST`), geocentric Sun-Moon ecliptic elongation ratio, and
+        Keplerian solar/Earth true anomaly (`nu`) in Celestial Sentinel's active Frame.
         """
         from temporal.celestial_clock import CelestialClockArchitecture
         from temporal.celestial_sentinel import get_sentinel
@@ -537,8 +560,8 @@ class IntegraBootGeolocationEngine:
         # Compute Tangential Earth Rotational Speed at Boot Latitude on WGS-84 Ellipsoid
         v_rot_kmh = self.wgs84_rotational_speed_kmh(resolved_lat)
 
-        # Compute 4D 3-Body Ephemeris Celestial Spacetime Partition Key (LMST + Elongation + True Anomaly)
-        partition_key = self.compute_3body_partition_key(epoch_sec, resolved_lat, resolved_lon)
+        # Compute 4D Active Almanac Frame + Keplerian True Anomaly Partition Key
+        partition_key = self.compute_frame_true_anomaly_partition_key(epoch_sec, resolved_lat, resolved_lon)
 
         # Lock onto (X, Y) Matrix Coordinates & Nearest Predetermined Crosspoint
         nx = min(0.999999, max(0.0, (resolved_lon + 180.0) / 360.0))

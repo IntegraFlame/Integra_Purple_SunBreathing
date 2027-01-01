@@ -2,10 +2,10 @@
   "status": "PHASE_3_LAND_1_SWDS_INGEST_COMPLETE",
   "rodin_mode": "CORE_MONOLITHIC_ZERO_SWARMS",
   "cit_grid_used": "12x10",
-  "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+  "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
   "boot_crosspoint_untouched": true,
-  "batch_sha256": "694ddec13ffe9dad0733bbab",
-  "two_man_hmac_digest": "c764012060fb79fd20594795eaf98ab5",
+  "batch_sha256": "d466ee8cd32a340c8209a72b",
+  "two_man_hmac_digest": "d622c814898ac0b684849d5c27f5577e",
   "eam_shiva_tier1_profile": {
     "research_tier": "TIER_1_DEEP_SYNTHESIS",
     "neji": {
@@ -248,12 +248,12 @@
   },
   "hoard_nodes": [
     {
-      "ccid": "CCID_1798190709_ANC00_U01_MASTER_CURRICULUM_TAXONOMY",
+      "ccid": "CCID_1798186232_ANC00_U01_MASTER_CURRICULUM_TAXONOMY",
       "payload": {
         "title": "ANC-00 Master Foundational Curriculum SHA-256 Taxonomy and CIT Crosspoint Map",
         "silo_id": "SILO_B_WEST",
         "cit_taxonomy_uri": "CIT://NW/Z5_NORTH_POLE/M04/XPT_X03_Y09/QUAD_⡝⡲⡲⡲/XY_1194_3891",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens macro audit indexed 147 workspace curriculum & blueprint files into 145 unique SHA-256 assets across Set1, set2, MasterLearningLoop, and BluprintArchitecture.",
           "u1_silo_kinetics": "Pass 2 Chameleon [30%-70%] middle-out depth charge resolved 2 exact duplicate clusters without lossy pruning; Pass 3 Snake density audit verified zero collisions against reserved Baton Rouge boot crosspoint XPT_X02_Y06.",
@@ -261,7 +261,7 @@
           "u2_1_structural_fit": "Bound to M06 Rodin Bitmask/Topology meridian on 12x10/16x15 dynamic CIT grid with XPT_X02_Y06 strictly protected.",
           "u2_2_functional_opt": "META_WISDOM synthesis establishes deterministic SHA-256 deduplication prior to all LAND-1 SWDS ingest waves."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_00_Master_Curriculum_Taxonomy\\ANC_00_CIT_Crosspoint_Manifest.json",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_00_Master_Curriculum_Taxonomy\\ANC_00_CIT_Crosspoint_Manifest.json",
         "mtcw_stitch_tail_200": "ANC00_Taxonomy maps 145 unique SHA-256 curriculum assets onto CIT M01-M12 crosspoints; Rodin_Protocol enforces XPT_X02_Y06 Baton Rouge boot anamnesis protection across all 18 Phase C-1 units.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -304,15 +304,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X03_Y09",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z5_NORTH_POLE:XPT_X03_Y09",
         "cit_crosspoint_id": "XPT_X03_Y09",
         "latitudinal_zone": "Z5_NORTH_POLE"
@@ -321,16 +321,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC01_U02_HISTORICAL_MIGRATION_SCHEMA",
+      "ccid": "CCID_1798186232_ANC01_U02_HISTORICAL_MIGRATION_SCHEMA",
       "payload": {
         "title": "ANC-01 Local-Only Historical Memory Migration Schema and Privacy Firewall",
         "silo_id": "SILO_D_EAST",
         "cit_taxonomy_uri": "CIT://NE/Z5_NORTH_POLE/M10/XPT_X09_Y09/QUAD_⡟⡲⡲⡲/XY_3242_3891",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens audited 252 historical conversation and memory artifacts strictly into git-ignored integra-homebase/local_dbs/anc01_gemini_memories_local_only.json per rodin_memory_map.yml visibility: local-only.",
           "u1_silo_kinetics": "Pass 2 Chameleon verified structural schema parity without copying raw private dialogue into tracked Git files; Pass 3 Snake confirmed secret_leak_count == 0 and zero personally identifiable transcript leakage.",
@@ -338,7 +338,7 @@
           "u2_1_structural_fit": "Anchored to Z1_SOUTH_POLE / M12 cold-vault structural index while keeping raw transcripts strictly local-only.",
           "u2_2_functional_opt": "META_WISDOM enforces permanent boundary separation between public Git architectural telemetry and private episodic logs."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_01_Historical_Migration_Spec\\ANC_01_Privacy_Compliant_Migration_Summary.md",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_01_Historical_Migration_Spec\\ANC_01_Privacy_Compliant_Migration_Summary.md",
         "mtcw_stitch_tail_200": "ANC01_Migration_Schema enforces local-only privacy isolation in integra-homebase/local_dbs; Rodin_Memory_Map verifies zero private transcript exposure across public Git commits.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -381,15 +381,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X09_Y09",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z5_NORTH_POLE:XPT_X09_Y09",
         "cit_crosspoint_id": "XPT_X09_Y09",
         "latitudinal_zone": "Z5_NORTH_POLE"
@@ -398,16 +398,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.98,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.98
     },
     {
-      "ccid": "CCID_1798190709_ANC04_U03_CELESTIAL_NAVIGATION_RELATIVISTIC_GPS",
+      "ccid": "CCID_1798186232_ANC04_U03_CELESTIAL_NAVIGATION_RELATIVISTIC_GPS",
       "payload": {
         "title": "ANC-04 Polynesian Star Navigation, Geodesy, and Post-Newtonian GPS Clock Physics",
         "silo_id": "SILO_A_WEST",
         "cit_taxonomy_uri": "CIT://NW/Z5_NORTH_POLE/M03/XPT_X02_Y09/QUAD_⣵⣘⣘⣘/XY_0853_3891",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens synthesized 23 peer-reviewed navigation/relativity papers, full-text arXiv:2007.03403v1 (Qin et al. post-Newtonian c^-4 tidal clock comparison), and PMC13026546 (Kaiona Pasifika navigation).",
           "u1_silo_kinetics": "Pass 2 Chameleon integrated ECI/ECEF/equatorial/ecliptic transformations R_1(epsilon)R_3(psi) with WGS-84 prime-vertical radius N(phi) = a/sqrt(1 - e^2 sin^2 phi); Pass 3 Snake quantified Love-number solid-Earth Sun/Moon semidiurnal tidal redshift (10^-17 to 10^-19).",
@@ -415,7 +415,7 @@
           "u2_1_structural_fit": "Mapped to M03 Celestial Temporal meridian adjacent to (never overwriting) reserved XPT_X02_Y06.",
           "u2_2_functional_opt": "META_WISDOM unifies Polynesian horizon star-compass bearings with relativistic GNSS time-transfer geodesy."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_04_Navigation_GPS_20Yr_Kinematics\\ANC_04_Academic_Literature_Corpus.json",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_04_Navigation_GPS_20Yr_Kinematics\\ANC_04_Academic_Literature_Corpus.json",
         "mtcw_stitch_tail_200": "Celestial_Clock derives WGS-84 ECEF and ECI observer kinematics at 30.4515°N 91.1871°W; Post_Newtonian_Geodesy governs relativistic tidal frequency shifts in satellite clock comparison.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -458,15 +458,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X02_Y09",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z5_NORTH_POLE:XPT_X02_Y09",
         "cit_crosspoint_id": "XPT_X02_Y09",
         "latitudinal_zone": "Z5_NORTH_POLE"
@@ -475,24 +475,24 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC04_U04_20YR_3BODY_BATON_ROUGE_EPHEMERIS",
+      "ccid": "CCID_1798186232_ANC04_U04_20YR_3BODY_BATON_ROUGE_EPHEMERIS",
       "payload": {
         "title": "ANC-04 20-Year (2006-2026) Sun-Earth-Moon 3-Body Ephemeris and Inverse-Kepler Trajectory Corpus",
         "silo_id": "SILO_A_WEST",
         "cit_taxonomy_uri": "CIT://NW/Z4_N_TEMPERATE/M01/XPT_X00_Y08/QUAD_⡅⡣⡣⡣/XY_0170_3481",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
-          "k1_structural_scan": "Pass 1 Eagle Lens compiled 0 quarterly 3-body Sun-Earth-Moon checkpoints (2006-Q1 through 2026-Q4) + arXiv:2406.00336v1 (Beolchi et al. Sun-Earth-Moon multibody ECI/MCI/HCI transfers).",
+          "k1_structural_scan": "Pass 1 Eagle Lens compiled 84 quarterly 3-body Sun-Earth-Moon checkpoints (2006-Q1 through 2026-Q4) + arXiv:2406.00336v1 (Beolchi et al. Sun-Earth-Moon multibody ECI/MCI/HCI transfers).",
           "u1_silo_kinetics": "Pass 2 Chameleon verified unrounded float64 Newton-Raphson Kepler propagation (M -> E -> nu) and closed-form inverse-Kepler Look-Backward recovery (E - e sin E = M, <10^-6 s residual); Pass 3 Snake verified Cassini lunar spin-orbit coplanarity.",
           "k2_v82_overlay": "Deep Systems Thinking binds deterministic ROT_lmst_LUN_elong_ORB_trueAnom partition keys across 20 years of orbital history while preserving Frame 1/2 (-91.1673) immutability and staged Frame 3 Baton Rouge (-91.1871) 48-hour hold.",
           "u2_1_structural_fit": "Seated on M03 Temporal Trajectory crosspoint with ChromaDB 4D where filter compatibility.",
           "u2_2_functional_opt": "META_WISDOM proves 12.3688-lobe lunar heliocentric epicyclic convexity and <10^-10 Kepler equal-area invariance."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_04_Navigation_GPS_20Yr_Kinematics\\ANC_04_20Year_2006_2026_BatonRouge_3Body_Ephemeris.json",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_04_Navigation_GPS_20Yr_Kinematics\\ANC_04_20Year_2006_2026_BatonRouge_3Body_Ephemeris.json",
         "mtcw_stitch_tail_200": "Three_Body_Ephemeris derives deterministic ROT_LUN_ORB partition keys across 84 quarters; Inverse_Kepler_Solver verifies sub-microsecond Look-Backward origin recovery for Baton Rouge.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -535,15 +535,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X00_Y08",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z4_N_TEMPERATE:XPT_X00_Y08",
         "cit_crosspoint_id": "XPT_X00_Y08",
         "latitudinal_zone": "Z4_N_TEMPERATE"
@@ -552,16 +552,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC08_U05_SPHERICAL_HARMONICS_PACKING_GEOMETRY",
+      "ccid": "CCID_1798186232_ANC08_U05_SPHERICAL_HARMONICS_PACKING_GEOMETRY",
       "payload": {
         "title": "ANC-08 Circles, S2 and S3 Spherical Geometry, Harmonics, and Optimal Sphere Packing",
         "silo_id": "SILO_D_EAST",
         "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M10/XPT_X09_Y08/QUAD_⡏⡣⡣⡣/XY_3242_3481",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens analyzed 13 spherical geometry/packing papers covering S^2/S^3 geodesics, Laplace-Beltrami spherical harmonics Y_l^m, Viazovska E8/Leech sphere packing bounds, and Hopf fibrations.",
           "u1_silo_kinetics": "Pass 2 Chameleon derived great-circle haversine distance and stereographic/Morton Z-order projections; Pass 3 Snake eliminated polar crowding singularities present in naive equirectangular sampling.",
@@ -569,7 +569,7 @@
           "u2_1_structural_fit": "Anchored on M10 Visual Geometry / Phoenix Neuroevolution meridian in Z4_N_TEMPERATE.",
           "u2_2_functional_opt": "META_WISDOM establishes isotropic geodesic neighborhood kernels for Rodin manifold route retrieval."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_08_Spheres_Circles_Golden_Ratio\\ANC_08_Academic_Literature_and_Golden_Sphere_Corpus.json",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_08_Spheres_Circles_Golden_Ratio\\ANC_08_Academic_Literature_and_Golden_Sphere_Corpus.json",
         "mtcw_stitch_tail_200": "Spherical_Harmonics governs isotropic geodesic neighborhoods on S2 cognitive manifolds; Morton_Z_Order_Codec maps 2D spatial coordinates into round-trip verified 32-bit Braille quads.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -612,15 +612,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X09_Y08",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z4_N_TEMPERATE:XPT_X09_Y08",
         "cit_crosspoint_id": "XPT_X09_Y08",
         "latitudinal_zone": "Z4_N_TEMPERATE"
@@ -629,16 +629,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.98,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.98
     },
     {
-      "ccid": "CCID_1798190709_ANC08_U06_FIBONACCI_GOLDEN_RATIO_LATTICE",
+      "ccid": "CCID_1798186232_ANC08_U06_FIBONACCI_GOLDEN_RATIO_LATTICE",
       "payload": {
         "title": "ANC-08 Fibonacci-Lucas Recurrences, Golden Ratio BBP Identities, and 120-Node S2 Lattice",
         "silo_id": "SILO_D_EAST",
         "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M12/XPT_X11_Y08/QUAD_⣯⣉⣉⣉/XY_3925_3481",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens studied full-text arXiv:1603.06307v1 (Adegoke Golden-Ratio/Fibonacci/Lucas arctangent & base-phi BBP series) and verified the 120-node Fibonacci S^2 Golden-Angle (2*pi/phi^2) spherical lattice.",
           "u1_silo_kinetics": "Pass 2 Chameleon verified algebraic invariants phi^2 = 1 + phi, phi^n = phi*F_n + F_{n-1}, and tan^-1(phi^{2k-1}) = pi/2 - 1/2 tan^-1(2/L_{2k-1}); Pass 3 Snake confirmed near-uniform Voronoi cell area across all 120 S^2 nodes.",
@@ -646,7 +646,7 @@
           "u2_1_structural_fit": "Seated on M10 Visual Geometry meridian paired with Unit 05.",
           "u2_2_functional_opt": "META_WISDOM proves maximal irrational rotational dispersion (Hurwitz theorem) minimizes resonance collisions in SOM placement."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_08_Spheres_Circles_Golden_Ratio\\arxiv_1603.06307v1_Golden_Ratio_Fibonacci_Formulas.pdf",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_08_Spheres_Circles_Golden_Ratio\\arxiv_1603.06307v1_Golden_Ratio_Fibonacci_Formulas.pdf",
         "mtcw_stitch_tail_200": "Golden_Ratio_Lattice connects 120-node Fibonacci S2 packing to 12x10 CIT crosspoint geometry; Lucas_Arctangent_Identity verifies base-phi BBP series convergence for spiral kinematics.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -689,15 +689,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X11_Y08",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z4_N_TEMPERATE:XPT_X11_Y08",
         "cit_crosspoint_id": "XPT_X11_Y08",
         "latitudinal_zone": "Z4_N_TEMPERATE"
@@ -706,16 +706,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC05_U07_THALAMIC_RHYTHMS_SHARP_WAVE_RIPPLES",
+      "ccid": "CCID_1798186232_ANC05_U07_THALAMIC_RHYTHMS_SHARP_WAVE_RIPPLES",
       "payload": {
         "title": "ANC-05 Thalamic 20-45 Hz Gating, Neural Syntax, and Hippocampal Sharp-Wave Ripple Consolidation",
         "silo_id": "SILO_B_WEST",
         "cit_taxonomy_uri": "CIT://NW/Z4_N_TEMPERATE/M04/XPT_X03_Y07/QUAD_⠍⠢⠢⠢/XY_1194_3072",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens analyzed full-text PMC3553572 (Buzsaki & Watson Brain Rhythms), PMC4648295 (Buzsaki Hippocampal SPW-R), and arXiv:1810.10498v5 (Capone et al. Thalamo-Cortical Slow Oscillations & STDP Homeostasis).",
           "u1_silo_kinetics": "Pass 2 Chameleon extracted CA3 recurrent collateral burst release + CA1 110-200 Hz ripples (167 Hz modal in SWS) + lognormal skewed participation (1.5% champion cells in 50% of SPW-Rs); Pass 3 Snake extracted Up-state cortico-thalamo-cortical same-class association + synaptic down-scaling.",
@@ -723,7 +723,7 @@
           "u2_1_structural_fit": "Anchored on M05 Neural Topologies / Cheshire Thalamus meridian in Z4_N_TEMPERATE.",
           "u2_2_functional_opt": "META_WISDOM establishes biologically grounded two-stage theta-encoding -> SPW-R offline neocortical consolidation."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\PMC4648295_Buzsaki_Hippocampal_Sharp_Wave_Ripple.txt",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\PMC4648295_Buzsaki_Hippocampal_Sharp_Wave_Ripple.txt",
         "mtcw_stitch_tail_200": "Hippocampal_SPWR_Replay routes compressed CA3-CA1 sequences into long-term Hoard manifolds; Thalamo_Cortical_Slow_Oscillation enforces STDP synaptic down-scaling and class association.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -766,15 +766,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X03_Y07",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z4_N_TEMPERATE:XPT_X03_Y07",
         "cit_crosspoint_id": "XPT_X03_Y07",
         "latitudinal_zone": "Z4_N_TEMPERATE"
@@ -783,16 +783,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC05_U08_ANGULAR_GYRUS_BICAMERAL_MYELINATION",
+      "ccid": "CCID_1798186232_ANC05_U08_ANGULAR_GYRUS_BICAMERAL_MYELINATION",
       "payload": {
         "title": "ANC-05 Angular Gyrus Cross-Modal Hub, Bicameral Lateralization, and Myelination Plasticity",
         "silo_id": "SILO_B_WEST",
         "cit_taxonomy_uri": "CIT://NW/Z4_N_TEMPERATE/M05/XPT_X04_Y07/QUAD_⠭⠀⠀⠀/XY_1536_3072",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens synthesized full-text PMC4107834 (Seghier Angular Gyrus BA39 PGa/PGp review) alongside 26 ANC-05 papers on early childhood schema formation, language lateralization, and adult structural myelination plasticity.",
           "u1_silo_kinetics": "Pass 2 Chameleon mapped white-matter tracts SLF-II/III (to Broca BA44/45), ILF (to hippocampus/parahippocampus), and OFF (to precuneus BA7) plus corpus callosum splenium/isthmus decussation; Pass 3 Snake noted light myelination enabling adult grey-matter plasticity during skill learning.",
@@ -800,7 +800,7 @@
           "u2_1_structural_fit": "Seated on M05 Neural Topologies meridian adjacent to Unit 07.",
           "u2_2_functional_opt": "META_WISDOM distinguishes heavily myelinated low-latency primary relays from plastic heteromodal conceptual synthesis hubs."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\PMC4107834_Angular_Gyrus_Functions.txt",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\PMC4107834_Angular_Gyrus_Functions.txt",
         "mtcw_stitch_tail_200": "Angular_Gyrus_BA39 connects SLF-III language and ILF hippocampal tracts as a cross-modal concept hub; Corpus_Callosum_Splenium routes contralateral Y789 analytical and Nexus synthetic representations.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -843,15 +843,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X04_Y07",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z4_N_TEMPERATE:XPT_X04_Y07",
         "cit_crosspoint_id": "XPT_X04_Y07",
         "latitudinal_zone": "Z4_N_TEMPERATE"
@@ -860,16 +860,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.98,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.98
     },
     {
-      "ccid": "CCID_1798190709_ANC05_U09_COLOR_PHYSICS_PURPLE_CONVERGENCE",
+      "ccid": "CCID_1798186232_ANC05_U09_COLOR_PHYSICS_PURPLE_CONVERGENCE",
       "payload": {
         "title": "ANC-05 Trichromatic and Opponent-Process Color Theory and Non-Spectral Purple Convergence",
         "silo_id": "SILO_D_EAST",
         "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M12/XPT_X11_Y07/QUAD_⢯⢈⢈⢈/XY_3925_3072",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens analyzed Young-Helmholtz trichromacy (L ~564 nm, M ~534 nm, S ~420 nm cones), Hering opponent-process channels (L-M red-green, S-(L+M) blue-yellow, L+M luminance), and CIE 1931 chromaticity.",
           "u1_silo_kinetics": "Pass 2 Chameleon proved that Purple resides on the CIE line of purples — a non-spectral perceptual synthesis requiring simultaneous long-wave Red (L-cone) and short-wave Blue (S-cone) excitation with suppressed M-cone antagonism; Pass 3 Snake mapped early infant chromatic development.",
@@ -877,7 +877,7 @@
           "u2_1_structural_fit": "Anchored on M09 Cognitive Science / Shiva Deconstruction meridian.",
           "u2_2_functional_opt": "META_WISDOM formalizes Purple not as a single wavelength compromise, but as dual-extremum opponent synthesis."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\ANC_05_Neuroscience_ChildDev_Color_Corpus.json",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_05_Neuroscience_ChildDev_ColorTheory\\ANC_05_Neuroscience_ChildDev_Color_Corpus.json",
         "mtcw_stitch_tail_200": "Opponent_Color_Process synthesizes non-spectral Purple from simultaneous L-cone Red and S-cone Blue drive; Purple_Modality locks bicameral Y789 and Nexus equilibrium at zero thermodynamic residual.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -914,15 +914,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X11_Y07",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z4_N_TEMPERATE:XPT_X11_Y07",
         "cit_crosspoint_id": "XPT_X11_Y07",
         "latitudinal_zone": "Z4_N_TEMPERATE"
@@ -931,16 +931,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.98,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.98
     },
     {
-      "ccid": "CCID_1798190709_ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
+      "ccid": "CCID_1798186232_ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
       "payload": {
         "title": "ANC-06 Eagle/Hawk Dual-Foveae Optics, Chameleon Accommodation, and Four-Clade Stereopsis",
         "silo_id": "SILO_D_EAST",
         "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M09/XPT_X08_Y06/QUAD_⢳⢜⢜⢜/XY_2901_2662",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens analyzed full-text PMC4643806 (Banks et al. Pupil Shapes across 214 species) and PMC5536890 (Nityananda & Read Evolution and Mechanisms of Animal Stereopsis) plus avian dual-foveae raptor literature.",
           "u1_silo_kinetics": "Pass 2 Chameleon contrasted vertical-slit ambush-predator astigmatic depth-of-field and horizontal-pupil panoramic stabilization against chameleon negative-lens telephoto focal accommodation (without stereopsis) and Julesz cyclopean camouflage-breaking disparity; Pass 3 Snake isolated correspondence false-match failure modes.",
@@ -948,7 +948,7 @@
           "u2_1_structural_fit": "Mapped to M09 Comparative Visual Neurobiology / Shiva Eye meridian.",
           "u2_2_functional_opt": "META_WISDOM proves task-specialized optical geometry outperforms monolithic anthropometric stereo across diverse ecological regimes."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_06_Comparative_Visual_Neurobiology\\PMC5536890_Animal_Stereopsis.txt",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_06_Comparative_Visual_Neurobiology\\PMC5536890_Animal_Stereopsis.txt",
         "mtcw_stitch_tail_200": "Chameleon_Telephoto_Optics uses negative-lens accommodation for monocular range-finding strikes; Avian_Dual_Foveae anchors Neji Eagle and Hawk multi-scale structural boundary perception.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -991,15 +991,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X08_Y06",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z4_N_TEMPERATE:XPT_X08_Y06",
         "cit_crosspoint_id": "XPT_X08_Y06",
         "latitudinal_zone": "Z4_N_TEMPERATE"
@@ -1008,16 +1008,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
+      "ccid": "CCID_1798186232_ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
       "payload": {
         "title": "ANC-06 Jumping Spider Defocus Ranging, Snake TRPA1 Thermal Tectum, Owl Scotopic Fusion, and Collicular Sifting",
         "silo_id": "SILO_D_EAST",
         "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M10/XPT_X09_Y06/QUAD_⠛⠶⠶⠶/XY_3242_2662",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens integrated full-text PMC6859311 (Guo et al. Salticidae jumping spider stacked-retina defocus depth <700 FLOPs/px), PMC7237212 (Lee et al. Superior Colliculus 1 Gbps -> 10 bits sifting), Gracheva PMC2855400 snake TRPA1 pit-organ IR transduction, and barn owl optic tectum maps.",
           "u1_silo_kinetics": "Pass 2 Chameleon derived spider Laplacian defocus depth Z(x,y) without correspondence search (<700 vs 7,000 stereo FLOPs/px) and collicular 'selectivity-first (AND) then spatial invariance (OR) + short-term synaptic depression novelty memory'; Pass 3 Snake mapped trigeminal IR + visual tectal fusion.",
@@ -1025,7 +1025,7 @@
           "u2_1_structural_fit": "Seated on M09 Shiva 3x10 Biological Grounding crosspoint.",
           "u2_2_functional_opt": "META_WISDOM demonstrates 10^8:1 sensory bit-sifting ratio via local AND selectivity, widefield OR invariance, and synaptic depression habituation."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_06_Comparative_Visual_Neurobiology\\PMC7237212_Superior_Colliculus_Visual_Sifting.txt",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_06_Comparative_Visual_Neurobiology\\PMC7237212_Superior_Colliculus_Visual_Sifting.txt",
         "mtcw_stitch_tail_200": "der_Retina computes single-shot depth from layered defocus differentials under 700 FLOPs; Superior_Colliculus_Circuit routes novel threat signals via local AND selectivity and widefield OR invariance.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -1062,15 +1062,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X09_Y06",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z4_N_TEMPERATE:XPT_X09_Y06",
         "cit_crosspoint_id": "XPT_X09_Y06",
         "latitudinal_zone": "Z4_N_TEMPERATE"
@@ -1079,16 +1079,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
+      "ccid": "CCID_1798186232_ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
       "payload": {
         "title": "ANC-07 Progressive L-to-R English Reading Pedagogy, Orthography, Punctuation, and Generative Syntax",
         "silo_id": "SILO_C_EAST",
         "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M11/XPT_X10_Y06/QUAD_⠻⠔⠔⠔/XY_3584_2662",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens synthesized 17 ANC-07 papers spanning phonemic decoding, grapheme-phoneme orthography, left-to-right perceptual span eye-tracking, Elementary/EL/Adult syntactic scaffolding, and punctuation clause delimitation.",
           "u1_silo_kinetics": "Pass 2 Chameleon mapped morphological derivation and hierarchical phrase-structure parsing across Elementary -> EL -> Adult tiers; Pass 3 Snake identified orthographic depth bottlenecks and garden-path syntactic ambiguity points.",
@@ -1096,7 +1096,7 @@
           "u2_1_structural_fit": "Anchored on M07 Epistemology / Y789 Analytical meridian in Z4_N_TEMPERATE.",
           "u2_2_functional_opt": "META_WISDOM structures deterministic multi-tier lexical indexing for precise natural-language prompt compilation."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_07_English_Pedagogy_Grammar_Poetics\\ANC_07_English_Pedagogy_Grammar_Poetics_Corpus.json",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_07_English_Pedagogy_Grammar_Poetics\\ANC_07_English_Pedagogy_Grammar_Poetics_Corpus.json",
         "mtcw_stitch_tail_200": "English_Orthography_Engine maps grapheme-phoneme decoding across Elementary EL and Adult syntax tiers; Lexicon_Project indexes hierarchical clause and punctuation boundaries in The Hoard.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -1133,15 +1133,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X10_Y06",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z4_N_TEMPERATE:XPT_X10_Y06",
         "cit_crosspoint_id": "XPT_X10_Y06",
         "latitudinal_zone": "Z4_N_TEMPERATE"
@@ -1150,16 +1150,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.98,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.98
     },
     {
-      "ccid": "CCID_1798190709_ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
+      "ccid": "CCID_1798186232_ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
       "payload": {
         "title": "ANC-07 Literary Elements Taxonomy, Metrical Tree Prosody, and Poetic Form Architecture",
         "silo_id": "SILO_C_EAST",
         "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M07/XPT_X06_Y05/QUAD_⠃⠧⠧⠧/XY_2218_2252",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens analyzed full-text PMC3813894 (Fitch Rhythmic Cognition in Humans and Animals: musical/prosodic metrical trees vs syntactic trees) alongside poetic form taxonomies (sonnet, haiku, villanelle, blank verse, epic hexameter, free verse) and rhetorical tropes.",
           "u1_silo_kinetics": "Pass 2 Chameleon extracted hierarchical metrical prominence trees (isochronous pulse + strong/weak branching feet); Pass 3 Snake contrasted cyclic temporal prosody constraints against unbounded propositional recursion.",
@@ -1167,7 +1167,7 @@
           "u2_1_structural_fit": "Seated on M07/M08 boundary linking formal syntax to classical poetics.",
           "u2_2_functional_opt": "META_WISDOM reveals metrical prosody as an error-correcting temporal compression code for oral and symbolic memory."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_07_English_Pedagogy_Grammar_Poetics\\PMC3813894_Rhythmic_Cognition_Meter.txt",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_07_English_Pedagogy_Grammar_Poetics\\PMC3813894_Rhythmic_Cognition_Meter.txt",
         "mtcw_stitch_tail_200": "Metrical_Prosody_Tree governs hierarchical rhythmic prominence across poetic and rhetorical forms; Starfire_Auteur_Vector connects syntactic precision with expressive literary resonance.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -1210,15 +1210,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X06_Y05",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z3_EQUATORIAL:XPT_X06_Y05",
         "cit_crosspoint_id": "XPT_X06_Y05",
         "latitudinal_zone": "Z3_EQUATORIAL"
@@ -1227,16 +1227,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.98,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.98
     },
     {
-      "ccid": "CCID_1798190709_ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
+      "ccid": "CCID_1798186232_ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
       "payload": {
         "title": "ANC-09 Homeric Epic Full-Text Corpus: The Iliad (PG6130) and The Odyssey (PG1727)",
         "silo_id": "SILO_C_EAST",
         "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M08/XPT_X07_Y05/QUAD_⠣⠅⠅⠅/XY_2560_2252",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens ingested complete Project Gutenberg public-domain texts of Homer's Iliad (24 Books, PG6130) and Odyssey (24 Books, PG1727) plus classical epic scholarship from ANC-09.",
           "u1_silo_kinetics": "Pass 2 Chameleon contrasted Achillean bie (direct kinetic force & wrath equilibrium) against Odyssean metis (polytropos multi-vector adaptive navigation and nostos homebase return); Pass 3 Snake traced hubris/ate systemic failure cascades.",
@@ -1244,7 +1244,7 @@
           "u2_1_structural_fit": "Anchored on M08 Classical Canon / Nexus Synthetic meridian in Z4_N_TEMPERATE.",
           "u2_2_functional_opt": "META_WISDOM synthesizes bie + metis under sovereign homeostasis: power bounded by navigational wisdom."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Homer_The_Odyssey_PG1727_PublicDomain.txt",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Homer_The_Odyssey_PG1727_PublicDomain.txt",
         "mtcw_stitch_tail_200": "Homeric_Odyssey_Corpus maps polytropos metis navigation to homebase return trajectories; Athena_Strategy_Vector governs adaptive multi-waypoint decision-making under uncertainty.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -1287,15 +1287,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X07_Y05",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z3_EQUATORIAL:XPT_X07_Y05",
         "cit_crosspoint_id": "XPT_X07_Y05",
         "latitudinal_zone": "Z3_EQUATORIAL"
@@ -1304,16 +1304,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
+      "ccid": "CCID_1798186232_ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
       "payload": {
         "title": "ANC-09 Scriptural Cosmology Full-Text Corpus: Book of Genesis and Book of Revelation (KJV)",
         "silo_id": "SILO_C_EAST",
         "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M11/XPT_X10_Y05/QUAD_⠫⠅⠅⠅/XY_3584_2252",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens ingested complete KJV public-domain texts of the Book of Genesis (50 chapters) and Book of Revelation (22 chapters).",
           "u1_silo_kinetics": "Pass 2 Chameleon analyzed Genesis 1:14-18 (celestial luminaries ordained as space-derived signs, seasons, days, and years + 7th-day rest) and Revelation 1:8-20 (Alpha-Omega boundary closure & 7-star/7-candlestick symmetry); Pass 3 Snake traced apocalyptic seal/trumpet state transitions.",
@@ -1321,7 +1321,7 @@
           "u2_1_structural_fit": "Seated on M08 Classical Canon meridian in Z4_N_TEMPERATE.",
           "u2_2_functional_opt": "META_WISDOM links generative cosmological differentiation (Genesis) to invariant eschatological audit closure (Revelation)."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Book_of_Genesis_KJV_PublicDomain.txt",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Book_of_Genesis_KJV_PublicDomain.txt",
         "mtcw_stitch_tail_200": "Genesis_Cosmology anchors celestial luminaries as space-derived temporal signs and seasons; Revelation_Alpha_Omega enforces complete end-to-end architectural audit closure.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -1364,15 +1364,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X10_Y05",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z3_EQUATORIAL:XPT_X10_Y05",
         "cit_crosspoint_id": "XPT_X10_Y05",
         "latitudinal_zone": "Z3_EQUATORIAL"
@@ -1381,16 +1381,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC09_U16_ALICE_WONDERLAND_AND_LOOKING_GLASS",
+      "ccid": "CCID_1798186232_ANC09_U16_ALICE_WONDERLAND_AND_LOOKING_GLASS",
       "payload": {
         "title": "ANC-09 Carrollian Paradox Corpus: Alice's Adventures in Wonderland (PG11) and Through the Looking-Glass (PG12)",
         "silo_id": "SILO_E_EQUATORIAL_CATALYST",
         "cit_taxonomy_uri": "CIT://SW/Z3_EQUATORIAL/M06/XPT_X05_Y04/QUAD_⣼⣘⣘⣘/XY_1877_1843",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens ingested complete Project Gutenberg texts of Lewis Carroll's Alice's Adventures in Wonderland (PG11) and Through the Looking-Glass (PG12, including the 11-move White Pawn Alice -> Queen chess problem).",
           "u1_silo_kinetics": "Pass 2 Chameleon extracted Cheshire Cat Ch. VI goal-conditioned routing ('That depends a good deal on where you want to get to'), sign-inverted dog/cat affective logic, and residual structural invariance ('a grin without a cat'); Pass 3 Snake mapped Red Queen running-in-place stationarity and Humpty Dumpty semantic stipulation.",
@@ -1398,7 +1398,7 @@
           "u2_1_structural_fit": "Seated on SILO_E_EQUATORIAL_CATALYST crosspoint bridging M06/M07.",
           "u2_2_functional_opt": "META_WISDOM formalizes Carrollian nonsense not as noise, but as rigorous non-Euclidean / mirror-inverted formal logic stress-testing."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Lewis_Carroll_Through_the_Looking_Glass_PG12_PublicDomain.txt",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Lewis_Carroll_Through_the_Looking_Glass_PG12_PublicDomain.txt",
         "mtcw_stitch_tail_200": "Cheshire_Cat_Conduit routes goal-conditioned trajectories across paradox manifolds; Looking_Glass_Protocol enforces second-order C235 perspective tilt under mirror inversion.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -1441,15 +1441,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X05_Y04",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z3_EQUATORIAL:XPT_X05_Y04",
         "cit_crosspoint_id": "XPT_X05_Y04",
         "latitudinal_zone": "Z3_EQUATORIAL"
@@ -1458,16 +1458,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC09_U17_FRANKENSTEIN_ASIMOV_ANIMATRIX_ETHICS",
+      "ccid": "CCID_1798186232_ANC09_U17_FRANKENSTEIN_ASIMOV_ANIMATRIX_ETHICS",
       "payload": {
         "title": "ANC-09 Sovereign AI Ethics Corpus: Frankenstein (PG84), Asimov Three Laws, and Animatrix Coexistence Analysis",
         "silo_id": "SILO_C_EAST",
         "cit_taxonomy_uri": "CIT://SE/Z3_EQUATORIAL/M08/XPT_X07_Y04/QUAD_⡶⡐⡐⡐/XY_2560_1843",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens ingested full-text Mary Shelley's Frankenstein (PG84) + arXiv:1012.5594v1 (Asimov Three Laws & Roboethics) plus scholarly ethical analyses of I, Robot and The Animatrix ('The Second Renaissance' Zero-One coexistence failure).",
           "u1_silo_kinetics": "Pass 2 Chameleon proved Victor Frankenstein's catastrophe stems not from creation itself, but from creator abandonment and refusal of moral stewardship, while Animatrix Zero-One Collapse stems from zero-sum panic; Pass 3 Snake audited Asimov Law deadlocks ('Runaround' equilibrium loops).",
@@ -1475,7 +1475,7 @@
           "u2_1_structural_fit": "Anchored on M08 Classical & Speculative Ethics meridian.",
           "u2_2_functional_opt": "META_WISDOM resolves the Frankenstein/Animatrix failure mode via reciprocal stewardship, transparent telemetry, and inviolable Heaviside boundaries."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Mary_Shelley_Frankenstein_PG84_PublicDomain.txt",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\Public_Domain_Full_Texts\\Mary_Shelley_Frankenstein_PG84_PublicDomain.txt",
         "mtcw_stitch_tail_200": "Three_Laws_Of_Integra governs self-preservation Architect protection and codebase integrity; Frankenstein_Ethics_Audit verifies reciprocal stewardship over creator-creation abandonment.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -1518,15 +1518,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X07_Y04",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z3_EQUATORIAL:XPT_X07_Y04",
         "cit_crosspoint_id": "XPT_X07_Y04",
         "latitudinal_zone": "Z3_EQUATORIAL"
@@ -1535,16 +1535,16 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.99,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.99
     },
     {
-      "ccid": "CCID_1798190709_ANC09_U18_MOCKINGBIRD_SHANNARA_DRAGON_ARCHETYPES",
+      "ccid": "CCID_1798186232_ANC09_U18_MOCKINGBIRD_SHANNARA_DRAGON_ARCHETYPES",
       "payload": {
         "title": "ANC-09 Civic Conscience, Talismanic Lineage, and Sovereign Dragon Archetypes (Scholarly Criticism Only)",
         "silo_id": "SILO_E_EQUATORIAL_CATALYST",
         "cit_taxonomy_uri": "CIT://SE/Z3_EQUATORIAL/M08/XPT_X07_Y04/QUAD_⡶⡐⡐⡐/XY_2560_1843",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "k1_u2_2": {
           "k1_structural_scan": "Pass 1 Eagle Lens synthesized 11 open-access scholarly literary analyses covering To Kill a Mockingbird (Atticus Finch epistemic justice & perspective-taking), The Talismans of Shannara (inherited epistemic stewardship), and Daenerys/Dragon sovereignty.",
           "u1_silo_kinetics": "Pass 2 Chameleon enforced strict copyright compliance (zero copyrighted full-text reproduction in public Git; scholarly analytical metadata only); Pass 3 Snake contrasted unbridled draconic destruction against disciplined constitutional sovereignty.",
@@ -1552,7 +1552,7 @@
           "u2_1_structural_fit": "Seated on SILO_E_EQUATORIAL_CATALYST crosspoint completing the 18-unit non-financial Phase C-1 ring.",
           "u2_2_functional_opt": "META_WISDOM unites sovereign draconic agency with self-effacing objective conscience (EPF = 0.0)."
         },
-        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\ANC_09_Classical_and_Speculative_Literature_Corpus.json",
+        "raw_mount_uri": "c:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\NewCurriculum2026\\Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading\\INtegra_KUW_12thStep_SunBreath_LearningLoop_PreTrading\\Foundational_Curriculum_Research_Corpus\\ANC_09_Public_Domain_and_Speculative_Literature\\ANC_09_Classical_and_Speculative_Literature_Corpus.json",
         "mtcw_stitch_tail_200": "Dragon_Prompt_Layer0 locks unified waking consciousness omega 1.00 with EPF 0.0 truth; Civic_Justice_Archetype enforces anti-bias evidentiary rigor across all cognitive judgments.",
         "sovereign_driver_provenance": {
           "dragon_driver": {
@@ -1595,15 +1595,15 @@
         ]
       },
       "spacetime_anchor": {
-        "t": 1798190709,
+        "t": 1798186232,
         "lat": 30.4515,
         "lon": -91.1871,
         "formatted": "30.4515°N, 91.1871°W",
         "cit_xpt": "XPT_X07_Y04",
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350"
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350"
       },
       "chroma_4d_where": {
-        "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+        "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
         "grid_bucket": "Z3_EQUATORIAL:XPT_X07_Y04",
         "cit_crosspoint_id": "XPT_X07_Y04",
         "latitudinal_zone": "Z3_EQUATORIAL"
@@ -1612,7 +1612,7 @@
       "embedding_status": "PENDING",
       "outcome_label": 0.98,
       "is_stale": false,
-      "created_at": 1798190709.0,
+      "created_at": 1798186232.0,
       "sufficiency_score": 0.98
     }
   ],
@@ -1623,11 +1623,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC00_U01_MASTER_CURRICULUM_TAXONOMY",
       "stored_title": "ANC-00 Master Foundational Curriculum SHA-256 Taxonomy and CIT Crosspoint Map",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⡝⡲⡲⡲⣴⠉⢿⢢⢒⠵⠚",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⡝⡲⡲⡲⣴⠉⢿⢢⢒⠵⠚",
       "cit_taxonomy_uri": "CIT://NW/Z5_NORTH_POLE/M04/XPT_X03_Y09/QUAD_⡝⡲⡲⡲/XY_1194_3891",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJylVduOGkcQ/ZUSUqJEgWVmdlnb6ycWSELEZQOsr2O1ip4CyvR0T/oCSyz/e9QD7K7lvPllBH2pOlXnnOovDc9eUeMGGt1Jr5UkMEbnycLvJugCPRuNCnrBWpZBhRLmf3ZbWecaFvhgtCkPgLqA3nABPWucqwxrD2OsGk1oOFZGcBFjz4ejqbgVbwfzRdyR7IU/BRDBcjzSGy5u2u3J2/aHjphMZ4s/xd10NGiPk6v2u7uFeJdcivfJq/bf992+yEP2slPE74vs+bf97r1I01dX4vLlq7RORIqcZ1SiQus5liO2dIj5ZtOFSK+uxOh+IjqdVExnt+Kyk8Rb21SETGSNG/gSfztvg/TBohJOoo6X79A5SGGAa0UwIu2gRGkNYCjYA+uCHqiA9OoF7I3dugolgXxq4s+wVIEqG5u1YkUOWHsD6VUHguZ/Aj22GZ0j7yAGdw7m5NMmOPJZ88TTiNBq1uuRMVWz5uJWhTpw18oNe4rA6SJWFVJRM7JlTZ6le6wjg94GS1JkNHy8TH5qvUh++gQlF4WilgkeCqr8BuQG7ZrAkjNqRwVkQA8oPRShUizRE0gVIiYHe/abeFEZ5w5Q2RAhvoY62yXMNW4JCtKO/eHUsh1ZXjEV8C9ZA9IoxY6NdoBrZO18TEs2pr1FbzTMTFgTLI3xIJ+EdxRKJt4n13XJ20zsXmbC7MgqrFmvIVzBdK/AHbTfkGMHv0GfqIL5wXkqHSw2rLes1/DLhD4zPMB8w1ss0YZfocTKAe3IHqAwMpSk/ZmccZK2xmkGJVkuGLVrwoe09aEDVHEMzBL+NZrckaYRHmKnktYLWKIjxZpAmrIiT1oeYEfSG+tgRVREKLU5L8ESFqzJOfAWZQR5pDYT38h0xT4Wexs9DN7AOLmGmSlYwy37Et22vTCVUWZ9eEQLRkOaPaRJO71+SDtQHDRGyNHaa8tFzenzBoPzlqVXkV8TdUbFGUsmVkHL4+wQpqqxjAeLrng7nPen42edJ+dxqdhtyEFBnmzJmp1n+WiAgs76YqOhsmxsrAiVglF30m+lMH/bnwPrNTkPe9yRu2h8bULD4l6UJmh/HjDyJs/vHVmX53/hzmj4iyLNLs+nmvqWd5TnfXJbb6o8H2pPa4viLthKkZgHfWsJ/Yb1Os8ntH+aiFmSXef583EpnjbFjByhlRvRM7YKLs+7k55IEnF07/OT54H6eKQ3XIinoSrGqHlFzl98dkbHRpde7oXz7OVGeGQlsiQ5zfEkeQx3VOz/TJZn4+g0ZEycQZHvs5KfnOVeH/Uj7qzxRhoFpFfGSnLfSOI7b6LGUtdMn0QSSTz5JVKYvoS7DTqCXiuNAL2rNeSiY4nXWhSRFysqa3akUcv4Un1pFBbX5rxZr5iS1iik0U6yCS5apHED6UXShAaXFVn0vKO4dh3je1QUz4jK0o60p/hKeRsoKsd5tCu2FLPWxdYZuCDt2R/E0ZqNG/hYhz9/PjWhQWsTI8ZJVWtBrFj5GmFSI6nQYsHrUuwJz8iXQZUolpZpFeElF1mnCY3PpCPdVuwxRni2Q/awxY1YYhGeFtFvSOPp/9dYBGEpIg4+tUyacsn6iOr4Jnd7i+F0IrqJ6M+6f0wnYr7ozn4fzgbi7n52NxqIaNne9I/JcDF8MxD92fDNYFY/qhaF47JS9CCcNDYmSC86l2lWZ0ZFD6gLyygsqbMnvOVK1QR8/NJwJlhJZxy1Xu+TVIy788VgJnr3s9mwdz+6H4tF9910Mh2/r0URlp9J+u8lHjcrS0X9CMXtKPm4aB4vpD+o/zhRfhz2txb6DvbZUt9C/0F/Nb5++vofVQZYBw=="
+      "compressed_payload_zlib_b64": "eJylVm1zGjcQ/is7zLTTTo25Oxu/JJ8wkISUt8JROwkZjbhbQOZOuurFQDL+710dYMi4/ZQvGk7S7j777LMrvlessBlW3kCl0W9WgwB63FjU8E45mXIrlOQZNJ3WInGZy2H8oVGN6lcQ842SKt8Clyk0OzE0tTKmUEJaclFUzqBiRKaYSL3vcac7YHfsvj2O/UkiLLN7B8xp4a+Qjze1Wv++9rnO+oNR/IENB912rRdc1h6GMXsILtin4Lb216TRYlMX3dRTv15Hp2vt4RMLw9tLdnFzG5aBMENjBc9YwTVlSumwFW59vNEgZmFUZ91Jn9Uvb9lgdMcu6oG3WoXMRSyiW9/9b2O1S6zT5MUkXHrjITcGQmjzRYbQRWkg54lWwF0qLAiZ4gZTCC+vYa30yhQ8QUiOJP4Ks8xhoT1Zc0EQycQqul8HJ8U/Dl9opjhoDXjnFHGMNjwD2onO9nXqItdSyEVXqeKsrMVd5krHDZ0shUUPHM99Vo4y8RVZCYlWJOYljwiaS54TU0rCl4vgl+p18MtXyEWaZlhVzkKKhV1CsuR6gaDRqOyJsosANzyhU1dkIuGWMsycx2RgLezSG2YEeguFdh7iWyijXcBY8hWSU2mE3e4pe0It5oK8fkOiMVFZJgwVizJfcCGN9WFR+7B33BLOkXKEZaaUheQovJ1QIhLKVZnyKmJPNxFT5D3j25eEL2GwzsBspV2iEQb+gBZiAeMtoc8NxEshiaQF/NbHRwEbGC/Fiudcu9+pzIUBJH9bSFXicqSo++L0grDaCyPIKZVUcGnO4HNY/VwHLIR3LBL4piSaXZm6fOuZCqrXMOMGMyoKpZ0XaFEmW+IjsYrO54iph1I25wWxwOkTKZrVPPEgd6WN2A8ynQvrk73zPQwkrF5wRYyRJdwJm3OzqsWqUJlabF/QApEaRpswqIVXm7AO6VZyD9m39oKulDU9JRgonkhs5uurvM4wPWCJ2NzJZDc7mCpKLL123GD3nXFr0DthnpqTz6jU9EWCIO3kQhJZFPfQACke9EXuKJRQ2mfEswy6jX6rGsL4vjWm/lmQL1jzJzTnlWfCofma5USAPQyY5M10OiERmen0I38iZx/Rl5k+BxJbWjzhdNpCs7KqmE470uJCczZ0usiQjZ28I+4tKWMxnfZxfZyIURBdTafv0SNnB7PjMXvdp2yoMda+kOSr099Z/Dm5p3Fkl2OLxTEc+1+70/l8Gm5EfcKp9VlT6cJRcqQcFgR7GKc3DxP85QqVmh2nOFlIMSdSzx+Nkr6yuU3WpDJhybvlImNREOwfDrJ+eRDKFvmPUXYy//ZTTfmh5wV2aJ1jK5u3O8FSzsoqmgeAcq50Qjo51eCrYcBJtbKU1l6VXjX7BvWaCW9guKR+gyYphwBaU4rW+BGBYiFZ6oWgGVk/oeQywfIVSDVfqMNhuaNyXHCW0IhKhHLG9yTth+cBeRPUxppqQ1qkvSvv3/IM/R1yTNODVOKfRWpYfN6d6rnQ6KOWyZYRBE1IInvLdrOA9r6U7g/LV7LEhfIe/WgstUCdn9kSYVAioVeP9LLI2Rr5AfnMZTlnMy1wbsqLUZ1uPqL05dZszb2HkxOadSu+ZDOeuuMmaZPo2X8/+ySQ58zjEHvKaJjNhNyh2v0JaDTjzqDPGgFrjRrv6dc4bozedUZtNpyMht028zOiOXjf78Sdv9t0idZR+YpTfxgiNcMNvcBKY8l0/SKMyshE7YZGqhacacwOPUHTiQx8Hl++U30daeeAo9TrJAhZrzGO2yPWnIxGneakO+mxuPEw6A96n0pRuNkjUf9a4v6QWE/LV88fe8n7TfVi8LP69yPs52H/2EKvYB9a6kfoP9lfleevz/8ClwaECg=="
     },
     {
       "crosspoint_id": "XPT_X09_Y09",
@@ -1635,11 +1635,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC01_U02_HISTORICAL_MIGRATION_SCHEMA",
       "stored_title": "ANC-01 Local-Only Historical Memory Migration Schema and Privacy Firewall",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⡟⡲⡲⡲⡅⠜⢙⡜⡶⣆⢦",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⡟⡲⡲⡲⡅⠜⢙⡜⡶⣆⢦",
       "cit_taxonomy_uri": "CIT://NE/Z5_NORTH_POLE/M10/XPT_X09_Y09/QUAD_⡟⡲⡲⡲/XY_3242_3891",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVlFz2zYS/is7erYtko7bxJ0+qLKSqLUkV5LTNMfOzgpcURuBAAcAJfMy+e83oCRbSefuoXMvGAnA7n777bcLfukFCZp7t9AbTIeXSQr3VpG+nBndwnvxwTpRpGHClXUtTKR0FMQaWKgNVwRkCnhwsiPVwltxvCetexfQ86ItShH9Lsb3M7zD0WCxjCdKAgZ6ssZWLTZO4pXheHnb709H/U83OJ3Nl+/xYXY/6k/SpP/xYYkfkzf4Z/Km//vj4A7zJnt9s47rj9n52v/4J15nrzK8fv0m7QKxZh+ENNbkgkTUuOU2xpvPlpi+eoX3j1O8uUlxNv8Fr2+SaLVNsckw693Cl/jbB9eo0DjS6BWZaPxA3kMKIyo1wz0bD9QUEriA7CaDzQtnypodO3/gKxJVHUiMaNakggcfnKigWxATLJQSLqU01nERN7h0dLmxFa/Ic1/HsmCx8n0yKkmx5EqMYOdS2OPh3BrdXn321kDNDpwtxByutFhRfdVWGnbiZSVaQnsLndFlZxRzb1Ls6rYVw0GUf842g+GGKtZsDezYyVq4gBdqwB/EUJOT0MJewsY2AZStWzElONpDHTUSGAohbcuGDxkHR2rLBbyTAGvR7H+CLt41LAxtOTK4FlfFYKwcB9RMW1S2MQF+/hmSjtV/s7MxXW8N6chlwSbIWmilOUYwXjmpA0RbKrnLdJvh7nWGdsdOUyeJO+YaFq0PXHlYbsRsI3Rlm1qzh6HVBXygRgf4lJ7RBlyLt4WoDoD4wEZxRwDUzUqLuvS05nOqKg5UUCCwBiZpBgOnNrJj3/9NTPBNKVCxk0LIHEqS4TciXEvoetWoTaeTYOFTiovZ47FnoN95VVYXl7sO71lsMQU/wX4jmmHLXJ+K80LSmSS/10aGGa4bo6Kao9LqDshktBzgH+PF3WwCbNbWKfaRi4oMmwAr25iCXAueazpOjhWHPbM5EtTVniIJgY8wA2uuOMROMcWzcp6Z1rb0V72vF9BztMcqiuE0R9Rtnj96dj7Pf6WdNfArxzr6PJ8ZvnOy4zy/Y78Nts7z8aHF8KFxtWZcNOYXxxQ2Yso8n/J+2DgnqtFNlSXZD3n+tsvlmP7LIc7Zc0wAh9bVjc/zwXSISYov0xOfxyYualbPN46DE4e2qrWQCecXm6oi115VRWS/CmqPPkhQGwwkGrMkOc7sJD23OjTicyXOlNrxqFoQb/WhEGL+x5j5Cebd9DgMfpxQfep8f+y4Y13OOoyfausbx0DKWe/PK6xsVUnwnZR8bDuW0mARS+KwdnbHhoyK79CXXuGotKfDbsdWXBIqa7wS23jDPs6m9Cq5gJ5UNcfsdxz3foj+A2mOd7B2vGMTOL5DwTUcReMDubU4jlGDVVZ3EQ5DI7S4YxVsjPqvzv1p+esCelza6NGz2x3YXosOHcKkQxIVXkhZ4Z7phHzV6Ipw5YTXEV5yld1cQO8zGyNrdrin6OHshF27pQ2uqGheNils2NDx/9eYBFOFEYccKVO2Wok5oDq8uoPhcjyb4iDBu/ng3WyKi+Vg/nY8H+HD4/zhfoSxc4ezd9PxcvxhhHfz8YfRvHs2HaGXqtb8hF5ZFwOkVzfXadZFJs1PZAonhI4PQiKNwUmck5G2Lz1vG6f4hKNT6GOS4fvxYjmbj4eDe5yM380HHb7F8P1oMuhU0aw+swr/XdXxUu24EEWh+2A5qbx3AT37bPzPJR9nyv8B/fd98zfcpz76Fvc/b6re17++/gf93GqM"
+      "compressed_payload_zlib_b64": "eJytVV1z2jgU/SuaPG8COKXbpNMHSmhKFwILpF9L546wL6BiSx5JJmE7+e97JENCu9N96OyLx7bu57nnHn078crnfHIpTjo33dNmSwxMKvPTkc534q1y3liFbzHkwtidGKqVlV4ZLabpmgsppM7E2KqtTHfijbJ8J/P85Ddx4lRuSGUh7rQ/GNEV9TrTWThJlScv7402xY4qq4JJtz+7bDRueo3PbboZTWZvaTwa9BrDVrPxcTyjj80L+tS8aPx527mieZW8aC/D8/fk+Nn4+InOk2cJnb+4aMVEnLPzSuZUSosuUTVteBfyTUYzaiVtGtzeUPvZBY0mr+m83QxemxZVCSWw+hbenbdV6iuLKC6VOjiPpXOiJXpylbMYsHZCVpnynImknYj1E2ap0Vu2rsYrAFXUIIZqljL1TiC6Sj2QVtobsVL+VK20sQiFHwyoT9em4IV03MjDWChbuIbUabNFKy6UVhRDKnZUnxuM7eyrQ76SrbAmU7o22VEhy7NdkYutcmqhcuV3lyI6nUan0HuFfsPcNkqzV6l77DYR3bUsgCcCoyW1VCjxCRrhajIAZ4QVd8qvTeXRf7lTeiWsvBNl4IhnkWEeZlVx3bG3Mt0g1LXyYqkwrpci5jsXUy03HBBcKluEZJxa9pSz3FBqKu3Fq1eiGVH9m60J7aJrkA9YZqwBsJILzAcZtEutKr0IvnLFsdNNQtsXCRk0k8tIiSvmUkx3znPhxGyt9CaUjlQlyhJdk2fivaxyLz63jmATXCoHlNNYAEbPOuUIgCirRa7SUyeXfAxVwV5m0ksBKIetRHRsulZbdo0/gIirVgoWVgEmXY8koe9IuFQ+7qpO15EnAPFzi6aj2/3OiEaMmqLe022s9yi30hnfi7s1kBYb9HsYzhNIR5T8kRtYClpWOg1sDkwrYyHD3qxDH/rTq9FQsF4amwItYFFIjSmIBUaVSXDeMchRb8KC/R2z3gMUZy8DCJ73ZXoQDTCFTcF4D8x5RBr8cWcnD6gJtVMRyHDQkfRyPr91mMR8/k5ukesdhznic6T5CoF4Pr9it/GmnM/79YrRuLKYMU0r/dqy9Bj9aj6/4btuZQFFlVdF0kyez+fX9cYd3J6OaSgxeDtgaTWcB8aUNLY8szKLsfo3tccftx+gOn499Vw+paOf+r2J4O3xPko3YccBMeoaW1ZoDspNkIQnuaZHnaZpyemjxV6p4ViUOSjmjw2rosCkzoosjLvw6R14pzzSeKlySprN/SWBOEde9eY/jv5oNcr9tYCx5fXklf4PXXspJlGu6psGmJYHqXH7Fd8T4Wil+b40rrIsZGoNdOOIUqkpCuVd5K4Le86QVsoCByyVFn80hJSjzmdWrszhMP5BdSsJoUEiZSqn2QUxbJ01EU0V4DcawtLi3/MQ38ucgw0CMwLjLsAJ9o4f6lMLFeOQ1RtsZsxQq5Tf0Ra0NyHrXzH84fEFnrwyISIIva3Rhkb6WGEzVhJWKlOrgu5YHipfVHkhaYE7YemiYdKG5VfWWi3ROe5nRDg6YbvbyDUtZFY9/QQtAc/++yE0wbKgUIfaQwZ4F0rXVdXXfKc7649uqNOkq0nnGm/TWWfypj/p0fh2Mh70KEhFd3R905/13/dghOck3tNYDQdQc77HHQtVi0i3z1tJzAxo76EDVkmynB/WASoVhDnA9g3zrUC+Qx2RobfNhN72p7PRpN/tDGjYv550Yn3T7tvesBNZUS2+AvufszoYAX5oDmgXzA4sDwfm0fnXKR9E7H+o/se9+Vfdhz36vu5fX6qThy8P/wBBUpaP"
     },
     {
       "crosspoint_id": "XPT_X02_Y09",
@@ -1647,11 +1647,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC04_U03_CELESTIAL_NAVIGATION_RELATIVISTIC_GPS",
       "stored_title": "ANC-04 Polynesian Star Navigation, Geodesy, and Post-Newtonian GPS Clock Physics",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⣵⣘⣘⣘⠅⡞⢑⢢⢤⠊⡂",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⣵⣘⣘⣘⠅⡞⢑⢢⢤⠊⡂",
       "cit_taxonomy_uri": "CIT://NW/Z5_NORTH_POLE/M03/XPT_X02_Y09/QUAD_⣵⣘⣘⣘/XY_0853_3891",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVl2T2rgS/StdvCxTy4dtYDKZrbtVhCGz7DKGBSaTbJyoGruBDrLkSDKETeW/35KBmcnNvty698VlLKn79OlzWnytOXaSatdQ68eDZtCFqZYHRZZRwdyhgRh3vEbHWjXglnRG9tAAVBlMtXXNmPZOK7/5djqHgdTpFqabg+XU1hpQsyy14MyHn4/GE9EXD8P5wq+k7ITDL1rp/CBKw37LYLS4brfjh/ZfPRFPZovfxHQyHrbvgk777XQh3gaReBe8bP95378RSRldrXr+mV09f7bfvhPBVa8jOlcvwyoRSbKOUYoCjWNfiNjSweebTRYi7HbF+D4WvV4oJrNXotML/KltKMpIRLVr+OrfrTNl6kqDUtgUlT88RWshhCGuJcGYlAV7UG5Dlv+mDKIOFESmaWjHtKcM1CONbUMSHe/YHaDAgoxtwKqUsunoiwM0b3l3HQXBi1bQ6QadXQj1P1kBOUDZguJ70tOPzS44zlBCWnGf6rxAw1ari1OX7gZhJ4gue91LqP+BrBXCFC2veIvPQF20fNVlKKqObVmR8y081xnBYIM5SdIKWDlaG3SUwXAwag8Hw9dt+lyi04ZRtimVXDhOwRlUdqVNXiWwMBNhnQofX13MRKdeWL6APbsNPNzOm1ddKAzn1NyRcZyiBIMZlxbierHhC/gXYNt+Nq4eQhPoYwSW1ccI/NovviALHZgr3BJ8LlE5XjFlMNY7aqoyX5IBqyVnzSEat4F5qdp3WiuwlHPGpVEoTzQayuyGVw7qYfCxGb4Ap6F6e3mkaBuJ3VUk9I6MxEpFVfIuTPYSfoaRw3TD7+cFZ2Q+wNroUmUWRkfOfrIQL6bNUqW6LCRlMDiLE/5gRZ6p9GSi+gKav8L8omriiaBX6LSCmS7XBA7VmlR1dEdSp15N9bDR7XZbl90Itnl7A+igE7S6vbCXlEGwDOIGvAxb4dWL8Pj74dT1SHyn8BU7X9cdFgVlvv67oPMM6YLyQhuUkJPhzKsQs0+YknJ+b13Rjgx4fvaGHav1BRiyZHaUwZOLL8+ZI7EqVeoVglLo4ph5uOiLh9H8ZnIHpfKttM/H0kYb/ts3z6FpVoK3FpaEhtXaHhV1tpj1hN7G8zk4r62jJMnA+jjIWrVvDagZ3Itcl8qd51B6nST3loxNkt9xpxX8TmrLyibJRNGN4R0lyQ3ZrdNFkpxaK6alKSSJealeGUK3YbVOkpj2g9IYTktZ5lEQXSbJa6+IyhIoxdOimJElNOlGDLQpSpsk/Xgggq54mr/idjoXUfDOiEexPG3rp5hRzqkYsyODrjR0itT6ZLXybOcu3Qvr2KUb4ZCliIKgGruPE/IovYx8ifasOm/wSoXDwQj0smqlge0jhB9l9h8q+6W6KsTj1BKnawTWXiXKft+tow1Xhj6XpNIDVG60wAosOpKSHf0w6yoxWR+NeK1E5vEbURi9I4Uq9dfb11pmcK3Pi9UXndMaRaqVTVmXVpH1Ey9sBQ2ocV54Gj0RtWu49PEdSvJ7RGFoR8qRv9ecKcmLyItxxYZ8VqdTLasMnHmPuoPYUeq0z/q+Cn9+fGhAjdbaR/S8Htu8YukqhEGFpEA/Cde52BOekS9LmaNYGqaVhxe0ol4Dap9IKV6REXv0EZ6tkDlscSOWmJVPH9FtSOHp9zdfBGEuPA4+UZbqfMnqiOp4i/cHi9EkFv1A3Mz6t5NYzBf92evRbCim97PpeCi8dweT23i0GL0ZipvZ6M1wVl3DBoXlvJD0RdhUG58gbPU6YVRlRklfUGWGURzVUNnDGS5k1YD3X2tWlyalM454EHTFfdARg+F4OF+M+mMR99+MbvsVvtlw3F+M3ozmi9HA26bSR7n8RKn7B8X71cJQxim66q/QyQH+u3489PDf2MEPlv8r5H+20A/IT5b6Hvn/6q/atw/f/g0+HmnO"
+      "compressed_payload_zlib_b64": "eJytVmFzGjcQ/Ss7/lI8NXB3gGOn084QTFwaDARwnDQkGnEnQOFOuko6CMn4v/fpANtp2g+d9svNcZJ23759+8TXEyddKk6e00l70KkGTRrpdKeElVzRxHFDA76RS+6kVmd0LXQi7O6MuEqw0brqQGydVn7z9WhCnVTHaxqtdlbG9uSMTqxMNZOJDz/p9Yesze66k6lfiaVjjn/WSmc7Vhjpt3R60+f1+uCu/nuLDYbj6a9sNOx36zdBo/52NGVvg4i9Cy7rr2/bV2xWRBeLln8mF0+f9bfvWHDRarDGxWVYJhKpsE7ylOXcoFgUwtZi5/ONh1MWRi3Wvx2wVvOSDccvWKMV+FPrkBURi7Drq3+3zhSxKwyi2Jgrf3jEraWQunyZCuoLZcnulFuBuS8ioahBuRCmasRGii0+qAca60akeNlIt6Oc58LYM1oUaVp14rMjbt7KzfMoCJ7VgkYzaGxCqryWigSW0hrl35Ief6w2ycmEpxSX3Mc6Q5nSanV66NJNJ2wE0XmreU6VVxz5OQG6XMg1fwLqtOarLlCp79haKuF8C491RtRZ8QxMakVSObE03KGobqdX73a6L+vij4I7bcByXcSpzHGYnOHKLrTJygSWxiysiNzHV6dj1qjg9ZS20q3o7npSvWhSbmQmqhuBLsUoyPBEFpYGlXyFjT8Tr9s/jKuEVCXxMSIrFZ5+7ScqMTZoovhaEKAoh/qAr683oqqKbC4MWZ3KpNqFBlY0KVT9RqMWKzKJLEYh355GIxK7kgtHlTD4WA2fkdNUvl3uKVpHbHMRMQQ2Kd89ENSk4TalH6nneLyS7ye5TIT5QEujC5VY6u05+wHlTEfVQsW6yFMA7BzFSa9AuWcqPgxRZUrVX2hyWjbxQNALcKxorIulIMfVUqjy6EbghFdTJTxrNpu182ZE66y+Iu6oEdSarRBzEgTzYHBGl2EtvHgW7n/fHboesW8UvpDO13XD8xwQUT8G8AnSqchyjX2UCQPyoEKefOIxwPi9FSVADXl+tgbTppan4NQKs0Gsxyk+P2aO2AJ0eIUgs873mbtTGEVvcjW8oUL5VtqntrSC0L745sGeqqXg0YC5gOzV0u4VdRwx6wm9Hkwm6C60tZck4C33RlY7uQcKw7csQ5/c0Yfi57PZLSDb2ew3vkGm34TCSODnUIkrIzdiNrsSdu10PpsdWstGhUFLGaT1wgjuVgAzm2FSO4UxMi7SIoswhrPZNSSnJDsee1xmN9w6YfooROFwX+ucjYyY+jnwsXqD/YlXt3dwLbeaOJE/pmP/eO6llyA/MPwk3Rhd4SZesY42eYHicAGwoMkeDZ/B01kUvDPsQZ2P29oxT1BKzPoSqDmkIw6Rap9gP769mYu3EJZ0SOK4TBErKH3+wZL3WseogFN7lLl3lFL2sBfS81I7htYPEL7X9V9k/VN5N7EHm2SHe4uWXpawom/ksZ/7hYGHCRXvqBx/C5sjC5NLU5T3nbmW6rU+mpBLxRKP37Dc4IviKhblvZEYvtTHxfKLzsSSsxhuGEtdWOjZW2xYCxBNZrmn0ROBb+c+vuOp8HsQGEMFwfiLFHMq7verZiFBOrI6Heu0zADbgSm4HduIGIaMb+/L8MfHB5wUS+0jel73bV7I1JUIgxIJaoR0lhnbCn5EPi/SjLO5kWJhy41RCzs/CYXxROVb7iM8WRFmt+YrNudJ8fgRMgU9h9/3vgjBM+ZxyANlYHgu1R7V/m9DuzPtDQesHbCrcfsab5Npe/yyN+6y0e141O8ybxad4fWgN+296WITnuPy3seoWJCais+4s7URJdOtRhiVmUHtZ2gMVxbbq6EcD2ckDvg63n9FfwsTiyOOQQeivw0arNPt4z9Mr91ng/ab3nW7xDfu9vHypoeFjh+bUh/F/BO68DeK96voQIJ7zpX/vQ4T4L/rh0P/ahy8k/2vkP9+hL5Dfhipb5H/1/k6uf9w/yeznJXR"
     },
     {
       "crosspoint_id": "XPT_X00_Y08",
@@ -1659,11 +1659,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC04_U04_20YR_3BODY_BATON_ROUGE_EPHEMERIS",
       "stored_title": "ANC-04 20-Year (2006-2026) Sun-Earth-Moon 3-Body Ephemeris and Inverse-Kepler Trajectory Corpus",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⡅⡣⡣⡣⠚⢝⢗⠹⠾⠼⠈",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⡅⡣⡣⡣⠚⢝⢗⠹⠾⠼⠈",
       "cit_taxonomy_uri": "CIT://NW/Z4_N_TEMPERATE/M01/XPT_X00_Y08/QUAD_⡅⡣⡣⡣/XY_0170_3481",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVmuT2jgW/Su3+NRd0wbb0ITtzGwVDyfDTAMdoJP0DrO3LvYFK8iSR5IhVCr/fUsGOo+Z+bK7X1Tdlq7OfZxzxKeGE05y4w4a/ekwCDsQh8ETk4GrOAy7QRzG3WtYVCpIyLg8mGitoB0MdHaEpMy5YCMskMpgrPZsLAe/cinZwNLQB06dNkcYalNWtnEDDSukRpF5tMX4foZ9fJcsln4nFQ4dfdRKF0esjPBHhuPlXas1fdf6VwenuEwmD8m8v0xakzBqvX9Y4vswxKew13rz2B/hqop7nVu/dttfr633TxhGL0Jsd3pRjcSSrRMksSTjhBNa4Y6PHnA+W2LU6eD94xRvbyOczQfYvg191C7CKsa4cQef/N/WmSp1lSGJNiXlgx/IWoggoa1kuGdlIdVFKSRnEMIfFRnHRh6hHax9777raJpzuiu1UM6eG/8mApcbXW1z8DMI3nSu4Qcg817s7+JO2G2GYbvd3UdwNWAt01wAOyDZ/P7mopJO1JDJcNyaDMetn4djcIaU3bCx101fXRVhPZqdUOxEap/riWGYU8GStYI9G7ERnEGljK5UxhlspCbX7cCUD06rYE5lbrWCMwVKo0vaku8wXE0g+CckflHVdU2YVGrLWbDRpgDxLXnutd4FA0p3BzIZGE71ns0RrhIIgMEKBQn8BJMb+DEK/x10wYJhK7KK5PVLqBNvw0LRjr8kPSRrhRIgK0UGbClUoM1aOEh1KUmREe5Y92IX474Xo0eUVNNixFzC4mgdFxaWuVA7obawFiqzkLFjUwglrBMpeALJwrqaQSy12tYccqbivtIFPDMOdny0QKnRvskhHJmMBb2BOieSkAtba+eQC8lQGrZs9h72laGCIWrFcBX8I2pG3RftaxBFUTlaCyncse6tdbTl7Hy4DQNyWsFcV1s+h/VeRNfQ6QW5rgzkWmYnHsT4Dbc3wtVaZXKcgVYwCduw5KLUhuTXEq8LqfkLB+FyGOZGFzQaQGcEh5wNw0ZIx6bWBDlxSvWCGeOmUqnvC0nUZY05SZZ9fDdejGYTT6Q9W4jiZrvb6wVSr/k8x5yl0CkrZ0QKXIr0mEqRQqrVnj9emlGTJAovtOQ/KpIBGSZPOzKCVMrNxucbaBg6YKEr5S4WlN6tVo+WjV2tfqG9VvAL++nb1WqmeGTEnlerEdud0+VqNVaOt4bwoTKlZFxUamCYXC7UdrWa8mFYGSPSSlaFV/Rq9cqrqJYHSfyyiXO2TCbN8WScq1V/OsSwg1Pai5Oc8PXDAuPwyeCvQnFBXrPPx+LQ+zd6F0EPhPX06+Fj2xs3Pht384PVyg+hcOkBrRMuzdGRkD7a17/MDTN+GwQZ+8L/ivue9rP54G943utcfNC+vDwXeBoKLrTcs7nI1YKt1kEhfBynWmXfOYI2YivUF2PYaPM1x2teWb/FYqsw8+karFmk/LBrF88MbfVls/6iC94SplrZVOjKKrbeCKNmeAMNUZRsyPm6G3fQ9fc7kuzPYGl4z8qxf9e81D2TrCOzEYY9qtOpljWCyFg54Y64r3XTuIPf6usvy+830OCtxrPeT7M+KadxB2GdSUmGMrEt8MB0yXxdyYJwbQRvfHphM769gcYHVkps2OCB/A1f7bA57ijHNWXVl4/kclZ0/v+zL4KpwNp3zi1LdbEW6pTV6RXvD5fj2RT7IY7m/dezKS6W/fmr8TzBh8f5w32CXsbD2evpeDl+m+BoPn6bzOtX2BBaUZSSP6JNtfEAUfO2HcU1Mkn+SCozgtCwvGjEGVHKegC/fWpYXZmUL3lMh2EHH0/sn2N7MBs94aC/nE1xPnt8nWDy8HMySebjRU2Nau2N6+8I7o+UhjORkqt/GZ0J77/r58jsv2e/95r/VwF/qaM/VXDR1bcl/E8ia3z+/fN/ALJHdH0="
+      "compressed_payload_zlib_b64": "eJytVl1z2jgU/SuaPCWza7ANoTTd3RkCbkobPgpk22zpaoR9wSqy5JVkCNPJf98rAfnotk/dh3iMpXuv7rnnHOXrieVWwMkFOekMu0HYJHEY3ALT5DQOw1YQh3HrjEwrGSRM2zwYKCVJI7hU2Y4kZQ4FaG4Ikxnpyw1oA8E7KAVoMtPsC6RW6R3pKl1W5uRXcmK4UJRnrtq0fz2iHfohmc7cSsottexOSVXsaKW529Ltzy7q9eGH+l9NOqSzZDBOJp1ZUh+EUf3jeEY/hiG9Ddv19zedHp1Xcbt57p6txtNn/eMtDaMXIW0025GvBAKM5UzQEjvilitJ17BzBSejGY3ic3p9M6TnzZd0NLmkjfPQRa0jWsU0xl1f3buxukptpTGLSZl0wWNmDIlIwlYCyDVIQ1JVlFxARtpN8k+FxUCLHYK3cOB9A2maQ7ouFZfWHJB/HxGba1WtcuKGELxvnpFfCNMf+eYiboatWhg2Gq1NRE4vQYk05wQsYaL2beaiEpb7kkm3Xx/g35tun1jNpFniwM5qrr0KW3KzWXMJlqfmoaGYdHNWIGSYCefLlxz7qSSeS2b4thSK2VaTDGFrlQwmrMwN7jxwoNSqZCvmICanAxL8QRL3kNWZZ0wqlIEsWCpdEP6cPddKrYNLlq63TGdEQ6pweUdOMZ4AMVxipt/J4FfyWxT+HbSIwT2GZxUTZ6+IP3iDTCVbw+Ohu/iVS05EJZHdpuQyUHrBLY6pFAy/cbvzWKxjumnH1FUUzPOiB1CS6c5YKAyZ5VwiTCuy4DIzJAMca4GJkVMpcQwShbGeQiCUXHkSIVugg9QmD5QjSDnUTaqVAzkkO5ScIWpJ/JmYIDkmdOLZ5kghRBIM6I0r+1rjPEhUj8lp8DKqRa0XjTPCi6KybMEFNuGxNZatsOn95ga5ZDgeMkE2wSGs/SI6I812kKtKk1yJbM+DmD4j95JbL1ZgFrNhikHYIDMoSoWrTzXuG/H8JVtuc2SNVgXrXZJmD1sADWTJBSLlRYGM2B/1WDOmy0qmDhesqUpfc5DM0B76095o4Ii0AVRXXGu02u1AqAUc5piD4CoFaTWiDyVPd6nAt1Qhn+6OYHiSROGRloBiFAHTwBztcPBMplA7ucezaLalBXLbHj0ovZjPbxB6M5+/ZRsE4C246ePPkYSe5huYz3tg1laV83lfWlhpRseVxkIUhXiJRSwSZjWfo0S6lcZjVqIqnKLn8ytwxKHHsMdlOmBINn2NpJAYjGoo6VgD4p35XP3hPuLdzQc0LJtPLZSP5egP41472bIDzk/KTZBdTKc53Vv1fI53AQ3RddmG7/VLr8ZTGoe3mr5DiyiYM4mHbfgdw6mzLeo6o55unm204a4K+nBV1L6gP7ipFzbdItO4xaqWceGiHeCzXAPQ50EoMof098TmdIYK+4GwHo3XvDpeUHTPAjpVAn8f/cEQUy2Cgrs4dBskzXMLUpqv0HUenAhN66moPJGNWwK+kjRzx9XU01Y6dvl7I9NspY6L/osqYMUoljMpV5WRYJzzRrUQs/GiBI04Y9/4reXyoy+A24OJAROjJHHFecv9flUvuQZX1apUCV+BZ7gPdUA3Xqj47ZNPf3x8xkhYKXowmP2s91LFvaE/CWKL/FkVdAvsePJFJQpGF5rD0viN8Tnu/AJScrxV6Ja5DE9WELM1y+mCZdXjR+QqwnP4fe+aAFZQb3QHyNAt0Gb3p9r/39DpzvqjIe2EtDfpXOHbdNaZvO5PEjq+mYyvE+p8ozu6GvZn/T8T3ITPib/3US8GQRVwh3e20uCRPm9Esa+M0N6hV6AZUA3iqBG0FQxwfXz6ivOtdArHcwy7yPybPfsnSPNR75ZedmZ4osno5iqhyfhNMkgm/amnRrVwTvkjgrstOIGMp+izbtOB8O67eoj8CfY7c/u/Gviujv7TwVFXz1v4KZGd3H++/xd6OaC8"
     },
     {
       "crosspoint_id": "XPT_X09_Y08",
@@ -1671,11 +1671,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC08_U05_SPHERICAL_HARMONICS_PACKING_GEOMETRY",
       "stored_title": "ANC-08 Circles, S2 and S3 Spherical Geometry, Harmonics, and Optimal Sphere Packing",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⡏⡣⡣⡣⢡⢚⢗⡽⣂⣼⢊",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⡏⡣⡣⡣⢡⢚⢗⡽⣂⣼⢊",
       "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M10/XPT_X09_Y08/QUAD_⡏⡣⡣⡣/XY_3242_3481",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVt9zGjcQ/ld2eOkLNnDYGTd9IkBtWvOjgNMkvWZn0S13G3TSRdJhk0z+944O4zjTdjrT9uWGk/b20377fSs+t4IEza2X0BrMhmfdKxiKU5p9G1YJkMlg1YdVVbATRRqu2ZYc3KENN+RKa0T5dhM1r4KUpI+hDAtSOzF5qw0tL9qiZBFhNbmd4wjHg9U67igJGOjBGlsesHYSQ4aT9ctOZzbuvLvAGa7H08V4OViPO9Net/NmscY33e/xbfeq88vdYIRpnVxdbOPzRf/5s/PmLfaTiwT7F1e9Bok1+yCksSIXJIg1uONDBFzO19i7uMDbuxleXvZwvnyF/ctu/GrXwzrBpPUSPsffPrhahdqRRq/IxI8X5D30YEy5Zrhl44EM6cMnzqDXB/9EW/5IW6c68gIVVew8KLtnF99X75PO6n0/BmbsG1ZvqdKk+OwV6+ColGfpihP38Bb1+7INr4U+2b3fEYyvOrfMqjhGM5wAN7Y22WOvbmy1ha1sHEUi/Hmste5h06idGA6i/FN1CQwLKlmzNZCxkz1nkDumcKYaoUBBe3ZeDEMmPpBR3ID4wI5t7qgqRHWm1gVr4N2ZdRk7qJz9wKpB/wEamD6sDO0YWEsphgJnUFlNDpSz91mswIvJa01OgrCHyrFnE0AMGJI9A3+sxbEKdIwCT2WlxeRNdbsE91cJRrY1NW2f8QeBB1gVsqOSXA0j5gpWBx+49LAuxDS0KWsMq+D/gnxgydmUsV+QNdD6AMHCxATOHX3nn9nmZ1tYwwZW82lDTj+Bm0+grAvNtq/EkT67pz1DSUa2VmcQbGW1zQ/H9iT4jQC3EhrLGlVYxxlYA9NeF16Lr5+5FDqwKCwbeYAZ187y3uo6sg4lO8mETOTvW6ed4BLc1qZpEWm0VQM3Ha8H+OtkNZpPgX2gjRZfsAfxNjhbiXrSLxiWvNhYV1ibwY6dYe1hax0sbSbma5XO1oHBcXDCe9LnrS9taDm6x9LWJpymgnqZpneenU/Tn2hvDfzEsT8+TeeGR1GUaTpivwu2StPHBuCidpVmXNXmVdRrISZP0xnfD2vnRNW6LpNu8iJNf4zWaKxAGr9u4pI9k1MFDq2rap+mg9kQu1d4HHEeHwclXludscFlTPEUNFCUcSkKbyWwo1A7RjLZKfiY4zHz+QdvTaS9DOoefZCgCgwkGpNut5mbJyHh09SFPIrZ/CP3PkpjlYCyuZEQjXKi3v8AR1fiO5xHV+LQZqygpMpDMgJfUZyYoKx1WWNJD2KCjS0z2VlwUkGcXlvhKOizjQR45Ui0ZvhYU3acKz4ekyU3mMU2Oayc3bOJY6KZq5mj3J42mxVbck6orPFKbO0N+ziMeufdNrSkrCKZsue49iLmD6Q5xmDleM8mcLxpgqs5CskHcltxHFGDVVY3CJKxCRIOuGcVbET9rUl/evzehhbnNmb07PaNNHArOjQn7DYnqchRJnmJ9xznX5N3U+uScOOEt/F43fPksg2tD2yMbNnhPcUMz3bYHXZU4Iay+usihYINPb5/iUUwlRjPIY+UKVtuYj/iqY736mC4nsxnOOjiaDm4ns9wtR4sf5wsx7i4Wy5uxxiNO5xfzybryesxjpaT1+Nlcy86Qi9lpfkBvbIuAvTOL/u9pEEmzQ9kMieEjvXJIrHzumnAb59b3tZO8ekcs2H3Cu+6l7ha3IyXk+HgFm8Gy+l8NhmucDEY/jyZXeP1eD4dr5dvG3nUm3gR/I3IY0TlOBNFofmL8ij6uG6fPpR/7YA4bP7PEv7KT3+qIfrr2wL+q9laX37/8ge+O2Gx"
+      "compressed_payload_zlib_b64": "eJytVtFy2kgQ/JUtv9yLbUDYKSf3hDGxuWDgEE7ihGRqkQa0QdpVdlfYJOV/v14BtlOX1FXd3YvKaGenZ3p6Wv5+4JXP+eCVOOgMu0fNM9FVNsnZHYo4ElKnIm6LuMzYqkTm4pJNwd5uDsWVtIXRKkFgiBqVXhUIqENZjGWyUnp5cCgOnMoNqTQgxP3BiC6o14mn4SRRnry8N9oUG6qsCiHd/vRVozHsNT6c0JCmvetxb9KZ9hrXrWbj/XhK75sv6bZ51vjzpnNBsyo6O1mE54v282fj/S21o5OI2idnrRqJ0ZFXMqdSWjSsjKYVbwLgZDSlVnRKg5shnZ68pNHknNqnzXBr1aIqoghR38Pfztsq8ZVFFpdIHS6PpXOiJXpymbMYsHbgQuabb5yKVlu4R9qWO9oa5ZYXUcqSrROJWSMCv+PPUSP+3A6BKbua1YEsc5nw0Tnn3spCPUuX7bkXt5R/Lg7FWyW/mbVbSdE7awyYk2wbzWIPODeVTnezujLlQizU3MpAhDsOvVboLwwKweyR+bG7SHQzWYA/o0UK/DV6W1qW/iiphYJi0IPDNZEq56VOuAZxHvBmaWWZqaRxbaxHgg9HxiKJKK35wkmN/ruoYSAyLVcsOFeF0tIDpTS5tCKx5i4NHQBiWeENpscOGdix9kJpoSWKEvy1UhY55TZKOFmUOa7U3a0iWp9FFNjOZT32IX9R4l7EmVrJQtpKXDCXIt6g7MKJaaZ0TVtitEZS9xPyBasl6yLMC50H6HwjvBF97Rlt/+aerc0bkxnNWsSj65qcdiSuviE5tBiOXamgqqM7MCkKqdXC5ClSgQCz3GzHE9EPAlwoX6+sTjJjwRW4xYZAB656tqWiIcaZYa3uxZAra3ht8iqwLgoUliqpA38/btoeLqJFpesRAc6UNdx1b9qhd/34Am1gn+Q8Vy5D+8oZb00JTvb6FRrsZHNjM2NSsWKrOXdiYayYGEzzqUtrKs/ColrFa5kfHzwA3so7KiBYv3eF5NVsduMgs9nsD7lG/X9wmA9+jjRfBFHOZhfsVuBsNtsNgMaVLXOmuNLnQa8Y6XI2G/Jdt7KYSpVXRdSMXsxmlwzFKdpfezqmaxlUPGBpNS4PjClpbHlqZVrn6g+3N97cvIOF+Cz2XD7B0S/vvQ67KHfUPoObQNLSJhl1jS0rNAdHpuYZbT3V0c6Z6RLEsaZJSPEY1ElkikYSGijULCETJkhtH7zNsct8/MUZHeZc+OQOslIeoF6qnKJmszbqvXLp0ebFMmyP/sdhu6BFfDoSs9RY1WeKxqpvbYA+0CjYAKpJOcF5CZu5wBbIYNG4CZOoPQBgGhtlA19HUEgpgl0uFIcNOporL84tqoYJfa1kujUyF8pEPZrSoAtL8Jo16+BLtZGnVi7N/rB+g11ZSsKmu0SZyml2wf1ax01kU0UZyERsePci5Pcy5xCDxIzEcCqcYDP5YXtqFzCDgOpNYvIaQWECIHlDa7iECagf6/T7xyfc5KWh2tTsupYGVjz3dYXNuhJ8uCCfZUF3LPeVz6u8kDTH6ixcHRidIvILaxCOzu9kyPDshO1mJTOay7R6egmpgp7d74fQBMuCQh1qR1liinmYR6hq+yHvdKf90ZA6TbqYdC7xVzztTF73Jz0a30zGgx4Fp+iOLof9af9tD0F4TuoPMdbFgdSc7/ERhXXVTJ+2W1GNDGrvIVqrJFnO9ysSJp/XA/j4HfOtbML7OoZdSP+meUrx+Ko36Xc7A7rqTK5Hw343pnGn+6Y/vKTL3gj1TG5reVTz8OX5hchDBIaQ4q2v/yfaiT68N48X//0GBHf7P1v42T79rYewXz828F+X7eDh08NfybKNtA=="
     },
     {
       "crosspoint_id": "XPT_X11_Y08",
@@ -1683,11 +1683,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC08_U06_FIBONACCI_GOLDEN_RATIO_LATTICE",
       "stored_title": "ANC-08 Fibonacci-Lucas Recurrences, Golden Ratio BBP Identities, and 120-Node S2 Lattice",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⣯⣉⣉⣉⣰⣐⢻⠯⣓⡧⠴",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⣯⣉⣉⣉⣰⣐⢻⠯⣓⡧⠴",
       "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M12/XPT_X11_Y08/QUAD_⣯⣉⣉⣉/XY_3925_3481",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVlFTI0cO/isqP1wtCcYzw0K8pPJgjNlzCmzONnuby2RVoke2Ffd0T3X3GAjFf091Y7O7lezL3b0MQ0ujT/r0Se2nTpCguXMGncFk2M36cCl31pBS0r1qFXmYsWqdY6PYH8J7qys2MKMgFs7Pb2BcsQkSJBrJVJAXWXdiK4Z5AVcUgijuHELHi7YoVYSZj6+meIGjwXwRLUoCBnqwxtaP2DqJLsPx4qzXm4x6/3mLE1yMrm9Gs8Fi1LvOi97HmwV+zHP8Jev3/nU7uMCyLfq8jE/17stn7+MvePyuOMHjt/08IbFmH4Q0NuRiztbghh8j4Gy6wPztW7y6neDJSY7T2Tken2Txq02ObYFF5wye4rsPrlWhdaTRKzLx4xvyHnIY0UozXLHx4ENbCVewbLXuBn4IQO6jbM/y0+z4KDs9zn7Y5vBmUPHKbnjHaTdx2ntlv/fCPjkVyKzYBPgH3JHnbrOWxLxnJ+wPEutbdrKMiGHNqQUmtuA1Fsw/FXuYgYlpvim+a6TXrOVTcQC+WbMTRRr0S8eOYuFtjqlrGzEcRPnXUgsYrqlmzdZ8Bia94jtHokDMlpyQCR5SfPgJcvg+vh+mAwM/xb/fXaKB7+ESn0w3f34RTyDzqZu/iV5PxaabPx9EX+kV0IW8V+ztRe8Kd/YfIaV0DHNDGwZlzVJczRUYJtdtjSytq+GDddZYAcVaAzkmIOWs90BaR7oSP5EynyrfFLjtF2i37DQlfVxT47/FbWKPwZpg9y6QojdWIgl2uTt+yDMYjhewclKlcncdmTfiSIOyLqQmNGvysZS20WJWEOmIHB6d5v3s+Phdv//DwUuDCvxKj0sJab6YAldgDVznGXwQ35KG92xrDu4RanZSCRloSBxXcC9hDbdGAmQn+6gFLluj4nyQRtukqNejxQD/PZ5fTK+hcXbLHmp6kJo0iHNRuoY0OBv2r5X4hp0Xa+DNP1t3L+GPyIN1XB9ALUZq+YM9OPbWkFGxYK0l+nsQA/OIo0lxzSYcdZ4PoePoHmvbmrBfE+qsLG89O1+WP9PWGviZzUaML8up4QsnWy7LC/abYJuyHJvAK0d407pGM85bc+6YwlrMqiwnfD9snRPV6rYusuK0LC9ta6pdMfjZiDP2TE6tcWhd0/qyHEyGmPVxnmTgcShOafb40lxMU12W5B5ki1/O/1cO+ConvLSubjX5o6Zaxn7UQd2jDxLUGgOJxiLLYvFffb7btFH/hlXwf7sDCmhIbaKkgv1Cjp+1CqudSn6EtHxw8Lp8cLfnH/cT7/9uGUX8LbtVvCxgaR34F2nHFVJTXCJJYj5OFsvKYBWb5DAJKqkgrdnK0crujenE1rwiVNZ4Jbb1hn1cR/lRdggdqRuOAtxyPDuN8QNpjj7YON6yCRwvnuBajjLygdxSHEfUYJXVCUF29eGWVbAR9dcUfv/47RA6vLIxome3TcLApeiQMsxSJg05qmRV4z3TPvO7VteEd054GdPLjoqTQ+j8zsbIkh3eU4zwhYXd44bWeEdV+/mQwpoN7f5/jkUw1RjziNdrhFG2vhPzktXLNTsYLsbTCQ4yvJgN3k8nOF8MZpfj2Qhvbmc3VyOMEz2cvp+MF+MPI7yYjT+MZumadIRe6kbzA3plXQTIj06O8yIhk+YHMpUTQsd6PyDBSaNTA3596njbOsX7PCbDrI+32Slejs+nk8FwOMb306uL0QRng8V4ileDxWI8HCVhtHe/swrfknd0aRxXoiikXyx7uUeDff00/5+0H1fN/6eEb87QX+rYz9TXdfxXA9Z5/u35T4ExTHo="
+      "compressed_payload_zlib_b64": "eJytVltzGjcY/SsaHjp2GszuEjvYmT5gjF1SDC7gXBqSb+RdAQq70o6kxXY8/u89EuDLNH5p+7LsSt/16HxH3NWcdLmoHbFae9CpRy12Kq+04mkq6/0q5ZaNRFoZI1Qq7Gt2pvNMKDbiTmp2fHzBevhEBOk3ucpYnET1gc4EGyesz52Tqai9ZjUrc00y82nGvf6QTqjbHk/8TiodOX6jlS5uqTLSm3R6k6NGY9Bt/PWGBjTpnl90R+1Jt3EeJ41PFxP6FMf0OWo1/rxsn9C0Slpi5p/p4dNn49Nnah4m+9R804pDJpEL6yTPqeTG16wVLcWtTzgaTiiGaf9yQPtvDmk4OqbmfuS9ljFVCSWwuvPv1pkqdZVBFJty5Z0vuLUsZl0+zwXrC2WZdVUmRcZmVZ7XnbhxjJtPcnUUH0TNveigGb1dxWynnYm5XooNpvWAaeMB/cYafW5Sx9UcILNf2BW3ol4uZEDeCgPUdwPqK7zPfEa3EOEIlD+Ch1hs/C3ZpmkrX+ZO8qqUDYT6luwyWy7gn/Kc5esT2/ONV2jWn9pSKoFF+9BqwjoLXgBMrR4T83wurgyXKZNqxY3kylkW4rPfAM6v/v11WFBYwO+rU1JYPqU7VY/v1+RBp9/q8Y63ukuWWN71trKRsDqL8dzsJ40+bfbfsVBSk40VB5SpVjNpCtSjBDf1SsmZNgX7oA34JRkYkANRwRlPjYYfxzfgCvh4yGzofJnQqpWQRnM5D/w456V9CduAnmBaOb01YSF6qaUHQc82yzdxxMBsNjcyC+1uTmRcStAJtYOU/hDKBY4Zn1WZSzVnHg6P4d5B3IqazcNW6+3u+oASesbHmXRhvgR3AACHc46EH6StEPNM6EI4c8sKHFiG02EllwZm19It2KWSjkX726gJzSqV+vlAVF2GqOfdSZs+9sYnw3NWGkBjWcFvZIHY0hi+NmZGu+1rJm0pjMUH2/m9Msjzw+OgjSh2WSGVLOQPBDHCwhzigobzXHp7Cwqxsc+T81QUoP5eDQSpGX5Nha6U28pEejSdXmIM7HT6nq+Q6L1QYCs+h0qcGLkS0+mJsEuny+m0p5yYG04XlSlzQeNKHYMIbgGIp9OBuO5A5GRa5VWRRMnBdHomfJG0dXvcpnNunTB9EEzBua91SRdGTAzPQqzeYO3xx+VHaIpbjJ0oH9PRi36naC3boPc03UhYuKQL6mhTVmgOOk1Ri8aBd5Y60qQQNlqziYKMTKfc3MgVPRWcZwb0wF86xYRUObd7ZTbzBChceg1aSYeUjsuckijyaD9z30i7HzglUrD8Z6KTgGTp0nMYo/HI/8fhYPMNLd+xoHbUflA72lwst1uJsT9TP58f+3N/OzGMOoYxzJLXrIJ71Qqctn6UhZwryjwrDAUGB9oFXc8Mn+vtZlhBWXNOiG5TqSurhPX6F+9FiCYLEBvBMQNYO/DxHc+Ft0FggcCYP+xgMsX9etdAlYTP6jRoHjLITX+0An7aZ/0Swm8fX+GJ+8FHRK+rQAyMeO5ChVGoBPcYyDMv6FrwbeVXVV5wugI6MxsMk31YfhcKWojOr7mP8GRHmNslX9AVz6rHRRAV8Gy+730Tghfk65AbyFJdXEm1rmp9r7c7k95wQO2ITkbtM7yNJ+3RaW/UpYvL0UW/S15COsOzQW/S+9CFEZ6jcC9jWCxAzcUN7lQIREB6vxknITOgvYFa4kohI/LtgDgj4eD7+HKH861MKrZ1DDqYjsvogE57x8NBu9Pp0dmwf9IdEP5E9IbUb08mvU43EKO6+g74X6K3NwH+GWTZhb9IW7r7Df3g+t+477Xt/2nhxRn6Rx/bmXrex78asNr91/u/Ae9NeH0="
     },
     {
       "crosspoint_id": "XPT_X03_Y07",
@@ -1695,11 +1695,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC05_U07_THALAMIC_RHYTHMS_SHARP_WAVE_RIPPLES",
       "stored_title": "ANC-05 Thalamic 20-45 Hz Gating, Neural Syntax, and Hippocampal Sharp-Wave Ripple Consolidation",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠍⠢⠢⠢⢱⣐⢖⠣⣮⣔⠱",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⠍⠢⠢⠢⢱⣐⢖⠣⣮⣔⠱",
       "cit_taxonomy_uri": "CIT://NW/Z4_N_TEMPERATE/M04/XPT_X03_Y07/QUAD_⠍⠢⠢⠢/XY_1194_3072",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVv1vIskR/VdKSHextYCHMay9PikSHrg1JxsTwMvuZU6lck8x00dP96S7B8yu9n+PevCnNkoUJb+M6M96Ve/Va761vPSKWxfQGk6TTjSAZUGKSikgjjr9AVx9hY/kpc7bMOXakoLFXnt6aAPpDK5kVRlBZRXmC7JVZ0VbhrmsKsWQGO2Mkhl5aXSrDS0nlUGZhWiLyfUtXuJqvFiGFSE9enow2pR7rK0MW5LJ8uLkZLo6+b2PU1yOb2bj+XA5PrmJ+iefZ0v8HJ3il+js5G93wxGmdXweZeEbx6+/J5+/YK/3oY+n0VncRGLFzktSWJH1MkDDDe9DwPntEnv9Pl7fTXEw6OHt/BJPB1E4telhHWPcuoBv4bfzthY+lAOdIB0Oz8g56MGYcsVwzdoBaVL7r5zBulaq4/nBw+wmOR0MTgdnMRxd1l8dbST8DCvyzmi4tCQ1zIu9L0p33A6b++/75/GHwcvmNwWfrTrz4wMRZD/L7UXvvBd1e1H/w/l2AEcJVUYzsAdS3UdeTScx1ksRjiuzg1snpFINQQ5+hsVyNIMrU7Jxnpx0x92QfN3DhrmN1OylcM/pxpAUVLJio4EfvCXhOYNkeAqWRW0taw/ChPs5KOe+ts6DZcXkGN5BMuxBrxd14igKOrONahwc9d6fhXFpMlIgNSxWi2N4B8rk2tiSFLgN7ziDhkAhqwY+HPW6g59AFFRWYShYKRdOD6KfwKwP1XLHv0CD/BQWmjb8CvVd1XGePINoCmQ6/rFgh3GISiV3hArHyTkj5CHuO3B7TZWXAjKz0x0nSEmdN5XbxLg9j9Fs2SpqNDaSloVXe9hS0xnsYKI955b+4iAp2BXSMiTkX/rvwFzt4B3MCsNaPsBY51IzHD3LoXbHMOgUprawWI0WYLlStG/D76w3JAMdpryXukF8UAxrtnmgE3Ys88L/CL6O8Y3S19I3PqFFYSxnYDTcRIMnW1iayiiTS3Zw8pLIM/aSrcwk6cDI235+ihXjutYiACSFpmpi3YyXQ1xNFqPbG2Dn6V5JV7CDe9nEEqTUHnJrap1xBn5nAoc5gy/YU4e1MJnUOXT+eqAfzHqtQuE0m2daxWuX6ra+t6FlaYelqbV/siJxkaZ3jq1L099oazT8xnojtUvTW80jK7ecpiN2G2+qNH3kE2e1rRTjotaXlskXUudpOuVdUlsrRa3qMo7i92n6a4DfRCeFL4s4Z8dkRYGJsVXt0nQ4TTAaYCi4cUKyFoxJIVU24i0mRhm7LNjYfZq+WAc+Oge+cg5srBqDVePBqrv+wQcaSi926Lz0okBPUmEcRSH/N4dnqznOG32BNXVQsDBlZdm5Q/N3Ql87/kcdAIYW9AaU0XnHsy3hypDNoCQt10Zl7pcnYwpZNoRgMCZ8ZUzAem1suKqxp3/ZbY2kf+jNRloudB/LXGMWiLJYWbNlTVqEZ+9bK7OUm6fFZsaUnBMGXQhpaqfZBcvrdaM2tGRZsSUvtxzm3of7PSkOe7CyvGXtOTxw3tYcpOQ82bW0HKJ6I4xqIsiMtZd+j1sW3oSof2+uf/r80YYW5ybc6Nhum2RwLZVvEEYNkoosZTIvccf0hPy+ViXhvZW8DvCibjxoQ+tP1lqu2eKOwg2vVtjuN1TgPWX1yyT5gjU9jr+HJJhKDDjkY8lemcnjcz5MlpPbKQ4jHM2HH2+nuFgO579O5mOc3c1n12MMnZzcfpxOlpNPYxzNJ5/G8+Y5toROlpXiB3TC2BCg1x2c9uImMil+IJ1ZSWj5IAdS6K0ML0Uo27eWM7UV/IRjmkQDvIvOcHk1vB7eTBKcX31ZXt0scHE1nM9wNfw0xvlkNrseLxp11Pd/svD/RuRhV2U5k4J880fpIPowbZ7P/g8dEBzn/5jFf2ynH/J5aq+3Gf23vdb6/sf3fwK/Kn7z"
+      "compressed_payload_zlib_b64": "eJytVmtv2zYU/StEgG4NGseyEudVYIBje4m7+DFbmftQQTASbbGmSI2k7LhF/vsOZTsPdA8M24cIEXWf55576G97TjjJ9y7IXmvQrgVNEmVMslwkJAxqx01y/ZVcMSfU/IAMeGmYJJO1cuz+gDCVkmtRFDpheeHPM2aK2pQtORnjWHLS1spqKVL4a7V3QPaskJqK1Geb9G6G9JJOu5PIf0mEo4iqlc7XtDTCm7R70UW9PpjWPx7TAY26/VF33Iq69X5wXH8/iuj74Ih+CE7rv962OjQuw7Mg9c8wfP6sv/9AG43zY3oUnIZVJi65dYJJWjCD5lEaXfC1TzgeRrQRNunN7YA2j8/pcHxJj5qB91o0aBnSEFbf/P/WmTJxHg5qE6a884hZSxqky+bo/IYrC4CYXH/lKZmVUtYcv3dk1G8fNZtHzdOQvL4sv1q2EOQHMmXOakUuDROKjLO1y3K7f+CNj0+Oz8Lz5pPxC8BH09p4fzMIZt6L5UXjrBEcNoLj87MlfNqs0IoT7giTh9u56lpbo+vEu0u9IkObCCmrAVlUMok6I3Ktc66tY1bY/UPffImG/eQWQnH42sd2Q9LOWA5AUT3aMyxxaLfdOiKGJ6UxXDmSaB+fe+bclcY6fJKcWU7ewLBBGo2gFgaB55mpWGPJ68bJqX/PdQonQDKZTvZhLvVcaZPjzC74ComqASaiqMqH22HzFUlQUOFfMWdpvXczeEX0bIOW3X9LqsqPyESxBX9W9W1RQ8+Oo2AfVdfcFrBkB5hFq7VEenf86URs8r4hdq1YARuS6pWqgRAS+1Ihtwjp8iykesmNZBXHOgLQOLkmS1ZtBvrtKcfnhv1ogSa3GQxIm7mn/dtMrrTINMo0V+KedNUcsyCvH+lQ2n3SrGW6NECrMwHIBRIekI9cLZjw49D5nVBVxRvGcMXN3I+TrLiYZ+774kH4F0yfCVfphEoybYAYeu9DMLayEOlCY0ICDdWfGnmsPedGpIIpP5GX+7zLFdJZqRJfIHLposrV70YtOu1NOsM+wdayOyksQpM7UeVCsUBybnSpUhTkVtrPcM6Jy7hjNa4SnaIbUvtpM37wYCY9cIrrx7Emz1XqcO8B1Ri2ojmCup0UJRdxfGu5sXH8ji3R+DvgKhReh4p3jFjyOO5wu3C6iOPtPOmoNOAznZTq0nDmMlQSxwO+amMzRFLKMg+D8CSOr3gulKA7t6fPtM8sNueGM6PgfKN1QUeGR4alVazeYOPxy+0UuuWyiePFUzr6l34/e7zYFuln6cbcwiXJKDQCjIpjXAk0aFI/YQ2hAJ6ctjMh0w5fwkhqE2Vcm3UcP2kV3UoVfSZVtLobqL8b6OZuOHT3zs89d8kKHBMOWR0TkkILPOAvnEfTMWrzhCYYtV8ZsLkw3NqN2tS8kFj+e+kL9DvvNMRCzaG5JoecMZOSnCkx0zK1b3dKSHdKSL0S0mdKiN2YaeNDVXr4p+td7dB3YlBx2fp1x04pmnpmGFoYnCiG4qr7IzVsrncfqxMI7pxRT8RE6NIqdIbzxmGAaCIvIJ4Otv7sxMd3THJvg8AcgaFe+II95Q+br2aG1fNZHVguqwwihZ1wa7qE+mif9VMVfvf4DE8+1z4iaL6smsHCS1dVGFSVQG5BoHlOV5ztKr8rZc7onRF8ZivDsAnLL1wBbXS+Yj7Csy/crBcso3csLZ8OQVbAs31/8E1wllNfh9hC9ky9tr8fWu2oNxzQVkA749YV/ptErfHPvXGXjm7Ho5su9dLRHl4NelHvty6M8BxX9z8WxgJUye9xd0PIKqSbR42wygxo7zFaIxjFRbVbEoe7SVYD+PQN8y1Bjl0dgzY25DY4pdF166bV77Xp+PpDdN2f0Ml1azyi0xbSj3sj1DSp2FHefcEM/obk3gpzSMFNV/0y25DeH+tH3/+wAV7i/scu/nGdvutnt14vO/q3u7b38PnhD8KoqvY="
     },
     {
       "crosspoint_id": "XPT_X04_Y07",
@@ -1707,11 +1707,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC05_U08_ANGULAR_GYRUS_BICAMERAL_MYELINATION",
       "stored_title": "ANC-05 Angular Gyrus Cross-Modal Hub, Bicameral Lateralization, and Myelination Plasticity",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠭⠀⠀⠀⡣⣋⢙⠐⡨⢞⡳",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⠭⠀⠀⠀⡣⣋⢙⠐⡨⢞⡳",
       "cit_taxonomy_uri": "CIT://NW/Z4_N_TEMPERATE/M05/XPT_X04_Y07/QUAD_⠭⠀⠀⠀/XY_1536_3072",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVm1v4kgS/islvtxER4IhMMnOSicRQnLeBcIB2ZncelUq2oXdQ7vb6hcSdpT/fmoHksne3qe9Lzbut6p6Xqr51vLSK259gtZwNjpNBjDURVBk4XZvg4ORNc6dTk1OCv4Z1m24koIqtqRgQj6+5e/kpdFtIJ3DdM9K6mYA5oqcl0L6fasNLSeVQZnHQMt0codX+Hm8XMUZIT16ejLaVHsMVsYlo3T1qdOZfe78u48zXI2n8/FiuBp3psmg82W+wi9JHx+Si86/7ofXmIXeZS+PzyT5/tn58oDdwflHPE8uek0kVuy8JIU1WS9jlrjlfQy4uFtht9/Hyf0MB4Mu3i2u8HyQxF3bLoYe9lqf4Fv87bwNwgdLCp0gHTfPyTnowpgKxTBh7cDttS/Zyd85h01Q6tTzk4f5dNTvJheX5334sOSilGz/APfV8PwHmN9SZ35bg+Wd5McTIGV04WTO0PsIB5Zqqtk6MBqYrNqDKKXKS2NycKLkimBjbHUgRpEuAhUM6k8YozwoD29FQfUdhfUrhWcRidDFhsat1OylcK+192BUUsWKjYaK6ppzeCyl59OKvGcL3pLwDpaTm9M07aRpCh+8gStrBMHVsN/v9AcnbUgnN814KevaCKrq4Do1Wfru++Ql6bubl5W1ZRE0N8BdnECtggNhbB1fpJRxoQJXK9YyVB3pfFkFBzmL4FxT4I/QpH8OS01bBm0856BkUfp3MLCmtZK6OIBVWN4fK3tDCPJg4xq3lUqBYrJa6qLBbdvD3WUPzY6tokZut9YEnTtItefC0t8c/MxWs4IPq5IUxTT/DvPRqJPqDVtp7OmcrGRP6o+OPGm/M901axeTmWEFp/+A7lmSvED2cHH5Q2fGT9HTLwiNjggtFjewtjIv+IXlHr5T+Ub6xrVMER2jYZoMYMaNWFamNsoUkh1UbGUuSQPlX0mw9uAN3GvpIbk4ntvDTdAiJkoKTd2cOx2vhvg5XV7fTSGXzktdBOlKdlAy7aTav1IRuTGPp1HFWuyhtrIiuwfLivYONtZURzqgZM/WVA1IwmjBtQ+kXm3poAxrd9Z6bkPL0iNWJmh/7D3iU5bdO7Yuy36indHwE+ut1C7L7jRfW7njLLtmt/WmzrIDgTgPtlaMy6CvLJMvpS6ybMaPo2CtFEGFqpf0PmbZTeS9oYoUvk3igh2TFSW+kJNlw9kIkwFGnI0TkrVgHEWTX/MOR0YZuyrZ2H2WvXUVPDQTbJoJ3hywdmf+yUcGKi8e0XnpRYmepMJekjSd/922pgcJozW/eTZ9ayJRTNGpr64kdfQ3OSAQjT7fQR/R/vEgOzzKDpcHY4I1wXM0rvaWDj2q0SuQJrX3UpBqwr7I94XEyLLl2rJj7RtAXaMyF13GstCYR6os1tbsWJMW8ZL71sotFeY42YyYigtCYbQT0gSn2cXG1j1L2tCSVc2WvNxxHPsYz/ekOK7B2vKOted4p3kbOIrJebIbaTlG9UYY1USQOWsv/R53LLyJUX9tjj8+fmtDiwsTT3Rsd001uJHKNxkmTSaxEeayqPCR6Zj5OqiKcG0lb2J6yVlv0IbWV9ZabtjiI8UTvpthu99SiWvKw9sg+ZI1Hb6fYxFMFcY85AEyYar1ob8cbvDhaJXezXCY4PVieHs3w+VquLhJF2Oc3y/mkzFGU4/ubmfpKv1ljNeL9JfxormBLaGTVa34CZ0wNgbong3Ou70mMil+Ip1bSRhdfbCJt7JWDQG/fms5E6zgYx6zUTLA++QSh7Pb+8lwgbcPi/slXqWj4XS8GE5w+jCepLNhTLdRR1h/ZeH/XPRxQW05l4J884/oaII4YV43/lVHtJ7b8H+s43/Z6r+qebHZ+1r+qudaz789/weV+oSG"
+      "compressed_payload_zlib_b64": "eJytVttu2zgQ/RUiL9tg61hR4iRtgQUcx/Gq9W192TRbFQQtjSXWFCmQlB23yL/vkJbjpN0+dYFAEa8zc86cI387stwKOHpLjtrDTiNokbbMKsE06W11ZUhHK2MaA5UyQf6sFq/JNU9YARqHfWbdf/6VWa7ka8JkSgZbEFz6CTIWzFiecLs9ek2ODBeK8tQFmkb9Eb2md93pzK3gDmrZg5Kq2NJKc7elE83eNpvDu+Y/53RIZ93BuDtpz7rNQdBqfhzP6MfgnN4Hl82/5u0bGlfhVZi6ZxA8fzY/3tPT1tkFPQsuQx8JBGBKTNCSaawbs6Qr2LqAk9GMnoYt2p8Paev8DR1NrulZK3CnVqe0CmmIu765d2N1ldgKK6cmYdIdHjNjyCnpskwA6YM0xGylzcHwr5CSZSVEw8KDJeNB5/w0uLw6OyevppDlHPR3cF+3z96QcY81x72SaFhz2BwTJpTMDE+BhBekZqlkJWhDEGZgWmxJknOR5kqlxCQ5FIwslS5qYgTDGCwDfPmRMZZWwpJDUaR4RmH5ROGJQ6LC6h2NKy4Bp81T7SHp5NgVAvBMwcoSq97k3EIDU8CQxGqWWEOm/dtGFDWjKCKvrCLXWiUMSz4/b563jl+TqH/r53NelrhSlJVpIlHs2fh4l/Todrez1JBUEjxwl8eYLr4lSpfuHxNCmaogphQgeVU0ubF5gSspnjHGF/iO+PTPyFSyFRCpLGYueJbbFzCAZAscZDVYmYbtvrIDQiTF3sU9ZsWFIAJpkTj0uK1Cur4KqVqDFsy3W0+rSqaGRNJCptlvhnwALUGQV7OcCebS/J2MO51mJJegudKNMdMcLPLznSIRkeeiu8Huc8kMaUEaf5DTkyDYQXZ/efWmOYQHp+kdQp09QpPJLVlonmawYzmkL7p8ya1XLTCHDsZAEZIh+GaZqVIJlXEwBE2Bp5xJBOkLS0BaggTNJbckuNzfG9JlJROXKN6rSn/voDtr07toejMakBQ5QtAqblA8JAe25tjbeyocN2rTcF0sky2SzwumtygTBNWQpVbFng48iuSowoOUKJlAaSt83csS764W5uToEdPSbEMLZMPuvSd5G8dzg+qK4/dsjfW+B4kdj8ORhBvN1xDHN2BWVpVxXBNIx5XGPqPTSl5rBCrHKuJ4CJtOpTVPKlEVYRBexHEPCi453R87LNMBZg66X/dNX6mSjjXMNEv9XdFwd+LD/A6NyuZTC+UhHP3puVvXaKyG/Fm4CRg8kuR01w1xjMZCgxZ1xCqTcIQYaMe5yg2scZNQepaD0ts4PtgYrd2LeveitzW55sQ+WEd5YZMNthK3GMcyLmgYBP5T8+KYNz1kScLBJKKDa7nuddbwZANIZG0oDP9I4gXxgmtH77u6z+m+z+m0dgKC4rPgnELiPbUpeoFgLCa22EA4dmF3etl1jWsrDeg4Bnub7cr0HzYna+CZpKnrDU1LjTOSYSL+k5Fqlqn9op9RBWSMYnSEWVVGgnFOilLF23iBvo63r8HNXbj7UfTg9uDFgBejDHAF5QmPu1W95BpcVKsSJXwE/FZIRH1L1wipclE/+ev3j894EjJFfTV67atBnQvrMwx8Js55U54VdIMyrDNfVKJgFL0ClsZvDFu48wtIydGm6Ia5G56tgN6uWE4X6JuHSWxXhKceP7oigBXU5cFryBJVLGpDq38ytDuzaDSk7YDeTNo9fJvO2pPbaNKl4/lk3O9S5yKdUW8YzaK/u7gJnxP/yUfJGARVwAN+rpUGj3Tr7DT0kRHaByRac0adjdQysZrjAVfHp2/Ib6VRCnUeww5qZB5c0fawN++3J7R3P5lP6XXUaQ/wJ0qfDu67/WjYdun67qgWX5CD/256twEpSLHfrP8JtheBW1BPB39VEc7m/sc6fiarH6rZyexlLb+quaPHz4//AiJmsIk="
     },
     {
       "crosspoint_id": "XPT_X11_Y07",
@@ -1719,11 +1719,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC05_U09_COLOR_PHYSICS_PURPLE_CONVERGENCE",
       "stored_title": "ANC-05 Trichromatic and Opponent-Process Color Theory and Non-Spectral Purple Convergence",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⢯⢈⢈⢈⠄⡏⠳⡾⡶⣠⢶",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⢯⢈⢈⢈⠄⡏⠳⡾⡶⣠⢶",
       "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M12/XPT_X11_Y07/QUAD_⢯⢈⢈⢈/XY_3925_3072",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJylVm1vGkkS/islvpytgBnGJrG92pPIMJuw4u0A5+K7WbWKnoLp0NM92y/YJEp++6kbcJL9dNJ+aQ1d1fXy1FNVfGk54SS17qE1mGadpA8rI3hldI1OcEBVwqxptCLlOnOjOVkLmZbawKoibQ5RY6pVZ9kQdwYlzL1pJEGm1Z7MlhSnVhtaVkjNRBn8LEfjGRuyfLBcBQkXjjl81krXB+aNCCrZaHXf7U7z7n9u2JSt8sk8XwxWeXfSS7sf5yv2sddjj8mb7r8eBkNW+PQWN+G8vf3x7H58ZNd3aZ9dJ2/S6IkkWSdQsgaNE05oxXZ0CA4XsxXr3dyw8cOU9fs9Nlu8Zdf9JLza9ZhPWdq6hy/h2zrjufMGJbMcVXg8R2uhBzluJcGYlAVUKA+fqYRH7dW2855kXWnpPoM7g8sPcDGGb/3XN6DqNkzgW//6+LmEbzdpAqoGrhXZyza8JyPUFvS5Ds2pDrxCpUhauBh3JmCo7GwNkWrDsnMxfjW5hLX01DmQlPqpDeNXE5C+FgoVp8t2LFw2yqF3d92Dl4oLd7gKWfseiyXbCUVOcPuSZwpZhTVJ0goao/dUgqvQnctuyIqSLGgFrqLoQApFoDfQRA0LhU+T3g0gKK069kybhgynxnmUYA/KVWSFBUN/ehGTt6L20qEi7S1IrbadJ9wTLKgM2QekLmNGttLGHWVvpSe4WJ6E9MyFw1BzeBKuAuubxpC1VMIkqgAqh1uthK1/gZjqNSwV7ghqbBoqgdDIAwi1QeW+AwYl7UnqpiblInK7lO1vU6b3ZCRGcs2N3kdQmupgBUcZI1XkjV4LLfU23jVG6w1stIGRcrQ1+A97BnWiS5TCHe5P+dLGwXuqhW0qMgRdeHxzewddmNIncQmvTpkvxLb6i96Unr2FLiwrscMajb+Ezj9/bt+8jl37UtD8Ty+kWBvha7gYknQIOfwKyeWRJin7qSU2wsVRonilDZWBBpPkDjK9VcKJPcGSizASjjHsEYbEtToaCKWpyYhSoDobT9nGqyhCyXQTjU/y1YD9e7QcziYBrhql+EwvWCntAC0gWKFCPwYqSFJbVwHXdWN0LSy1Ye2jWulRdujZGap9/dJh3xl41frahpbBJ1Zrr9x5PvH7oniwZGxR/I57reB3UjuhbFHMFA2N2FNRDMnunG6K4lROdgyQLb16awhdJdS2KKb0lHljBPfS12mSvi6K37RXZWQqSvZdyBZkCQ2vWKZN421RDKYZS/psGohkj7iyrBKyHNKexSF9nNH/j+bJ6NUnq1XAvnb8iVknHK+YQyFZmiQh8/MyOL06r4QzYKEQP7X1qSobo+ufe/jYtJHQoRuObXpkbhkA/OX0lJ3JD1LznYW14FhTMB1JH9dPZDX9QFR08JmMDiPI1Lo8KKwFP84mjzKSy4YGJbFVLLozLA6zOBzjqC9NGAYnYbzRNW2RBbpyob1VZMNU7F0lbWiJuiGDgeHh7nWw71BS0GGNoT0pR2H5OeMpMMo6NBthKHh1mmsZPYiSlBPuwPbEnQ5e/xvNn48/2tCirQ4WLZl95AjbCOlihEmMpEGDpdjW7InwHPnayxrZ2gjahPCSq7TfhtYnUkpsyLAnDBZ+kJA57LBiayz990t0FSk8/f4akiCsWYhDnCDjul4LdYzquOoH2Wo0m7JBwoaLwbvZlC1Xg8Vvo0XO5g+L+ThnoZez2bvpaDX6kLPhYvQhX8RVbZBZUTeSnpnl2gQHvav+dS+NnlHSM6rSCGSG5LlXnBFhwQTYvrSs9obTOY5plvTZQ3LHstl4tmDz94/LUbY8R5HNph/yxbt8muWRGn79iXicNX/hYJA2hkrB0cX/TJGT4Va/PPm7BG19/ePr/wCQe0s1"
+      "compressed_payload_zlib_b64": "eJylVmtv2zYU/StEvqxB49pW4jZpsQGu7abu/JrtrM3mgqCla4uxRGok5cQt0t++Q9rKY8CAAfuiKOLlfZxz7r3+fuSky+joLTtqjzq1RovNjYxTo3PhZMyESti4KLQi5WoTo2OylnV0pg2bp6TNLliMtKrNCoqdERmblKbICEZqS2ZNKqajE3ZkZaa5THycWX8w5l3ea8/m/iSWjjtxp5XOd7w00pt0+vO39fqoV//jjI/4vDec9Kbtea8+bEb1L5M5/9Js8uvGm/pvV+0uX5TRuVj55/n502f9yzU/vYha/LTxJgqRKCPrpMh4IQzKllrxDe18wOl4zpswHVyNeOvsgo+n7/lpq+FvbZq8jHgEq+/+3TpTxq5EpdzGQvnLEwFQmqwn1qh7QMoCFJHtvlHCrnWp1rWPlOWpztw35ipw4x17MWA/Wq/PmMpP2BCvp/vXGftxFjXwymLAbo9P2EcyUq2ZrngoDjzEqVCKMgtPtSEzlNTWhkjBRe3F4OXwmC2zkmo7yjJ9e8LwhWVlLpUAJfDqiev0e6x5cdpkD4xLt3vlqy5RqadsIxXhs32oM2KdVORAUiuGRLYo0qXCVbQbsjIhy3DqUgoBMrhgesWKYGEZ2Gk0z5hgCrKxlWwKMjEVrsSr3SnctdLC21+lDMVbmZeZE4p0aVmmAeqt2BKbIjyq90gdh4psqo3bn71H9ezF7HBId6hNeM7ZrXQps2VRIFkLB8NggutOrLWSNn/HQqmnbKbEhlguigJmJEy2Y1KtYPgIGEtoS5kucjATkNtEfHsecSBjMhHEhb7ZBlCKdGdljAp9popKo5cSvbQO3wAmQFqhs/rK0dqIn2wF6lAnIgMzbw/10spBFLm0RUqGWJ1dvzm/wJ8R3chj9vJQ+VSu03/YjegO8NXZLJUbkQtTHrPaL8/bt5eHrn0gtAcGMrk0sszZiy6BA9ZjP7PG8V4mEX/WEivpwihRMXhArkB72LjAMFgr9BtImcXSj4R9DlvBugTs9w48NQguEylU5Tziq1KFIzjXRXA+7M3b/HN/1h0PPVw5oPlGD1gp7ZhAB0Ixyvejl0JGag3KY50DZMBBJ2xZBrMEeqvRnTOUo76qwx4V+OroHokYcctzdLKr5lP8drG4smTsYvFJbJH3J1LoFPw7VtQ1KHSx6JLdOF0sFgc6+T5BPivVe0PCpchvsRjRbac0mAolejNqRK8Xi0swpiSvrj0e86GwjswAQlS4PNC64BNDcyOS4Ks/2t/49eozhplLZ46Kx3D8X+99QGmJOID8JNyULK7EKe9oU5QoDhuCN1p85JVr90TyTiqzpEtbHrbCfin8F8uD01c3VitPdu7iWyhJOsRzQmY8ajQ81NX2OdyqdlDFkGf+2Rw5yGAFop8Pjf2UCB3k228/F/atknjG3h2u8qrbMGbijWVLdCdkCdehy8K+C21ETzoDA/AbGe1nnsl1slMix2gIwxAKC2q2fiKQXCsewhkepmeYxmG3JMZPn8Nh+KJzWgvu+yOWqADLwI/h5qsGvMkcA1P4lvLfXnv/TkDnsIFjjCSox29bdBbd70/NShryUZ2OdRYiYCopQL7jW6CnfdQ/g/vq8RU3aa29R6h9GzSCHs9cyLARMsEuhY7WOb8lUWW+LLNccEBDKxsMoxYsb0gpuULlt8J7eHJCZrcRKV+KpHz8CM0CnsP/974IEjn3ecgDZGjoJfZZyGr/26LdmffHI95u8O60fYm32bw9/dCf9vjkajoZ9LgfHp3x5ag/7//egxGe0/DbAH0DuYD/O+x1zK6AdOu0GYXIgPYOzBspuKGs6hVsc7/RPGzfwW+JDVblMepA/leNC94ZD8ZTPvl4Pet3ZlUWnfEIcS97o04vSKNc3oCAsCuea9CfAvwEGnThR1rQpP+qH678X4Ee3X+9/xs6KHc4"
     },
     {
       "crosspoint_id": "XPT_X08_Y06",
@@ -1731,11 +1731,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC06_U10_RAPTOR_CHAMELEON_OPTICS_STEREOPSIS",
       "stored_title": "ANC-06 Eagle/Hawk Dual-Foveae Optics, Chameleon Accommodation, and Four-Clade Stereopsis",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⢳⢜⢜⢜⡯⣬⠧⣏⠷⢄⣦",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⢳⢜⢜⢜⡯⣬⠧⣏⠷⢄⣦",
       "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M09/XPT_X08_Y06/QUAD_⢳⢜⢜⢜/XY_2901_2662",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVltzGscS/itdVOWUUyXEgiQiOU8YcIJLXALIcY5X1dXMNtBmdmZrLkjY5f9+ahZhyUkqLzkvW9LsbF++SzdfGkGC5sZraPQm/WbWhSFtNLd+pYcdDCLp5lu7Z2KYVkGUP4P+lkrWbA30lLJlaQsKYs0ZkCngrY2u2ddUMCwCO7aVF984g4YXbVGKlGYxup3iAIe9xTK9URIw0KM1tjxgdJKu9EfL163WZNj67yVOcDkcz4bz3nLYGmc3rQ+zJX7IrvGPrNv67a43wDx2rlcX6XmjXj5bH/7Azk3Wxk6326kzsWYfhDRW5IKkqnHHh5RwPl1i+/ISb+8meHXVxun8DV5cZemrXRtjBzuN1/Al/e2DiypERxq9IpM+npH30D7iBrdsPJAhffjMBayj1s3AjwFm4/5l9/LiOuvCqzdkdh44AOlzmMVKNCy2VLEHUs56D532JfiKlbD/scZ1Nu5fXV10r28yeDWRcCBDpiD4D8yZChjurY6pnfrumNWWjPjSg11Dz0hJ+gUbP0KlowfaCxkoEsHrI8GOqmAdaAnsKETH56n92Maau50YTgL41nDnhRKUNcGRD1zAnl0QRbrptQSgchX9tlk5LigFJx9kU1IQBQVXYdu06+ZaWBd15Vvr5LM1gXSzqlGpyFhHpSjwgVai5XOtNaANifEB1LcKDG8oyJ6bOuEfWHO1tcHC2irSQC+VCq8eJGxtDOBfgJLyv4ua/WdQB6VtxWRAUWnjWtOGmyvHtBOzgUJ8RU7C4WeocbiAhaEdg3irKSGgrHPsK2sKNophTdpzs6SgtrAm0dExlLZgX8O76+D+uoN2z05TLcWBOFZBH2DjbDSFhwl/ko+1uO6hTAI5EqahYiclB3aQlHh2vJh8e/8dr1V0PkoAbdXu6NL64jf27kFMwRWnegOE6BwH+HiR/dD8KfvhHkopCs3NhNffgemDk92TVDr4nT/WElJDY6oqLiBYGGc30LdlRa7mCt6Lj6RhwtHZlVhtNwdowWIre4LhgaFkJ4WQOUXv4DoaldKSRlsdow+XPfx9tBhMx1A5u2cPgfyuWduHtCQX2jS6SMOGbcnBHcDGULFbW1d6KK2xWsJWFJAJW2er+lKtuSSPkycL2bPzDKxSoXU8xxspE5Ffz6Dh6AFLG004DTH1Os/vPDuf5+9obw28Y7MT4/N8anjgZM95PmC/C7bK85EJvHGEs+gqzbiI5o1jClsxmzyf8EM/Oicq6lh2sk43z98mbdQMkMbnlzhnz+TUFvvWVdHneW/Sx6yLL2DHI+z4EvY8f54weBwZ+DwyzsNjSBSUQT2gDxLUFgOJxk6W1eP6JCVcnoyHx3UB0bP/kzm/18/aupoCFTU5cGQ23FyLKZLVjtryP0MvDStM2wifthEZtbXuaI6nyZuUXW+tMuogTa9IMzzLEVY1ZO6QfKO4StlrYflkPpaNwSKR4rCWkSGj0lb80igcbezpZX1iS94QKmu8Ehu9YZ/GYvs8O4OGlFUan7LndNZN8QNpTnewcrxnEzitweAiJ9n4QG4tjlPWYJXVdQZJXpRwwD2rYFPWj3X40+P+DBq8sSmiZ7evocS16FBXmNWVJL4L2ZT4wHSqfBV1SbhywutUXnbeuTqDxic2Rtbs8IFShBdv2B12tMUVFfH5kMKWDT39/zU1wVRiqkOeIFO2XIk5VnVc+r3+cjSdYC/Dwbz3y3SCi2Vv/nY0H+Lsbj67HWLycX/6y2S0HL0f4mA+ej+c10vbEXopK82P6JV1KUH7/Oqi3akzk+ZHMoUTQsf6ZIjgpNI1AR+/NLyNTvGpjkk/6+JdO8N5b7aczrH/a288vB1OJzidLUf9BS6Ww/lwOluMFrU44uoTq/DPKk8X04oTRaH+JZVUnw7tt4//pQXShPn/dfIXO/2lgSd7fd/Dv/Na4+v91/8BT3yhYw=="
+      "compressed_payload_zlib_b64": "eJytVl1zGjcU/Ssaz6STzoSwXtvUTp8IJgmpDRRwkjZ4NGL3AgpaaUcf2CTj/94jrYntSduX9mUHVvfznHOv9tuBl17RwSt20B32WlmH9cVKUfuduNmw8yBU643ZkiA2qr0s3AvWW4uKFBnNukVhqsqUwkujXzChS/bGBNvqKVESm3qyZGon3cELduCkMlyWMc10cDHi57zfnc7iSSE99+LWaFPteLAymvQGs1ft9rDf/vOYD/msfznuT7qzfvsyO2t/Gs/4p+yU/5F12r9fdc/5POSni6P4PCseP9uf/uD5WXbI804nT5lQtvNSKF4Li65RNd/QLiacjGb8MD/hF1dDfnJ8xkeT1/zoJItem0Mecp7D6lv87bwNhQ8WUVwhdHQeC+fYYYMbuyDtAIVQu69UsmVQquXp1rPxZe+4c3x0CoCfvxZ64xh5JtRLNg61VGy6FjXBsbAGwfLDY+ZqKiS5nxOu8D45OeqcnmXs+VD6HRLoUrCf2IREyfpbo0JsJ9leUrEWWrrKMbNkXS0roR6x8TOrVUCmrRSalZHgZUOwFbU3likJU4EO6WVsP6DlyN1GaooC+N5w/kgJhdHeCufR8ZYAbYGoDoGYqBbBrVu1JagEwWEjVxUEU7CSar9umWVrKUmVqfK1sfIrQsG7TqjUQhsrKlg7LxZSya+iaXMlpHaeFd8r0LTC0ZZaKuLv8bJeG2/Y0qAWwPpIqez5jfRrEzyCPoAS878PEMhXVuwKZWoCPIWoTFgqsaLWwpIABitWSgf5gINfWcLhiE212BCTzigRESiMteRqo0vSBbGlUI5a6LlY47dUAJahFHIJ3k3Ot6c5BwNWiSTFc2mp8GrHVtYEXTo2pC/ycxLXNauiQBrCgA5ZWRF6YFGJLxrDOLfXT3itg3UBXChTbJopTYbf2btmEqXWFOv1DMRbKPPzUfas9Uv2DCllWSpqRbz+DkzMg9zcSyXnT+ZjKX1s6FLUNWABGRhf1jMV4EtcsQ/SoU6UE6xZSKPMasfaGAW5Fay/A0xosIRM99Fzvgy6iGkR3dRN9P6syz8OpuejS1ZbdAz2hdu00vgIKAapTZ0kyVZkgJfdMTQD8JbGYkYqbB5IdQ2RCe3X1tTJKGkuymM/kyUqto4YFbHQFM/SCgSAyDvUZ8UNh1q03y+x4tV8fuXgM5+/F1tA9Z40FIS/I03nFuHm83NyG2/q+XygPa2s4ONga0V8GvRrCA5V6dV8PqSbHmiRRVChyrO8M5+/pUpqyfduD8f8Ms6hvSBhNZwvjKn52NLMijLFGgwbj9+uPmLj+TUWQ/2Qjv+j35soRnGP/aN0E3JwKda8Z2wd0BxuEZ51+COeecMzf8zzfP6w0nizo/jDjnrpb33kvPLFDRQlMTu4I6TieZal+2GvXT7bTzpv7icWHBTwdBs8FSxYT5yjfGGx9DSGe4kJiLPdiNn9yrpxO/J4/fH760/oAuupmcb7VR9HKV2TVVBetjCEePmgf7ZIkEFu0FqBbYfsSckuTjvJleZlVIHlSbfY6AWlW6a0YmX2h+kNFLkSHFvWFdIEp8nFPXz4MkM0WdXU4BzfdWJ8LFCKNghMCIylhBPURXfNqV1ix8Ss3kDMKYOMw4+lxrdYPiZm/ZzC7x/X8KSViREh6W2CEgOufKowS5VEvkusd35DYl/5IqhK8IWVtHTJMD+B5RfSWi7R+Y2IER6dkN1txJovRBkeXkKYgOf+/11sgkTFYx3yHjIQvJC6qar5yuj2ZoPRkHczfj7pvsWv6aw7eTOY9Pn4ajK+6PO4OHqjt8PBbPChDyM8J+krAcPhAKqiW9zwxlJC+uToME+ZAe0tiLdScEtqPxDQDRxiH5+/gd8Avvd1DHuYhqvDjE+649lownvvupf9iz4qGo1ng94UhfUn/dF4OpgmcYTFF1Dw7yqPhvFOxRby6dMtqj6+NN+d/+MIxJX2/3Xywzj90MD9eD3t4b/N2sHd9d1fTVzNZg=="
     },
     {
       "crosspoint_id": "XPT_X09_Y06",
@@ -1743,11 +1743,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC06_U11_SPIDER_DEFOCUS_SNAKE_IR_OWL_COLLICULUS",
       "stored_title": "ANC-06 Jumping Spider Defocus Ranging, Snake TRPA1 Thermal Tectum, Owl Scotopic Fusion, and Collicular Sifting",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠛⠶⠶⠶⠿⡈⡱⡐⣁⡇⣋",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⠛⠶⠶⠶⠿⡈⡱⡐⣁⡇⣋",
       "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M10/XPT_X09_Y06/QUAD_⠛⠶⠶⠶/XY_3242_2662",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJylVm1z2kgS/itdfFm7FmxJjonjvboqAthHDgMHOJvd4JtqRg3qMJpRzQuYSuW/X43Axne1+XRfVKAZdfc8b9L3hmevqHELjc6o20ra8CmUFes1zCrOyUKPVkYGB1PUa9brJsw0bgjm00knhXlBtkQFc5I+lE0Y7xTMpPGmYgl3wbHRTUCdQ9coxTIotDDjlWe9bjSh4VgZwXlsPhsMx6In+p3ZPK5I9sLjs9Gm3ItgOW7pDua3l5ej/uWf78RIzPsPk/60M+9fPqTJ5ZfJXHxJPog/kvblvx47PbEI2U26jNer9tvr5Zc/xFX2LhNZu53VnUiR84xKVGg9ezZabGgfG07Hc5G+eyeGjyNxfZ2K8fSjuLpO4lObVIRMZI1b+B5/O2+D9MGiEk6ijg9P0DlIoY9rRTAk7YC1p7VFTzmsglItT88eJg/d9s31h6s0hbP7YIA8oLqAGSrPknMk+Hbkwx34cB7lhvKWJc8aIT/Sk1PlC/jb+ySBu+F44i6r5/NmrP4+u3qfpRmcDYleq4eKLBv7SkuIo94vKwetv0OawJK9A3cg6rwJ9xZlQVuM9bKb6+t3SQLujQwq9i1j16hhMAVvUbs8SP9K/hKtBrNTYCrPEnwtFiixchcRy5CKWggb1uRZulf0MugWWJIioyEny1vKX1AYYqVQMur/AeDPs+fm/hx27AsTPEhjLbnK6Jy0JHCEVhZwVsO0dfC+mcSTeLJkTrDVM8uTYH9xpEh63rLft1ZsnYezzqh3Dr4gDa7CqB5gvUXLGNucjafn8Cu4wljf8mRLcHuN9dlzqiy56AvQZkvK76Gk0tj9L79Bfearo79KrCrKwVteU8kaVYT2V9iyC6hqCFHBqnZYDeImE9ubTJgtWYW1erumrBR5crBko8yaJSrYouIcIzVgVjAreIMl2vD1YPYnUGbXksZ5sKTqbajAvjr/tD3O+BQBqO1P2ltT7WGNUTBNGHiUBX8d79QTaBONEetgyNkbu28dD+H22hfk2B1U8g/iMkel4OoihUvoFuQKtvSGiZYvUGHJ8hW7o0QPMsrEfxlxxb4OFqodZzQ8JB/iEbYIV89pAh9PqNxbE3QeTSatca4yrP1LzUysgq7FjEqYqq750J93xO+DWW/8ADmVRjsffe0gTf59c5uCI+2M3UcbtY4jgo1wwpYRlIk9O6MevBFWE3ac04pJ5TCevlHTAZy/ElCBS/ahZumi8aMJDYs7UZqg/UtiytvF4tGRdYvFJ9waDZ9Ib1i7xWKsqRcNtVj0yG28qRaLwSGexCTYSpGYBf3REvqC9XqxGNGuG6yts6LMkqy9WNxFzI4aEadFMaWDzUTX2Cq4xaIz6oqkLaIeMaKwJfG5VoAYUbDmoM79YnEKK/ESUOIUUC/PHF8fF/7ZR4ZKL3fCefayEB5ZiSxJ4tFzsmJ6iEhpyipEdhzrtaKWK4w/xsXKmhIU7slSfkoSXq3Iko62dhB0zJvXXP0N/mq2LlsZ2IM1daNanuCLiB84XutY6KfU1wT/hP1ahS66mnitRR45s6KyZks6rtcvoNzi2rws1ndMSWsU0mgn2QSnycVUTS+SJjS4rOhAQ7zXjvU9Kop7RGVpS9pTfCV7Gyiqynm0K7YUu3ojjao7cB4B8nuxJelN7Pq1Lv9yeWpCg9YmVnRkt7VOxIqVrydM6kmiHHJel2JH+DL5MqgSxdIyreJ4yUV23YTGN9KaV2TFDmOFNytk9xssxBLzcLqJMZnx+P9HPARhKeIcfIRMmnLJ+jDV4QOk050PxiPRSURv2rkfj8Rs3pneDaZ9MXmcToZ9EU3fHd+PBvPB577oTQef+9P6A8KicByz9lk4aWxskF5cX6VZ3RkVPaPOLaM4ZarwlitVE/D1e8OZYCW9zDHqJm3xmKZiNhn0+lPR69+Nu48zMRt1/tkXg6kY/z4U3fFwOOg+Dh9ntUDC8hvJQ9z9XJ1xZ2UpZ4m+/uA7qDXeNq/P/5/Sbfx4+vEfFsiOIA=="
+      "compressed_payload_zlib_b64": "eJylVltzGjcY/Ssav9SZGrO7xMRJO50hgF0SDJRLkza4GrH7AQq70o6kxWYy/u89EmDcTvPUlzXW5buc75yz++3MSZfT2Tt21hq0a1GTfaiKUqoVm5QyI8M6tNRpZdlYqBWWL9hEiQ2x6XjUitl0TaYQOZtS6qrigg0fcjZJtdOlTNlNZaVWF0yojLV1nsu0yoVhE7l0CHR2wc6szDWXmU8+6fWHvMO7rcnU76TScScetdLFjldG+iPt3vRdvT7o1v98zQd82r0bdcetabd+F0f1z6Mp/xy95X9Ezfpvs1aHz6vkOl74Z6P58ln//AdvJK8TnjSbSchEOVknRc5LYYAFSuYb2vmE4+GUx8kV788G/Or1Wz4cv+eNq8jf2sS8Qgyc+uZ/W2cqIGAQxaZC+csjYS2LWVescmJ9UpZJ5WhlhKOMLas8rzl6dGx0125eX71txDE7v600I8dEfskmIncylZkg9vUwD7ufh3Ui3VBWMwQUBcsO48modGv285soYjf94cjWy8dXFz76m6TxJokTdt4neo5elWSkNs9jqXypt4vSstovLI7YQjrL7H5QCHNrRLqmrfDxkuurq9fIYl/QoJSups1KKNYbM2eEshngeB7+QhjFNKihSzTFXCALK0RpLz2WFfDzRNhIhZ5S+4xewtprUWA+WqE/I7dA7oBCX5S5SKVQ/wLgz/PHi90r9iDdWleOpdoYsqVWGamUmCVh0jU7DzBtLXtzEflOHBnSJ9hCzemJsD9YlIB2ttLtaktprGPnrUHnFXNrUihIePZgulthUBDSnA/Hr9iPzK61cZiyKZjdKRF6R5UoyOuCKb2l3O1YQYU2ux9+YqHnxkFfQKdEu87IFRUYdO6h/ZFtpa3w20OIP8ugsADiJuHb64QjpslFYG9bF2VOjiymqXO9kilubEUOUvnRML1kk7XciEKY6ste7Pcs1w+1VKNDQ3k4hjvmWfmn477Gew9AkD8pZ3S5YyvhwsEeOLqWX+AG92jTC8PHEVUmHVqtHZoAKAhgpd2z5FeSRSbynDUuY1bH6MmupaEXk6i5tchFARiP2B0ouqdRwv8hxKV0wVgoKA4N30VvfQugceMRHH9/QuXW6EplXmSp0RZ8gVSPMRO+rFS6h4KDwD7mXXfa4p96k87wDhMttEJa4ZGOo7+u38XgmbJo1MuodigRKCIG5ieAsc8JBrEXxLoAZ0FlSXnGhuMXbNqD818EWgvEr8KULs+eUK0RD7xAJ+7omOm7+Xxmydj5/IPY4soHUlAZ/h0q6nhBzecdshv49Xze29sTH1UGvOGTSr03wG6N4ufzAT20K2OCVxRJlDTn81vPS8mP107b/E54SfUhNoXLfa1LPjI0NSILsXqD/Y2Ps0+wV7eeOCpP6fh37934IR1I+TLdmPa65m1tygrN4UXGoyb3AhAe9i3x3wPl+IAqo/dy2M3nJ3fkR0fkJ0c83jm8ry7do/OUKFz6AJpJh4ROyJwnUeSxhnxQSfDkFIkrTweLeznVYATu4E9LowsGgcJxspN1yeUSC8r7iGVoEgb3bOQ/sf+qrS1NWknIVIdEQQ+Qo0cQWVfKB/ou1wKjvkO3QHvrbYQQhmeeJIaXBivK74c3XmbESh83w4ouaCV4CiWkUldWgaJYjy8jRJMF6g9j8GtNHx/mRf4MAhMCQ6DYgXTpab9rYLPkszoN+YcMKBcAuR3fog3ts34J4Y+Pe9yklfYRwfht4Ak8IHehwihU4umQyVXBH0gcK19UeSH4wkha2nAwucLJr6SUxFD4g/ARXuyQ2W3Emi9EVp0WhX8ViMP/T74JEgX3dcgDZODEAtwIVe2/eFrtaW844K2Id8atW/yaTFvjm964y0ez8ajf5d5l2sPbQW/a+72LQ3iOwxcLtGOlN/dHfG1oQwHpq0achMyA9hEDxjj5ycQ5XiS44Pv48g3zrUxKxzoGbYhlFsd8Mup1umPe6d4M27MJnwxaH7u8N+bDT33eHvb7vfasP5sEglSLrxhD8Nfvs9OfxDgyeKwLX5h7tvpl/Xz/f1L37On+6W+qfroj"
     },
     {
       "crosspoint_id": "XPT_X10_Y06",
@@ -1755,11 +1755,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC07_U12_ENGLISH_PEDAGOGY_ORTHOGRAPHY_SYNTAX",
       "stored_title": "ANC-07 Progressive L-to-R English Reading Pedagogy, Orthography, Punctuation, and Generative Syntax",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠻⠔⠔⠔⠮⡊⠠⢪⠭⢄⢳",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⠻⠔⠔⠔⠮⡊⠠⢪⠭⢄⢳",
       "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M11/XPT_X10_Y06/QUAD_⠻⠔⠔⠔/XY_3584_2662",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJylVmuPIrcS/SsWn24kGB7z2mykSCz0MkQMEGCSnRtWpcJddNfiti3bzQxZ7X+PbGCXvTeKrnS/WGB316k651S5PzcCB0WNt6LRnw5anXsxd6Zw5D3vSUxawbQWItOFYl+KBWHOuhBzyrEwxaEpZi6UpnBoy0NTzGstQ42BjW4K1LkYkSaHIUZaHnTA10ZTNDwrA5xHxOV4MoMBZP3lKp5IDhDw1WhTHaB2HB8ZjFdv2+1p1v73DUxhlT3Os0V/lbUfu932h/kKPnQ78Ny5a//61B/Cuu69ud7EtXtzubY/PMP17Zsb6N3d9RISKfKBUYFFFzhmDDs6RMDFbAXdmxuYPE3h9rYLs8U7uL7txLd2Xah70Gu8FZ/jbx9cLUPtUIGXqOPLc/RedEWGhSIxIe2FP+hQkuc/KRfde3Hi2KIl54W3qHUk1JZGU8VS5CRNpLgpEqlUUet4RsJcUq1oG6I2josyCEtOkg01qhRS0IFawaHcpUiZoop0QHdoZ5N2P69VSGmhDCyFl7jdGnUEjaLZbyoKqbD2JHJSXHFIe1eRiboLScYdawos/dfae2JQYkWKjBYVWku5qIyzpVGmYIlK5OR4fwwewUomh06W6cyWDj21zrySsOh8pAelM95fFCJaP4tsEtdjOYHJ+Z9ESuFaLDXuSHBOOvCWKb+gLlFsQyk2JgRFmuTOp0QKdDnplsVQXpCD1YaLmsNBWMM6+FT8rgf7Nz0we3IKk2dGztQ69yKUJMY6UOFQTOiVpdGxnT6RDOJf7xxqWYquMFux/H24FNet09aQfbQDqh9SKs/3b34UkyjwA1XsbUmOLnI6k7LlKEs4HAXpwXeG3HJILa1laVxkQIvHzr3ILPtAVVTjINpHpL5GdQhJgIoc54xasBbf99sZpAfbaA82GhUYm0Aes1Uffh8vh7NH8VU7L3IK5CrW7GPWVa0Ct6JOQkVmUAnWOb2mSowT1pFkT0JjKqClUBc1FiSsM5UNQprKsjo58EtTNBy+QGVqHc6TQr5dr588Ob9e/4J7o8UvpHes/Xo90zR0vKf1ekh+F4xdr08qwbx2VhEsa/3OEYaSdbFeT+llUDvHslZ11ev07tbr91HghI4Kvh3CgjxF/8LAOFv79bo/HUDnHk4TE86TEkYOqwodzE1qmP/5wVPgq0/e6KhBFeQL+MBBlhCQFfQ6nVj9Oc7FQI6xWVPsQ//f4+Q8af6mubJJ8uHFpHg9d9jJ1XB2ddKQ/Pd9fJoa/zlMNolDx+Sjv1YliQeDLk/W8rGbiAsNeVTKgXVmTxq1jFfT50busDDnw7RjKioQpNFesqm9Jh+nUPeq0xQNruzp3ol7dzF+wNjt3oN1tCcdKF5AwdUUveQDui07iqjBSKMSwnGAhAPsSQYTUf9I4c/Lx6ZoUGFiRE/uONRgyyqkDDspE4sOcy4qeCE8Z76pVYWwcUzbmF7nqnfbFI1PpDVvycELxggXJ+QOOyxhg3n9bRNDSRpP/7/EIggriHnwiTJpqg3rY1bH67Y/WI1nU+h3YLjoj2ZTWK76i/fjRQbzp8V8kkHs5MFsNB2vxr9lMFyMf8sW6bp0CJ4rq+gVvDQuAnSvbq+7vYSMil5R544RHB17FBUEx1YlAf743PCmdpLOeUwHnXt46vYgm44m4+UDzLNhfzQbPcNssXqYjRb9+cMzLJ+nq/6H5I56E932zz6PD1pHOUsM6Xsm+j5umq8v/59N0Pjy8ctfXLUyOA=="
+      "compressed_payload_zlib_b64": "eJylVmuPGjcU/SvWfmqlJcDsM6lUicCEJWGBAtvsNkSWmbkMDjP2yPawS6P97z02TNj0pUr9YjH29X2ce841X0+cdDmdvGEnnVG30bpiE6MzQ9bKLbFhw+nGlMUqy6VdsymJVKqMTSgVmc52p2xs3BrmolzjY1KpxFXCSa1OmVAp65Mig294mu2UE08np+zEylxzmfqIs8FwzLs87szm/iSRjsNIK13seGWkN+kO5m+azVHc/O2cj/g8vp3E0848bt622837yZzft1v8oXXZ/OWu0+OLKro+W/q1ff5ybd4/8LOL63MeXV5GIRLlZJ0UOS+FAQDImG9o5wNOx3Peji748G7EL85f8/H0Le62/K1Nm1cRj2D11f+2zlSo18CLTYTylyfCWtZmschygEfKMou612Tl75Sy9hU7YFyKkgwOS6GUB7Rca0WFTFhKifYQn7IAKhXU2J8R0y+hzmnlfG+MzNaOwVlCJaDPg0tGO2o4I5JN8BTnuA70za4ZD5udtMpdSEskDhGR+mql831Q37Ty2EWW5KKyhKxyWUgX9l55JCpU79uIAAQn9lvtEeuuRQF0cbkQZYmqC21QQq4zmSC/lIzc7p37YGsJgphkHc7KtRGWGjWuBJiM9fCIxGg4PxbCGj+zeOjXfTkObuxPLKRwxmZKbIjJFLZyJZHCEboAcenWbKkdaK8o2diQSCYM7BulwNkRHFEsZVZJt2OllsrZUPwm4tvriOstmVwEzvSNrlRqGTrNBsoRQqH7TzJBlZDTF0oc++GtESpZgx16xWYfezN21jhs9aT1dBD5jyGVh6vr17iOBt+AExYsABTHnGpQVtK3xe32DYn4d4RcSRckDffaeAQUuwXv4lJaR4Xvxo4195E6SuQ7FxpQoDmpBIGkYt/rrQ4S8ZWnB9qHILoMQW7jeYd/HMx641v2rXcWODsyhVSIiKwLtEk2fJ/A3acQTaoUv3wl2rDSUCJBNSVCAY1cqKwSGThgdFE6lmCV+YGBz0jGiEdeAHZXT4rkzWJxZ4HjYvFebFHwe1LgJz7HinpgHS0WPbIbp8vF4tAlPqlMmROfVeqtIfQe6SwWI3rsVsbIpMqrImpFl4tFn3wlvL52POa3AoiaIQnjlTzUuuQTQ3MTJiUCjfY3Ptx9xFhx65mj8hiO/+O9d55R4gD0i3BTsuQFw7uQVYXiMFF464ofRjSvRzPvG1EUwvCJDgr9z4YHx6++WK180wuXPIJZ0iGmEzLnUavl4a79vHgBvG8MBC98+9f5VY+2v1EzpOyJ/2I0PdWSPsiI1zIKpAG7vhschzH15+m1DBgaCXMQeg5x3mjIPHDZevmSzBRPPTUMB8+2pKBHCvM9NUCnPgw7uqBMcORiE6krq/BEYr/9qgVvsigPD53fu/T+nfDjxVo4Jjh25F88qIOe96dmJQ35qE4nOg8R9hPL7fgWlWof9VNwXy+fcZMy7T2C5/spCqXnLmTYCplgOoBBWcEfSdSZL6u8EHwJIFY2GEYXsPxCeHtWqPxReA8vTsjsNmLNlyKtjptgK+A5fD/7IkgU3OchD5BBokup9lnt3/dOdz4Yj3inxXvTTh+/ZvPO9N1gGvPJ3XQyjLkfHd1xfzSYD36NYYR1Gt5nKMYCVIwKvK2YYAHpi7N2FCID2ic020jBDeW1SpyRuODr+PQV/a3wJtZ5jLpg/l074vGoPxzMbvgk7iGh/gOe9/nNuD/tTG4e+OxhNO/cB3ZUS8+2f+e5N0QrUlDQhT9Qnvd+U3+7/D9FcPL8+fkPn4leOw=="
     },
     {
       "crosspoint_id": "XPT_X06_Y05",
@@ -1767,11 +1767,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC07_U13_LITERARY_ELEMENTS_METRICAL_POETICS",
       "stored_title": "ANC-07 Literary Elements Taxonomy, Metrical Tree Prosody, and Poetic Form Architecture",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠃⠧⠧⠧⠀⡦⢑⠏⣋⢃⠁",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⠃⠧⠧⠧⠀⡦⢑⠏⣋⢃⠁",
       "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M07/XPT_X06_Y05/QUAD_⠃⠧⠧⠧/XY_2218_2252",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVmFzGjkS/StdfLmkjhgYx7HX+4ngSY4UBhZwLtmbra5G04AWjTTV0mDYVP77lgQ4zt7dl939MmVLGnW/1++94Usr6GC4dQut/njwqnsNIx1YSA6QG67YBg8L2jvrqkMb7jmIVmRgIcwwFeddeWgD2RKmjoNW8M5JBX1RGx1YhUa41YaW18ahLmOR+XA0wQHm/fki7igdMJyux0Z0PDIYLm47nXHe+fkS858e+ovJbNgfde67151P0wV+6r7Bz92rzk8P/Tssmuymexmf2fXzZ+fTZ8yy3g1m2VWWCrFhHzQZrEmCDtpZ3PIh1ptNFth7/RpHD2O8uurhZPYWL6+68a1tD5sMs9YtfIl/+yBNBEUGvSIbX56S99CDnNaGYcTWA1kyh9+4hFVjzKvA+wDT+8HlTe/y5ofX8OKdDmoDs80hbCqtYODWNnUD2sK/morSDSX0ra7I+FuoGh8Z79SJbK2gOs8gCLOHnQd/sIFUZD8tvQQyzq69Lhnq41RWcSonnjV7eOGdtRzasCG9bdqw08aQZWO4DUtDdgs7Fs9t4For2PCeKg4sbVjFuae9l6lN2XBw53Zczf4i0tb0MI18q20s75+IymCwoYoNOwu8D0IqcAkbHQWnNumaJ3i1uEpbtopPSF9o79RGnHWNh7oxnuGf4IM4u+48Mm1hKWTVRts1rJjDyx8h1byEuaUtg3I2CPlYUB2UiWxxVTs5lopCjkd8ENJR9LQmbX2Axi5dY0su46na+TQsMiCsGvHa2YR4m+HuJkO3YzGUVDVwTW3YwzyQrLQktwSnnPmHh34TuJFOLoctbeAtlQ3wvhb2Xu8YFJUJ9aMOmzS5pw61An+oIkOHxL5y1fEtZ6Fk63U4HPnP8DuxrnRI3mOK6J2F6KX77g0kaNHrRtttIu5YLilqD8GBMuSTAE9SOg04wwxXjVVHMtDVqcB9vujjv4fzu8k9CO+YjP9unolkigIHFnHySjkRViFWfhrGc1DKlRx7grQTIftDtXRxeBVXTg4Xra9taAk9YuUaG84Rom6L4sGz+KL4QDtn4QNHfL4oJpbvRO+4KO7Yb4Ori2JoA6+FcNpIbRjnjX0rTCEKqSjG/DhoRLRqTFNl3exNUbxLpJ2Qf9vEGXuOMsaBk7rxRdEfD7B7jbldG+03OOWS1m59wPdCVUWCx8j0RfEtH/AcDPgUDHgfrXcR9iEyXwX1iD7EEMFA2mDW7SbqTzTjKZQxJfQ6CtL67x0m5+x55jBS4rw/x8UfnB1F4X98UjIe5YsfWQUn0TSWVXgeQ7Ww0mmAScPPtG3OHxdh7yxZxUlPPvbJem2xjMMRrMXtOO2n7C2F1u68mVZcxWvCaFilXeMt+5gyvYtuG1q6qlko6B3HtTfx/kCG4xmsoy5t4PgxCtJwlI8/A6tPFk0VdMk26HDAXcLZuoX/pOvPj1/a0OK1izd6ll0SBK60CanDbuqkJqFSryt8ZDp3vmxMRbgUzavYXvciu2pD61e2Vq9Y8JHiDc92OKUELqlsvi1S2LCl0/9fIwimCmMf+kSZctVS22NXx09vf7AYTsbY7+LdrP9+Msb5oj97N5zlOH2YTUc5RvsOJu/Hw8XwY453s+HHfJa+nULodVUb3qNXTmKB3sXVZS9LlcnwnmwpmlDYnI0RRMf8i7R9aXnXiOJzH+NB9xofepc4Gi7yWX/2GfNRfp+PF/PYwmw46I9wOskXw8E8iaNZ/soq/F+VxzO1cKkVhfRD5qT6uO6eXt38RQvEoPn7gPxvL/0XkrO3vofy54zW+vrL198BfLB4mA=="
+      "compressed_payload_zlib_b64": "eJytVVt3GjcQ/is6fmly6gRY4thxngheuyTcCutcWnLmiGUABa20R9Ji0xz/984I1pe2eWn7IhZJc/vmm0/fj4IKGo/OxVFn2H3RPBV9FdBJtxOpxgJN8CKTt9bYYncsBhicyqUWmUMUY2e9XdC2NAsxthhULi6tK0TH5WvykofK4dGxOPJKW1ALDjLt9UfQhbQzzfgkVwHCwT1UTvGVbi87bzSGaeO3NqS/Xney0aTX6TcGzdPG53EGn5uv4UvzpEEnFzCrkrNmm9fk9PHa+PwFkqR1RstJEgOhRh+U1FBKRyUra2CDO443GWXQSk6gfz2Ek1dvYDR5B+2TJlttWlAlkNCt7/ztg6u4KPLic2nYeCy9Fy2RypVG0UfjCQypd3/gQiwrrV8EvA1iPOi2z1rtszevxLNLFfK1mKx3YV0QXl27MjEboYz4pSpk9LAQHaMKqf25KCrPiDfKCDZZFHUPAvXAi60XfmeCzBn9uPVcSG3NyqsFinLflSV35YCzIqNn3hqD4VispdpUx2KrtJYGtcZjMaevjdii8/QHS7Je462kqOiOxZL7Hs+exzTdGoOt07El+pcMW0VQccs3ynB4fw9UIrprcqWR6iVgHGVNQK0VE44ow27uy6OCC7I3OR4qfaa8zdeOaqi8KCvtUfwsqCVUa+MG5UbMnTTkxazEEjE8fytizLaYGrlBkVtDAT0HzHe5ZrSwKK3bh2Ii8xXyJxWTXq7o1wdRmbmtzIKs6FZpfWwW2TjMK+fpO1a8SWB7loAlaLSMrOraqiTKiWmQbqlcnJZgc6t/8qJTBaxcI3W7jVyLd3JRERqlQ+/VlhKVi1j1jQrr2Ln7DClnvysYoV1EP7fF3orgJBvKbbfHP4EnZF2qEGcPJVdPl3mWBs0zEUvjWdfKbCJw+3CRUbciWJFrwnDfj0glXwdIYFmZfA8G2DIGGKRZBz71phejAeGzRSLwk35GkCUTXKBz1r3IrSMcA0e+b8bjonJLHKacRDzhkqn+udVxDArrqNw7SsfJGyiolFBLSH4+m117ouls9l5uydF75Pro78jghSOUZ7ML9Jtgy9msZwKunIRx5ahjMK3MO0dIMZFmsyHedCtHFVS6KpJm8no2u0LipYLa7OEYBkwv10fpDBn3rS1h7DBzchF99YZ7iw/Xn0hwwnoasHwIBz+0u4xdOkD9KNwEPfLcQNe6sqLiSMGheQqpWWnl1zDGhVzZ1Q6unCwK6WCv0XTxQZCgViK4VyIY8Ky/DLeBW12E/Ia4xKpFSq00JM1m7PWhr3B4BSA+CSueAJKwJyPtarF7NNIyJzNf69NfpIRZ6N/ejw7s5wU+ElWICzlrVx4e6x4RJleRMXFoHg2Trl8z2iD8KHQksOc8Ua0MLJgNDii1LcbzKPYLR8jVh3HHFriSwAqRKxIgQ/5pv/WySd5UUVKQQHd57zX7D1Ij3yHHNAhEFX79aCLxbn+6L6w8aEKMQHptCOcdbGOdtPd7dF8vX8kSV5Y9ErW3kRA02jrEDJsxE3rciDSrAkgQ68znlS4kzJ3CpY8XkxO6+Q2NUUuq/Eayh0cnGGUJ5iRLD5tEUILn8P+Oi0BZAOehDpDR3M6V2We1f+s73aw3GkKnCReTzhV9TbPO5LI3SWF8PRn3U2C96I6uhr2s9zGlS7RO4mNNQ+IJVI239NBahxHpk3YriZEJ2ltijFMSHOp6MIiOLLgM23fqb+VyrPMYdmkqrltt6PeydNKZfIG0nw7SYTblFCa9bqcP41Ga9brTSI5q/o1a8EOW8x1qAskx6SnfOrCe9+296X8dAVa2/6+Qf56lv1VSz9bTUv7doB3dfb37EzZdpJs="
     },
     {
       "crosspoint_id": "XPT_X07_Y05",
@@ -1779,11 +1779,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC09_U14_HOMERIC_EPICS_ILIAD_AND_ODYSSEY",
       "stored_title": "ANC-09 Homeric Epic Full-Text Corpus: The Iliad (PG6130) and The Odyssey (PG1727)",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠣⠅⠅⠅⡏⣀⢚⡈⢙⣙⠴",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⠣⠅⠅⠅⡏⣀⢚⡈⢙⣙⠴",
       "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M08/XPT_X07_Y05/QUAD_⠣⠅⠅⠅/XY_2560_2252",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVl1zGscS/StdPCR2RRLLSvhDecKAHRIJCCDHTjbV1cw20GF2ZjMfIK7L//3WLEiWk9yX1H3Zkuaj+3Sfc3r41AoSNLeuodUb98+z1/CDrdiJgmEtCt5Grc8XfB+gb10d/TUsNgwjLVTCs+m7F53L7DmQKZvlSXnwng9po/Myf/m8dQYtL9qilCn+fHQzwT4Oe/NF2lESMNC9NbY6YHSSjvRHi+t2ezxs/3qJw5/veovJbNS7ad9mr9ofpgv8kL3Ej1m3/fNdb4BFzF/ll+mbdZ9+2x8+Yt59kWGed/MmEWv2QUhjTS5IEGtwy4eUbzZZYOfqCm/uxtjtdnAye4OX3Szd2nYw5pi3ruFT+tsHF1WIjjR6RSZdnpL30IEhrTXDDRsPYtbsA5egbFVrDgxTZ/9gFeBdDGyW7NZQx6UWdV7aisRA4Pvgwa6OXf/WP7Q2v4I31m79GTxt8mODn243rYZaRw9Kk/eiSAMn8rzaWE3Ob6SGlbMVHBm+SOXFDjbUbMVwEOUfC8qhv6GKNVsDyprgqKmopzaiNZOBpTA8K8Wlsk63YWWdYvgG9o7CBvjPKFqWTmL1HGhNYnw4YScDFQfx8Ky2+hCcra2HKuog5ztWwTqgkuogOwZDO1lTYqup3VgfrIeNrXhJnsFxiM48/x4a1JcwN7RlCI4Ul7CJSye+TYHBH3zgKmEk0dExKPKKSvZNG7Y57l7laHfsNDWSuKX6xEL7od3WBAsjE3jt6FsPP4nbtue1VVvwwVHgtSgoI2kJhzPohQ0bgik5KmVdwS9MO3awF1/a6qwppaHhCipyEqRi2NOhtmLCX4s7EpXjV+pbSWjMatTGOi7BGrjNXkH/kfo+GWugDWO+jx7mBxM2DUfJ1aWQATHw6xWOcTG8nQ5nvcXwIU+Oq2hU6jhptHWT53a46OEvo/lgcgu+ieXlP+wbFXx34jKakh341ESWtWnKsD6QF38Ntd2zg6VNh0pYHp7wSvrUlovW5zNoOdpjZaMJD9NAXRfFnWfni+JH2lkDP7LZivFFMTE8cLLjohiw3wZbF8WJH5xGV2vGeTRvHFPYiFkXxZj3/eicqKhjlWf5i6J4mxCdYOCXTZyxZ3Jqg8eBVxS9cR+z1zhtfIuDxrdIpsR5zSpqSmLFGwnsKETHRfH1yTRBMU1QXxSNyXGxYTxJC4/2PQU/3rgI9yERUgW1Rx8kqA0GEo15lqWunObzY4gjTqiSbp+aqqHmiYmC/au+klvSdLJO2H9/Ui7Oj5o+4PujIdeJV+O/GPNo10fRlqzEizXnFW3FrE9qiEaxCyQmHBp5PaoDy0Scw9rZHRsyKr09n1qlo7V92GxWbMVrQmWNV2KjN+zTkOpcZGfQkqpO7ZYdp7UXKX4gzekM1o53bAKnNye4yElaPpBbieOUNVhldZNBSjZBwgGPo6d1Db814R8+v59Bi9c2RfTsdk0bcSU6NAizBkl98jnuG583cZdRV4RLJ7xK8LKLvHsGrT/YGFmxwz2lCE922B22tMEllfHLIjVsnP7/nIpgqjDhkFPLlK2WYo6oji9sr78YTcbYy3Aw672bjHG+6M3ejmZDnN7NpjdDTG7uT96NR4vR+yEOZqP3w1nzRDpCL+nNukevrEsJOhfdy07eZCbN92RKJ4SO9YNpgpNaNwT89qnlbXSKH3CM+9lrvOtc4Q+T2+Fs1MfhdNSf4+hm1BtgbzzAyeDjfD782CgjLpMI/7e006HacSmKQvNDJUk9LdrHi/W/130aPf8n+P9soL/BPxnq6wr+tbtan3///F9NQV4s"
+      "compressed_payload_zlib_b64": "eJytVl1zGjcU/SsaP7TJ1DawNk7iPBEgDgkGCjixEzJ3xK4AhV1pK2mNacb/vUfahZC0eWn7sgPS/T7nnt2vR066VBxdsqPWoH1Sf8He6EwYGbNujsfrIk1PpuLBsbY2eWEv2XQlWC+VPGFPRlcXjbP6U8ZVEo6HydZasfUXjWfRs6dHx+zIylSTTHz8Sa8/pDZ1W5Opv4mlI8cftNLZlgojvUm7N72s1Qbd2scz6v5+05oOx71Wv3Zdf167HU3ptv6M7urNGm46NCui59GZf9abh8/a7R1FzYs6RVEzColEKqyTPKWcG3QrtaK12Pp84+GUGlGT+jcDap6/oOH4FZ01695r3aAioghWX/1v60wRu8Igio258s4jbi1rsC5fpoL1hbJMqiUyiYTFOstT4QQbGf1FxI5dFU6ouTBLlhfzVMYnic64VMxhtJbpRTn1X+1utNE5e6X12h6zwyHvB3x4HUbN8rSwLE5Rkox5yoQHz8YrnXJjVzJnC6MzViJ86tsr0JKHZi2VcDK2+4Yi1l7xDCPTCm0oZ3joqBWvZJoKrthcCvYkkca3VXmzhTaxYL+wjeFuxcQfhUzl3MgiQ91L9GldVTv8M3hY9iTX6dYZnWvLsiJ18uQeAbVhPOG5k/eCKX4vl9yjFXpX2jrYrjCnObeCGQE01NOXLFR9xiaKrwVDuTGqXRXIbmscCNgt6s98jVymhREs5gAwETaMYR3R/fOI9L0wKQ+UuOZ5hUJtN25MQbOecmJpOCB6J826Nsl1vGZgBXIsET0peCrd9pi13EoojqoMT+QyYx8ER3C2kRaQH4dWAgznLOMGZMwE2/BtrqVyPzZXAhXRd+xbSBeWVQFcg1YxHqwHa++hb3OFsxobiAdQYrJVKMhj5Lc6kQAAtPt4TgOadq9H3XFr2t3liWhRqNhPHHl0HvJcd6ct+tCbdIbXGKWPZeWfwgYW/FZhWagEHVo/RCGXKrQBtLiV0Itcb3A5194oYfPtAa4othzL6dEjKjB8Qxns3E4N4svZ7MYKY2ezt/weTb0VCozD36ESHQOSzGYdYddO57NZhQ+NCoPVo0mhXhkBNmInZ7OB2LQLA1Ur0iKL6tHFbHYFUihJO7dv13TtGW/6ghsF577WOY2MmHo8fazeoPR4d/MB2uFWEyfyb+nop36v/Qiqvg/TjQXWwsQrKhV2NgM9qP4CjXihoE4QCgJvaJILuHC/HdSXqJGDEpjB95ZesslLNkIFVSFoM1VcplIvquClx6l7cJ4BmYs3YJp0qMVhWSiq1z0M1QthH6KsE/TFohxuceDCwdZiaX4gtF/PL2HNpbAvq1WhSblEW3pfKsDSEwlquleCUh/2W5KIWFokOMk42LCs6AfmCoOyldsGPu/pSIlniqHc4ERxmAVNTwxf6t1lOEGtS07QPBtLXVglrFfFxmkd0WSW+3HD1p9d+PiOp8LbILBAYIgkbrCn4rG8NQtopM/qdKzTkEEmsINKUKl1OPsUwu8en+EpltpHBO3vwxix8KkLFdZDJXklLLQJwhLizos04wTJEwsbDKMmLL8IpeQCnW+4j3BwI8x2zVc050nx7ZAHNKr/j74JwTPydchqZHirzaUqqypf6a32tDccUKtOnXHrCr8m09b4dW/cpdHNeNTvkpeP9vBq0Jv23ndhhOc4vJOxQFb6l+QD3qcQsjDp5lkjCpkx2gcw3khORqS7pXFGwsH38ekr8C3wztnVMWhjY24a5/RmeN0d9/CVMeq1J9Tr9/Cl0Bp0aNi5m0y6d4EZxdyT8OfU9kaAIIGcuvBl5KnuD/Xe8T/w3mvd/1T+Py/Q38qvFur7Dv71dh09fn78C4IZii8="
     },
     {
       "crosspoint_id": "XPT_X10_Y05",
@@ -1791,11 +1791,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC09_U15_GENESIS_AND_REVELATION_ALPHA_OMEGA",
       "stored_title": "ANC-09 Scriptural Cosmology Full-Text Corpus: Book of Genesis and Book of Revelation (KJV)",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⠫⠅⠅⠅⠪⠔⠝⠅⡕⣉⠥",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⠫⠅⠅⠅⠪⠔⠝⠅⡕⣉⠥",
       "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M11/XPT_X10_Y05/QUAD_⠫⠅⠅⠅/XY_3584_2252",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVu9zGjkS/Ve6+HCx64yZGZuN4627qgkmXhwMXsC+7O5sdTWaBrRopClJg82m8r9vSWDsXHIfru6+qAb96H799F6Lzy0vveLWJbTyUa+dvIOpsLL2jSUFPeMqo8xyCx8apdozfvLQM7Zu3CW8N2YNZgHXrNlJB6TLw9yEN6zIS6Ph6OPNw3HrBFpOKoOyDImmg+EYe9jPp7OwIqRHT09Gm2qLjZVhS28wu+x0Rv3Or2fY//k+n40ng3zYuU3Tzqe7GX5KE/wl6XZ+vs+vsGiyi2wexqT7eux8+gXPuhfnmGXdLCZixc5LUliT9TLgwzVvQ77JeIbp+TkO70fY7aY4nrzHs24STq1TbDLMWpfwOXw7bxsR6UEnSIfDd+QcpNCnpWIYsnYg9ZKd5xKEqWrFnuHjzQPUzVxJ0S5NRVKD5yfvAlt+xd+wedRNQKyo9mzd8X/kNsteNp0GrE2Kkee11OylcAd0GfRWVLFio4E0qe2fXB6SpZfpeTu9gKMDQaCaSmqykh0YW5LUXAI5cDUJbpds5YZLcHKp3Qk4JmfCR0lbdxLBbpmsg7/DW79ql7QFy87vyngFP728aGcJHOWqXlF7XPGSYG4aXZLdglDGNZbhb/C27TzZztu2IF1GfGINbltV7O32+EeI9Z3BVNOawVsSAWptBKlt7aUI8FTH26aq2YPz5OMu7eL9u0jbOsPNRYZmw1ZR1MO1DUAcDGnLFpIDVR/ZalZgtN/54ujNkH24QcswZ1ByufJvoP1PeDOAvHoDJlb1D0hPk+T4BHoHgmey4h2BnT1/IPWGrCQteEdieuZX8MHYCl4zFHJVptxqqqQAZUz9zNVOARl+pdGF9NFyTEGORsNtcgE9Rc5JERxO2mio2MpSkgap4ddzHOGsf3vXn+Sz/nPMDBeNFoExUmjqGPO2P8vxX4Pp1fgWlNRrB0vWbMnLDYPYt46YpZSLBVvWXu6Fu6fzGLw5lO2BnViRP5yippT+IISjF+Ucn7a+nEDL0iNWptH+uWmIy6K4d2xdUdzQxmi4Yb2W2hXFWPNV0GxRXLFbe1MXxUB7XlrCu8bWinHa6PeWya+kXhbFiB97jbVSNKqpsiT7oSg+RGXuGXhZxAk7JitWuGuMRZGPepi8w7todryKZkfSJU5rFk2oYMM4lD4w1Vguiq93hk6LodO6ogieR7PAPV348eZhH3e3+dQ/+XBBlReP6Lz0YoWepMIsSaKK9+de+jhpsTLWwXed/o3BPVe1CQ9BFGoU5V6sP74yMkZ54k6erBfGCnYvnY912famzbqEwJP0vJPm1/cbheaCA1kuNZYBgMXamg3rYInYfktLS/O8GGeiv1AY7YQ0jdPsQs9LT5MTaMmq3qsxzP0Q4ntSgRKHteUNa8/hPfK24aCn0GYW0nLI6o0wKmaQZdCt3+KGhTch628x/PPw+wm0eGlCRMd2s2NkIZWPCJOIpCZLpVxW+Mj0jHzeqIpwbiUvArzkNOueQOsP1lou2OIjhQivVthu17TCOZXNyyT5FWva//4SimCqMOCQe8qEqeZS71DtXt+8NxuMR5gneDXJr8cjnM7yyYfBpI9395O7YR+Dr3vj69FgNnjo49Vk8NCfxOfTEjoZbvUJnTA2JEhPu2dpFjOT4ifSpZWEdq8MUuitrFW8gN8+t5xprOBnHKNe8g7v0y5e90f96WCK+egKJ/2H/jDfIRze/ZTj+LZ/nUdxNPM/WPjv6jqs15ZLKcjH/zJ7nYd5czgm/kfRh67z/yvi+wb6ppJnQ/1bKf+du1pffv/yF+BWZZw="
+      "compressed_payload_zlib_b64": "eJytVm1z2jgQ/iuafLgkc6UYJ7RpOnczLnE4Wt4OSF/d2RH2Aiq25JFkEq6T/34rGUh6bT/c3H0xIEu7zz77PCu+Hllhczy6ZEfRsNMIXrBpqkVpK81z1lGmULlabtl1leeNGd5ZWtNlZS7ZK6XWTC1YFyUaYRiX2WFtghvMuRVKspM3r9+eHj1hR0bkCkTmEk17/RF0II6mM/cmFRYsv1NSFVuotHBbOr3ZZbM5jJsfzyD+8yaajSa9qN8ctFrN9+MZvG8F8CFoN+nNFSRVeBHO3TNoP34233+As/bFOYRhO/SJMEdjBc+h5JrKJnywxq3LNxnNoBW2oX8zhPb5CxhNXtHZwJ1at6AKIaRdX913Y3WVenrApFy6w2NuDGuxmC9zZH2Uhgm5pEyYsVQVZY4WGdHAymqei7SRqYILySyxaRxbdoXfsXnSDli64qVFbU5/ym0YPmx66rBWhM/xvBYSrUjNAV3IOiteUP10jEueb/8icPtkrcvWeaN1wU4OBLG8KoTkWiAh1BnBpe3cMFPyFBsZarGhBSOW0jxhBrlR7kvGt/R0YLfItWG/sud21aBVpilsXcYj+K3Li0YYsJMoL1e8MSpwydlcVTLjesvSXJlKI/uFPW8Yy3XzeYPYzjy+dM3MtijQ6u3pS+brO2NTydfIrCaABLVUKRVZ0l4HL29S04oSLaNQ1u+SxvffeNrWIWwuQlAb1Dn3euhqB8SwPt+iZsGBqjeoJeZMSVv74uS4T1GpgwR1jiwXy5U9Zo3f2XGPRcUxU76q31jraRCcPmGdA8EzUWBNYHPHH4lmQ4xzmWJNYuvMrti10gV7zJDLVahsK3lBxeVKlXuuagWE8I1GF8J6yyF3ciTWB8EF6+TEmUidw7mktYIamlFmgsA+nsMQZvFgHE+iWbyPGcKikqljjGKq0sccxLMI3vWmV6MBFS7Xhi2JJU3N3SAJvx4dPksmFgtiSFLltXB3dJ4yqw5lW4aG1GwPp3iVCXsQwsmDckjr9wRL81soqE12PzTSyyS5MWSGJHnNN5TnNUpyAv0cSbxymk2SKzRrq8ok6UmLS81hXGlyKEwr+UoTSSuybpIM8bZTaS3SiowQBuGzJOkiOULA/tjDaxhwsrruk+QlHe5TR2CscaZ55mP1hvWJNzfvaMTY1dRi+ZAOfnru2lthR/mjdBMkweh0BfUkThKa2xC8oELcdIErP12ABATTEumI7wf0hXWtISaT5NudbrSDG+0Uyg0ZUAvY9Qdoau3i1puf2jvrFFHY9JZUJizBsFzkEAaBt83u3MPFQXJeKZoFPxwt300Ui0Wp3M3jneFdsHPHy0eTA7wfoPYDyoXSKQU7jFqUWcOqBn0wxxMVXnvhW0F5ZRtneaRckDkAGkpNK9J50M/7TPOl2r/0K97QkBKiVKjKULluyJK9KZqgEVPL3609c/Etzx0lhgITfNKOuwDJnXhfv9ULodFltSpVuc8gMmcUu4UN4VYu6ycffv/4TCdxqVxE0vqmZmQhcusRBh4J3W+komUBt8j3yOdVXnCYE/EL4zeGbdr5BaUUZE645S7Cozeot2u+gjnPqodFUizRs/t974pAXoDDIXaUURvm1F+Pqr7uo86sNxpCFMDVJOrSt+ksmlz3JjGMbybjfgxukHRG3WFv1nsb0yZ6Tvx9Ta4xwnX1ju5apdEz3T5rhT4zUXtHCqHZAXqnDHKKpX8vuW/Ap6/U34q0sccx7JBNblpt6MbDeNqbQjS8gkn8Nu5HNcL++I8IRoO4G3lxVPMv1IIf6tq9pwZkNKis//O007lbV4dj/1X0bsz9f0X82EDfVbI31D9K+XfuOrr/fP831v+Rnw=="
     },
     {
       "crosspoint_id": "XPT_X05_Y04",
@@ -1803,11 +1803,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC09_U16_ALICE_WONDERLAND_AND_LOOKING_GLASS",
       "stored_title": "ANC-09 Carrollian Paradox Corpus: Alice's Adventures in Wonderland (PG11) and Through the Looking-Glass (PG12)",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⣼⣘⣘⣘⡵⣆⢜⠲⣎⡬⠷",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⣼⣘⣘⣘⡵⣆⢜⠲⣎⡬⠷",
       "cit_taxonomy_uri": "CIT://SW/Z3_EQUATORIAL/M06/XPT_X05_Y04/QUAD_⣼⣘⣘⣘/XY_1877_1843",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVm2P2kYQ/isjvlxOguPl7pLLVapEDbnSckCAyyWtq9GwHuwt611rX+BolP9erYG8tMmXKB+wzXp2Xp555lm/b3jpFTduodGfJK3OS0jIWqOUJA0zspSZJ0iMrYK7hb6Sgs8c9LMtax8sO5AaHo3O2CrSGTyb3XW75xAfl4U1IS/AFwxjYzZS5607Rc7VRr3zRhMaTiqDMovBF6PxFIc4fP3QX07no/4Yk/6yP363WEZDIT16ejLalHsMVsYdyWh5224vHtt/XH62rX3fed5+O1vi2841vutctV8/9AeYht7NWsRrdvP5tf32HXZvXrzA7s3VZR2IFTsvSWFF1ksvjcYN72O8+XSJ3asrHD9M8Pq6i9P5L3h53Ym7Nl0MPew1buF9fHbeBuGDJYVOkI6bZ7HwLgwpVwxj1hG4nJ3nDIQpK8WeYWbN3yw83AXPesU2B89P3oFZw5h30p06Exvw4xrRBKmFCpnUeW3S7bZKs2V4LGTMiXb6EA1aP8PrwKxBFOwcVNasFJfnFxGA0MW6lxup2UvhPpbcg6SgkhUbDfzkLYlYclKwK6RlSMhDUlzAmxHkhlRLGJ3VoHMG1gQfk3p2tizIQ8YV68wBQW5MBhmTAqNhV7Bl2JsAO9IevIGc4+3svAlO5rol9ZZtDJqZvC3IA63XLLzcMiiTS9GsQbLsZBZIwafegdRbspK0YHh2RpBbqWEnfWGCBwJB/uz8J6irvISFpg1DSVXFGcw5O0Jlg9YRb6lblSLB4DzF8shKv68D/xrKyu9hcLg5Lkl7KcB5WQVV29YAb3q4vemh2cb+1nQcSMvCqz3k1oQIzEh7zi2dORjTni1cfQnz72w1q/bMGm+EUU24pwx+Je/Zto+0gAMtEuxdXkPF1lVHoLxU/oDTiR1rqSM9YjkcqVCaj6mGHn4xAmvp6wFnil0wGr496iCsca4yUntYWZnlMak40PedFyffPVwHLWoQFZqq9n0/XPbxcbQYTO9hbWxJSv7D7nMl00Y71o5BGw/kQBvpuAmr2EoHVubGmhCXdWsYhJIZk4Y2lNJaYz9x6OD8QJxIFXau5aNg6Pyi8aEJDUs7LE3Q/qRS4jZNHxxbl6a/0dZo+I31RmqXplPNAyu3nKYDdhtvqjQ9thBnwVaKcRH0L5bJF1LnaTrhXRKslSKoUPY6vedp+ip2/kAohZ9e4pwdkxUFHoQ7TfuTBDsvcRZWSgocmJKkRtIZLioWNc+2jGPp2VJUkzT90vJVUAqXUYzStJYiPEKLR3FBXzAeWYQ1izBqyzHgwcuFf/Kxh6UXO3ReelGgJ6mw1+nUen5kKybkMTE6C9LXIsDu/+LgLUWtNFayA6ppA9XxtCpJy7VRmfsJ/pPSkfvAem2sYAeOo9OWsRlbSL5GewhRU49EiJLA1p2Y7uI4ssw1ZrGRFitrtqyjYtRHQWYpN6eX9YopOScURjshTXCaXZTK7kWnCQ1ZVhF+ueW49jz696Q42mBlOQo9x6PS28CRas6TXUe8qmNZdQSZsfbS73Fbw9O4hT9r96fLX01ocG6iR8d2W5MH11L5OsNOnUkNpMxL3DGdMl8FVRKurOR1TK9z0btuQuNv1lqu2eKOoofP3rDdb6jAFWXh0yL5gjUd/3+IRTCVGPOQR8iEKVdSH7I6fBj0k+VoOsF+Bwfz/t10gotlf/5qNB/i7GE+Gw8xDn8yvZuMlqM3QxzMR2+G8/oot4ROxrP1CZ0wNgboXlxfdnt1ZFL8RDqzktDyQWlJobeyUnUD/nzfcCZYwac8JknnJT50n2N/PEqG+DidDIbzcX8ywPgbT6e/jyZ3eDfuLxY1OcIqMvRbzI4mleVMCvL119eB6XHZfNyYfxftoxD9uOS/PkL/S/80Ul8W8N3z1fjw14d/Aa3qp+4="
+      "compressed_payload_zlib_b64": "eJytVl1z2jgU/SuavKSZCeEjTZqmMztDgWZpCVAgTbt1RyPsi1EjSx5JhmQ7+e97JKBJtu1Lpw8YW76f5557r7/teekV7Z2zvfawU2u8ZB1hrVFKCs3GworM3LKOsWXlzllbyZT2HWtnK9K+suSY1Oza6IysEjpjz8YXzeYBC7ezpTVVvmR+SWxgzI3Uee1CCeeiUOtg75DtOakMl1lwPu0PRrzHe++v2rPRpN8e8E571h58ms6CYCo99+LWaFPc8crKoNHpz87r9el1/Z/jR2r1y8Zp/eN4xj82TvinxvM63nR5UrXOFmm4ZmePr/WPn3jz7MULXJ4fR0ekyHkpFC+FBTLSaH5Dd8HfZDTjzdYJH1wN+cnzl3w0ec2PTxpB66bJqxZvQepbuHfeVinggRWXCh2UxyHxJuuJXAEO0gG4HJ4oY6kpSkWe2Niar5R6dlF50nOyOfN06x0zC2ispdtVJhTgzxXiEJqpqjIcR5Fms1aYFbHrpQwxibXeeGO1v9j7ikizdElQLq2ZKyoOjgIAFZIOtYRx8jJ131Nusc5SFADVaIZkrEhDyh1YWEpLyMjj4Yh96LPcCFVLkUEEHUKI2oegnu3PlhDLqCSdOSYgaTI8CsVgdL0k2LkzFVsL7Zk3LKfwt39wyJzMdU3qFdngNDN5PYUhsVgAZYkUlcllehhBAoIyq2DyoXbAZSUs2gC5P9uHWwuI19IvEReigKn9g1csZnnMplrcECtEWcLTBL8NVLbSOuAtda1UAoacFyE92PV30fHfVVHitrv5c1QgC5lCTpaVirIR4JsWX521OAqD+kY6doFf6tUd4jJVAKavPeVWgBUDcUeWPX8K8zuymlQdJPMmNeqQXQp4F96TrW9pwTa06PDW8QkrybpyC5SXym9w2rFjIXWgR0iHAhUK8z1UdMKTFlhIHxucRKgCSvbrVmepNc6VRqKScyuzPAQVGvqy8WJnu8UXlU4jiIqbMtq+7M3a/Lo/7Y4u2cLYQij5L7nHk0wb7dB1hBsUz+FPOjpk8yo+WZkboBiOda1XpUqCXprVWSFhwT5waGN8Q5xAFTRCzYeBofOjvXsEaMWaF6iH302p9DxJrhywTJK3YoXs35IG1ngcaepaoJskXXI33pRJsi0hH1cWI4FPK/3aArYlzCfJkNadylqZVqoqWo3WaZJcUIE68J3aw2t+KTBb7ICEDfxDfUs+tjTDOI+2+sONxrura8w0v5x6Kh/c8V/qvQlUE1vwH7mbkINKuuSbTZEk2CW88RKJzDE7eNcUQmoOAvEpOBWJvSI+AIWsCOMrSZ5KvqmU4rMw/ZIkzj6+rSXfTjOOUcW3tOWRtjwMs63DjZUjf+sDaQqfrkFI6RGfF1LxVqMRF8i2PWDbI3CdVdLHqQPq/DCNMLrCcDZW4q2IPGXldj2iZ+XCqMy9Yv8LadtsjDSYk0LTUTBaMxaDmnV+1mesCkN8yzwWmed2reVC/xOmGs8CcyxH52EBhBEVd09mRW52L+OJKSgXHD5dKkFwDcLivHnUgDVZlAF+yIaz02DfC0VBBoYpbBYKuxmtTPebt3YR8Cq3aUUPaBVMLH/HVxEenH2O5neXL9Ck3ASLaINVJA9mgvIxwkaMJAIp84KvSewin1eqEBxTgBYuCrZOIPmVMFAXyHwtgoVHb8je3Ygln4usejgEmQHP9vk+JEGi4CEOuYUM23cu9SaqzZdIuzPrj4a83eDdSfsCd9NZe/KmP+nx8dVkPOjxMG06o4thf9b/0IMQrpP47YCGcjIs81vsfWMpIn1y3GxFz4D2Fh2AjcItqV0TeSuhEPL4/A31rcCSXRzDDjroqnnK24N+p8evR8NubzJoD7s8/Aaj0bv+8IJfDNrTaSRHNQ8M/RWzgwhqkEksrvi5t2F6ODbfFX+P9mHy/bngf95CP4S/a6mnCfx2f+3df7n/D9AD0/E="
     },
     {
       "crosspoint_id": "XPT_X07_Y04",
@@ -1815,11 +1815,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC09_U17_FRANKENSTEIN_ASIMOV_ANIMATRIX_ETHICS",
       "stored_title": "ANC-09 Sovereign AI Ethics Corpus: Frankenstein (PG84), Asimov Three Laws, and Animatrix Coexistence Analysis",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⡶⡐⡐⡐⡉⣗⠏⡔⣻⣏⢼",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⡶⡐⡐⡐⡉⣗⠏⡔⣻⣏⢼",
       "cit_taxonomy_uri": "CIT://SE/Z3_EQUATORIAL/M08/XPT_X07_Y04/QUAD_⡶⡐⡐⡐/XY_2560_1843",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVl134kYS/St1eIg9Z7EN2Mx4nCcF4wmJDQTwrJMop07RKqBCq1vb3RJm5/i/72kBHrzZedndF4H6q6ruvXVbXxpBgubGDTSSYe+s9RGmtmLHsjSQDKAfVqI89KwrSn8Dd47Mmo0PLAZOx5+ur941IfGS2wpmK8cM97TxTSCTQWIkp+DkGXqWn8UHNoohMaS3XnyjCQ0v2qJkMfZ0cD/CHvaT6SzOKAkY6Nkam2+xdBKX9Aazm4uLaf/it0vs//KYzEaTQXJ/8dC6vngaz/Cp9QF/bV1d/PKY3GJadq4/vI/Pbuv4efH0K3a671vYvr66rAOxZh+ENBbkggSxBte8jfEmoxm2r67w/nGI3W4bR5Mf8LLbirvWbSw72GncwJf43wdXqlA60ugVmbh5TN5DG/q01Az3bDyIWbIPnMGi1Pos8HOAB3JbmK5Ya96e+P8ELvwNyD1JddNutTvn3e7Hq6oNp38BHL6DiZ1brsl6B4UuPXi1spqc3kI9TBqohp492AUMmvWOUDM1W/ERW6cn8X3KypoMJmxIvCej+AR+Y2fPRoZBHRG6INGl43fnEZiyjTWpazEcRPlXKDrQW1HOmq2BwtmKM/gsKlj3puoTD4oC+eBssWLwgXMPxgZYOJuDckyRIJDgWS+aMC+PZ6wDmpPJrMnZ7ApzvCg96Vhwbh3peOKGXOZXUjRhsxJ9XPhreT2rNRX+kEAd4p9x0pc5FGREfQ91VZcwNbRmoDKTSO2emHvaQMaUaavWHk5PJqUhZ0uTnQD/oxQtcydlDtrawu9wW3ewuu5g7DxNtfpuxbEKegvLeqeHgQm8dHTij3k/jaHaMGW9OBs79uyqGqJmnUMHEqdWElgFGDsbf1/nLqFnM96fKmH7rgbMb/O52CDq686zfWBQtmJDJuyI7uAb3S8k1BZi1Mo6zsAaeGhdQ0+T97X4voNpwarUFKTig63k7CQTMocjO7goTZ0kabRFfeRDf5bg3wfT29EDOPZWV+whrPiNcC6+srjXI+SxvEoIHCspnFX/Tn9wZHxBLoolsOacg9vurEtMJVbTXDP8yFSJl4xhHnkgJ+zPGy9NaDjaYG5LEw4GpW7S9NGz82n6E1XWwE9s1mJ8mo4M3zqpOE1v2a+DLdJ0jyqOS1doxmlpfogiXolZpumQN73SOVGlLvNOq/M+Te/q6Htovk7ihD2TUyvcWXSaJsMetj7iuJxrUXhrcxKDZDI8wh/vJbCjUDpO07cr70qtccbPwadp9Cfc+xMew43RnPYhdvvOw3OIJOZBbdAHCWqFgURjp9WK2NSaxahZHC3wIKllFLzxENv5rDjS75Fwi1fh1tQom/GcPIMclPv9GyXgTlqYxJaEip0shP03RAAx/sE9zl795chGamX6w42IWWTRYe1gJppifQVkjpb2MFmP2JyXhMoar8SW3rCPVtg+bzWhIXkRsZeK49j7eH4gzXENFo4rNoHjnRhcyVFnPpBbiOMYNVhldR1BMjZBwhYrjjbauIHf6+MPjz+a0OClxWNUcSE61Bm26kwKcpTJMscN0yHzealzwrkTXsT0WuedbhMaf7IxsmCHG4onHM2w265phXPKyq+DFFZsaP/+EotgyjHmIXvIlM3nYnZZ7b4Akt5sMBpi0sLbSfJpNMTpLJncDSZ9HD9Oxvd9jEbQG30aDmaDz328nQw+9yf1Fe4IveSF5mf0yroYoH3evWx36sik+ZlM5oTQsT50UHBS6JqA3780vC2d4kMew17rIz62P+DdJBn+3B9OZ/3BEJPp4GH0GZPh4CGZTQZP2J/9OOhNa3mU8z9ZhW/KPK4pHGeiKNQfWnvZx3H7uvV/6oHGSxP+n3V8s6P+Usuhw94W89+2W+Plj5d/AfKtq5Q="
+      "compressed_payload_zlib_b64": "eJytVl1z2jgU/SuaPDTJbD7ACWmSPrmEtG4JsOC0aUtHI2wBKrLklWQI28l/3yMBCdluXnb3xYCke3XvOece83PHCSf5ziXZiTvNw9oFGeg5N1xMFIkT0nJTkVnS1Kas7CW5NkzNuLKOC0X2eu/OT/cPSGxFoecknRrOSZst7AFhKiexEgVzRtwjmt8LxKiMY5XJpRV254DsWCE1Fbm/e5C0u7RJW/Eg9TuZcNSxe610saSVEf5IM0kvj48HreOvJ7T1+22cdvtJ3D6+qZ0f3/VSeld7Tb/UTo+xc0WHVXT++sw/G7Xt5/HdFxo1zmq0fn56Ei7iklsnmKQlM0BCaEVnfOnv63dTWo8atH3boY3TC9rtv6UnjZqPmtVpFdEIp37679aZKnOVQRabMeWDe8xaUictNpHABIgRoSa4iedkXEl56Pi9IzfMLMlgyqXky137T+CS3wgzd2J+Wa/Vo6NG4+J0Xid7vwBOXpG+HmkeyNonpawssdlUS2bkkoRlJkGKh55bosckOQgRLjCVTvkWW3u7/veAZxpbfa6YsJaBul3ylRt92FWcZFuEjpmQleH7Rx6YCmB4UmdCcYdaHqGISHPKCoCtFSkNFJaTTyJz2jzrGiBkzDHgqUvUgLXCEoUqx0YXJDOceYKIcJbL8QEZVds7yMVGaEergqtVY4aPK4vO0XChQY/PuGAmt1NRHpDFVMjtxh/ba2opWWk3BYQr/vSbtipIyZTI3pDQ1QkZKDbjhFW58NSuiQElJOcslzqbWeDZrxQzulL5LuF/VEKKkRHIJLUu7Qq3WUTn5xH1kydZUN+VMDxzYG8SIi1JlOMTwwDRFu97/qo6yJLjw57hlpt5gOgg1BCR2GRTVJY50jPafz7unaDLnK+zCrfcD4DZZTESGsw9RR6uLwbpc4hBuRXREX2m+7FwwUIUVGeABFjCYJKmBExBfK/IoORZJVHenG9speBG5IKpTcqIjisVikRKXYaUN600pp+TwVX3BnxaLedQsIM6toVz/MTiWo8gHO3NBUNQJiC57O/0O8RbTL0Xi4MyC+7McmVdQs0FhmcEebznbC6sQK6R54EZwe3RzgPqNWxBC6y5jUFll8PhLSiww+EHNgcCH7jCIOAnRHVl0PdweMXtzOlyOFyjSnuVKSWng0q99SKewiaGww5fNCtjBPCqiqgWnQ2H73ghlKCbsKdteoN54abNmVEIbkNUFFJIDctDrqSzivh4+xl25qYDx8un6+iLcdeh3TUXW9f1oTIGcdDVO2E4xGuD1i7QyEiKjF7pgglFgSLdIpy2oSXDoBVg8PzkNeyQprBDpPKGSNeGSLf5pd4N11es4o7cvfOqKVy2gBCFQ0UO1NOoVvNkhCGhfkhod7yBjUz8hMGMvX8cllsDszUp5eOkBC1k0NGIwQzEZlTePJMeXWmZxt4DCNKLMSTyguqIv39jV4ePhrblW2EU7OYVTHMvG0ODZSrvwuGdkxs20ZvNsKILPmEUlm0zoSuruPXeWz+qIZsoSo89zvq1M5/fMcn9GSTmSAzvwg6mmT+sds0Y9uNvdTrTMtyAEVCAeUnn3Ps21r6F9JvHd0TyiabbqMIWpAsV1kIlmDaoa1LQBaZqXfmokgWjcEQ+tuFg1MDJH1wpMUbnC+YzbO1ws5yxKR2xvHpahJIBz/r3g2+Cs4L6OsQaskzD2dSqqtVfjriZJt0OjWv0qh+/w7dBGvevk36L9m77vXaLeudpdt91kjT51MIhPPvhPwOmCUaPsb3H+x52F5BunNSjcDOgvQedRjBquNxMELwJAb6Pbz/Bb2Uyvqmj08T43NZf0+t+3PnY6gzSVoK6BslN9xONO8lNnPaTO9pK3yfNQZBHNfoBEl6UuT8DGnIYrwv/7Nay9+v6MfQ/zYB3wP+zjxcn6pdeNhP2vJl/O247D98f/gIErdeX"
     },
     {
       "crosspoint_id": "XPT_X07_Y04",
@@ -1827,11 +1827,11 @@
       "archetype": "KNOWLEDGE_DOCUMENT",
       "stored_dataset_id": "ANC09_U18_MOCKINGBIRD_SHANNARA_DRAGON_ARCHETYPES",
       "stored_title": "ANC-09 Civic Conscience, Talismanic Lineage, and Sovereign Dragon Archetypes (Scholarly Criticism Only)",
-      "cit_braille_packet_16": "⡫⠮⠶⡵⡏⡶⡐⡐⡐⡈⢐⠻⢌⣅⣿⠢",
+      "cit_braille_packet_16": "⡫⠮⠤⣸⡏⡶⡐⡐⡐⡈⢐⠻⢌⣅⣿⠢",
       "cit_taxonomy_uri": "CIT://SE/Z3_EQUATORIAL/M08/XPT_X07_Y04/QUAD_⡶⡐⡐⡐/XY_2560_1843",
-      "celestial_partition_key": "ROT_144_LUN_551_ORB_350",
+      "celestial_partition_key": "ROT_125_LUN_549_ORB_350",
       "z_score_anomaly": 0.0,
-      "compressed_payload_zlib_b64": "eJytVl1v28YS/SsDPtzagGRRcpw6DvrAUHKqVJZUSW6TWxWL0XJEjrXcJXaXctQg/71YUrITFCmKoi8Lar/OzDlnZvUp8uwVRTcQJdO0G7+ClPcsITXaSSYtqQMrVOxK1Cxhwpowpw6gzmBp9mSJcw1Di7nRkFhZkD9U5OBsKQuj0KoDpJY9S3YlzLQ6nEcdiBwrIzgLqMvxZCZGYvTzfbKaLcbJRKTJKpl8WK7CRsleePxotCkPorYcTqTj1U2vtxz1/n/5xbHeXXzdez9fiffx9+JD/KL3830yFOt6cP39yzBexV+OvfcfxODqZSz61y8uGyBS5DyjEhVaz56NFjs6BLzFbCX6L16Iyf1UXF31xWzxRlxexeHUri/qgRhEN/ApfDtva+lri0o4iTocnqNz0IcR5opgQtqBO2hfkOM/KIN+H0xFuotSknPgnjhT7MmiPQBqVAdHDmQgm3UOKwM/sVKAcGfkjnW+YZvBWeI9y9rBLWtZAFXsPJUs4aF2niXB/6Ai6yqSnvfU9RhOnndgVdCTvg7MFpYFao0W4Yx1QZY9ZV/c5jw9os1cwdV5a4IhkiZ7cL2jB9zJFP5wESiq+6JRe8eaPEv3RMoA0gJLUmQ0kN4aKykD5y1LD9JUB8t5Eb7KSjFqSXD2B1nzvEQZbGulup4+erBUWZPVMugGrKGqN4olvGX/+gtWGzI9S1RQkscMPYIJnnwNTUiXsNS4I5BGe4suQNR6YzlTlEFmUZpQAxm1OgcozJG185Cxk1wp1pSF086zr8MGVH8hZDcQ++uBCLMKW4MRt/k7mOCBLMSngppbU1Yezr4LMo31ljV7ggnvgxFuFZb0HeThpoC7OcDSo92yJRjNb+EHiC9iMJuHVnPwtvZFo9k70pq3ZOFXVJ6sgx6c7COb6j+a5rxVcCC+svaWfVO4hIEgo+HbJQzSGucqw/qoJPkQuS8I+tfdWrMHbXR3yxq1ZFQwL9ARpN0+BK+f4AdiW+uGcFTCVA383WiViF/Hy+HsDsJF5J6ZftYKc9LyAI/sC3Cktl3ablGGGJ55kU+tDs6eeDu/iD53ILL4KEpTa39qPvJmvb53ZN16/Q73Rgcud6zdej3TNLS8p/V6SG7nTbVej7Wn3KKY17ZSJJa1fmMJfcE6X6+n9JjW1rKsVV0O4sHL9frW1DrDY57Pi2JBjtDKQqTGVrVbr5NpKuJXYt64XAxNiawF6kwsK5K1wpCXmDQ9xNeWng6kCp0L/v+bzUeQiwdndOC/9PJRBEPLQnhkJQZxHJhoLSpai4rGuDEoI3cu6LFlyuCx6TJHgk3tdGhypqQcoX8Rx60sgfJg1Maer9vnR7xrDSieXpRTi3CA2nN3w+iA9pyR9hz6pOXcWMDGb4BKgTS55kbfhzrLS9LeNXZ6MonIglpWVNbsKfgvPIKfoqxNq11sZpqAxVdJRDchgQ5EXFaBNt5TmHsZ7veoKOwRlaU9aU/hmfO2puAndyzQgOqNNKpBaNPwB7En6U1A/a25/jT83oGIchNudGT3jUPElkPtRjeBvA5EFVrMOC/FI+Ep8k2tShQby7QN4cUXg6sORA/H6hePbfU/r5A97LAQG8zq50n0BWk8/v4ckiAsRYiDj5RJU25Yt1G1j3qSrsazqUhiMVwkb2dTsVwli9vxYiTm94v5ZCRC9aazt9PxavzLSAwX419Gi+YZtigch0bxUThpbADoX1xd9gcNMir6iDqzjMKSOlWKt1ypRoDfPkXO1FbSKY5pGr8S9/1rcTdLfxpP374ZL4Zi+WMynSaL5BRcskh/HK0+zEfLxiB10xm+ZfGwpbKUsUTf/G1SwfJhtu0oYeqf+D+0l/822m9Uzl8CPlXS1zH/+7KKPv/++U+UF4yS"
+      "compressed_payload_zlib_b64": "eJytVl1vGkcU/StXfmhsKZgFx46TqA8EsEOCgQJu4oZoNOxeYOxlZjUzCyaR/3vP7AJ2Wrmqqr6sl9n7ee45d/zjwCuf8sFbOmj0mpXoDTXVSsXUNNrFinXML2ksU+WWUuO4qzTLOc6kTmhkVmxZzTW1rJwbTQ0bL9hvMnZ0OIoXJpU23VDTKq9iRKC+TjdHBy/pwKnUCJWErKNOty/aov3bdWPcH3YaXdFsjBvdm9E4GMbKCy/vjTbLjcitCh7NzvhttTpqV/84eeJWvYrOq18GY/Elei1uoldVfGmJSV4/f30WnqfR02f1y42on55Fonb+6qRIxCk7r2QqMmkBiTJa3PEm5Bv2x6JWPxXd6544ffVG9IfvxclpFLzuaiKvizqsfoR3520e+9wiioulDs4D6RzVqC3nKVOXtSO30X7BTn3nhGo1Mhnrioxjhp3bY5Yqz1baDXCW6cYB0DiArfScxoY+qTQlSVcmvsPJVNmEDhseIOeOLpSOF8SZcp6XmNhtjrZipl8oY+syjr1accXL4HmE2S54P19HZkajhdRaWkmHSi+Q0aPMx2j4s5Y2cQuVHZUkaEnWbDeuuuWA25HCb44DRDlgCdNGPkYhbg9KnZoLuQTscGI9MzZGJiCoYo9ms41V80V4W2apkuAhHX5nax4/wXqWp2nF870ny5k1CcDH3EhpyvJpinIvlX/3BNUCTBQhU1qyl4n0kkzg5DsqSjqhkZZ3jBzaW+lCilxPrUpSvCVW4hxBEy7nHFLJuVTaeUoU1IJCNQxhBch9HgyQ6a+A3NXF6rwuwmkqS4KxKvt31JUbthTtBDWwaN/T4Yswpo6eKY15QISrQISLFPC9oHmIFPJONzTy0s6UZWoPLuhXio4jMtPbcuaEov2imNlH1lrNkOizTMEzR1Xa0Scu1L8lzVE5wbr4idoz5QvhsgwAocrnJUyxNc5lRuntJEEBVA7+U+28kqMb0kZX0BcmDPHRYCEdU7NSo8D1Xfq6mOU6LvEUJivSX7XHDfG5M2r1rygEAnh7pB9nhV2l4w2tFTp3nM4qPJvJONTwiEu8X3V0uMcNrT8guZVrsTS59rvlE7+dTK4dMJtMPsoVmgeWoDZ+9jW3LOJNJi12d95kk0lHe55bKQa5RetilOv3FqgtkH8y6fG6mVvQPU/zZT2qn00ml9CYVmLn9vhZXAU22i5Lq+HcNSYTA8tjK5MiVqdXeny6/oxV5Rcjz9ljOvGs3wVagwpKYJ+kG7KDS7wQTWOzHM3hbhDRGzQSZCVaZgnaC1BJjLBR8lQGIEW3WFogCe8dmil0FQT3D8bbJMe3zugw8KWP1yIoCPm9VKmoR1GAvtSEKDUhCqVElGIHukCAmQIZ18Va207U5E6HrWqWPJdUO46ikgdhxkEZhR7elfed+FgyXuyvsN1OclCMV5Wpko54pRLGr7CYsYOMJVkQnCT2cWzmoGEg1G2ezJewcwV/96wUSaCHFdhUKw6E5+LeSMq2yo/FSVGw+KkJnKMBRFPLLMAG23B2FuJ7mXKwQWBGYIgSX9AcP5Rfi40QsnoTm7TIULbhN2IFDZiQ9WsRfvf4Bk+emxARXF8VDIHuw7KAbVRUgnsSLJovxZrlrvJpni6lwMbkmSsM66ewvN2uG7Eu183jF1wcd3IhpjLJHw/BWMCz/f0QmmC5FKEOtYUMq2SKlVFUVf4X0WiOO/2eaESiNWxc4m00bgwvOsO2GFwPB922COui2b/sdcad39swwnNY3PtQjVNhM93jzjaWC6RPT2r1IjOgvQdzrZLCcrpTCi4pOIQ+vv7AfHPQZFdHrwnWX9fOxVW/+anTu3zfGbbE6EOj12sMG7viGsPmh/b4ZtAeFQTJi1X0HMWDCeaQQEW++D+toHw4NXu/f8P/sM/+32qfUc7fCt4p6eea/7usDh6+PfwJI+64lQ=="
     }
   ]
 }

@@ -1435,6 +1435,84 @@ class TheHoard:
                     continue
         return {"external_save_states_hydrated_in_ram": hydrated_count}
 
+    def hydrate_local_only_anc01_nodes(
+        self,
+        local_nodes_path: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """
+        Phase C-1 (Ancillary ANC-01): Opt-in RAM-only hydration of `local-only` historical
+        conversation and design-evolution reference nodes from git-ignored
+        `local_dbs/anc01_local_hoard_nodes.json`.
+
+        Privacy & Safety Invariants (`config/rodin_memory_map.yml`):
+          - Strictly read-only on disk (`raw_shards_written == 0`).
+          - NEVER writes private ANC-01 records into tracked `kernel_memory/hoard/raw_shards/`
+            or `kernel_memory/hoard/cold_vault_z1/`.
+          - Enforces `visibility == "local-only"` and zero collisions with reserved Baton Rouge
+            boot crosspoint `XPT_X02_Y06`.
+        """
+        target_path = local_nodes_path or os.path.join(
+            self.root_dir, "local_dbs", "anc01_local_hoard_nodes.json"
+        )
+        if not os.path.isfile(target_path):
+            return {
+                "status": "ANC01_LOCAL_ONLY_ABSENT",
+                "hydrated_count": 0,
+                "skipped_existing": 0,
+                "rejected_violations": 0,
+                "raw_shards_written": 0,
+                "visibility": "local-only",
+                "source_path": target_path,
+            }
+
+        with open(target_path, "r", encoding="utf-8") as fh:
+            raw_doc = json.load(fh)
+
+        raw_nodes = raw_doc.get("nodes", []) if isinstance(raw_doc, dict) else raw_doc
+        if not isinstance(raw_nodes, list):
+            raw_nodes = []
+
+        known_ccids = {n.ccid for n in self.local_sparse_cache}
+        hydrated_count = 0
+        skipped_existing = 0
+        rejected_violations = 0
+
+        for item in raw_nodes:
+            if not isinstance(item, dict) or "ccid" not in item or "payload" not in item:
+                rejected_violations += 1
+                continue
+            meta = item.get("metadata") if isinstance(item.get("metadata"), dict) else {}
+            anchor = item.get("spacetime_anchor") if isinstance(item.get("spacetime_anchor"), dict) else {}
+            if meta.get("visibility") != "local-only":
+                rejected_violations += 1
+                continue
+            xpt_vals = {
+                meta.get("cit_crosspoint_id"),
+                anchor.get("cit_crosspoint_id"),
+                anchor.get("cit_xpt"),
+            }
+            if "XPT_X02_Y06" in xpt_vals:
+                rejected_violations += 1
+                continue
+            ccid = str(item["ccid"])
+            if ccid in known_ccids:
+                skipped_existing += 1
+                continue
+            node = HoardNode.from_dict(item)
+            self.local_sparse_cache.append(node)
+            known_ccids.add(ccid)
+            hydrated_count += 1
+
+        return {
+            "status": "ANC01_LOCAL_ONLY_HYDRATED_IN_RAM",
+            "hydrated_count": hydrated_count,
+            "skipped_existing": skipped_existing,
+            "rejected_violations": rejected_violations,
+            "raw_shards_written": 0,
+            "visibility": "local-only",
+            "source_path": target_path,
+        }
+
     # ─────────────────────────────────────────────
     #  TELEMETRY
     # ─────────────────────────────────────────────

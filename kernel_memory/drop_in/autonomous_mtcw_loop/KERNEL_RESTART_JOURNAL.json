@@ -1,0 +1,25 @@
+{
+  "schema": "integra_kernel_restart_journal/v1",
+  "anchor": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W) -> XPT_X02_Y06",
+  "created_utc": "2027-01-01T18:57:07Z",
+  "sequence_gate": {
+    "state": "ARMED_AWAITING_RESTART",
+    "reason": "ARCHITECT_DIRECTIVE_BEGIN_AFTER_NEXT_KERNEL_RESTART",
+    "armed_at_unix": 1798829910.933,
+    "armed_at_local": "2027-01-01 12:58:30 CST",
+    "baseline_boot_unix": 1798821108.2666678,
+    "baseline_boot_local": "2027-01-01 10:31:48 CST"
+  },
+  "last_known_boot_unix": 1798821108.2666678,
+  "last_seen_up_unix": 1798829912.2427392,
+  "down_since_unix": null,
+  "restarts": [],
+  "watch_sessions": [],
+  "last_alignment_summary": {
+    "evaluated_local": "2027-01-01 12:58:31 CST",
+    "core_alignment_true": true,
+    "ancillary_all_true": true,
+    "failed_checks": [],
+    "offset_ms": 21.24
+  }
+}

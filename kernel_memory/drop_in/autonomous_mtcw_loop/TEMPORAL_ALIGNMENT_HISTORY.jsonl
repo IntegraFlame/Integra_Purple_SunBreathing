@@ -1,0 +1,2 @@
+{"utc": "2027-01-01T18:57:07Z", "core": true, "ancillary": true, "failed": [], "offset_ms": 62.69, "rot_diff": 1.2e-05, "boot_unix": 1798821108.2666678, "gate": "UNARMED"}
+{"utc": "2027-01-01T18:58:31Z", "core": true, "ancillary": true, "failed": [], "offset_ms": 21.24, "rot_diff": 3.7e-05, "boot_unix": 1798821108.2666678, "gate": "ARMED_AWAITING_RESTART"}

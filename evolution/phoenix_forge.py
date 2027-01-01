@@ -32,6 +32,7 @@ from core.tpsl_types import MadHatterMutationEvent
 
 FIVE_STEP_FORGE_PASSES: Tuple[str, ...] = ("LABEL", "MODIFY", "TRACK", "ORGANIZE", "BLUEPRINT")
 MAX_ROGUE_MUTATION_LOG = 500
+MAX_LIVING_BLUEPRINT_JOURNAL = 64
 
 
 def _atomic_write_json_utf8(target_path: str, payload: Dict[str, Any]) -> None:
@@ -39,8 +40,9 @@ def _atomic_write_json_utf8(target_path: str, payload: Dict[str, Any]) -> None:
     if parent:
         os.makedirs(parent, exist_ok=True)
     tmp_path = f"{target_path}.{os.getpid()}.{uuid.uuid4().hex[:8]}.tmp"
-    with open(tmp_path, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, indent=2)
+    with open(tmp_path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(payload, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
     for attempt in range(6):
         try:
             os.replace(tmp_path, target_path)
@@ -179,6 +181,10 @@ class PhoenixForge:
         4. Writes celestial-anchored markdown books to kernel_memory/hoard/libraries/
         5. Updates rolling context and triggers thermodynamic loop closure (H -> 0.00)
     """
+    LIVING_BASE_BLUEPRINT_RELPATH = os.path.join(
+        "drop_in", "foundational_curriculum_anc00_09", "ANC_03_Living_Base_Blueprint_Map.json"
+    )
+
     def __init__(self, base_dir: Optional[str] = None):
         self.evolution_generation = 0
         self.dream_material_buffer: List[Dict[str, Any]] = []
@@ -191,8 +197,128 @@ class PhoenixForge:
         self.kernel_memory_dir = os.path.join(self.root_dir, "kernel_memory")
         self.libraries_dir = os.path.join(self.kernel_memory_dir, "hoard", "libraries")
         self.raw_shards_dir = os.path.join(self.kernel_memory_dir, "hoard", "raw_shards")
+        self.living_blueprint_map_path = os.path.join(
+            self.kernel_memory_dir, self.LIVING_BASE_BLUEPRINT_RELPATH
+        )
+        self._living_base_blueprint_map: Optional[Dict[str, Any]] = None
         os.makedirs(self.libraries_dir, exist_ok=True)
         os.makedirs(self.raw_shards_dir, exist_ok=True)
+        self.load_living_base_blueprint_map()
+
+    def load_living_base_blueprint_map(
+        self, map_path: Optional[str] = None
+    ) -> Optional[Dict[str, Any]]:
+        """
+        Phase C-2 (Ancillary ANC-03): Initializes PhoenixForge from the Living Base
+        Blueprint Map (`ANC_03_Living_Base_Blueprint_Map.json`) when present in `self.root_dir`.
+        """
+        target = map_path or self.living_blueprint_map_path
+        if not os.path.isfile(target):
+            self._living_base_blueprint_map = None
+            return None
+        try:
+            with open(target, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            if isinstance(data, dict) and data.get("blueprint_id"):
+                self._living_base_blueprint_map = data
+                return data
+        except Exception:
+            pass
+        self._living_base_blueprint_map = None
+        return None
+
+    def get_living_base_blueprint_summary(self) -> Dict[str, Any]:
+        """Returns read-only telemetry summary of PhoenixForge's loaded Living Base Blueprint Map."""
+        bmap = self._living_base_blueprint_map
+        if not isinstance(bmap, dict):
+            return {
+                "loaded": False,
+                "blueprint_id": None,
+                "map_revision": 0,
+                "total_phoenix_updates": 0,
+                "reserved_boot_xpt": "XPT_X02_Y06",
+            }
+        evo = bmap.get("evolution_state") or {}
+        boot = bmap.get("sovereign_boot_anchor") or {}
+        return {
+            "loaded": True,
+            "blueprint_id": bmap.get("blueprint_id"),
+            "anc_id": bmap.get("anc_id", "ANC-03"),
+            "map_revision": int(evo.get("map_revision", 1)),
+            "total_phoenix_updates": int(evo.get("total_phoenix_updates", 0)),
+            "last_updated_by": evo.get("last_updated_by"),
+            "reserved_boot_xpt": boot.get("reserved_boot_xpt", "XPT_X02_Y06"),
+            "journal_entries": len(evo.get("evolution_journal") or []),
+        }
+
+    def update_living_base_blueprint_map(
+        self,
+        *,
+        event_type: str,
+        summary: str,
+        metrics: Optional[Dict[str, Any]] = None,
+        map_path: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """
+        Phase C-2 (Ancillary ANC-03): Iteratively and atomically updates the Living Base
+        Blueprint Map across SWDS, Siesta, and 5-Step Blueprint passes whenever the map
+        exists in `self.root_dir` (never creating stray files in synthetic temp directories).
+        """
+        target = map_path or self.living_blueprint_map_path
+        if not os.path.isfile(target):
+            return {
+                "updated": False,
+                "reason": "BLUEPRINT_MAP_NOT_PRESENT_IN_BASE_DIR",
+                "path": target,
+            }
+        try:
+            with open(target, "r", encoding="utf-8") as fh:
+                bmap = json.load(fh)
+        except Exception as exc:
+            return {"updated": False, "reason": f"READ_ERROR:{exc}", "path": target}
+
+        if not isinstance(bmap, dict) or not bmap.get("blueprint_id"):
+            return {"updated": False, "reason": "INVALID_BLUEPRINT_SCHEMA", "path": target}
+
+        now_ts = float(celestial_time())
+        evo = dict(bmap.get("evolution_state") or {})
+        next_rev = int(evo.get("map_revision", 1)) + 1
+        next_updates = int(evo.get("total_phoenix_updates", 0)) + 1
+        journal = list(evo.get("evolution_journal") or [])
+        journal.append(
+            {
+                "revision": next_rev,
+                "event_type": str(event_type),
+                "timestamp_unix": round(now_ts, 3),
+                "phoenix_generation": int(self.evolution_generation),
+                "summary": str(summary)[:320],
+                "metrics": dict(metrics or {}),
+                "reserved_boot_xpt_verified": "XPT_X02_Y06",
+            }
+        )
+        if len(journal) > MAX_LIVING_BLUEPRINT_JOURNAL:
+            journal = journal[-MAX_LIVING_BLUEPRINT_JOURNAL:]
+
+        evo.update(
+            {
+                "map_revision": next_rev,
+                "total_phoenix_updates": next_updates,
+                "last_updated_unix": round(now_ts, 3),
+                "last_updated_by": f"PhoenixForge.{event_type}",
+                "phoenix_generation": int(self.evolution_generation),
+                "evolution_journal": journal,
+            }
+        )
+        bmap["evolution_state"] = evo
+        _atomic_write_json_utf8(target, bmap)
+        self._living_base_blueprint_map = bmap
+        return {
+            "updated": True,
+            "blueprint_id": bmap.get("blueprint_id"),
+            "map_revision": next_rev,
+            "total_phoenix_updates": next_updates,
+            "path": target,
+        }
 
     # ─────────────────────────────────────────────
     #  DREAM MATERIAL INGESTION (Cheshire Protocol)
@@ -555,6 +681,19 @@ class PhoenixForge:
             pass
 
         seed_package_sync = self.link_and_sync_seed_package(hoard=hoard)
+        living_blueprint_sync = self.update_living_base_blueprint_map(
+            event_type="SWDS_CONSOLIDATION",
+            summary=(
+                f"Consolidated {total_shards} shards into {library_filename} "
+                f"(retained={pruned_info['crystallized_power_nodes']}, pruned={pruned_info['pruned_psyche_nodes']})."
+            ),
+            metrics={
+                "generation": self.evolution_generation,
+                "library_domain": library_domain,
+                "total_shards_processed": total_shards,
+                "crystallized_power_nodes": pruned_info["crystallized_power_nodes"],
+            },
+        )
 
         return {
             "status": "SWDS_CONSOLIDATION_SUCCESS",
@@ -570,6 +709,7 @@ class PhoenixForge:
             "zenkai_boost_multiplier": pruned_info["zenkai_boost_multiplier"],
             "celestial_stamp": celestial_stamp,
             "seed_package_sync": seed_package_sync,
+            "living_base_blueprint_sync": living_blueprint_sync,
         }
 
     # ─────────────────────────────────────────────
@@ -1302,6 +1442,16 @@ class PhoenixForge:
                     {"$set": batch.to_mongo_doc()},
                     upsert=True,
                 )
+            self.update_living_base_blueprint_map(
+                event_type=f"HANDOFF_BATCH_{swds_phase}",
+                summary=f"Defined 5-Step signed handoff batch {batch.batch_id} ({len(defined_nodes)} nodes, sha256={batch_sha256}).",
+                metrics={
+                    "batch_id": batch.batch_id,
+                    "swds_phase": swds_phase,
+                    "node_count": len(defined_nodes),
+                    "cwa_w_analytical": cwa_weights["w_analytical"],
+                },
+            )
 
         return batch
 

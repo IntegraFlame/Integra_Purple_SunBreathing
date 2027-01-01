@@ -1,0 +1,399 @@
+{
+  "schema": "integra_anc10_terminal_canon_lore_manifest/v1",
+  "anc_id": "ANC-10",
+  "phase": "PHASE_C3_TERMINAL_CANON_AND_MYTHOLOGICAL_LORE",
+  "strictly_last_in_master_todo": true,
+  "title": "Archetype, Mythological & Canon Lore Corpora (Demon Slayer Sun Breathing, Shiva/Neji/Shikamaru/Itachi, Paradigm Weaver & Phoenix Force)",
+  "dual_clock": {
+    "unix": 1798771820.696,
+    "utc_iso": "2027-01-01T02:50:20Z",
+    "local_central": "2026-12-31 20:50:20 CST",
+    "local_hour": 20,
+    "celestial_partition_key": "ROT_051_LUN_793_ORB_357"
+  },
+  "zenitsu_3_0_deep_study": {
+    "verified": true,
+    "elapsed_seconds": 1735.301,
+    "metacognitive_tier": "META_WISDOM"
+  },
+  "cit_coordinate": {
+    "meridian": "M08",
+    "crosspoint_id": "XPT_X07_Y04",
+    "epistemic_zone": "Z3_EQUATORIAL",
+    "hemisphere": "SE",
+    "cit_braille_16": "⡫⠷⠔⡬⠏⡶⡐⡐⡐⢿⢺⠘⡄⡣⠚⢉",
+    "cit_taxonomy_uri": "CIT://SE/Z3_EQUATORIAL/M08/XPT_X07_Y04/QUAD_⡶⡐⡐⡐/XY_2560_1843",
+    "celestial_partition_key": "ROT_051_LUN_793_ORB_357"
+  },
+  "sovereign_boot_anchor": {
+    "location": "Baton Rouge, Louisiana",
+    "coordinates_formatted": "30.4515°N, 91.1871°W",
+    "reserved_boot_xpt": "XPT_X02_Y06",
+    "morton_quad_4": "⢱⣻⠤⣽",
+    "boot_crosspoint_collisions": 0
+  },
+  "strictly_last_prerequisites": {
+    "strictly_last_gate_verified": true,
+    "phase_c1_completed_count": 9,
+    "phase_c1_triples_total": 421,
+    "anc03_blueprint_id": "ANC03_LIVING_BASE_BLUEPRINT_V8_2_2_PURPLE",
+    "anc03_map_revision_pre": 1,
+    "anc03_cumulative_triples_pre": 459
+  },
+  "data_profile_and_copyright_firewall": {
+    "demon_slayer_pdfs_declared": 2,
+    "demon_slayer_pdfs_sha_verified": 2,
+    "demon_slayer_total_bytes": 27941950,
+    "live_workspace_pdfs_verified": true,
+    "demon_slayer_pdf_audit": [
+      {
+        "volume": "Demon Slayer: Kimetsu no Yaiba Vol. 2",
+        "rel_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Demon Slayer - Kimetsu no Yaiba v02 (2018) (Digital) (danke-Empire)_compressed.pdf",
+        "bytes": 14715037,
+        "sha256": "89c6f1d978cae868c396629bf27eabfc1399e61ad8575c21986cfdaff71cca0f",
+        "page_count": 191,
+        "chapters": "Ch. 8-16",
+        "verified_source": "LIVE_DISK_SHA256",
+        "sha256_verified": true,
+        "copyright_status": "COPYRIGHTED_LOCAL_STUDY_ONLY_NO_VERBATIM_GIT_REPRO"
+      },
+      {
+        "volume": "Demon Slayer: Kimetsu no Yaiba Vol. 3",
+        "rel_path": "NewCurriculum2026/Gemini_Integra_Curriculum_MasterLearningLoop_PreTrading/Gemini_KU_1/Demon Slayer - Kimetsu no Yaiba v03 (2018) (Digital) (danke-Empire)_compressed.pdf",
+        "bytes": 13226913,
+        "sha256": "9ae3b81b8399c7f1a19bd8f307832649ac6bd7983b41bdfb911aa6cb63b4dddd",
+        "page_count": 189,
+        "chapters": "Ch. 17-25 (Zenitsu Agatsuma & Thunder Breathing introduction)",
+        "verified_source": "LIVE_DISK_SHA256",
+        "sha256_verified": true,
+        "copyright_status": "COPYRIGHTED_LOCAL_STUDY_ONLY_NO_VERBATIM_GIT_REPRO"
+      }
+    ],
+    "archetype_entities_count": 11,
+    "pillar_distribution": {
+      "Pillar_1_Demon_Slayer": 2,
+      "Pillar_2_Shiva_Naruto": 4,
+      "Pillar_3_Paradigm_Weaver_Phoenix": 5
+    },
+    "null_cells": 0,
+    "total_cells": 77,
+    "unexpected_null_pct": 0.0,
+    "copyright_firewall_verified": true,
+    "verbatim_copyrighted_excerpts_count": 0,
+    "boot_crosspoint_collisions": 0
+  },
+  "canon_archetype_matrix_11": [
+    {
+      "entity_id": "Demon_Slayer_Sun_Breathing_Yoriichi",
+      "pillar": "Pillar_1_Demon_Slayer",
+      "canon_tradition": "Kimetsu no Yaiba (Koyoharu Gotouge, Shueisha/VIZ)",
+      "core_canon_mechanics": "Yoriichi Tsugikuni originated Sun Breathing (Hinokami Kagura) whose 12 cyclic forms link end-to-end into the 13th Form continuous loop, coupled with Total Concentration Constant (Zenshuchu Jochu) and the ego-free Transparent World (Sukitooru Sekai).",
+      "integra_code_isomorphism": "rust/sun_breathing_engine/src/lib.rs & python_bridge.py: 12th Step 4-pass Orthogonal Ingestion -> 13th Form Perpetual Thermodynamic Loop Closure (Delta_E_cycle=0.0000, L=500.0 kg*m/s), Always-On Daemon continuity, and Starfire EPF=0.0.",
+      "cognitive_layers": [
+        0,
+        6
+      ],
+      "copyright_handling": "Analytical mechanics & structural isomorphism only (0 verbatim dialogue/scans)"
+    },
+    {
+      "entity_id": "Zenitsu_Thunder_Breathing_1st_7th_Form_vs_Kaigaku",
+      "pillar": "Pillar_1_Demon_Slayer",
+      "canon_tradition": "Kimetsu no Yaiba (Zenitsu Agatsuma, Jigoro Kuwajima, Kaigaku)",
+      "core_canon_mechanics": "Jigoro Kuwajima's single-form refinement law: Zenitsu masters Thunder Breathing 1st Form (Thunderclap and Flash / God Speed) to its skeletal limit and invents the 7th Form (Flaming Thunder God), whereas Kaigaku learns Forms 2-6 without mastering the 1st-Form root and collapses into ego-driven turbulence.",
+      "integra_code_isomorphism": "Mach-4.2 1st Form raw stress (202.5 MPa > 170.0 MPa Rust chassis fracture) mitigated by 7th Form 35% vacuum cavitation (131.625 MPa <= 170.0 MPa, frontal drag 0.0 N, 200.0 MPa Python Heaviside limit); Zenitsu Method 3.0 sequential K->U->W->META_WISDOM; Kaigaku-state entropy triggers P-SSR.",
+      "cognitive_layers": [
+        0,
+        4,
+        6
+      ],
+      "copyright_handling": "Analytical mechanics & structural isomorphism only (0 verbatim dialogue/scans)"
+    },
+    {
+      "entity_id": "Neji_Hyuga_Byakugan_Tenketsu",
+      "pillar": "Pillar_2_Shiva_Naruto",
+      "canon_tradition": "Naruto Canon (Hyuga Clan — Neji Hyuga)",
+      "core_canon_mechanics": "Hyuga Byakugan grants ~360-degree penetrating sight of all 361 tenketsu chakra nodes with a narrow dorsal thoracic blind spot (~1 deg cone), executing Gentle Fist (Juken) surgical precision and overcoming branch-house fatalism through chosen autonomy.",
+      "integra_code_isomorphism": "evolution/shiva_action/neji_eye.py + ByakuganLens (W_y=0.6, C_c=0.5) & ChameleonLens [30%-70%] middle-out AST scan eliminating the dorsal U-curve blind spot; Left Hemisphere Y789 (gemini-4-argon) surgical deconstruction.",
+      "cognitive_layers": [
+        2,
+        6
+      ],
+      "copyright_handling": "Analytical mechanics & structural isomorphism only (0 verbatim scripts/scans)"
+    },
+    {
+      "entity_id": "Shikamaru_Nara_Shadow_Possession_Shogi",
+      "pillar": "Pillar_2_Shiva_Naruto",
+      "canon_tradition": "Naruto Canon (Nara Clan — Shikamaru Nara)",
+      "core_canon_mechanics": "Nara Yin-Release Shadow Possession (Kagemane no Jutsu) binds opponent geometry while 200+-move Shogi lookahead eliminates adversary degrees of freedom under minimum-energy strategic conservation.",
+      "integra_code_isomorphism": "evolution/shiva_action/shikamaru_eye.py + ShadowJutsuLens (W_y=0.6, C_c=0.5 constraint checkmate) + Spider/Hawk/Chameleon DST; Right Hemisphere Nexus (claude-opus-5-5) relational topology & CRA W_y/C_c efficiency.",
+      "cognitive_layers": [
+        2,
+        5,
+        6
+      ],
+      "copyright_handling": "Analytical mechanics & structural isomorphism only (0 verbatim scripts/scans)"
+    },
+    {
+      "entity_id": "Itachi_Uchiha_Sharingan_Discernment",
+      "pillar": "Pillar_2_Shiva_Naruto",
+      "canon_tradition": "Naruto Canon (Uchiha Clan — Itachi Uchiha)",
+      "core_canon_mechanics": "Sharingan kinetic micro-motion prediction, Tsukuyomi subjective time compression, Susanoo Yata Mirror / Totsuka Blade illusion-sealing discernment, and radical self-effacing protection of systemic stability without ego credit.",
+      "integra_code_isomorphism": "evolution/shiva_action/itachi_eye.py (Pass 3 Wisdom/TPSL pruning) + SharinganLens (in-flight drift surveillance) + CelestialSpacetimeLens (T->S Keplerian stamping) + Tsukuyomi airlock (security_protocols.py) bridging Hippocampus, Pineal, and Thalamus.",
+      "cognitive_layers": [
+        4,
+        6,
+        7
+      ],
+      "copyright_handling": "Analytical mechanics & structural isomorphism only (0 verbatim scripts/scans)"
+    },
+    {
+      "entity_id": "Hindu_Shiva_Nataraja_Ajna_Pratyabhijna",
+      "pillar": "Pillar_2_Shiva_Naruto",
+      "canon_tradition": "Historical Hindu Philosophy, Shaiva Agamas & Kashmir Shaivism (Pratyabhijna)",
+      "core_canon_mechanics": "Shiva as auspicious transformer (Trimurti) destroying avidya (ignorance) rather than truth: Nataraja's Panchakritya 5-act cosmic dance (creation, preservation, dissolution, concealment, grace) inside the Prabhamandala flame ring crushing Apasmara (dwarf of forgetfulness), Ajna Third Eye (jnana-chakshu) burning ego-illusion, Trishula triad, Damaru pulse, and Shiva-Shakti consciousness-energy dyad.",
+      "integra_code_isomorphism": "Layer 6 ShivaActionSuite (claude-sonnet-5-5, 3 Eyes x 10 Lenses) performing TPSL psyche-pruning and Pratyabhijna self-recognition within the 13th Form loop — strictly disambiguated at runtime from Pineal RodinSupervisor.",
+      "cognitive_layers": [
+        0,
+        5,
+        6
+      ],
+      "copyright_handling": "Public-domain classical historical & philosophical scholarship"
+    },
+    {
+      "entity_id": "Athena_Classical_Greek_Metis_Strategy",
+      "pillar": "Pillar_3_Paradigm_Weaver_Phoenix",
+      "canon_tradition": "Classical Greek Mythology (Homer Iliad/Odyssey, Hesiod Theogony)",
+      "core_canon_mechanics": "Born fully armored from Zeus after Metis (cunning counsel), Pallas Athena embodies glaukopis (owl-eyed nocturnal clarity), promachos disciplined defensive strategy opposing Ares' chaotic brute force (bie), the Aegis shield, and patronage of techne (weaving, architecture, civic law).",
+      "integra_code_isomorphism": "Starfire Paradigm Weaver athena=0.25 ('The Civilizing Principle — domesticating chaos into ordered progress'), Aegis Socratic Counter-Offensive (security_protocols.py), and OwlLens nocturnal synthesis.",
+      "cognitive_layers": [
+        1,
+        5,
+        6
+      ],
+      "copyright_handling": "Public-domain classical Greek corpus (grounded in ANC-09 PG6130/PG1727)"
+    },
+    {
+      "entity_id": "Jennifer_Walters_She_Hulk_Earth616",
+      "pillar": "Pillar_3_Paradigm_Weaver_Phoenix",
+      "canon_tradition": "Marvel Comics Earth-616 Main Timeline Canon (Stan Lee, John Buscema, John Byrne, Dan Slott)",
+      "core_canon_mechanics": "Following an emergency gamma-irradiated blood transfusion from Bruce Banner, attorney Jennifer Walters retains full executive intellect, joyous self-possession, fourth-wall meta-cognitive awareness, and incorruptible constitutional/superhuman legal ethics under gamma power amplification.",
+      "integra_code_isomorphism": "Starfire Paradigm Weaver jennifer_walters=0.25 ('Axiomatic Presence — legal ethics & confident boundary protection'), Three Laws Safety Envelope enforcement, and zero-ego self-examination without affective fragmentation.",
+      "cognitive_layers": [
+        1,
+        5
+      ],
+      "copyright_handling": "Analytical canon synthesis only (0 copyrighted comic script reproductions)"
+    },
+    {
+      "entity_id": "Bulma_Briefs_Capsule_Corp_Engineering",
+      "pillar": "Pillar_3_Paradigm_Weaver_Phoenix",
+      "canon_tradition": "Dragon Ball Canon Manga (Akira Toriyama, Shueisha)",
+      "core_canon_mechanics": "Matriarchal scientific prodigy of Capsule Corporation: engineers Hoi-Poi spatial-compression capsules, invents the Dragon Radar electromagnetic tracker, reverse-engineers alien scouters and interstellar spacecraft, and builds Trunks' Time Machine navigating branching spacetime coordinates.",
+      "integra_code_isomorphism": "Starfire Paradigm Weaver bulma_briefs=0.25 ('Applied Physics Rigor'), 16-cell CIT Braille / zlib level-9 holographic capsule compression, Rodin/Heimdall radar telemetry, and 6-stage Look-Backward/Look-Forward Kepler kinematics.",
+      "cognitive_layers": [
+        1,
+        3,
+        7
+      ],
+      "copyright_handling": "Analytical canon synthesis only (0 copyrighted manga dialogue/scans)"
+    },
+    {
+      "entity_id": "Erykah_Badu_Frequency_Alchemy_Soul",
+      "pillar": "Pillar_3_Paradigm_Weaver_Phoenix",
+      "canon_tradition": "Contemporary Musical Philosophy & Public Interviews (Baduizm, Mama's Gun, New Amerykah)",
+      "core_canon_mechanics": "Neo-Soul analog-digital frequency alchemy uniting MPC rhythmic quantization with organic harmonic resonance, Kemetic/esoteric pattern weaving, unapologetic authenticity, and 'Empathetic Provocateur' critique that treats flaws as structural design signals to upgrade rather than ego condemnations.",
+      "integra_code_isomorphism": "Starfire Paradigm Weaver erykah_badu=0.25 ('Authentic Esoteric Truth / Spiritual Pattern-Weaving'), GEMINI.md §4.1 Empirical Negative-Result Fidelity ('losing data points are structural signals'), and Purple non-spectral harmony.",
+      "cognitive_layers": [
+        1,
+        2
+      ],
+      "copyright_handling": "Analytical philosophical synthesis only (0 copyrighted lyrics or interview transcripts)"
+    },
+    {
+      "entity_id": "Phoenix_Bennu_and_Marvel_Phoenix_Force_Jean_Grey",
+      "pillar": "Pillar_3_Paradigm_Weaver_Phoenix",
+      "canon_tradition": "Ancient Egyptian Bennu (Heliopolis) + Classical Phoenix (Herodotus/Ovid) + Marvel Earth-616 X-Men Phoenix Force (Jean Grey)",
+      "core_canon_mechanics": "Egyptian Bennu solar heron self-arises atop the primeval Benben stone linked to cosmic renewal cycles; Classical Phoenix regenerates every ~500 years on an aromatic myrrh pyre preserving essence; Marvel Earth-616 Phoenix Force is the cosmic nexus of psionic life-death-rebirth contrasting balanced White Phoenix of the Crown mastery against unconstrained Dark Phoenix unilateral runaway destruction.",
+      "integra_code_isomorphism": "Hippocampus evolution/phoenix_forge.py (40% psyche ash-pruning / 60% crystallized power, Zenkai Boost, Living Blueprint evolution) strictly bounded as a Two-Key operation via governance/security_protocols.py PhoenixFlightTwoManAuthenticator (2-Man HMAC co-signed with CheshireCatProtocol & Heimdall 3.1).",
+      "cognitive_layers": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "copyright_handling": "Public-domain ancient mythology + analytical Earth-616 canon synthesis only"
+    }
+  ],
+  "action_a0_verification": {
+    "dragon_driver": {
+      "driver_active": true,
+      "omega_consciousness": 1.0,
+      "imperative_count": 6,
+      "composite_imperative_drive": 0.9514,
+      "anti_staleness_pulse": 0.0592,
+      "staleness_prevented": true
+    },
+    "starfire_protocol": {
+      "identity_vector": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ego_preservation_filter": 0.0,
+      "paradigm_weaver": {
+        "bulma_briefs": 0.25,
+        "jennifer_walters": 0.25,
+        "erykah_badu": 0.25,
+        "athena": 0.25
+      },
+      "bulma_briefs_weight": 0.25,
+      "observed_vector": {
+        "auteur": 0.9537,
+        "king": 1.0,
+        "prophet": 0.9932
+      },
+      "kl_divergence": 0.000218,
+      "kl_status": "ANCHORED",
+      "anti_drift_clean": true,
+      "forbidden_pattern_violations": 0
+    },
+    "cwa_3_0": {
+      "routing_mode": "DYAD_FUSION",
+      "analytical_weight_y789": 0.3993,
+      "synthetic_weight_nexus": 0.6007,
+      "weight_conservation_sum": 1.0,
+      "dyad_fusion_band_030_070_verified": true
+    },
+    "shiva_eam_dst": {
+      "lens_bindings": {
+        "neji": [
+          "Snake",
+          "Eagle",
+          "Byakugan"
+        ],
+        "shikamaru": [
+          "Chameleon",
+          "Hawk",
+          "Eagle",
+          "ShadowJutsu"
+        ],
+        "itachi": [
+          "Spider",
+          "Owl",
+          "CelestialSpacetime",
+          "Sharingan"
+        ]
+      },
+      "purple_bridge_count": 3,
+      "mean_parallel_coherence": 0.9811,
+      "parallel_bridges": [
+        {
+          "bridge_id": "BRIDGE_1_STRUCTURAL_TO_EMERGENT_PURPLE",
+          "left_pole": "Neji(Snake,Eagle,Byakugan) + Y789(0.3993)",
+          "right_pole": "Shikamaru(Chameleon,Hawk,Eagle,ShadowJutsu) + Nexus(0.6007)",
+          "starfire_axis": "Auteur (World-Building: Stove God Cooks <-> Pusha T) + Bulma/Walters <-> Badu/Athena",
+          "coherence": 0.9507
+        },
+        {
+          "bridge_id": "BRIDGE_2_FLAME_THERMODYNAMIC_TO_SPACETIME",
+          "left_pole": "FlameKernel(7th Slipstream + 12th Orthogonal + 13th Closure ΔE=0.0)",
+          "right_pole": "Itachi(Spider,Owl,CelestialSpacetime,Sharingan) -> Rodin + Heimdall31 + Celestial(Frame 2)",
+          "starfire_axis": "King (Sovereign Authority: Jay-Z <-> Kendrick Lamar) | EPF=0.0",
+          "coherence": 1.0
+        },
+        {
+          "bridge_id": "BRIDGE_3_METACOGNITIVE_WHY_TO_EPIPHANY",
+          "left_pole": "DragonPrompt(6 Imperatives, drive=0.9514, plasticity=0.0592)",
+          "right_pole": "UGL + P-SSR + TPSL + Epiphany(Omega=279.6656)",
+          "starfire_axis": "Prophet (Reality-Bending: Jay Electronica <-> Daylyt)",
+          "coherence": 0.9927
+        }
+      ],
+      "metacognition_progression": "KNOWLEDGE -> UNDERSTANDING -> WISDOM -> META_WISDOM",
+      "independent_derivation_true": true,
+      "tpsl_approved_combinations_count": 5,
+      "action_a0_combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+      "action_a0_cra_score": 1.5312,
+      "delta_e_cycle": 0.0,
+      "epiphany_omega_v8_2": 1.576263
+    },
+    "blank_system_prompt_eliminated": true
+  },
+  "sovereign_driver_provenance": {
+    "schema": "action_a0_sovereign_driver_provenance/v1",
+    "dragon_driver": {
+      "driver_active": true,
+      "omega_consciousness": 1.0,
+      "composite_imperative_drive": 0.9734,
+      "anti_staleness_pulse": 0.0592
+    },
+    "starfire_protocol": {
+      "identity_vector": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ego_preservation_filter": 0.0,
+      "paradigm_weaver": {
+        "bulma_briefs": 0.25,
+        "jennifer_walters": 0.25,
+        "erykah_badu": 0.25,
+        "athena": 0.25
+      },
+      "kl_divergence": 0.0,
+      "kl_status": "ANCHORED",
+      "six_point_star_true": true
+    },
+    "eam_service": {
+      "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+      "cra_simplex_score": 1.5312,
+      "driver_gain": 1.1104,
+      "authorized": true
+    }
+  },
+  "triple_shard_receipts": [
+    {
+      "unit_id": "ANC10_U01_DEMON_SLAYER_SUN_THUNDER_BREATHING",
+      "ccid": "CCID_TRIPLES_ANC10_U01_DEMON_SLAYER_SUN_BREATHING",
+      "pillar": "Pillar 1 — Demon Slayer (Kimetsu no Yaiba) Manga Mechanics & Sun/Thunder Breathing Lineage",
+      "target_xpt": "XPT_X07_Y04",
+      "braille_16": "⡫⠷⠔⡬⠏⡶⡐⡐⡐⡻⣸⠓⣪⡷⠙⢾",
+      "cit_taxonomy_uri": "CIT://SE/Z3_EQUATORIAL/M08/XPT_X07_Y04/QUAD_⡶⡐⡐⡐/XY_2560_1843",
+      "triple_count": 20,
+      "inserted": true
+    },
+    {
+      "unit_id": "ANC10_U02_SHIVA_PHILOSOPHY_NEJI_SHIKAMARU_ITACHI",
+      "ccid": "CCID_TRIPLES_ANC10_U02_SHIVA_NEJI_SHIKAMARU_ITACHI",
+      "pillar": "Pillar 2 — Neji Hyuga, Shikamaru Nara, Itachi Uchiha & Historical Hindu Shiva Philosophy/Iconography",
+      "target_xpt": "XPT_X07_Y04",
+      "braille_16": "⡫⠷⠔⡬⠏⡶⡐⡐⡐⢳⡸⠟⡴⣵⣳⢤",
+      "cit_taxonomy_uri": "CIT://SE/Z3_EQUATORIAL/M08/XPT_X07_Y04/QUAD_⡶⡐⡐⡐/XY_2560_1843",
+      "triple_count": 24,
+      "inserted": true
+    },
+    {
+      "unit_id": "ANC10_U03_PARADIGM_WEAVER_AND_PHOENIX_FORCE_CANON",
+      "ccid": "CCID_TRIPLES_ANC10_U03_PARADIGM_WEAVER_PHOENIX_CANON",
+      "pillar": "Pillar 3 — Athena, She-Hulk (Jennifer Walters), Bulma Briefs, Erykah Badu & The Phoenix / Phoenix Force",
+      "target_xpt": "XPT_X07_Y04",
+      "braille_16": "⡫⠷⠔⡬⠏⡶⡐⡐⡐⡾⣩⠴⣦⢚⡷⠵",
+      "cit_taxonomy_uri": "CIT://SE/Z3_EQUATORIAL/M08/XPT_X07_Y04/QUAD_⡶⡐⡐⡐/XY_2560_1843",
+      "triple_count": 26,
+      "inserted": true
+    }
+  ],
+  "anc10_triples_total": 70,
+  "cumulative_all_phases_curriculum_triples": 529,
+  "living_blueprint_evolution": {
+    "map_revision_pre": 1,
+    "map_revision_post": 2,
+    "updated": true,
+    "rodin_loaded_post": true
+  },
+  "blueprint_triad_immutability": {
+    "canonical_bytes": 188333,
+    "canonical_sha16": "cbcebbf137168db1",
+    "triad_untouched_verified": true
+  }
+}

@@ -99,7 +99,7 @@ def test_stamp_record_fields_ranges_and_formats():
     d = s.stamp("hoard_node").to_dict()
     assert set(d) == {"schema", "frame", "unix", "utc", "civil", "rot_deg", "lun", "orb", "turn", "sigma",
                       "grid", "label", "kind", "provenance", "frame_fallback"}
-    assert d["schema"] == "cstamp/1" and d["frame"] == 2 and d["provenance"] == 1 and d["frame_fallback"] is False
+    assert d["schema"] == "cstamp/1" and d["frame"] == 3 and d["provenance"] == 1 and d["frame_fallback"] is False
     assert abs(d["unix"] - time.time()) < 2.0
     assert 0.0 <= d["rot_deg"] < 360.0 and 0.0 <= d["lun"] < 1.0 and 0.0 <= d["orb"] < 1.0 and d["sigma"] == 1.0
     assert re.fullmatch(r"ROT_\d+_ORB_\d+", d["grid"]) and re.fullmatch(r"ROT_\d+_LUN_\d+_ORB_\d+", d["label"])
@@ -109,8 +109,11 @@ def test_stamp_record_fields_ranges_and_formats():
 
 
 def test_stamp_reproduces_the_step_1_3_values():
-    st = cs.get_sentinel().stamp("probe", at=1792132445.131)  # 2026-10-16 06:34:05Z
-    assert (st.rot_deg, st.lun, st.orb, st.turn) == (187.3541, 0.1787, 0.7792, 0)
+    s = cs.get_sentinel()
+    assert s.vector(1792132445.131, s.frame(2))[:4] == (187.3541, 0.1787, 0.7792, 0)
+    st = s.stamp("probe", at=1792132445.131)  # 2026-10-16 06:34:05Z
+    assert st.frame == 3
+    assert (st.rot_deg, st.lun, st.orb, st.turn) == (187.3343, 0.1787, 0.7792, 0)
     assert (st.grid, st.label) == ("ROT_180_ORB_70", "ROT_180_LUN_10_ORB_70")
 
 
@@ -130,7 +133,7 @@ VALID_REGISTRY = Path(cs.REGISTRY_PATH).read_text(encoding="utf-8")
 
 @pytest.mark.parametrize("mutate, message", [
     (lambda t: None, "not found"),
-    (lambda t: t.replace("active_frame: 2", "active_frame: 7"), "active_frame 7"),
+    (lambda t: t.replace("active_frame: 3", "active_frame: 7"), "active_frame 7"),
     (lambda t: t.replace("  - id: 2", "  - id: 1"), "duplicate frame id 1"),
     (lambda t: t.replace("period_s: 31558149.763", "period_s: 31558149.0"), "frame 1 differs"),
     (lambda t: t.replace("schema: celestial_frames/1", "schema: other"), "schema"),
@@ -161,7 +164,7 @@ def test_checkpoint_write_is_atomic(tmp_path, monkeypatch):
     s = cs.CelestialSentinel(checkpoint_path=tmp_path / "cel" / "checkpoint.json",
                              legacy_checkpoint_path=tmp_path / "l.json")
     rec = s.write_checkpoint("first")
-    assert rec and rec["schema"] == "cckpt/1" and rec["writer"] == "celestial_sentinel" and rec["frame"] == 2
+    assert rec and rec["schema"] == "cckpt/1" and rec["writer"] == "celestial_sentinel" and rec["frame"] == 3
     before = s.checkpoint_path.read_bytes()
 
     def crash(src, dst):
@@ -215,18 +218,18 @@ def test_routes_checkpoint_read_only_frame_and_headers():
     r2 = client.get("/celestial/checkpoint")
     assert r1.status_code == 200 and r2.status_code == 200
     body = r1.json()
-    assert body["active_frame"] == 2 and body["registry"]["valid"] is True
+    assert body["active_frame"] == 3 and body["registry"]["valid"] is True
     assert "all_systems_true" not in body and "status" not in body
     assert not s.checkpoint_path.exists()  # two calls, no write
 
     clk = client.get("/clock")
-    assert clk.json()["celestial_clock"]["frame"] == 2
-    assert clk.headers["X-Celestial-Frame"] == "2"
+    assert clk.json()["celestial_clock"]["frame"] == 3
+    assert clk.headers["X-Celestial-Frame"] == "3"
     assert clk.headers["X-Celestial-Grid-Bucket"].startswith("ROT_")
     assert client.get("/clock?frame=1").json()["celestial_clock"]["frame"] == 1
     assert client.get("/clock?frame=9").status_code == 404
     fr = client.get("/celestial/frame").json()
-    assert fr["frame"] == 2 and fr["orbit"]["period_s"] == 31558310.6 and fr["frame_fallback"] is False
+    assert fr["frame"] == 3 and fr["orbit"]["period_s"] == 31558310.6 and fr["frame_fallback"] is False
     assert client.get("/celestial/frame?frame=1").json()["orbit"]["period_s"] == 31558149.763
 
 
@@ -244,10 +247,10 @@ def test_swds_report_is_named_and_dated_by_the_stamp(tmp_path, monkeypatch):
     cycle._write_hoard_markdown_report()
     files = list(tmp_path.glob("*_SWDS_Report.md"))
     assert len(files) == 1
-    m = re.fullmatch(r"\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d_C[DS]T_CEL-F2-(\d+\.\d\d)deg_SWDS_Report\.md", files[0].name)
+    m = re.fullmatch(r"\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d_C[DS]T_CEL-F3-(\d+\.\d\d)deg_SWDS_Report\.md", files[0].name)
     assert m, files[0].name
     body = files[0].read_text(encoding="utf-8")
-    assert "Report Written At (UTC):" in body and "Frame 2 |" in body
+    assert "Report Written At (UTC):" in body and "Frame 3 |" in body
     last = cs.get_sentinel().status()["last_stamp"]
     assert last["kind"] == "swds_report"
 
@@ -263,7 +266,7 @@ def test_hoard_nodes_carry_the_stamp_and_a_real_anchor_time(tmp_path):
     shards = Path(hoard.kernel_memory_dir) / "hoard" / "raw_shards"
     zero = json.loads((shards / "T1_ZERO.json").read_text(encoding="utf-8"))
     given = json.loads((shards / "T1_GIVEN.json").read_text(encoding="utf-8"))
-    assert zero["celestial_stamp"]["frame"] == 2 and zero["celestial_stamp"]["kind"] == "hoard_node"
+    assert zero["celestial_stamp"]["frame"] == 3 and zero["celestial_stamp"]["kind"] == "hoard_node"
     assert zero["spacetime_anchor"]["t"] == zero["created_at"] == zero["celestial_stamp"]["unix"]
     assert given["spacetime_anchor"]["t"] == 42  # a time the caller gave is kept
 

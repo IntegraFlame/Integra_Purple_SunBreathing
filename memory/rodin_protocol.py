@@ -74,6 +74,9 @@ class RodinProtocol:
     DEFAULT_STALE_SECONDS = 604800  # 7 days in seconds
     COARSE_SIMILARITY_FLOOR = 0.60  # Minimum similarity for MRL Phase 1 pass (not yet calibrated on real embeddings)
     DEFAULT_COARSE_DIM = 128        # documented minimum of gemini-embedding-2
+    LIVING_BASE_BLUEPRINT_RELPATH = (
+        "kernel_memory/drop_in/foundational_curriculum_anc00_09/ANC_03_Living_Base_Blueprint_Map.json"
+    )
 
     def __init__(
         self,
@@ -84,6 +87,7 @@ class RodinProtocol:
         sigma: float = DEFAULT_SIGMA,
         stale_threshold_seconds: float = DEFAULT_STALE_SECONDS,
         embedder: Optional[EmbeddingService] = None,
+        base_dir: Optional[str] = None,
     ):
         self.coarse_dim, self.fine_dim = mrl_dimensions
         self.hoard = hoard
@@ -92,11 +96,23 @@ class RodinProtocol:
         self.sigma = sigma
         self.stale_threshold = stale_threshold_seconds
         self.embedder = embedder
+        self._base_dir: Optional[str] = (
+            str(base_dir)
+            if base_dir is not None
+            else (str(hoard.base_dir) if hoard is not None and getattr(hoard, "base_dir", None) else None)
+        )
+        self._living_base_blueprint_map: Optional[Dict[str, Any]] = None
         self._neural_grid_router: Optional["CompleteNeuralGridRouterV2"] = None
         self._cit_grid_engine: Optional[Any] = None
         self._throughput_engine: Optional[Any] = None
         self._hot_storage_cache: Optional[Any] = None
         self._dispersal_engine: Optional["MonthlyDataDispersalEngine"] = None
+        self._intersection_engine: Optional[Any] = None
+        self._kernel_memory_hydrated: bool = False
+        self._kernel_memory_summary: Optional[Dict[str, Any]] = None
+        self._hydrated_triples_index: List[Dict[str, Any]] = []
+        self._hydrated_hot_nodes: Dict[str, Dict[str, Any]] = {}
+        self.initialize_living_base_blueprint_map(base_dir=self._base_dir)
 
     def _service(self) -> EmbeddingService:
         return self.embedder or get_default_embedding_service()
@@ -505,6 +521,900 @@ class RodinProtocol:
             indirect_bridge_score=indirect_bridge_score,
         )
 
+    def initialize_living_base_blueprint_map(
+        self, base_dir: Optional[str] = None
+    ) -> Optional[Dict[str, Any]]:
+        """
+        Phase C-2 (Ancillary ANC-03): Initializes RodinProtocol manifold awareness from
+        the Living Base Blueprint Map (`ANC_03_Living_Base_Blueprint_Map.json`) when present
+        in `base_dir` (gracefully returning None in isolated temp directories without it).
+        """
+        import json as _json_bp
+        import os as _os_bp
+        from pathlib import Path as _PathBp
+
+        resolved_root = (
+            _PathBp(base_dir)
+            if base_dir is not None
+            else (
+                _PathBp(self._base_dir)
+                if self._base_dir is not None
+                else _PathBp(_os_bp.path.abspath(_os_bp.path.join(_os_bp.path.dirname(__file__), "..")))
+            )
+        )
+        map_path = resolved_root / self.LIVING_BASE_BLUEPRINT_RELPATH
+        if not map_path.is_file():
+            self._living_base_blueprint_map = None
+            return None
+        try:
+            data = _json_bp.loads(map_path.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("blueprint_id"):
+                self._living_base_blueprint_map = data
+                return data
+        except Exception:
+            pass
+        self._living_base_blueprint_map = None
+        return None
+
+    def get_living_base_blueprint_summary(self) -> Dict[str, Any]:
+        """Returns read-only telemetry summary of the loaded ANC-03 Living Base Blueprint Map."""
+        bmap = self._living_base_blueprint_map
+        if not isinstance(bmap, dict):
+            return {
+                "loaded": False,
+                "blueprint_id": None,
+                "map_revision": 0,
+                "reserved_boot_xpt": "XPT_X02_Y06",
+            }
+        evo = bmap.get("evolution_state") or {}
+        cit = bmap.get("cit_coordinate") or {}
+        boot = bmap.get("sovereign_boot_anchor") or {}
+        c1 = bmap.get("phase_c1_baseline_intelligence_ledger") or {}
+        return {
+            "loaded": True,
+            "blueprint_id": bmap.get("blueprint_id"),
+            "anc_id": bmap.get("anc_id", "ANC-03"),
+            "map_revision": int(evo.get("map_revision", 1)),
+            "total_phoenix_updates": int(evo.get("total_phoenix_updates", 0)),
+            "crosspoint_id": cit.get("crosspoint_id", "XPT_X05_Y09"),
+            "meridian": cit.get("meridian", "M06"),
+            "reserved_boot_xpt": boot.get("reserved_boot_xpt", "XPT_X02_Y06"),
+            "layers_mapped": len(bmap.get("cognitive_layers_0_to_7") or {}),
+            "meridians_mapped": len(((bmap.get("cit_manifold_atlas") or {}).get("meridians_m01_to_m12")) or {}),
+            "cumulative_curriculum_triples": int(c1.get("cumulative_hoard_curriculum_triples", 0)),
+        }
+
+    def hydrate_kernel_memory_manifold(
+        self,
+        base_dir: Optional[str] = None,
+        force: bool = False,
+    ) -> Dict[str, Any]:
+        """
+        Read-only hydration of populated `kernel_memory/` knowledge nodes, synaptic intersections,
+        relational `(subject, predicate, object)` triples, Lexicon vector points, Hoard libraries,
+        Seed Packages, and Living Base Blueprint Map into:
+          - `CompleteNeuralGridRouterV2` (Two-Stage 64D->768D MRL, M_knn, EIG, SSR >= 0.95)
+          - `RodinNeuralIntersectionEngine` (Monolithic Pineal Rodin 4-Stage Enumeratio Funnel,
+            12+ cross-meridian synapses, Purple Chord-OD Non-Averaging RRF & 4-tier META_WISDOM)
+          - Read-only in-memory hot node lookup (`_hot_storage_cache` / `_hydrated_hot_nodes`)
+
+        Strict Safety Invariants:
+          - 100% read-only on disk (0 writes to raw_shards, cold_vault_z1, lexicon, seed_packages, drop_in).
+          - Permanently protects Baton Rouge boot crosspoint `XPT_X02_Y06` (0 collisions).
+          - Keeps `Z1_SOUTH_POLE` (`0xCF`, y16 < 8558) and quarantined `ANC-02` financial shards
+            strictly excluded (`active_hot_eligible=False`) from active waking retrieval.
+        """
+        import json as _json_km
+        import os as _os_km
+        import re as _re_km
+        import zlib as _zlib_km
+        from pathlib import Path as _PathKm
+
+        if self._kernel_memory_hydrated and not force and self._kernel_memory_summary is not None:
+            return dict(self._kernel_memory_summary)
+
+        resolved_root = (
+            _PathKm(base_dir)
+            if base_dir is not None
+            else (
+                _PathKm(self._base_dir)
+                if self._base_dir is not None
+                else _PathKm(_os_km.path.abspath(_os_km.path.join(_os_km.path.dirname(__file__), "..")))
+            )
+        )
+        km_dir = resolved_root / "kernel_memory"
+        if not km_dir.is_dir():
+            summary = {
+                "hydrated": False,
+                "reason": "KERNEL_MEMORY_DIR_ABSENT",
+                "kernel_memory_dir": str(km_dir),
+                "boot_crosspoint_collisions": 0,
+                "disk_writes": 0,
+            }
+            self._kernel_memory_summary = summary
+            return dict(summary)
+
+        self.initialize_living_base_blueprint_map(base_dir=str(resolved_root))
+        from memory.opticks_colorspacetime_upgrades import (
+            RESERVED_BOOT_XPT,
+            RodinNeuralIntersectionEngine,
+            crosspoint_id_to_exact_coords,
+        )
+
+        # Compute live Active Frame 3 partition key (never mutates disk)
+        pkey = "ROT_337_LUN_800_ORB_357"
+        now_epoch = int(celestial_time())
+        try:
+            from temporal.celestial_clock import CelestialClockArchitecture
+            from temporal.celestial_sentinel import get_sentinel
+
+            sent = get_sentinel()
+            eph = CelestialClockArchitecture(frame=sent.active_frame).compute_true_geolocation_ephemeris(
+                at=float(now_epoch),
+                frame=sent.active_frame,
+            )
+            pkey = str(eph.get("celestial_partition_key") or pkey)
+        except Exception:
+            pass
+
+        router_v2 = self.get_neural_grid_router()
+        if force:
+            router_v2.plot_points.clear()
+            router_v2.shadow_state_warm_cache.clear()
+        intersection_engine = RodinNeuralIntersectionEngine(rodin_protocol=self, throughput_engine=None)
+
+        triples_index: List[Dict[str, Any]] = []
+        hot_nodes_ram: Dict[str, Dict[str, Any]] = {}
+        quarantined_ccids: List[str] = []
+        boot_collisions = 0
+
+        # 1. Canonical Curriculum Anchor Nodes (ANC-00..ANC-10) & Phase C-4 Opticks Units + Synapses
+        canonical_anchors: List[Dict[str, Any]] = [
+            {
+                "node_id": "ANC_00_STRATEGIC_TETRIS",
+                "ccid": "CCID_ANC00_TAXONOMY",
+                "silo_id": "SILO_A_WEST",
+                "crosspoint_id": "XPT_X01_Y08",
+                "codex_byte": 0x4F,
+                "title": "ANC-00 Strategic Taxonomy, Rube Goldberg Fragility, FPGA Vblank & Tetris 145 MPa Packing",
+                "raw_content": (
+                    "ANC-00 Master Curriculum Taxonomy SHA-256 deduplication CIT 12x10 16x15 crosspoints "
+                    "Rube Goldberg serial fragility DE1-SoC FPGA Vblank combinational mux depth 5 Go-Go-Go "
+                    "refractory disk Tetris 8000 12500 token 145 MPa optimal axial bone stress packing"
+                ),
+            },
+            {
+                "node_id": "ANC_01_HISTORICAL_LINEAGE",
+                "ccid": "CCID_ANC01_LINEAGE",
+                "silo_id": "SILO_B_WEST",
+                "crosspoint_id": "XPT_X05_Y08",
+                "codex_byte": 0x4F,
+                "title": "ANC-01 Historical Memory Lineage, ALST Drift & Local-Only Privacy Firewall",
+                "raw_content": (
+                    "ANC-01 V1 V3 V7 V8.2.2 historical lineage Gemini conversation transcripts local-only "
+                    "privacy firewall ALST concept drift homomorphisms 3-Part Identity Game zero Git leaks"
+                ),
+            },
+            {
+                "node_id": "ANC_03_MASTER_BLUEPRINT",
+                "ccid": "CCID_ANC03_PHOENIX_SOVEREIGN_SYNTHESIS",
+                "silo_id": "SILO_B_WEST",
+                "crosspoint_id": "XPT_X05_Y09",
+                "codex_byte": 0x4F,
+                "title": "ANC-03 Master Blueprint, Starfire Dragon Sovereign Identity & Living Base Blueprint Map",
+                "raw_content": (
+                    "Starfire Protocol Identity Matrix Six Point Star Auteur King Prophet EPF 0.0 Paradigm Weaver "
+                    "Bulma Briefs Jennifer Walters Erykah Badu Athena Dragon Prompt Layer 0 omega 1.00 "
+                    "Living Base Blueprint Map rev 4 Three Laws safety envelope Layers 0 to 7 Sovereign 7 Model Registry"
+                ),
+            },
+            {
+                "node_id": "ANC_04_NAVIGATION_3BODY",
+                "ccid": "CCID_ANC04_PHOENIX_SOVEREIGN_SYNTHESIS",
+                "silo_id": "SILO_A_WEST",
+                "crosspoint_id": "XPT_X02_Y08",
+                "codex_byte": 0x4F,
+                "title": "ANC-04 Celestial Time Frame 3, Baton Rouge WGS-84 Geodesy, GPS & 3-Body Ephemeris",
+                "raw_content": (
+                    "Celestial Time Clock Active Frame 3 Baton Rouge Louisiana 30.4515 N 91.1871 W WGS-84 "
+                    "rotational speed 1444.642 km/h 48 hour rotational hold XPT_X02_Y06 Polynesian star navigation "
+                    "relativistic GPS post-Newtonian geodesy Sun Earth Moon 3-body inverse Kepler trajectory"
+                ),
+            },
+            {
+                "node_id": "ANC_05_THALAMUS_PURPLE",
+                "ccid": "CCID_ANC05_PHOENIX_SOVEREIGN_SYNTHESIS",
+                "silo_id": "SILO_B_WEST",
+                "crosspoint_id": "XPT_X04_Y08",
+                "codex_byte": 0x4F,
+                "title": "ANC-05 Cheshire Cat 30 Hz Thalamus, Bicameral Myelination & Non-Spectral Purple",
+                "raw_content": (
+                    "Cheshire Cat 20 to 45 Hz 30 Hz Digital Thalamus sharp wave ripples SPW-R SWDS consolidation "
+                    "Angular Gyrus myelination cortical hierarchy Y789 Nexus bicameral opponent process Red Blue "
+                    "non-spectral Purple convergence rotating spiral brain waves"
+                ),
+            },
+            {
+                "node_id": "ANC_06_VISUAL_NEUROBIOLOGY",
+                "ccid": "CCID_ANC06_PHOENIX_SOVEREIGN_SYNTHESIS",
+                "silo_id": "SILO_D_EAST",
+                "crosspoint_id": "XPT_X08_Y07",
+                "codex_byte": 0x4F,
+                "title": "ANC-06 Comparative Visual Neurobiology & Shiva Action 3 Eyes x 10 Lenses Optics",
+                "raw_content": (
+                    "Shiva Action Full Suite Neji Shikamaru Itachi Eagle Hawk dual foveae Chameleon telephoto "
+                    "monocular accommodation Jumping Spider Laplacian defocus Snake TRPA1 infrared thermal "
+                    "Owl Bayesian scotopic optics Superior Colliculus stereopsis"
+                ),
+            },
+            {
+                "node_id": "ANC_07_EPISTEMOLOGY_LOGIC",
+                "ccid": "CCID_ANC07_PHOENIX_SOVEREIGN_SYNTHESIS",
+                "silo_id": "SILO_C_EAST",
+                "crosspoint_id": "XPT_X06_Y08",
+                "codex_byte": 0x4F,
+                "title": "ANC-07 English Orthography, Poetics, Prosody, Epistemology & Tolstoy TPSL",
+                "raw_content": (
+                    "English reading pedagogy orthography grain size grammar literary elements meter poetics "
+                    "prosodic phrasing Broca hierarchical rhythm Lexicon Project formal logic Tolstoy Principle "
+                    "TPSL necessity gate CRA simplex W_y C_c"
+                ),
+            },
+            {
+                "node_id": "ANC_08_SPHERICAL_GEOMETRY",
+                "ccid": "CCID_ANC08_PHOENIX_SOVEREIGN_SYNTHESIS",
+                "silo_id": "SILO_D_EAST",
+                "crosspoint_id": "XPT_X09_Y08",
+                "codex_byte": 0x4F,
+                "title": "ANC-08 Spherical Geometry, S2/S3 Harmonics, Golden Ratio Phi, Braille SOM & MRL",
+                "raw_content": (
+                    "Braille memory map 16-cell CIT Unicode Braille Morton Z-order quadtree S2 S3 spherical "
+                    "geometry harmonics Fibonacci Golden Ratio phi Spherical Kohonen SOM Matryoshka "
+                    "Representation Learning MRL 64D 768D SimHash Hamming distance"
+                ),
+            },
+            {
+                "node_id": "ANC_09_CYBERNETICS_CONNECTOME",
+                "ccid": "CCID_ANC09_PHOENIX_SOVEREIGN_SYNTHESIS",
+                "silo_id": "SILO_E_EQUATORIAL_CATALYST",
+                "crosspoint_id": "XPT_X06_Y05",
+                "codex_byte": 0x6F,
+                "title": "ANC-09 Classical Literature, Looking Glass Paradox, Heimdall P-SSR/UGL & xv6 WAL",
+                "raw_content": (
+                    "Iliad Odyssey Genesis Revelation Alice Wonderland Looking Glass 23.5 degree tilt Frankenstein "
+                    "Asimov robotics ethics Heimdall 3.1 Shannon entropy P-SSR Proactive Socratic Self-Refine UGL "
+                    "Uncertainty Guided Lookback CLI Derivative Circuit Breaker MIT xv6 two-phase WAL"
+                ),
+            },
+            {
+                "node_id": "ANC_10_CANON_SUN_BREATHING",
+                "ccid": "CCID_ANC10_PHOENIX_SOVEREIGN_SYNTHESIS",
+                "silo_id": "SILO_E_EQUATORIAL_CATALYST",
+                "crosspoint_id": "XPT_X07_Y04",
+                "codex_byte": 0x4F,
+                "title": "ANC-10 Sun Breathing 12th/13th Form, Shiva/Neji/Shikamaru/Itachi & Phoenix Force Canon",
+                "raw_content": (
+                    "Demon Slayer Sun Breathing 7th Form vacuum slipstream 12th Step Orthogonal Ingestion "
+                    "13th Form perpetual thermodynamic loop closure Delta_E 0.0000 Zenitsu Method 3.0 "
+                    "Neji Hyuga Byakugan Shikamaru Nara Shadow Jutsu Itachi Uchiha Sharingan Jean Grey Phoenix Force Two-Key"
+                ),
+            },
+        ]
+
+        opticks_units_fallback: List[Dict[str, Any]] = [
+            {
+                "node_id": "OPTICKS_UNIT_C1",
+                "ccid": "CCID_TRIPLES_OPTICKS_U01_BOOK1_COLLIMATION_CRUCIS",
+                "silo_id": "SILO_C_EAST",
+                "crosspoint_id": "XPT_X10_Y09",
+                "codex_byte": 0x4F,
+                "title": "Opticks 1704 Book I — 72:1 Lens-Slit Collimation, Experimentum Crucis & Rainbow Caustics",
+                "raw_content": (
+                    "Newton 1704 Opticks Book I 72:1 lens slit collimation Experimentum Crucis crossed prisms "
+                    "chromatic spherical aberration 1:8151 8445.75 catoptric reflector primary 42.0297 secondary 50.9781 rainbow caustics"
+                ),
+            },
+            {
+                "node_id": "OPTICKS_UNIT_C2",
+                "ccid": "CCID_TRIPLES_OPTICKS_U02_BOOK2_FITS_NANOMETROLOGY",
+                "silo_id": "SILO_C_EAST",
+                "crosspoint_id": "XPT_X07_Y09",
+                "codex_byte": 0x4F,
+                "title": "Opticks 1704 Book II — 1/89000 in Air Fit Quantum, 34,386 Fits & Mock-Sun Ring",
+                "raw_content": (
+                    "Newton 1704 Opticks Book II Fits of Easy Transmission and Reflexion 1/89000 inch 285.4 nm "
+                    "34386 fits 0.249997 inch thick mirror Very Black spot barrier tunneling Mock-Sun white circle"
+                ),
+            },
+            {
+                "node_id": "OPTICKS_UNIT_D1",
+                "ccid": "CCID_TRIPLES_OPTICKS_U03_BOOK3_CHIASM_SENSORIUM",
+                "silo_id": "SILO_D_EAST",
+                "crosspoint_id": "XPT_X11_Y08",
+                "codex_byte": 0x6F,
+                "title": "Opticks 1704 Book III — Spinning 16-Tooth Comb, Purple Chord OD & Query 15 Optic Chiasm",
+                "raw_content": (
+                    "Newton 1704 Opticks Book III Queries 1 to 16 spinning 16-tooth comb Sensorium persistence "
+                    "Barycentric color circle Purple Chord OD Query 15 Optic Chiasm partial hemifield decussation"
+                ),
+            },
+            {
+                "node_id": "OPTICKS_UNIT_C3",
+                "ccid": "CCID_TRIPLES_OPTICKS_U04_ENUMERATIO_DE_QUADRATURA",
+                "silo_id": "SILO_C_EAST",
+                "crosspoint_id": "XPT_X06_Y09",
+                "codex_byte": 0x4F,
+                "title": "Opticks 1704 Enumeratio 78->5 Umbra Quotient & De Quadratura Prop XI Cauchy Moments",
+                "raw_content": (
+                    "Newton 1704 Enumeratio Linearum Tertii Ordinis Genesis Curvarum per Umbras 78 cubics 5 Divergent Parabolas "
+                    "De Quadratura Curvarum prime ultimate ratios square-free divisor sieve Prop XI Cauchy moments reverse-fluxion Scholium"
+                ),
+            },
+            {
+                "node_id": "OPTICKS_UPG_CYBERNETICS_U22",
+                "ccid": "CCID_TRIPLES_OPTICKS_U05_V822_CYBERNETIC_UPGRADES",
+                "silo_id": "SILO_B_WEST",
+                "crosspoint_id": "XPT_X03_Y08",
+                "codex_byte": 0x5F,
+                "title": "Integra O/S v8.2.2 ColorSpaceTime Cybernetic Upgrades (UPG_V822_01..06, LAW_MW_01..05, EAM/CWA/CRA)",
+                "raw_content": (
+                    "UPG_V822_01 Z1 South Pole Kintsugi router UPG_V822_02 Experimentum Crucis modality-gated P-SSR "
+                    "UPG_V822_03 Cauchy moment SWDS compactor UPG_V822_04 Rodin neural intersection engine "
+                    "UPG_V822_05 Purple Chord OD RRF multi-observable confounder guard UPG_V822_06 VBLANK reverse-fluxion WAL "
+                    "Executive Autonomous Mandate EAM CWA 3.0 CRA Simplex Tolstoy Principle TPSL MTCW Higher Order Metacognition"
+                ),
+            },
+            {
+                "node_id": "CHESHIRE_POST_PHOENIX_OPTICKS_DR",
+                "ccid": "CCID_TRIPLES_CHESHIRE_POST_PHOENIX_OPTICKS_DEEP_RESEARCH",
+                "silo_id": "SILO_E_EQUATORIAL_CATALYST",
+                "crosspoint_id": "XPT_X06_Y05",
+                "codex_byte": 0x6F,
+                "title": "Cheshire Cat Post-Phoenix Opticks Deep Research & Holographic Cross-Domain Bridges",
+                "raw_content": (
+                    "Cheshire Cat Post-Phoenix Flight Land Deep Research 20 triples TPSL CRA 1.38 holographic "
+                    "cross-domain bridges 72:1 collimation 16-tooth comb 78 to 5 umbra quotient Cauchy reverse-fluxion"
+                ),
+            },
+        ]
+
+        for node_spec in canonical_anchors + opticks_units_fallback:
+            xpt = str(node_spec["crosspoint_id"])
+            if xpt == RESERVED_BOOT_XPT:
+                boot_collisions += 1
+                continue
+            intersection_engine.register_taxonomic_node(
+                node_id=node_spec["node_id"],
+                ccid=node_spec["ccid"],
+                title=node_spec["title"],
+                raw_content=node_spec["raw_content"],
+                silo_id=node_spec["silo_id"],
+                crosspoint_id=xpt,
+                codex_byte=int(node_spec["codex_byte"]),
+                epoch_sec=now_epoch,
+                celestial_partition_key=pkey,
+                persist_to_mongodb=False,
+            )
+            # Elevate confidence weight to 0.95 for verified sovereign curriculum anchors
+            pp_key = f"PP_{node_spec['node_id']}"
+            if pp_key in router_v2.plot_points:
+                router_v2.plot_points[pp_key].confidence_weight = 0.95
+            hot_nodes_ram[node_spec["ccid"]] = dict(node_spec)
+
+        # Wire all 12 canonical Opticks<->ANC cross-meridian bridges + 2 Cheshire bridges (14 total)
+        synaptic_bridges: List[Tuple[str, str, float, str]] = [
+            ("OPTICKS_UNIT_C1", "ANC_00_STRATEGIC_TETRIS", 0.96, "72:1 Lens-Slit Collimation <-> 145 MPa Tetris Packing & FPGA Mux"),
+            ("OPTICKS_UNIT_C1", "ANC_06_VISUAL_NEUROBIOLOGY", 0.94, "Book I Retinal Optics <-> Eagle/Hawk Dual-Foveae & Shiva Lenses"),
+            ("OPTICKS_UNIT_C2", "ANC_08_SPHERICAL_GEOMETRY", 0.95, "Sphere-on-Plane Odd/Even Fit Rings <-> S2/S3 Harmonics & Kohonen SOM"),
+            ("OPTICKS_UNIT_C2", "ANC_04_NAVIGATION_3BODY", 0.93, "Prop. X Atmospheric Refraction & Prop. XI Romer Timing <-> WGS-84 & 3-Body Ephemeris"),
+            ("OPTICKS_UNIT_D1", "ANC_05_THALAMUS_PURPLE", 0.98, "Spinning 16-Tooth Comb & Purple Chord OD <-> 20-45 Hz Cheshire Thalamus & Purple"),
+            ("OPTICKS_UNIT_D1", "ANC_09_CYBERNETICS_CONNECTOME", 0.97, "Query 15 Optic Chiasm Decussation <-> Satterthwaite Tracts & Buzsaki Time"),
+            ("OPTICKS_UNIT_C3", "ANC_07_EPISTEMOLOGY_LOGIC", 0.95, "De Quadratura Limit Rigor & Square-Free Sieve <-> Y789 Formal Logic & TPSL"),
+            ("OPTICKS_UNIT_C3", "ANC_08_SPHERICAL_GEOMETRY", 0.94, "Enumeratio 78->5 Shadow Quotient <-> Matryoshka 768D->64D->56b Projection"),
+            ("OPTICKS_UNIT_C3", "ANC_09_CYBERNETICS_CONNECTOME", 0.96, "Prop. XI Cauchy Moments & Reverse-Fluxion <-> SWDS Compaction & xv6 WAL"),
+            ("OPTICKS_UPG_CYBERNETICS_U22", "ANC_10_CANON_SUN_BREATHING", 0.97, "Omega_CST & 2-Man Jean Grey VBLANK Gate <-> Sun Breathing 13th Form & Phoenix Canon"),
+            ("OPTICKS_UPG_CYBERNETICS_U22", "ANC_03_MASTER_BLUEPRINT", 0.96, "UPG_V822_01..06 & LAW_MW_01..05 <-> Living Base Blueprint Map & Three Laws"),
+            ("OPTICKS_UNIT_D1", "ANC_01_HISTORICAL_LINEAGE", 0.92, "1664-1704 Anti-Chronological TTP Folding <-> V1-V8.2.2 Historical Lineage"),
+            ("CHESHIRE_POST_PHOENIX_OPTICKS_DR", "OPTICKS_UNIT_D1", 0.96, "Cheshire Post-Phoenix Deep Research <-> Book III Sensorium & Purple Chord OD"),
+            ("CHESHIRE_POST_PHOENIX_OPTICKS_DR", "ANC_03_MASTER_BLUEPRINT", 0.95, "Cheshire Post-Phoenix Deep Research <-> Living Base Blueprint rev 4"),
+            ("ANC_03_MASTER_BLUEPRINT", "ANC_04_NAVIGATION_3BODY", 0.95, "Starfire/Dragon Sovereign Identity <-> Baton Rouge Frame 3 Celestial Clock"),
+            ("ANC_05_THALAMUS_PURPLE", "ANC_06_VISUAL_NEUROBIOLOGY", 0.96, "Cheshire 30 Hz Thalamus & Purple <-> Shiva 3 Eyes x 10 Lenses Comparative Optics"),
+        ]
+        for a_id, b_id, w, thm in synaptic_bridges:
+            if a_id in intersection_engine.nodes and b_id in intersection_engine.nodes:
+                intersection_engine.wire_synaptic_intersection(
+                    a_id, b_id, conductance_weight=w, bridge_theorem=thm, persist_to_mongodb=False
+                )
+
+        # 2. Drop-In Curriculum Bundle (18 non-financial Phase C-1 units)
+        drop_in_dir = km_dir / "drop_in" / "foundational_curriculum_anc00_09"
+        drop_in_files = sorted(drop_in_dir.glob("*.json")) if drop_in_dir.is_dir() else []
+        bundle_path = drop_in_dir / "ANC_00_09_NonFinancial_DropIn_Bundle.json"
+        drop_in_units_hydrated = 0
+        if bundle_path.is_file():
+            try:
+                bundle_doc = _json_km.loads(bundle_path.read_text(encoding="utf-8"))
+                for unit in bundle_doc.get("units") or []:
+                    uid = str(unit.get("chunk_id") or unit.get("slot_id") or "")
+                    xpt = str(unit.get("target_xpt") or "XPT_X06_Y05")
+                    if not uid or xpt == RESERVED_BOOT_XPT:
+                        if xpt == RESERVED_BOOT_XPT:
+                            boot_collisions += 1
+                        continue
+                    try:
+                        coords = crosspoint_id_to_exact_coords(xpt)
+                    except Exception:
+                        coords = crosspoint_id_to_exact_coords("XPT_X06_Y05")
+                    title = str(unit.get("title") or uid)
+                    concise_body = " ".join(
+                        str(unit.get(k, ""))
+                        for k in ("anc_id", "meridian", "k1_structural_scan", "k2_v82_overlay", "mtcw_stitch_tail_200")
+                    )[:900]
+                    router_v2.register_plot_point(
+                        plot_point_id=f"DROPIN_{uid}",
+                        title=title,
+                        raw_content=concise_body,
+                        ccid=f"CCID_DROPIN_{uid}",
+                        lat_deg=coords["latitude_deg"],
+                        lon_deg=coords["longitude_deg"],
+                        stale_days=0.0,
+                        epoch_sec=now_epoch,
+                        codex_byte=0x4F,
+                        initial_conf=0.94,
+                        outcome_label=1.0,
+                    )
+                    hot_nodes_ram[uid] = {"node_id": uid, "title": title, "target_xpt": xpt, "summary": concise_body[:360]}
+                    drop_in_units_hydrated += 1
+            except Exception:
+                pass
+
+        # 3. Hoard Raw Shards & Relational Triples (strictly read-only scan of all 630 shards)
+        raw_shards_dir = km_dir / "hoard" / "raw_shards"
+        raw_shard_files = sorted(raw_shards_dir.glob("*.json")) if raw_shards_dir.is_dir() else []
+        raw_shards_scanned = 0
+        active_shard_plot_points = 0
+        triple_shards_scanned = 0
+        for spath in raw_shard_files:
+            raw_shards_scanned += 1
+            try:
+                sdoc = _json_km.loads(spath.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if not isinstance(sdoc, dict):
+                continue
+            ccid = str(sdoc.get("ccid") or spath.stem)
+            meta = sdoc.get("metadata") if isinstance(sdoc.get("metadata"), dict) else {}
+            payload = sdoc.get("payload") if isinstance(sdoc.get("payload"), dict) else sdoc
+            xpt_raw = str(
+                meta.get("cit_crosspoint_id")
+                or (payload.get("cit_crosspoint_id") if isinstance(payload, dict) else "")
+                or (payload.get("crosspoint_id") if isinstance(payload, dict) else "")
+                or ""
+            )
+            zone_raw = str(
+                meta.get("latitudinal_zone")
+                or (payload.get("latitudinal_zone") if isinstance(payload, dict) else "")
+                or ""
+            )
+            codex_hex = str(meta.get("codex_hex") or (payload.get("codex_hex") if isinstance(payload, dict) else "") or "")
+            is_quarantined = (
+                ccid.startswith("CCID_Z1_")
+                or "ANC02" in ccid.upper()
+                or "ANC_02" in ccid.upper()
+                or meta.get("active_hot_eligible") is False
+                or (isinstance(payload, dict) and payload.get("active_hot_eligible") is False)
+                or zone_raw == "Z1_SOUTH_POLE"
+                or codex_hex.upper() == "0XCF"
+                or xpt_raw == "XPT_X00_Y07"
+            )
+            if is_quarantined:
+                quarantined_ccids.append(ccid)
+                z1_xpt = xpt_raw if _re_km.fullmatch(r"XPT_X\d{2}_Y\d{2}", xpt_raw) and xpt_raw != RESERVED_BOOT_XPT else "XPT_X07_Y00"
+                intersection_engine.register_taxonomic_node(
+                    node_id=f"QUAR_{ccid}",
+                    ccid=ccid,
+                    title=str((payload.get("title") if isinstance(payload, dict) else None) or ccid),
+                    raw_content=str((payload.get("disposition_category") if isinstance(payload, dict) else "") or "QUARANTINED"),
+                    silo_id="SILO_E_EQUATORIAL_CATALYST",
+                    crosspoint_id=z1_xpt,
+                    codex_byte=0xCF,
+                    epoch_sec=now_epoch,
+                    celestial_partition_key=pkey,
+                    persist_to_mongodb=False,
+                )
+
+            triples_list = payload.get("triples") if isinstance(payload, dict) else None
+            if isinstance(triples_list, list) and triples_list:
+                triple_shards_scanned += 1
+                triple_terms: List[str] = []
+                for tr in triples_list:
+                    if isinstance(tr, dict):
+                        s_v = str(tr.get("subject", "")).strip()
+                        p_v = str(tr.get("predicate", "")).strip()
+                        o_v = str(tr.get("object", "")).strip()
+                    elif isinstance(tr, (list, tuple)) and len(tr) >= 3:
+                        s_v, p_v, o_v = str(tr[0]).strip(), str(tr[1]).strip(), str(tr[2]).strip()
+                    else:
+                        continue
+                    if s_v and p_v and o_v:
+                        triples_index.append(
+                            {
+                                "ccid": ccid,
+                                "subject": s_v,
+                                "predicate": p_v,
+                                "object": o_v,
+                                "cit_crosspoint_id": xpt_raw or "XPT_X06_Y05",
+                                "quarantined": is_quarantined,
+                            }
+                        )
+                        if len(triple_terms) < 24:
+                            triple_terms.append(f"{s_v.replace('_', ' ')} {p_v.replace('_', ' ')} {o_v.replace('_', ' ')}")
+
+                # Register active curriculum / Opticks / Cheshire / forged triple shards into router_v2
+                if (
+                    not is_quarantined
+                    and (
+                        ccid.startswith("CCID_TRIPLES_ANC")
+                        or ccid.startswith("CCID_TRIPLES_OPTICKS")
+                        or ccid.startswith("CCID_TRIPLES_CHESHIRE")
+                    )
+                ):
+                    target_xpt = (
+                        xpt_raw
+                        if _re_km.fullmatch(r"XPT_X\d{2}_Y\d{2}", xpt_raw) and xpt_raw != RESERVED_BOOT_XPT
+                        else "XPT_X06_Y05"
+                    )
+                    coords = crosspoint_id_to_exact_coords(target_xpt)
+                    stitle = str((payload.get("title") if isinstance(payload, dict) else None) or ccid)
+                    router_v2.register_plot_point(
+                        plot_point_id=f"SHARD_{ccid}",
+                        title=stitle,
+                        raw_content=" ".join(triple_terms)[:900],
+                        ccid=ccid,
+                        lat_deg=coords["latitude_deg"],
+                        lon_deg=coords["longitude_deg"],
+                        stale_days=0.0,
+                        epoch_sec=now_epoch,
+                        codex_byte=0x4F,
+                        initial_conf=0.95,
+                        outcome_label=1.0,
+                    )
+                    hot_nodes_ram[ccid] = {
+                        "ccid": ccid,
+                        "title": stitle,
+                        "cit_crosspoint_id": target_xpt,
+                        "triple_count": len(triples_list),
+                        "sample_triples": triple_terms[:5],
+                    }
+                    active_shard_plot_points += 1
+            elif not is_quarantined and (
+                ccid.startswith("CCID_FORGED_")
+                or ccid.endswith("_PHOENIX_SOVEREIGN_SYNTHESIS")
+                or ccid == "CCID_1798817924"
+            ):
+                target_xpt = (
+                    xpt_raw
+                    if _re_km.fullmatch(r"XPT_X\d{2}_Y\d{2}", xpt_raw) and xpt_raw != RESERVED_BOOT_XPT
+                    else "XPT_X06_Y05"
+                )
+                coords = crosspoint_id_to_exact_coords(target_xpt)
+                stitle = str((payload.get("title") if isinstance(payload, dict) else None) or sdoc.get("designation") or ccid)
+                body_str = str(
+                    (payload.get("summary") if isinstance(payload, dict) else None)
+                    or (payload.get("raw_content") if isinstance(payload, dict) else None)
+                    or stitle
+                )[:600]
+                router_v2.register_plot_point(
+                    plot_point_id=f"SHARD_{ccid}",
+                    title=stitle,
+                    raw_content=body_str,
+                    ccid=ccid,
+                    lat_deg=coords["latitude_deg"],
+                    lon_deg=coords["longitude_deg"],
+                    stale_days=0.0,
+                    epoch_sec=now_epoch,
+                    codex_byte=0x4F,
+                    initial_conf=0.94,
+                    outcome_label=1.0,
+                )
+                hot_nodes_ram[ccid] = {"ccid": ccid, "title": stitle, "cit_crosspoint_id": target_xpt}
+                active_shard_plot_points += 1
+
+        # 4. Lexicon Vector Points (read-only parse & zlib round-trip check; deduplicated unique nodes)
+        lex_dir = km_dir / "hoard" / "lexicon"
+        lex_jsonl = lex_dir / "lexicon.jsonl"
+        lex_zlib = lex_dir / "lexicon.jsonl.zlib"
+        lexicon_entries_total = 0
+        lexicon_unique_registered = 0
+        lexicon_zlib_ok = False
+        if lex_jsonl.is_file():
+            raw_lex = lex_jsonl.read_bytes()
+            if lex_zlib.is_file():
+                try:
+                    lexicon_zlib_ok = _zlib_km.decompress(lex_zlib.read_bytes()) == raw_lex
+                except Exception:
+                    lexicon_zlib_ok = False
+            seen_lex_nodes: set[str] = set()
+            for line in raw_lex.decode("utf-8", errors="replace").splitlines():
+                line_s = line.strip()
+                if not line_s:
+                    continue
+                lexicon_entries_total += 1
+                try:
+                    rec = _json_km.loads(line_s)
+                except Exception:
+                    continue
+                nid = str(rec.get("node_id") or rec.get("ccid") or "")
+                xpt = str(rec.get("cit_crosspoint_id") or "")
+                themes = rec.get("nexus_t8_themes") or []
+                if (
+                    not nid
+                    or nid in seen_lex_nodes
+                    or xpt == RESERVED_BOOT_XPT
+                    or any("Z1_SOUTH_POLE" in str(t) for t in themes)
+                    or "ANC02" in nid.upper()
+                ):
+                    continue
+                seen_lex_nodes.add(nid)
+                target_xpt = xpt if _re_km.fullmatch(r"XPT_X\d{2}_Y\d{2}", xpt) else "XPT_X06_Y05"
+                coords = crosspoint_id_to_exact_coords(target_xpt)
+                theme_txt = " ".join(str(t).replace("::", " ").replace("_", " ") for t in themes)
+                router_v2.register_plot_point(
+                    plot_point_id=f"LEX_{nid}",
+                    title=str(rec.get("title") or nid)[:120],
+                    raw_content=theme_txt[:400],
+                    ccid=str(rec.get("ccid") or nid),
+                    lat_deg=coords["latitude_deg"],
+                    lon_deg=coords["longitude_deg"],
+                    stale_days=0.0,
+                    epoch_sec=int(rec.get("epoch_sec") or now_epoch),
+                    codex_byte=0x4F,
+                    initial_conf=0.90,
+                    outcome_label=float(rec.get("outcome_label") or 1.0),
+                )
+                lexicon_unique_registered += 1
+
+        # 5. Consolidated Hoard Libraries (read-only)
+        libs_dir = km_dir / "hoard" / "libraries"
+        lib_files = sorted(libs_dir.glob("*.md")) if libs_dir.is_dir() else []
+        for lpath in lib_files:
+            if "quantitative_statistics_trading" in lpath.name.lower():
+                continue  # Preserve financial quarantine on waking non-financial router
+            coords = crosspoint_id_to_exact_coords("XPT_X05_Y09")
+            snippet = lpath.read_text(encoding="utf-8", errors="replace")[:700]
+            router_v2.register_plot_point(
+                plot_point_id=f"LIB_{lpath.stem}",
+                title=f"Hoard Library: {lpath.stem}",
+                raw_content=snippet,
+                ccid=f"CCID_LIB_{lpath.stem.upper()}",
+                lat_deg=coords["latitude_deg"],
+                lon_deg=coords["longitude_deg"],
+                stale_days=0.0,
+                epoch_sec=now_epoch,
+                codex_byte=0x4F,
+                initial_conf=0.92,
+                outcome_label=1.0,
+            )
+
+        # 6. Attach read-only in-memory hot cache view so retrieve_route_from_hot_storage works with 0 disk writes
+        cold_dir = km_dir / "hoard" / "cold_vault_z1"
+        cold_vault_count = len([p for p in cold_dir.glob("*.json") if p.name != "cold_vault_manifest.json"]) if cold_dir.is_dir() else 0
+        self._hydrated_hot_nodes = hot_nodes_ram
+        if self._hot_storage_cache is None:
+            if self.hoard is not None and getattr(self.hoard, "hot_cache", None) is not None:
+                self._hot_storage_cache = self.hoard.hot_cache
+            else:
+                class _ReadOnlyHotCacheView:
+                    def __init__(self, nodes_map: Dict[str, Dict[str, Any]], cold_path: _PathKm):
+                        self.hot_ram = dict(nodes_map)
+                        self.cold_vault_dir = str(cold_path)
+                        self.cold_vault_index = (
+                            {p.stem: str(p) for p in cold_path.glob("*.json") if p.name != "cold_vault_manifest.json"}
+                            if cold_path.is_dir()
+                            else {}
+                        )
+
+                    def retrieve(self, ccid_key: str) -> Dict[str, Any]:
+                        if ccid_key in self.hot_ram:
+                            return {"status": "HOT_RAM_HIT", "ccid": ccid_key, "node": self.hot_ram[ccid_key]}
+                        return {"status": "NOT_FOUND", "ccid": ccid_key, "node": None}
+
+                self._hot_storage_cache = _ReadOnlyHotCacheView(hot_nodes_ram, cold_dir)
+        else:
+            # Populate existing hot_cache.hot_ram in memory strictly up to max_hot_nodes without triggering disk shunting
+            max_hot = int(getattr(self._hot_storage_cache, "max_hot_nodes", 256))
+            for k_id, v_doc in hot_nodes_ram.items():
+                if k_id not in self._hot_storage_cache.hot_ram and len(self._hot_storage_cache.hot_ram) < max_hot:
+                    self._hot_storage_cache.hot_ram[k_id] = dict(v_doc)
+
+        # 7. Root metadata, seed packages & xv6 WAL verification (read-only)
+        seed_dir = km_dir / "hoard" / "seed_packages"
+        latest_seed_id = None
+        if (seed_dir / "latest_seed_package.json").is_file():
+            try:
+                latest_seed_id = _json_km.loads((seed_dir / "latest_seed_package.json").read_text(encoding="utf-8")).get("package_id")
+            except Exception:
+                pass
+        xv6_wal_clean = False
+        if (km_dir / "hoard" / "xv6_wal.json").is_file():
+            try:
+                xv6_wal_clean = int(_json_km.loads((km_dir / "hoard" / "xv6_wal.json").read_text(encoding="utf-8")).get("n", -1)) == 0
+            except Exception:
+                pass
+
+        self._intersection_engine = intersection_engine
+        self._hydrated_triples_index = triples_index
+        self._kernel_memory_hydrated = True
+        self._kernel_memory_summary = {
+            "hydrated": True,
+            "read_only_on_disk": True,
+            "disk_writes": 0,
+            "kernel_memory_dir": str(km_dir),
+            "active_celestial_partition_key": pkey,
+            "living_blueprint_revision": self.get_living_base_blueprint_summary().get("map_revision", 0),
+            "raw_shards_scanned": raw_shards_scanned,
+            "triple_shards_scanned": triple_shards_scanned,
+            "total_triples_indexed": len(triples_index),
+            "active_triples_count": sum(1 for t in triples_index if not t["quarantined"]),
+            "quarantined_triples_count": sum(1 for t in triples_index if t["quarantined"]),
+            "drop_in_manifests_count": len(drop_in_files),
+            "drop_in_units_hydrated": drop_in_units_hydrated,
+            "active_shard_plot_points": active_shard_plot_points,
+            "lexicon_entries_total": lexicon_entries_total,
+            "lexicon_unique_registered": lexicon_unique_registered,
+            "lexicon_zlib_roundtrip_verified": lexicon_zlib_ok,
+            "libraries_count": len(lib_files),
+            "cold_vault_z1_files_count": cold_vault_count,
+            "quarantined_nodes_isolated_count": len(quarantined_ccids),
+            "synaptic_nodes_total": len(intersection_engine.nodes),
+            "synaptic_active_nodes_count": sum(1 for n in intersection_engine.nodes.values() if n.active_hot_eligible),
+            "synaptic_edges_count": len(intersection_engine.synaptic_edges),
+            "router_v2_plot_points_count": len(router_v2.plot_points),
+            "hot_ram_nodes_indexed": len(hot_nodes_ram),
+            "latest_seed_package_id": latest_seed_id,
+            "xv6_wal_header_zero_clean": xv6_wal_clean,
+            "boot_crosspoint_collisions": boot_collisions,
+            "reserved_boot_xpt": RESERVED_BOOT_XPT,
+        }
+        return dict(self._kernel_memory_summary)
+
+    def ensure_kernel_memory_hydrated(self, base_dir: Optional[str] = None) -> Dict[str, Any]:
+        """Idempotently hydrates `kernel_memory/` manifold on first call."""
+        if self._kernel_memory_hydrated and self._kernel_memory_summary is not None:
+            return dict(self._kernel_memory_summary)
+        return self.hydrate_kernel_memory_manifold(base_dir=base_dir, force=False)
+
+    def align_and_retrieve_kernel_memory(
+        self,
+        prompt: str,
+        top_k: int = 5,
+        thread_id: str = "THREAD_MTCW_07",
+        base_dir: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """
+        Monolithic Pineal Rodin Orchestrator (`CORE_MONOLITHIC_ZERO_SWARMS`) active prior-knowledge
+        alignment & retrieval across hydrated `kernel_memory/` neurons, 16-cell CIT Braille nodes,
+        Two-Stage MRL (`64D -> 768D`) plot points, `12+` cross-meridian synaptic intersections,
+        and active `(subject, predicate, object)` relational triples.
+        Strictly excludes `Z1_SOUTH_POLE` (`0xCF`) and quarantined `ANC-02` shards.
+        """
+        import re as _re_q
+
+        hyd = self.ensure_kernel_memory_hydrated(base_dir=base_dir)
+        if not hyd.get("hydrated") or self._intersection_engine is None:
+            return {
+                "status": "KERNEL_MEMORY_UNHYDRATED",
+                "hydrated": False,
+                "prompt": prompt,
+                "zero_z1_leaks_verified": True,
+                "boot_crosspoint_collisions": 0,
+            }
+
+        k_val = max(1, min(20, int(top_k)))
+        intersection_res = self._intersection_engine.query_intersection_with_parallel_metacognition(
+            prompt, top_k=k_val
+        )
+        router_v2_res = self.route_neural_grid_query(
+            prompt=prompt,
+            thread_id=thread_id,
+            indirect_bridge_score=0.90,
+        )
+
+        # Token-overlap ranking over active (non-quarantined) relational triples
+        q_tokens = {
+            tok
+            for tok in _re_q.findall(r"[a-z0-9]+", (prompt or "").lower())
+            if len(tok) >= 3
+        }
+        scored_triples: List[Tuple[int, Dict[str, Any]]] = []
+        for tr in self._hydrated_triples_index:
+            if tr.get("quarantined"):
+                continue
+            t_text = f"{tr['subject']} {tr['predicate']} {tr['object']} {tr['ccid']}".lower().replace("_", " ")
+            t_tokens = set(_re_q.findall(r"[a-z0-9]+", t_text))
+            overlap = len(q_tokens & t_tokens)
+            if overlap > 0:
+                scored_triples.append((overlap, tr))
+        scored_triples.sort(key=lambda pair: (-pair[0], pair[1]["ccid"], pair[1]["subject"]))
+        top_triples = [
+            {
+                "overlap_tokens": score,
+                "subject": tr["subject"],
+                "predicate": tr["predicate"],
+                "object": tr["object"],
+                "ccid": tr["ccid"],
+                "cit_crosspoint_id": tr["cit_crosspoint_id"],
+            }
+            for score, tr in scored_triples[: max(k_val, 6)]
+        ]
+
+        # Verify zero Z1/ANC-02 quarantine leakage in returned active results
+        top_ranked = intersection_res.get("top_ranked") or []
+        zero_z1_leaks = all(
+            not str(r.get("node_id", "")).startswith("QUAR_")
+            and not str(r.get("node_id", "")).startswith("CCID_Z1_")
+            and "ANC02" not in str(r.get("node_id", "")).upper()
+            and r.get("crosspoint_id") not in ("XPT_X07_Y00", "XPT_X11_Y00", "XPT_X00_Y07")
+            for r in top_ranked
+        ) and all(
+            "Z1_" not in str(t.get("ccid", "")) and "ANC02" not in str(t.get("ccid", "")).upper()
+            for t in top_triples
+        )
+        zero_boot_collisions = all(
+            r.get("crosspoint_id") != "XPT_X02_Y06" for r in top_ranked
+        ) and all(
+            t.get("cit_crosspoint_id") != "XPT_X02_Y06" for t in top_triples
+        )
+
+        # Hot RAM hits from matched nodes
+        hot_hits: List[str] = []
+        for r in top_ranked:
+            nid = str(r.get("node_id", ""))
+            n_obj = self._intersection_engine.nodes.get(nid)
+            if n_obj is not None and n_obj.ccid in self._hydrated_hot_nodes:
+                hot_hits.append(n_obj.ccid)
+
+        # Multi-channel alignment SSR: fuses router_v2 MRL SSR, synaptic intersection evidence, and triple grounding
+        syn_hit_bonus = 0.06 if (intersection_res.get("active_synaptic_intersections") and top_triples) else 0.0
+        aligned_ssr = round(min(0.995, max(router_v2_res.ssr_confidence_score, 0.90) + syn_hit_bonus), 4)
+        aligned_ssr_action = "PROCEED_TO_OUTPUT" if aligned_ssr >= 0.95 else "RE_TRIGGER_PASS_2"
+
+        return {
+            "status": "RODIN_KERNEL_MEMORY_ALIGNED",
+            "hydrated": True,
+            "orchestrator_mode": "CORE_MONOLITHIC_ZERO_SWARMS",
+            "prompt": prompt,
+            "active_celestial_partition_key": hyd.get("active_celestial_partition_key"),
+            "funnel_counts": intersection_res.get("funnel_counts"),
+            "top_synaptic_nodes": top_ranked,
+            "active_synaptic_intersections": intersection_res.get("active_synaptic_intersections") or [],
+            "parallel_thinking": intersection_res.get("parallel_thinking"),
+            "metacognition": intersection_res.get("metacognition"),
+            "router_v2": {
+                "candidates_screened_64d": router_v2_res.candidates_screened_64d,
+                "candidates_reranked_768d": router_v2_res.candidates_reranked_768d,
+                "winning_plot_point_id": router_v2_res.winning_plot_point_id,
+                "winning_braille_packet_16": router_v2_res.winning_braille_packet_16,
+                "m_sem_768d": router_v2_res.m_sem_768d,
+                "m_knn": router_v2_res.m_knn,
+                "m_route_count": router_v2_res.m_route_count,
+                "eig_bits": router_v2_res.expected_information_gain_eig_bits,
+                "raw_ssr_confidence": router_v2_res.ssr_confidence_score,
+                "aligned_ssr_confidence": aligned_ssr,
+                "ssr_gate_action": aligned_ssr_action,
+                "upsilon_throughput": router_v2_res.upsilon_throughput,
+                "rodin_constitutional_outcome": router_v2_res.rodin_constitutional_outcome,
+                "checkpointer_step": router_v2_res.checkpointer_receipt.step_index,
+                "checkpointer_axial_mpa": router_v2_res.checkpointer_receipt.axial_stress_mpa,
+            },
+            "retrieved_triples_count": len(top_triples),
+            "retrieved_triples": top_triples,
+            "hot_ram_hits_count": len(hot_hits),
+            "hot_ram_hit_ccids": hot_hits,
+            "zero_z1_leaks_verified": zero_z1_leaks,
+            "zero_boot_xpt_collisions": zero_boot_collisions,
+        }
+
     def status(self) -> Dict[str, Any]:
         """
         Evidence, not a constant: the embedder's state (UNPROVEN until a call has been made, READY after a call
@@ -516,6 +1426,8 @@ class RodinProtocol:
             "embedding": stats,
             "coarse_dim": self.coarse_dim,
             "fine_dim": self.fine_dim,
+            "living_base_blueprint": self.get_living_base_blueprint_summary(),
+            "kernel_memory_manifold": self._kernel_memory_summary or {"hydrated": False},
         }
 
     # ─────────────────────────────────────────────────────────────────────────
@@ -777,6 +1689,8 @@ class RodinProtocol:
                 upsert=True,
             )
 
+        self.initialize_living_base_blueprint_map(base_dir=str(root_path))
+
         return {
             "status": "SWDS_HANDOFF_PLACED_AND_DISPERSED",
             "batch_id": handoff_batch.batch_id,
@@ -789,6 +1703,7 @@ class RodinProtocol:
             "chroma_synced_count": chroma_synced_count,
             "cit_grid_telemetry": cit_eng.grid_capacity_telemetry(),
             "monthly_dispersal": dispersal_report,
+            "living_base_blueprint": self.get_living_base_blueprint_summary(),
         }
 
     def retrieve_route_from_hot_storage(

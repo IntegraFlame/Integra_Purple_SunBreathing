@@ -190,12 +190,12 @@ def test_looking_glass_bounds_ring_buffers_and_stamps() -> None:
 
     assert len(lg.tilt_event_history) == MAX_LOOKING_GLASS_HISTORY
     assert len(lg.mirror_maze_sandbox) == MAX_LOOKING_GLASS_HISTORY
-    assert lg.tilt_event_history[-1]["celestial_stamp"]["frame"] == 2
-    assert lg.mirror_maze_sandbox[-1]["celestial_stamp"]["frame"] == 2
+    assert lg.tilt_event_history[-1]["celestial_stamp"]["frame"] == 3
+    assert lg.mirror_maze_sandbox[-1]["celestial_stamp"]["frame"] == 3
 
     sup = lg.evaluate_supervisory_state("Check manifold symmetry", h_smooth=0.5)
     assert sup["status"] == "EVALUATED_AND_ROUTED"
-    assert sup["celestial_stamp"]["frame"] == 2
+    assert sup["celestial_stamp"]["frame"] == 3
     assert lg.verify_true() is True
     assert lg.get_telemetry()["verified_true"] is True
 
@@ -291,7 +291,7 @@ def test_scripts_ingest_knowledge_anchor_4d(tmp_path: Path) -> None:
     assert isinstance(anchor["t"], (int, float)) and anchor["t"] > 1_700_000_000
     assert bool(anchor["civil_time"])
     assert bool(anchor["utc_iso"])
-    assert anchor["frame"] == 2
+    assert anchor["frame"] == 3
     assert str(anchor["grid_bucket"]).startswith("ROT_")
 
 
@@ -338,7 +338,7 @@ def test_scripts_system_diagnostic_and_swds_loopback_routing(
     monkeypatch.setattr(sys_diag, "_probe_json", _fake_probe)
     diag_report = sys_diag.run_diagnostic(api_base="http://127.0.0.1:8000", homebase_dir=str(hb_dir))
     assert diag_report["kernel_online"] is True
-    assert diag_report["celestial_clock"]["frame"] == 2
+    assert diag_report["celestial_clock"]["frame"] == 3
     assert diag_report["swds_reports_count"] == 1
 
     # Verify trigger_swds routes to /heimdall/swds/execute when live daemon is online

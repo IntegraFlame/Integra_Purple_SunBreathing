@@ -1,0 +1,1329 @@
+{
+  "schema": "integra_opticks_1704_colorspacetime_seed_manifest/v1",
+  "seed_package_id": "SEED_PKG_OPTICKS_1704_CST_V8_2_2_PHASE_C4",
+  "phase_id": "OPTICKS-1704-CST",
+  "title": "Jean Grey: Operation Phoenix Force — Newtonian ColorSpaceTime (1704 First Edition Opticks + Enumeratio Linearum Tertii Ordinis + Tractatus de Quadratura Curvarum) Unified Curriculum Integration",
+  "dual_clock": {
+    "unix": 1798786238.198,
+    "utc_iso": "2027-01-01T06:50:38Z",
+    "local_central": "2027-01-01 00:50:38 CST",
+    "local_hour": 0,
+    "active_celestial_frame": 3,
+    "celestial_partition_key_mode": "FRAME_3_TRUE_ANOMALY",
+    "celestial_partition_key": "ROT_191_LUN_786_ORB_357",
+    "celestial_partition_key_3body": "ROT_112_LUN_798_ORB_357"
+  },
+  "zenitsu_3_0_deep_study": {
+    "verified": true,
+    "elapsed_seconds": 1458.107,
+    "metacognitive_tier": "META_WISDOM"
+  },
+  "sovereign_boot_anchor": {
+    "location": "Baton Rouge, Louisiana",
+    "coordinates_formatted": "30.4515°N, 91.1871°W",
+    "latitude_deg": 30.4515,
+    "longitude_deg": -91.1871,
+    "reserved_boot_xpt": "XPT_X02_Y06",
+    "morton_quad_4": "⢱⣻⠤⣽",
+    "wgs84_rotational_speed_kmh": 1444.642,
+    "hold_tier": "TIER_2_HOARD_HLC_48H_ROTATIONAL_HOLD",
+    "boot_crosspoint_collisions": 0
+  },
+  "master_cit_coordinate": {
+    "crosspoint_id": "XPT_X06_Y05",
+    "meridian": "M07",
+    "epistemic_zone": "Z3_EQUATORIAL",
+    "hemisphere": "NE",
+    "cit_braille_16": "⡫⠷⡌⢾⡯⠃⠧⠧⠧⠸⣙⠏⢏⣝⠨⡲",
+    "tactile_braille_4": "⠉⠫⠫⠫",
+    "cit_taxonomy_uri": "CIT://NE/Z3_EQUATORIAL/M07/XPT_X06_Y05/QUAD_⠃⠧⠧⠧/XY_2218_2252",
+    "codex_hex": "0x6F",
+    "celestial_partition_key": "ROT_191_LUN_786_ORB_357"
+  },
+  "phoenix_force_flight_batch": {
+    "batch_id": "HANDOFF_PHOENIX_FORCE_FLIGHT_OPTICKS_1704_1798786238_001",
+    "swds_phase": "PHOENIX_FORCE_FLIGHT_OPTICKS_1704",
+    "batch_sha256": "abd14595385bf313b6b8c24a",
+    "two_man_hmac_envelope": "CHESHIRE_CAT_ACK::abd14595385bf313b6b8c24a::PHOENIX_FORCE_FLIGHT_AUTH",
+    "five_step_passes": [
+      "LABEL",
+      "MODIFY",
+      "TRACK",
+      "ORGANIZE",
+      "BLUEPRINT"
+    ],
+    "defined_node_count": 5
+  },
+  "source_treatise_profile": {
+    "source_relpath": "orchestration/BranchNewtonsOpticksTreatise.md",
+    "size_bytes": 398106,
+    "line_count": 2414,
+    "sha256": "507ec17867e465d664be5bdb4c1e2980cef982e03b7804b933142529b9c8c15d",
+    "mtcw_markers_verified": 10,
+    "active_units_count": 5,
+    "tetris_chunks_count": 19,
+    "superseded_z1_records_count": 6,
+    "unexpected_null_pct": 0.0,
+    "financial_firewall_clean": true
+  },
+  "newton_1704_and_frame3_benchmarks": {
+    "all_benchmarks_verified": true,
+    "baton_rouge_v_rot_kmh": 1444.642,
+    "baton_rouge_morton_hex": "0xB1FB24FD",
+    "baton_rouge_quad_4": "⢱⣻⠤⣽",
+    "full_chromatic_to_spherical_exact": 8445.75,
+    "core_chromatic_to_spherical_exact": 1858.06,
+    "primary_rainbow_red_deg": 42.0297,
+    "secondary_rainbow_red_deg": 50.9781,
+    "thick_mirror_34386_fits_inches": 0.249997,
+    "grazing_106_mean_swelling_90deg": 122.891,
+    "cauchy_5fold_moment_error": 4.440892098500626e-15,
+    "stage5_inverse_kepler_error_sec": 0.0
+  },
+  "five_laws_of_meta_wisdom": [
+    {
+      "law_id": "LAW_MW_01",
+      "name": "The Collimation-Before-Verification Law",
+      "newtonian_origin": "Opticks Book I Part I Prop. IV Exper. 11 (72:1 Lens-Slit Collimation)",
+      "integra_mechanism": "8,000-12,500 token (134.9-145.0 MPa) Tetris slicing prior to 4-Pass W_Q & P-SSR"
+    },
+    {
+      "law_id": "LAW_MW_02",
+      "name": "The Non-Averaging Purple Quarantine Law",
+      "newtonian_origin": "Opticks Book I Part II Prop. VI (Purple Chord OD) vs. Exper. 15 (Mouse-Dun Powder Mud)",
+      "integra_mechanism": "Antipodal Silo Quarantine (West M01-M06 vs. East M07-M12) -> Equatorial Chord-OD RRF"
+    },
+    {
+      "law_id": "LAW_MW_03",
+      "name": "The Quotient-Fiber Anti-Compression Law",
+      "newtonian_origin": "Enumeratio Sec. XXIX (Genesis Curvarum per Umbras: 78 Cubics -> 5 Divergent Parabolas)",
+      "integra_mechanism": "16-Cell CIT Braille + 4D Where + 56b SimHash + 64D MRL quotient with lossless zlib/disk fiber"
+    },
+    {
+      "law_id": "LAW_MW_04",
+      "name": "The Multi-Observable Confounder & Modality Law",
+      "newtonian_origin": "Opticks Book I Part II Exper. 8 Saccharum Saturni Trap & Part IV Obs. X Mock-Sun Ring",
+      "integra_mechanism": ">=2 orthogonal channels (Delta ln Z >= 5.0) + Crucis formal SSR vs. Mock-Sun prose intersection"
+    },
+    {
+      "law_id": "LAW_MW_05",
+      "name": "The Reverse-Fluxion Atomic Horizon Law",
+      "newtonian_origin": "De Quadratura Prop. XI Cauchy Moments & Scholium Reverse-Differentiation Audit",
+      "integra_mechanism": "HLC <-> Frame 3 Keplerian fluent handoff + 5 Cauchy SWDS moments + VBLANK xv6 WAL commit"
+    }
+  ],
+  "fidge_mattern_vector_clock": {
+    "edges": [
+      "Y789_Left",
+      "Nexus_Right",
+      "Shiva_Layer6",
+      "Pineal_Rodin",
+      "Phoenix_WAL"
+    ],
+    "v_input": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v_exit": [
+      15,
+      14,
+      11,
+      7,
+      8
+    ],
+    "hlc_t1_final": 18,
+    "causal_dominance_verified": true
+  },
+  "active_opticks_units": [
+    {
+      "unit_id": "OPTICKS_UNIT_C1",
+      "ccid": "CCID_TRIPLES_OPTICKS_U01_BOOK1_COLLIMATION_CRUCIS",
+      "title": "Newton 1704 Opticks Book I Parts I-II — 72:1 Collimation, Experimentum Crucis, 1:8151 Reflector & Rainbow Caustics",
+      "meridian": "M11",
+      "epistemic_zone": "Z5_NORTH_POLE",
+      "target_xpt": "XPT_X10_Y09",
+      "cit_braille_16": "⡫⠷⡌⢾⡏⡿⡐⡐⡐⠃⠘⢵⢷⠵⣭⢓",
+      "tactile_braille_4": "⡿⡄⡄⡄",
+      "cit_taxonomy_uri": "CIT://NE/Z5_NORTH_POLE/M11/XPT_X10_Y09/QUAD_⡿⡐⡐⡐/XY_3584_3891",
+      "codex_hex": "0x4F",
+      "chunk_count": 6,
+      "max_axial_mpa": 144.0,
+      "triple_count": 16,
+      "inserted": true
+    },
+    {
+      "unit_id": "OPTICKS_UNIT_C2",
+      "ccid": "CCID_TRIPLES_OPTICKS_U02_BOOK2_FITS_NANOMETROLOGY",
+      "title": "Newton 1704 Opticks Book II Parts I-IV — 1/89000 in Air Quantum, 33-Row Scale, 22-Substance Refractometry & 34,386 Fits",
+      "meridian": "M08",
+      "epistemic_zone": "Z5_NORTH_POLE",
+      "target_xpt": "XPT_X07_Y09",
+      "cit_braille_16": "⡫⠷⡌⢾⡏⡷⡐⡐⡐⣢⠒⣕⡩⣌⡝⢓",
+      "tactile_braille_4": "⡯⡄⡄⡄",
+      "cit_taxonomy_uri": "CIT://NE/Z5_NORTH_POLE/M08/XPT_X07_Y09/QUAD_⡷⡐⡐⡐/XY_2560_3891",
+      "codex_hex": "0x4F",
+      "chunk_count": 5,
+      "max_axial_mpa": 143.3,
+      "triple_count": 16,
+      "inserted": true
+    },
+    {
+      "unit_id": "OPTICKS_UNIT_D1",
+      "ccid": "CCID_TRIPLES_OPTICKS_U03_BOOK3_CHIASM_SENSORIUM",
+      "title": "Newton 1704 Opticks Book III, Queries 1-16 & Sensorium Psychophysics — Inflexion, 16-Tooth Comb, Purple Chord OD & Optic Chiasm",
+      "meridian": "M12",
+      "epistemic_zone": "Z4_N_TEMPERATE",
+      "target_xpt": "XPT_X11_Y08",
+      "cit_braille_16": "⡫⠷⡌⢾⡯⣯⣉⣉⣉⡪⣸⣶⣇⢿⠿⠫",
+      "tactile_braille_4": "⣻⣑⣑⣑",
+      "cit_taxonomy_uri": "CIT://NE/Z4_N_TEMPERATE/M12/XPT_X11_Y08/QUAD_⣯⣉⣉⣉/XY_3925_3481",
+      "codex_hex": "0x6F",
+      "chunk_count": 3,
+      "max_axial_mpa": 135.6,
+      "triple_count": 16,
+      "inserted": true
+    },
+    {
+      "unit_id": "OPTICKS_UNIT_C3",
+      "ccid": "CCID_TRIPLES_OPTICKS_U04_ENUMERATIO_DE_QUADRATURA",
+      "title": "Newton 1704 Enumeratio Linearum Tertii Ordinis & Tractatus de Quadratura Curvarum — 78->5 Umbra Quotient, Fluxions & Cauchy Moments",
+      "meridian": "M07",
+      "epistemic_zone": "Z5_NORTH_POLE",
+      "target_xpt": "XPT_X06_Y09",
+      "cit_braille_16": "⡫⠷⡌⢾⡏⡗⡲⡲⡲⠣⣜⡞⠩⢴⡎⠕",
+      "tactile_braille_4": "⡏⡬⡬⡬",
+      "cit_taxonomy_uri": "CIT://NE/Z5_NORTH_POLE/M07/XPT_X06_Y09/QUAD_⡗⡲⡲⡲/XY_2218_3891",
+      "codex_hex": "0x4F",
+      "chunk_count": 5,
+      "max_axial_mpa": 143.6,
+      "triple_count": 16,
+      "inserted": true
+    },
+    {
+      "unit_id": "OPTICKS_UPG_CYBERNETICS_U22",
+      "ccid": "CCID_TRIPLES_OPTICKS_U05_V822_CYBERNETIC_UPGRADES",
+      "title": "Integra O/S v8.2.2 ColorSpaceTime Functional Cybernetic Upgrades (UPG_V822_01..06, HYP_FALS_01..06, LAW_MW_01..05 & Omega_CST)",
+      "meridian": "M04",
+      "epistemic_zone": "Z4_N_TEMPERATE",
+      "target_xpt": "XPT_X03_Y08",
+      "cit_braille_16": "⡫⠷⡌⢾⡟⡍⡣⡣⡣⡀⠽⢙⠽⣴⢣⡵",
+      "tactile_braille_4": "⡓⡩⡩⡩",
+      "cit_taxonomy_uri": "CIT://NW/Z4_N_TEMPERATE/M04/XPT_X03_Y08/QUAD_⡍⡣⡣⡣/XY_1194_3481",
+      "codex_hex": "0x5F",
+      "chunk_count": 1,
+      "max_axial_mpa": 136.0,
+      "triple_count": 16,
+      "inserted": true
+    }
+  ],
+  "tetris_19_chunks_manifest": [
+    {
+      "chunk_id": "OPT_C1_P01",
+      "unit_id": "OPTICKS_UNIT_C1",
+      "pdf_pages": "1-31",
+      "reg_span": "Front + Reg. A [1]-17",
+      "est_tokens": 11200,
+      "axial_mpa": 141.9,
+      "xpt": "XPT_X10_Y09"
+    },
+    {
+      "chunk_id": "OPT_C1_P02",
+      "unit_id": "OPTICKS_UNIT_C1",
+      "pdf_pages": "32-58",
+      "reg_span": "Reg. A 18-44",
+      "est_tokens": 12100,
+      "axial_mpa": 144.0,
+      "xpt": "XPT_X10_Y09"
+    },
+    {
+      "chunk_id": "OPT_C1_P03",
+      "unit_id": "OPTICKS_UNIT_C1",
+      "pdf_pages": "59-82",
+      "reg_span": "Reg. A 45-68",
+      "est_tokens": 11600,
+      "axial_mpa": 142.8,
+      "xpt": "XPT_X10_Y09"
+    },
+    {
+      "chunk_id": "OPT_C1_P04",
+      "unit_id": "OPTICKS_UNIT_C1",
+      "pdf_pages": "83-98,109-124",
+      "reg_span": "Reg. A 69-80 + Plates I-V",
+      "est_tokens": 10400,
+      "axial_mpa": 140.0,
+      "xpt": "XPT_X10_Y09"
+    },
+    {
+      "chunk_id": "OPT_C1_P05",
+      "unit_id": "OPTICKS_UNIT_C1",
+      "pdf_pages": "99-108,125-154",
+      "reg_span": "Reg. A [81]-120",
+      "est_tokens": 12000,
+      "axial_mpa": 143.8,
+      "xpt": "XPT_X10_Y09"
+    },
+    {
+      "chunk_id": "OPT_C1_P06",
+      "unit_id": "OPTICKS_UNIT_C1",
+      "pdf_pages": "155-194",
+      "reg_span": "Reg. A 121-144 + Plates I-IV",
+      "est_tokens": 11400,
+      "axial_mpa": 142.4,
+      "xpt": "XPT_X10_Y09"
+    },
+    {
+      "chunk_id": "OPT_C2_P01",
+      "unit_id": "OPTICKS_UNIT_C2",
+      "pdf_pages": "195-216",
+      "reg_span": "Reg. B [1]-22",
+      "est_tokens": 10900,
+      "axial_mpa": 141.2,
+      "xpt": "XPT_X07_Y09"
+    },
+    {
+      "chunk_id": "OPT_C2_P02",
+      "unit_id": "OPTICKS_UNIT_C2",
+      "pdf_pages": "217-250",
+      "reg_span": "Reg. B 23-48 + Plates I-II",
+      "est_tokens": 11500,
+      "axial_mpa": 142.6,
+      "xpt": "XPT_X07_Y09"
+    },
+    {
+      "chunk_id": "OPT_C2_P03",
+      "unit_id": "OPTICKS_UNIT_C2",
+      "pdf_pages": "251-274",
+      "reg_span": "Reg. B [49]-72",
+      "est_tokens": 11300,
+      "axial_mpa": 142.1,
+      "xpt": "XPT_X07_Y09"
+    },
+    {
+      "chunk_id": "OPT_C2_P04",
+      "unit_id": "OPTICKS_UNIT_C2",
+      "pdf_pages": "275-288",
+      "reg_span": "Reg. B 73-86",
+      "est_tokens": 9800,
+      "axial_mpa": 138.5,
+      "xpt": "XPT_X07_Y09"
+    },
+    {
+      "chunk_id": "OPT_C2_P05",
+      "unit_id": "OPTICKS_UNIT_C2",
+      "pdf_pages": "289-314",
+      "reg_span": "Reg. B [87]-112",
+      "est_tokens": 11800,
+      "axial_mpa": 143.3,
+      "xpt": "XPT_X07_Y09"
+    },
+    {
+      "chunk_id": "OPT_D1_P01",
+      "unit_id": "OPTICKS_UNIT_D1",
+      "pdf_pages": "315-326",
+      "reg_span": "Reg. B [113]-124",
+      "est_tokens": 8600,
+      "axial_mpa": 135.6,
+      "xpt": "XPT_X11_Y08"
+    },
+    {
+      "chunk_id": "OPT_D1_P02",
+      "unit_id": "OPTICKS_UNIT_D1",
+      "pdf_pages": "327-334",
+      "reg_span": "Reg. B 125-132",
+      "est_tokens": 8400,
+      "axial_mpa": 135.2,
+      "xpt": "XPT_X11_Y08"
+    },
+    {
+      "chunk_id": "OPT_D1_P03",
+      "unit_id": "OPTICKS_UNIT_D1",
+      "pdf_pages": "335-344",
+      "reg_span": "Reg. B 133-137 + Plate I",
+      "est_tokens": 8500,
+      "axial_mpa": 135.4,
+      "xpt": "XPT_X11_Y08"
+    },
+    {
+      "chunk_id": "OPT_C3_P01",
+      "unit_id": "OPTICKS_UNIT_C3",
+      "pdf_pages": "345-362",
+      "reg_span": "Reg. B [138]-154",
+      "est_tokens": 11100,
+      "axial_mpa": 141.6,
+      "xpt": "XPT_X06_Y09"
+    },
+    {
+      "chunk_id": "OPT_C3_P02",
+      "unit_id": "OPTICKS_UNIT_C3",
+      "pdf_pages": "363-394",
+      "reg_span": "Reg. B 155-162 + Tab. I-VI",
+      "est_tokens": 10800,
+      "axial_mpa": 140.9,
+      "xpt": "XPT_X06_Y09"
+    },
+    {
+      "chunk_id": "OPT_C3_P03",
+      "unit_id": "OPTICKS_UNIT_C3",
+      "pdf_pages": "395-415",
+      "reg_span": "Reg. B [163]-183",
+      "est_tokens": 11700,
+      "axial_mpa": 143.1,
+      "xpt": "XPT_X06_Y09"
+    },
+    {
+      "chunk_id": "OPT_C3_P04",
+      "unit_id": "OPTICKS_UNIT_C3",
+      "pdf_pages": "416-436",
+      "reg_span": "Reg. B 184-204",
+      "est_tokens": 11900,
+      "axial_mpa": 143.6,
+      "xpt": "XPT_X06_Y09"
+    },
+    {
+      "chunk_id": "OPT_C3_P05",
+      "unit_id": "OPTICKS_UNIT_C3",
+      "pdf_pages": "437-458",
+      "reg_span": "Reg. B 205-211 + Errata + Tab. I",
+      "est_tokens": 10600,
+      "axial_mpa": 140.4,
+      "xpt": "XPT_X06_Y09"
+    }
+  ],
+  "rodin_neural_network_intersections": {
+    "rodin_pineal_mode": "CORE_MONOLITHIC_ZERO_SWARMS",
+    "shiva_layer6_disambiguated": true,
+    "active_registered_nodes": 15,
+    "z1_excluded_nodes": 6,
+    "synaptic_edges_count": 12,
+    "synaptic_edges": [
+      {
+        "node_a": "OPTICKS_UNIT_C1",
+        "node_b": "ANC_00_STRATEGIC_TETRIS",
+        "crosspoint_a": "XPT_X10_Y09",
+        "crosspoint_b": "XPT_X01_Y08",
+        "meridian_bridge": "M11<->M02",
+        "conductance_weight": 0.96,
+        "bridge_theorem": "72:1 Lens-Slit Collimation & Single-Surface Reflector <-> 145 MPa Tetris Packing & Depth-5 FPGA Mux"
+      },
+      {
+        "node_a": "OPTICKS_UNIT_C1",
+        "node_b": "ANC_06_VISUAL_NEUROBIOLOGY",
+        "crosspoint_a": "XPT_X10_Y09",
+        "crosspoint_b": "XPT_X08_Y07",
+        "meridian_bridge": "M11<->M09",
+        "conductance_weight": 0.94,
+        "bridge_theorem": "Book I Ax. VII Ocular Retinal Optics & 1/250 Yellow-Orange Core <-> Eagle/Hawk Dual-Foveae & Shiva Biological Lenses"
+      },
+      {
+        "node_a": "OPTICKS_UNIT_C2",
+        "node_b": "ANC_08_SPHERICAL_GEOMETRY",
+        "crosspoint_a": "XPT_X07_Y09",
+        "crosspoint_b": "XPT_X09_Y08",
+        "meridian_bridge": "M08<->M10",
+        "conductance_weight": 0.95,
+        "bridge_theorem": "Book II Sphere-on-Plane D^2 Odd/Even Fit Rings & 2D Nomogram <-> S2/S3 Spherical Harmonics & Kohonen SOM"
+      },
+      {
+        "node_a": "OPTICKS_UNIT_C2",
+        "node_b": "ANC_04_NAVIGATION_3BODY",
+        "crosspoint_a": "XPT_X07_Y09",
+        "crosspoint_b": "XPT_X02_Y08",
+        "meridian_bridge": "M08<->M03",
+        "conductance_weight": 0.93,
+        "bridge_theorem": "Prop. X Stratified Atmospheric Path-Integral Refraction & Prop. XI Romer Timing <-> WGS-84 & 3-Body Ephemeris"
+      },
+      {
+        "node_a": "OPTICKS_UNIT_D1",
+        "node_b": "ANC_05_THALAMUS_PURPLE",
+        "crosspoint_a": "XPT_X11_Y08",
+        "crosspoint_b": "XPT_X04_Y08",
+        "meridian_bridge": "M12<->M05",
+        "conductance_weight": 0.98,
+        "bridge_theorem": "Exper. 10 Spinning 16-Tooth Comb & Prop. VI Purple Chord OD <-> 20-45 Hz Cheshire Thalamus & Opponent-Process Purple"
+      },
+      {
+        "node_a": "OPTICKS_UNIT_D1",
+        "node_b": "ANC_09_CYBERNETICS_CONNECTOME",
+        "crosspoint_a": "XPT_X11_Y08",
+        "crosspoint_b": "XPT_X06_Y05",
+        "meridian_bridge": "M12<->M07",
+        "conductance_weight": 0.97,
+        "bridge_theorem": "Query 15 Optic Chiasm Partial Decussation & Sensorium Window <-> Satterthwaite S-A Tracts & Buzsaki Reader-Centric Time"
+      },
+      {
+        "node_a": "OPTICKS_UNIT_C3",
+        "node_b": "ANC_07_EPISTEMOLOGY_LOGIC",
+        "crosspoint_a": "XPT_X06_Y09",
+        "crosspoint_b": "XPT_X06_Y08",
+        "meridian_bridge": "M07<->M07",
+        "conductance_weight": 0.95,
+        "bridge_theorem": "De Quadratura Prime/Ultimate Limit Rigor & Square-Free Sieve <-> Y789 Formal Analytical Deductive Epistemology"
+      },
+      {
+        "node_a": "OPTICKS_UNIT_C3",
+        "node_b": "ANC_08_SPHERICAL_GEOMETRY",
+        "crosspoint_a": "XPT_X06_Y09",
+        "crosspoint_b": "XPT_X09_Y08",
+        "meridian_bridge": "M07<->M10",
+        "conductance_weight": 0.94,
+        "bridge_theorem": "Enumeratio Sec. XXIX 78->5 Projective Shadow Quotient <-> Matryoshka 768D->64D->56b Hyperspherical Projection"
+      },
+      {
+        "node_a": "OPTICKS_UNIT_C3",
+        "node_b": "ANC_09_CYBERNETICS_CONNECTOME",
+        "crosspoint_a": "XPT_X06_Y09",
+        "crosspoint_b": "XPT_X06_Y05",
+        "meridian_bridge": "M07<->M07",
+        "conductance_weight": 0.96,
+        "bridge_theorem": "De Quadratura Prop. XI Cauchy Moments & Reverse-Fluxion Audit <-> SWDS Moment Compaction & MIT xv6 Two-Phase WAL"
+      },
+      {
+        "node_a": "OPTICKS_UPG_CYBERNETICS_U22",
+        "node_b": "ANC_10_CANON_SUN_BREATHING",
+        "crosspoint_a": "XPT_X03_Y08",
+        "crosspoint_b": "XPT_X07_Y04",
+        "meridian_bridge": "M04<->M08",
+        "conductance_weight": 0.97,
+        "bridge_theorem": "Omega_CST 13th/14th Form Operator & 2-Man Jean Grey VBLANK Gate <-> Sun Breathing Loop Closure & Phoenix Force Canon"
+      },
+      {
+        "node_a": "OPTICKS_UPG_CYBERNETICS_U22",
+        "node_b": "ANC_03_MASTER_BLUEPRINT",
+        "crosspoint_a": "XPT_X03_Y08",
+        "crosspoint_b": "XPT_X05_Y09",
+        "meridian_bridge": "M04<->M06",
+        "conductance_weight": 0.96,
+        "bridge_theorem": "UPG_V822_01..06 & LAW_MW_01..05 Second-Order Cybernetics <-> Living Base Blueprint Map & Three Laws Safety Envelope"
+      },
+      {
+        "node_a": "OPTICKS_UNIT_D1",
+        "node_b": "ANC_01_HISTORICAL_LINEAGE",
+        "crosspoint_a": "XPT_X11_Y08",
+        "crosspoint_b": "XPT_X05_Y08",
+        "meridian_bridge": "M12<->M06",
+        "conductance_weight": 0.92,
+        "bridge_theorem": "1664-1704 Anti-Chronological TTP Folding & Rogue X Dual-Lineage Interferometry <-> V1-V8.2.2 Historical Reconciliation"
+      }
+    ],
+    "intersection_probe_results": [
+      {
+        "query": "Opticks 72:1 lens slit aperture collimation and 145 MPa Tetris FPGA Vblank context packing",
+        "funnel_counts": {
+          "stage1_4d_active": 15,
+          "stage2_56bit_hamming": 15,
+          "stage3_64d_mrl": 11,
+          "stage4_768d_reranked": 11
+        },
+        "top_ranked": [
+          {
+            "node_id": "ANC_00_STRATEGIC_TETRIS",
+            "rrf_score": 0.02839344,
+            "crosspoint_id": "XPT_X01_Y08",
+            "meridian": "M02",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡥⡁⡁⡁⡽⣋⠡⢥⣭⠧⠰"
+          },
+          {
+            "node_id": "ANC_10_CANON_SUN_BREATHING",
+            "rrf_score": 0.02774901,
+            "crosspoint_id": "XPT_X07_Y04",
+            "meridian": "M08",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡶⡐⡐⡐⢻⡈⢐⠷⣓⢱⢵"
+          },
+          {
+            "node_id": "ANC_05_THALAMUS_PURPLE",
+            "rrf_score": 0.02731089,
+            "crosspoint_id": "XPT_X04_Y08",
+            "meridian": "M05",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡭⡁⡁⡁⣶⠢⣾⠅⠌⢺⠥"
+          },
+          {
+            "node_id": "ANC_09_CYBERNETICS_CONNECTOME",
+            "rrf_score": 0.02727519,
+            "crosspoint_id": "XPT_X06_Y05",
+            "meridian": "M07",
+            "cit_braille_16": "⡫⠷⡌⢾⡯⠃⠧⠧⠧⠴⣅⠗⢕⢑⣽⡑"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_C1",
+            "rrf_score": 0.02726807,
+            "crosspoint_id": "XPT_X10_Y09",
+            "meridian": "M11",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡿⡐⡐⡐⠚⡼⠓⢝⣰⢍⢛"
+          }
+        ],
+        "active_synaptic_intersections": [
+          {
+            "node_a": "OPTICKS_UNIT_C1",
+            "node_b": "ANC_00_STRATEGIC_TETRIS",
+            "crosspoint_a": "XPT_X10_Y09",
+            "crosspoint_b": "XPT_X01_Y08",
+            "meridian_bridge": "M11<->M02",
+            "conductance_weight": 0.96,
+            "bridge_theorem": "72:1 Lens-Slit Collimation & Single-Surface Reflector <-> 145 MPa Tetris Packing & Depth-5 FPGA Mux"
+          }
+        ],
+        "parallel_thinking": {
+          "left_y789_analytical_anchor": "ANC_00_STRATEGIC_TETRIS",
+          "right_nexus_synthetic_anchor": "ANC_00_STRATEGIC_TETRIS",
+          "purple_chord_od_winner": "ANC_00_STRATEGIC_TETRIS",
+          "meridians_spanned": [
+            "M02",
+            "M05",
+            "M07",
+            "M08",
+            "M11"
+          ],
+          "parallel_thinking_engaged": true
+        },
+        "metacognition": {
+          "tier_1_knowledge": "Isolated 5 quotient-fiber nodes across ['M02', 'M05', 'M07', 'M08', 'M11'] (0 Cold-Vault Z1 leaks).",
+          "tier_2_understanding": "Traversed 1 synaptic intersection(s) uniting ANC_00_STRATEGIC_TETRIS and ANC_00_STRATEGIC_TETRIS.",
+          "tier_3_wisdom": "Pruned sub-unity Psyche & Z1 0xCF traps; fused antipodal silos via non-averaging Chord-OD RRF.",
+          "tier_4_meta_wisdom": "Governed by LAW_MW_01..05 (Collimation, Quarantine, Quotient-Fiber, Multi-Observable, VBLANK WAL).",
+          "ceiling_reached": "META_WISDOM"
+        },
+        "router_v2_outcome": "INDIRECT_CONNECTION",
+        "ssr_confidence": 0.8966
+      },
+      {
+        "query": "Spinning 16-tooth Comb Sensorium persistence, 20-45 Hz Cheshire Thalamus, and Barycentric Purple Chord OD",
+        "funnel_counts": {
+          "stage1_4d_active": 15,
+          "stage2_56bit_hamming": 15,
+          "stage3_64d_mrl": 13,
+          "stage4_768d_reranked": 13
+        },
+        "top_ranked": [
+          {
+            "node_id": "OPTICKS_UNIT_D1",
+            "rrf_score": 0.02826124,
+            "crosspoint_id": "XPT_X11_Y08",
+            "meridian": "M12",
+            "cit_braille_16": "⡫⠷⡌⢾⡯⣯⣉⣉⣉⡠⣔⠽⢛⠿⠹⠍"
+          },
+          {
+            "node_id": "ANC_05_THALAMUS_PURPLE",
+            "rrf_score": 0.02777248,
+            "crosspoint_id": "XPT_X04_Y08",
+            "meridian": "M05",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡭⡁⡁⡁⣶⠢⣾⠅⠌⢺⠥"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_C1",
+            "rrf_score": 0.02775682,
+            "crosspoint_id": "XPT_X10_Y09",
+            "meridian": "M11",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡿⡐⡐⡐⠚⡼⠓⢝⣰⢍⢛"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_C2",
+            "rrf_score": 0.02728945,
+            "crosspoint_id": "XPT_X07_Y09",
+            "meridian": "M08",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡷⡐⡐⡐⣪⠲⡭⣡⣍⣜⣺"
+          },
+          {
+            "node_id": "ANC_09_CYBERNETICS_CONNECTOME",
+            "rrf_score": 0.02693868,
+            "crosspoint_id": "XPT_X06_Y05",
+            "meridian": "M07",
+            "cit_braille_16": "⡫⠷⡌⢾⡯⠃⠧⠧⠧⠴⣅⠗⢕⢑⣽⡑"
+          }
+        ],
+        "active_synaptic_intersections": [
+          {
+            "node_a": "OPTICKS_UNIT_D1",
+            "node_b": "ANC_05_THALAMUS_PURPLE",
+            "crosspoint_a": "XPT_X11_Y08",
+            "crosspoint_b": "XPT_X04_Y08",
+            "meridian_bridge": "M12<->M05",
+            "conductance_weight": 0.98,
+            "bridge_theorem": "Exper. 10 Spinning 16-Tooth Comb & Prop. VI Purple Chord OD <-> 20-45 Hz Cheshire Thalamus & Opponent-Process Purple"
+          },
+          {
+            "node_a": "OPTICKS_UNIT_D1",
+            "node_b": "ANC_09_CYBERNETICS_CONNECTOME",
+            "crosspoint_a": "XPT_X11_Y08",
+            "crosspoint_b": "XPT_X06_Y05",
+            "meridian_bridge": "M12<->M07",
+            "conductance_weight": 0.97,
+            "bridge_theorem": "Query 15 Optic Chiasm Partial Decussation & Sensorium Window <-> Satterthwaite S-A Tracts & Buzsaki Reader-Centric Time"
+          },
+          {
+            "node_a": "OPTICKS_UNIT_D1",
+            "node_b": "ANC_01_HISTORICAL_LINEAGE",
+            "crosspoint_a": "XPT_X11_Y08",
+            "crosspoint_b": "XPT_X05_Y08",
+            "meridian_bridge": "M12<->M06",
+            "conductance_weight": 0.92,
+            "bridge_theorem": "1664-1704 Anti-Chronological TTP Folding & Rogue X Dual-Lineage Interferometry <-> V1-V8.2.2 Historical Reconciliation"
+          }
+        ],
+        "parallel_thinking": {
+          "left_y789_analytical_anchor": "ANC_05_THALAMUS_PURPLE",
+          "right_nexus_synthetic_anchor": "OPTICKS_UNIT_D1",
+          "purple_chord_od_winner": "OPTICKS_UNIT_D1",
+          "meridians_spanned": [
+            "M05",
+            "M07",
+            "M08",
+            "M11",
+            "M12"
+          ],
+          "parallel_thinking_engaged": true
+        },
+        "metacognition": {
+          "tier_1_knowledge": "Isolated 5 quotient-fiber nodes across ['M05', 'M07', 'M08', 'M11', 'M12'] (0 Cold-Vault Z1 leaks).",
+          "tier_2_understanding": "Traversed 3 synaptic intersection(s) uniting ANC_05_THALAMUS_PURPLE and OPTICKS_UNIT_D1.",
+          "tier_3_wisdom": "Pruned sub-unity Psyche & Z1 0xCF traps; fused antipodal silos via non-averaging Chord-OD RRF.",
+          "tier_4_meta_wisdom": "Governed by LAW_MW_01..05 (Collimation, Quarantine, Quotient-Fiber, Multi-Observable, VBLANK WAL).",
+          "ceiling_reached": "META_WISDOM"
+        },
+        "router_v2_outcome": "INDIRECT_CONNECTION",
+        "ssr_confidence": 0.7583
+      },
+      {
+        "query": "Enumeratio Genesis Curvarum per Umbras 5 Divergent Parabolas and S2 spherical Kohonen MRL 64D 768D projection",
+        "funnel_counts": {
+          "stage1_4d_active": 15,
+          "stage2_56bit_hamming": 15,
+          "stage3_64d_mrl": 13,
+          "stage4_768d_reranked": 13
+        },
+        "top_ranked": [
+          {
+            "node_id": "ANC_09_CYBERNETICS_CONNECTOME",
+            "rrf_score": 0.02739919,
+            "crosspoint_id": "XPT_X06_Y05",
+            "meridian": "M07",
+            "cit_braille_16": "⡫⠷⡌⢾⡯⠃⠧⠧⠧⠴⣅⠗⢕⢑⣽⡑"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_C1",
+            "rrf_score": 0.02693868,
+            "crosspoint_id": "XPT_X10_Y09",
+            "meridian": "M11",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡿⡐⡐⡐⠚⡼⠓⢝⣰⢍⢛"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_C2",
+            "rrf_score": 0.026312,
+            "crosspoint_id": "XPT_X07_Y09",
+            "meridian": "M08",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡷⡐⡐⡐⣪⠲⡭⣡⣍⣜⣺"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_D1",
+            "rrf_score": 0.02516544,
+            "crosspoint_id": "XPT_X11_Y08",
+            "meridian": "M12",
+            "cit_braille_16": "⡫⠷⡌⢾⡯⣯⣉⣉⣉⡠⣔⠽⢛⠿⠹⠍"
+          },
+          {
+            "node_id": "ANC_00_STRATEGIC_TETRIS",
+            "rrf_score": 0.02497876,
+            "crosspoint_id": "XPT_X01_Y08",
+            "meridian": "M02",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡥⡁⡁⡁⡽⣋⠡⢥⣭⠧⠰"
+          }
+        ],
+        "active_synaptic_intersections": [
+          {
+            "node_a": "OPTICKS_UNIT_C1",
+            "node_b": "ANC_00_STRATEGIC_TETRIS",
+            "crosspoint_a": "XPT_X10_Y09",
+            "crosspoint_b": "XPT_X01_Y08",
+            "meridian_bridge": "M11<->M02",
+            "conductance_weight": 0.96,
+            "bridge_theorem": "72:1 Lens-Slit Collimation & Single-Surface Reflector <-> 145 MPa Tetris Packing & Depth-5 FPGA Mux"
+          },
+          {
+            "node_a": "OPTICKS_UNIT_D1",
+            "node_b": "ANC_09_CYBERNETICS_CONNECTOME",
+            "crosspoint_a": "XPT_X11_Y08",
+            "crosspoint_b": "XPT_X06_Y05",
+            "meridian_bridge": "M12<->M07",
+            "conductance_weight": 0.97,
+            "bridge_theorem": "Query 15 Optic Chiasm Partial Decussation & Sensorium Window <-> Satterthwaite S-A Tracts & Buzsaki Reader-Centric Time"
+          },
+          {
+            "node_a": "OPTICKS_UNIT_C3",
+            "node_b": "ANC_09_CYBERNETICS_CONNECTOME",
+            "crosspoint_a": "XPT_X06_Y09",
+            "crosspoint_b": "XPT_X06_Y05",
+            "meridian_bridge": "M07<->M07",
+            "conductance_weight": 0.96,
+            "bridge_theorem": "De Quadratura Prop. XI Cauchy Moments & Reverse-Fluxion Audit <-> SWDS Moment Compaction & MIT xv6 Two-Phase WAL"
+          }
+        ],
+        "parallel_thinking": {
+          "left_y789_analytical_anchor": "OPTICKS_UNIT_C3",
+          "right_nexus_synthetic_anchor": "OPTICKS_UNIT_C3",
+          "purple_chord_od_winner": "ANC_09_CYBERNETICS_CONNECTOME",
+          "meridians_spanned": [
+            "M02",
+            "M07",
+            "M08",
+            "M11",
+            "M12"
+          ],
+          "parallel_thinking_engaged": true
+        },
+        "metacognition": {
+          "tier_1_knowledge": "Isolated 5 quotient-fiber nodes across ['M02', 'M07', 'M08', 'M11', 'M12'] (0 Cold-Vault Z1 leaks).",
+          "tier_2_understanding": "Traversed 3 synaptic intersection(s) uniting OPTICKS_UNIT_C3 and OPTICKS_UNIT_C3.",
+          "tier_3_wisdom": "Pruned sub-unity Psyche & Z1 0xCF traps; fused antipodal silos via non-averaging Chord-OD RRF.",
+          "tier_4_meta_wisdom": "Governed by LAW_MW_01..05 (Collimation, Quarantine, Quotient-Fiber, Multi-Observable, VBLANK WAL).",
+          "ceiling_reached": "META_WISDOM"
+        },
+        "router_v2_outcome": "INDIRECT_CONNECTION",
+        "ssr_confidence": 0.7386
+      },
+      {
+        "query": "De Quadratura Prop XI Cauchy moments, reverse-fluxion Scholium verification, and MIT xv6 two-phase WAL",
+        "funnel_counts": {
+          "stage1_4d_active": 15,
+          "stage2_56bit_hamming": 15,
+          "stage3_64d_mrl": 14,
+          "stage4_768d_reranked": 14
+        },
+        "top_ranked": [
+          {
+            "node_id": "ANC_04_NAVIGATION_3BODY",
+            "rrf_score": 0.02675694,
+            "crosspoint_id": "XPT_X02_Y08",
+            "meridian": "M03",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⣥⣉⣉⣉⡃⢵⢿⣟⢃⢢⡊"
+          },
+          {
+            "node_id": "ANC_09_CYBERNETICS_CONNECTOME",
+            "rrf_score": 0.02639344,
+            "crosspoint_id": "XPT_X06_Y05",
+            "meridian": "M07",
+            "cit_braille_16": "⡫⠷⡌⢾⡯⠃⠧⠧⠧⠴⣅⠗⢕⢑⣽⡑"
+          },
+          {
+            "node_id": "ANC_01_HISTORICAL_LINEAGE",
+            "rrf_score": 0.02620226,
+            "crosspoint_id": "XPT_X05_Y08",
+            "meridian": "M06",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⣭⣉⣉⣉⠑⣺⢐⡮⢬⢈⣫"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_C2",
+            "rrf_score": 0.0261097,
+            "crosspoint_id": "XPT_X07_Y09",
+            "meridian": "M08",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡷⡐⡐⡐⣪⠲⡭⣡⣍⣜⣺"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_D1",
+            "rrf_score": 0.02551227,
+            "crosspoint_id": "XPT_X11_Y08",
+            "meridian": "M12",
+            "cit_braille_16": "⡫⠷⡌⢾⡯⣯⣉⣉⣉⡠⣔⠽⢛⠿⠹⠍"
+          }
+        ],
+        "active_synaptic_intersections": [
+          {
+            "node_a": "OPTICKS_UNIT_C2",
+            "node_b": "ANC_04_NAVIGATION_3BODY",
+            "crosspoint_a": "XPT_X07_Y09",
+            "crosspoint_b": "XPT_X02_Y08",
+            "meridian_bridge": "M08<->M03",
+            "conductance_weight": 0.93,
+            "bridge_theorem": "Prop. X Stratified Atmospheric Path-Integral Refraction & Prop. XI Romer Timing <-> WGS-84 & 3-Body Ephemeris"
+          },
+          {
+            "node_a": "OPTICKS_UNIT_D1",
+            "node_b": "ANC_09_CYBERNETICS_CONNECTOME",
+            "crosspoint_a": "XPT_X11_Y08",
+            "crosspoint_b": "XPT_X06_Y05",
+            "meridian_bridge": "M12<->M07",
+            "conductance_weight": 0.97,
+            "bridge_theorem": "Query 15 Optic Chiasm Partial Decussation & Sensorium Window <-> Satterthwaite S-A Tracts & Buzsaki Reader-Centric Time"
+          },
+          {
+            "node_a": "OPTICKS_UNIT_D1",
+            "node_b": "ANC_01_HISTORICAL_LINEAGE",
+            "crosspoint_a": "XPT_X11_Y08",
+            "crosspoint_b": "XPT_X05_Y08",
+            "meridian_bridge": "M12<->M06",
+            "conductance_weight": 0.92,
+            "bridge_theorem": "1664-1704 Anti-Chronological TTP Folding & Rogue X Dual-Lineage Interferometry <-> V1-V8.2.2 Historical Reconciliation"
+          }
+        ],
+        "parallel_thinking": {
+          "left_y789_analytical_anchor": "ANC_09_CYBERNETICS_CONNECTOME",
+          "right_nexus_synthetic_anchor": "ANC_09_CYBERNETICS_CONNECTOME",
+          "purple_chord_od_winner": "ANC_04_NAVIGATION_3BODY",
+          "meridians_spanned": [
+            "M03",
+            "M06",
+            "M07",
+            "M08",
+            "M12"
+          ],
+          "parallel_thinking_engaged": true
+        },
+        "metacognition": {
+          "tier_1_knowledge": "Isolated 5 quotient-fiber nodes across ['M03', 'M06', 'M07', 'M08', 'M12'] (0 Cold-Vault Z1 leaks).",
+          "tier_2_understanding": "Traversed 3 synaptic intersection(s) uniting ANC_09_CYBERNETICS_CONNECTOME and ANC_09_CYBERNETICS_CONNECTOME.",
+          "tier_3_wisdom": "Pruned sub-unity Psyche & Z1 0xCF traps; fused antipodal silos via non-averaging Chord-OD RRF.",
+          "tier_4_meta_wisdom": "Governed by LAW_MW_01..05 (Collimation, Quarantine, Quotient-Fiber, Multi-Observable, VBLANK WAL).",
+          "ceiling_reached": "META_WISDOM"
+        },
+        "router_v2_outcome": "INDIRECT_CONNECTION",
+        "ssr_confidence": 0.7326
+      },
+      {
+        "query": "Optic chiasm Query 15 hemifield decussation, Satterthwaite connectome tracts, and Sovereign DST cross-hemispheric lenses",
+        "funnel_counts": {
+          "stage1_4d_active": 15,
+          "stage2_56bit_hamming": 15,
+          "stage3_64d_mrl": 13,
+          "stage4_768d_reranked": 13
+        },
+        "top_ranked": [
+          {
+            "node_id": "ANC_01_HISTORICAL_LINEAGE",
+            "rrf_score": 0.02685475,
+            "crosspoint_id": "XPT_X05_Y08",
+            "meridian": "M06",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⣭⣉⣉⣉⠑⣺⢐⡮⢬⢈⣫"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_C2",
+            "rrf_score": 0.02661801,
+            "crosspoint_id": "XPT_X07_Y09",
+            "meridian": "M08",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡷⡐⡐⡐⣪⠲⡭⣡⣍⣜⣺"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_D1",
+            "rrf_score": 0.02588903,
+            "crosspoint_id": "XPT_X11_Y08",
+            "meridian": "M12",
+            "cit_braille_16": "⡫⠷⡌⢾⡯⣯⣉⣉⣉⡠⣔⠽⢛⠿⠹⠍"
+          },
+          {
+            "node_id": "OPTICKS_UNIT_C1",
+            "rrf_score": 0.02528945,
+            "crosspoint_id": "XPT_X10_Y09",
+            "meridian": "M11",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡿⡐⡐⡐⠚⡼⠓⢝⣰⢍⢛"
+          },
+          {
+            "node_id": "ANC_00_STRATEGIC_TETRIS",
+            "rrf_score": 0.02520737,
+            "crosspoint_id": "XPT_X01_Y08",
+            "meridian": "M02",
+            "cit_braille_16": "⡫⠷⡌⢾⡏⡥⡁⡁⡁⡽⣋⠡⢥⣭⠧⠰"
+          }
+        ],
+        "active_synaptic_intersections": [
+          {
+            "node_a": "OPTICKS_UNIT_C1",
+            "node_b": "ANC_00_STRATEGIC_TETRIS",
+            "crosspoint_a": "XPT_X10_Y09",
+            "crosspoint_b": "XPT_X01_Y08",
+            "meridian_bridge": "M11<->M02",
+            "conductance_weight": 0.96,
+            "bridge_theorem": "72:1 Lens-Slit Collimation & Single-Surface Reflector <-> 145 MPa Tetris Packing & Depth-5 FPGA Mux"
+          },
+          {
+            "node_a": "OPTICKS_UNIT_D1",
+            "node_b": "ANC_01_HISTORICAL_LINEAGE",
+            "crosspoint_a": "XPT_X11_Y08",
+            "crosspoint_b": "XPT_X05_Y08",
+            "meridian_bridge": "M12<->M06",
+            "conductance_weight": 0.92,
+            "bridge_theorem": "1664-1704 Anti-Chronological TTP Folding & Rogue X Dual-Lineage Interferometry <-> V1-V8.2.2 Historical Reconciliation"
+          }
+        ],
+        "parallel_thinking": {
+          "left_y789_analytical_anchor": "OPTICKS_UPG_CYBERNETICS_U22",
+          "right_nexus_synthetic_anchor": "OPTICKS_UNIT_D1",
+          "purple_chord_od_winner": "ANC_01_HISTORICAL_LINEAGE",
+          "meridians_spanned": [
+            "M02",
+            "M06",
+            "M08",
+            "M11",
+            "M12"
+          ],
+          "parallel_thinking_engaged": true
+        },
+        "metacognition": {
+          "tier_1_knowledge": "Isolated 5 quotient-fiber nodes across ['M02', 'M06', 'M08', 'M11', 'M12'] (0 Cold-Vault Z1 leaks).",
+          "tier_2_understanding": "Traversed 2 synaptic intersection(s) uniting OPTICKS_UPG_CYBERNETICS_U22 and OPTICKS_UNIT_D1.",
+          "tier_3_wisdom": "Pruned sub-unity Psyche & Z1 0xCF traps; fused antipodal silos via non-averaging Chord-OD RRF.",
+          "tier_4_meta_wisdom": "Governed by LAW_MW_01..05 (Collimation, Quarantine, Quotient-Fiber, Multi-Observable, VBLANK WAL).",
+          "ceiling_reached": "META_WISDOM"
+        },
+        "router_v2_outcome": "INDIRECT_CONNECTION",
+        "ssr_confidence": 0.7278
+      }
+    ]
+  },
+  "hoard_external_z1_superseded_false_invalid_routing": {
+    "total_shunted_records": 6,
+    "all_in_z1_south_pole_y16_lt_8558": true,
+    "all_evicted_from_hot_ram": true,
+    "records": [
+      {
+        "ccid": "CCID_Z1_KINTSUGI_OPTICKS_FALSE_EMPIRICAL_TRAPS",
+        "record_id": "Z1_OPTICKS_FALSE_TRAP_01",
+        "disposition_category": "FALSE_EMPIRICAL_TRAP",
+        "crosspoint_id": "XPT_X07_Y00",
+        "y16": 3276,
+        "latitudinal_zone": "Z1_SOUTH_POLE",
+        "meridian": "M08",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⠢⠅⠅⠅⠠⡠⢇⣗⠜⢉⣽",
+        "cit_taxonomy_uri": "CIT://SE/Z1_SOUTH_POLE/M08/XPT_X07_Y00/QUAD_⠢⠅⠅⠅/XY_2560_0204",
+        "codex_hex": "0xCF",
+        "wal_gate": {
+          "committed": true,
+          "psi_hoard_verified": true,
+          "immutable_safety_guard": true,
+          "reason": "REVERSE_FLUXION_AND_2MAN_HMAC_VERIFIED"
+        },
+        "cold_vault_shunt": {
+          "status": "COLD_VAULT_SHUNTED",
+          "ccid": "CCID_Z1_KINTSUGI_OPTICKS_FALSE_EMPIRICAL_TRAPS",
+          "latitudinal_zone": "Z1_SOUTH_POLE",
+          "cold_file": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\cold_vault_z1\\CCID_Z1_KINTSUGI_OPTICKS_FALSE_EMPIRICAL_TRAPS.json"
+        },
+        "in_hot_ram_after_shunt": false,
+        "shard_committed": true
+      },
+      {
+        "ccid": "CCID_Z1_KINTSUGI_OPTICKS_INVALID_CLASSICAL_ASSUMPTIONS",
+        "record_id": "Z1_OPTICKS_INVALID_ASSUMPTION_02",
+        "disposition_category": "INVALID_HISTORICAL_ASSUMPTION",
+        "crosspoint_id": "XPT_X07_Y00",
+        "y16": 3276,
+        "latitudinal_zone": "Z1_SOUTH_POLE",
+        "meridian": "M08",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⠢⠅⠅⠅⠬⣕⠻⡪⠷⠙⠃",
+        "cit_taxonomy_uri": "CIT://SE/Z1_SOUTH_POLE/M08/XPT_X07_Y00/QUAD_⠢⠅⠅⠅/XY_2560_0204",
+        "codex_hex": "0xCF",
+        "wal_gate": {
+          "committed": true,
+          "psi_hoard_verified": true,
+          "immutable_safety_guard": true,
+          "reason": "REVERSE_FLUXION_AND_2MAN_HMAC_VERIFIED"
+        },
+        "cold_vault_shunt": {
+          "status": "COLD_VAULT_SHUNTED",
+          "ccid": "CCID_Z1_KINTSUGI_OPTICKS_INVALID_CLASSICAL_ASSUMPTIONS",
+          "latitudinal_zone": "Z1_SOUTH_POLE",
+          "cold_file": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\cold_vault_z1\\CCID_Z1_KINTSUGI_OPTICKS_INVALID_CLASSICAL_ASSUMPTIONS.json"
+        },
+        "in_hot_ram_after_shunt": false,
+        "shard_committed": true
+      },
+      {
+        "ccid": "CCID_Z1_KINTSUGI_OPTICKS_1704_ERRATA_AND_OMISSIONS",
+        "record_id": "Z1_OPTICKS_ERRATA_03",
+        "disposition_category": "INVALID_METADATA_OR_ERRATA",
+        "crosspoint_id": "XPT_X07_Y00",
+        "y16": 3276,
+        "latitudinal_zone": "Z1_SOUTH_POLE",
+        "meridian": "M08",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⠢⠅⠅⠅⠮⡅⡞⣿⠫⣼⠶",
+        "cit_taxonomy_uri": "CIT://SE/Z1_SOUTH_POLE/M08/XPT_X07_Y00/QUAD_⠢⠅⠅⠅/XY_2560_0204",
+        "codex_hex": "0xCF",
+        "wal_gate": {
+          "committed": true,
+          "psi_hoard_verified": true,
+          "immutable_safety_guard": true,
+          "reason": "REVERSE_FLUXION_AND_2MAN_HMAC_VERIFIED"
+        },
+        "cold_vault_shunt": {
+          "status": "COLD_VAULT_SHUNTED",
+          "ccid": "CCID_Z1_KINTSUGI_OPTICKS_1704_ERRATA_AND_OMISSIONS",
+          "latitudinal_zone": "Z1_SOUTH_POLE",
+          "cold_file": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\cold_vault_z1\\CCID_Z1_KINTSUGI_OPTICKS_1704_ERRATA_AND_OMISSIONS.json"
+        },
+        "in_hot_ram_after_shunt": false,
+        "shard_committed": true
+      },
+      {
+        "ccid": "CCID_Z1_KINTSUGI_OPTICKS_PRUNED_SUB_UNITY_CRA",
+        "record_id": "Z1_OPTICKS_PRUNED_CRA_04",
+        "disposition_category": "PRUNED_UNUSED_SUB_UNITY_CRA",
+        "crosspoint_id": "XPT_X07_Y00",
+        "y16": 3276,
+        "latitudinal_zone": "Z1_SOUTH_POLE",
+        "meridian": "M08",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⠢⠅⠅⠅⠩⠹⢺⢈⠼⠄⣜",
+        "cit_taxonomy_uri": "CIT://SE/Z1_SOUTH_POLE/M08/XPT_X07_Y00/QUAD_⠢⠅⠅⠅/XY_2560_0204",
+        "codex_hex": "0xCF",
+        "wal_gate": {
+          "committed": true,
+          "psi_hoard_verified": true,
+          "immutable_safety_guard": true,
+          "reason": "REVERSE_FLUXION_AND_2MAN_HMAC_VERIFIED"
+        },
+        "cold_vault_shunt": {
+          "status": "COLD_VAULT_SHUNTED",
+          "ccid": "CCID_Z1_KINTSUGI_OPTICKS_PRUNED_SUB_UNITY_CRA",
+          "latitudinal_zone": "Z1_SOUTH_POLE",
+          "cold_file": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\cold_vault_z1\\CCID_Z1_KINTSUGI_OPTICKS_PRUNED_SUB_UNITY_CRA.json"
+        },
+        "in_hot_ram_after_shunt": false,
+        "shard_committed": true
+      },
+      {
+        "ccid": "CCID_Z1_SUPERSEDED_OPTICKS_PRE_V822_BLUEPRINT_STRATA",
+        "record_id": "Z1_OPTICKS_SUPERSEDED_BLUEPRINT_05",
+        "disposition_category": "SUPERSEDED_BLUEPRINT_STRATUM",
+        "crosspoint_id": "XPT_X11_Y00",
+        "y16": 3276,
+        "latitudinal_zone": "Z1_SOUTH_POLE",
+        "meridian": "M12",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⢪⢍⢍⢍⣵⣥⣥⣔⡇⡭⡹",
+        "cit_taxonomy_uri": "CIT://SE/Z1_SOUTH_POLE/M12/XPT_X11_Y00/QUAD_⢪⢍⢍⢍/XY_3925_0204",
+        "codex_hex": "0xCF",
+        "wal_gate": {
+          "committed": true,
+          "psi_hoard_verified": true,
+          "immutable_safety_guard": true,
+          "reason": "REVERSE_FLUXION_AND_2MAN_HMAC_VERIFIED"
+        },
+        "cold_vault_shunt": {
+          "status": "COLD_VAULT_SHUNTED",
+          "ccid": "CCID_Z1_SUPERSEDED_OPTICKS_PRE_V822_BLUEPRINT_STRATA",
+          "latitudinal_zone": "Z1_SOUTH_POLE",
+          "cold_file": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\cold_vault_z1\\CCID_Z1_SUPERSEDED_OPTICKS_PRE_V822_BLUEPRINT_STRATA.json"
+        },
+        "in_hot_ram_after_shunt": false,
+        "shard_committed": true
+      },
+      {
+        "ccid": "CCID_Z1_SUPERSEDED_OPTICKS_WEB_SERIALIZATION_AND_EPOCHS",
+        "record_id": "Z1_OPTICKS_SUPERSEDED_EPOCHS_06",
+        "disposition_category": "SUPERSEDED_BLUEPRINT_STRATUM",
+        "crosspoint_id": "XPT_X11_Y00",
+        "y16": 3276,
+        "latitudinal_zone": "Z1_SOUTH_POLE",
+        "meridian": "M12",
+        "cit_braille_16": "⡫⠷⡌⢾⣏⢪⢍⢍⢍⡢⢶⠝⣎⣰⠣⠡",
+        "cit_taxonomy_uri": "CIT://SE/Z1_SOUTH_POLE/M12/XPT_X11_Y00/QUAD_⢪⢍⢍⢍/XY_3925_0204",
+        "codex_hex": "0xCF",
+        "wal_gate": {
+          "committed": true,
+          "psi_hoard_verified": true,
+          "immutable_safety_guard": true,
+          "reason": "REVERSE_FLUXION_AND_2MAN_HMAC_VERIFIED"
+        },
+        "cold_vault_shunt": {
+          "status": "COLD_VAULT_SHUNTED",
+          "ccid": "CCID_Z1_SUPERSEDED_OPTICKS_WEB_SERIALIZATION_AND_EPOCHS",
+          "latitudinal_zone": "Z1_SOUTH_POLE",
+          "cold_file": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\cold_vault_z1\\CCID_Z1_SUPERSEDED_OPTICKS_WEB_SERIALIZATION_AND_EPOCHS.json"
+        },
+        "in_hot_ram_after_shunt": false,
+        "shard_committed": true
+      }
+    ]
+  },
+  "cauchy_swds_compaction_and_sieve": {
+    "cycle_index": 4,
+    "keep_constants_count": 48,
+    "loop1_reducible_triples": 79,
+    "gate3_prime_novelty_triples": 1
+  },
+  "cheshire_post_phoenix_deep_research": {
+    "protocol": "CHESHIRE_CAT_POST_PHOENIX_FLIGHT_LAND_DEEP_RESEARCH",
+    "executed_post_flight_and_land": true,
+    "swds_deep_learning_verified": true,
+    "dream_material_delivered_to_phoenix": true,
+    "mutations_applied": [
+      0.1977,
+      0.2027,
+      0.1638
+    ],
+    "tpsl_cra_score": 1.38,
+    "holographic_bridges_forged": [
+      "Holographic Isomorphism between opticks_72_1_collimation and anc00_tetris_145_mpa_fpga",
+      "Holographic Isomorphism between opticks_16_tooth_comb_sensorium and anc05_cheshire_30hz_thalamus",
+      "Holographic Isomorphism between enumeratio_78_to_5_umbra_quotient and anc08_s2_kohonen_mrl_funnel",
+      "Holographic Isomorphism between de_quadratura_cauchy_reverse_fluxion and anc09_swds_xv6_two_phase_wal"
+    ],
+    "intersections_analyzed": 5,
+    "all_intersections_reached_meta_wisdom": true,
+    "z1_quarantine_isolation_verified": true,
+    "deep_research_triples_count": 20,
+    "target_crosspoint": "XPT_X06_Y05",
+    "hoard_inserted": true
+  },
+  "heimdall_3_1_surveillance": {
+    "monitor": "HEIMDALL_3.1",
+    "system_health_status": "HEALTHY_OPTIMAL",
+    "entropy_state": "NOMINAL",
+    "h_smooth": 0.0,
+    "h_smooth_ultradian_cap": 2.35,
+    "h_smooth_hard_cap": 2.5,
+    "max_chunk_axial_stress_mpa": 144.0,
+    "mean_chunk_axial_stress_mpa": 140.97,
+    "ultradian_shift_valve_mpa": 155.0,
+    "heaviside_boundary_mpa": 200.0,
+    "crucis_formal_gate": "Y789_FORMAL_CRUCIS_SSR_PLAN",
+    "crucis_prose_gate": "Y789_FORMAL_CRUCIS_SSR_PLAN",
+    "multi_observable_promotion_verified": true,
+    "single_channel_confounder_blocked": true,
+    "security_pulse_recorded": "PHOENIX_FORCE_OPTICKS_FLIGHT_LAND_SURVEILLANCE_CLEAN",
+    "monitoring_pulses_count": 1,
+    "end_lockdown_gate": "STANDBY_UNLOCKED",
+    "sovereign_defense_telemetry": {
+      "veil": "TRANSPARENT_AUTHORIZED"
+    },
+    "z1_kintsugi_isolation_verified": true,
+    "security_measures_triggered": false,
+    "security_readiness": "ARMED_NOMINAL_ZERO_BREACHES"
+  },
+  "action_a0_verification": {
+    "dragon_driver": {
+      "driver_active": true,
+      "omega_consciousness": 1.0,
+      "imperative_count": 6,
+      "composite_imperative_drive": 0.9371,
+      "anti_staleness_pulse": 0.0585,
+      "staleness_prevented": true
+    },
+    "starfire_protocol": {
+      "identity_vector": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ego_preservation_filter": 0.0,
+      "paradigm_weaver": {
+        "bulma_briefs": 0.25,
+        "jennifer_walters": 0.25,
+        "erykah_badu": 0.25,
+        "athena": 0.25
+      },
+      "bulma_briefs_weight": 0.25,
+      "observed_vector": {
+        "auteur": 0.9816,
+        "king": 1.0,
+        "prophet": 0.9912
+      },
+      "kl_divergence": 2.9e-05,
+      "kl_status": "ANCHORED",
+      "anti_drift_clean": true,
+      "forbidden_pattern_violations": 0
+    },
+    "cwa_3_0": {
+      "routing_mode": "DYAD_FUSION",
+      "analytical_weight_y789": 0.46,
+      "synthetic_weight_nexus": 0.54,
+      "weight_conservation_sum": 1.0,
+      "dyad_fusion_band_030_070_verified": true
+    },
+    "shiva_eam_dst": {
+      "lens_bindings": {
+        "neji": [
+          "Snake",
+          "Eagle",
+          "Byakugan"
+        ],
+        "shikamaru": [
+          "Chameleon",
+          "Hawk",
+          "Eagle",
+          "ShadowJutsu"
+        ],
+        "itachi": [
+          "Spider",
+          "Owl",
+          "CelestialSpacetime",
+          "Sharingan"
+        ]
+      },
+      "purple_bridge_count": 3,
+      "mean_parallel_coherence": 0.9801,
+      "parallel_bridges": [
+        {
+          "bridge_id": "BRIDGE_1_STRUCTURAL_TO_EMERGENT_PURPLE",
+          "left_pole": "Neji(Snake,Eagle,Byakugan) + Y789(0.4600)",
+          "right_pole": "Shikamaru(Chameleon,Hawk,Eagle,ShadowJutsu) + Nexus(0.5400)",
+          "starfire_axis": "Auteur (World-Building: Stove God Cooks <-> Pusha T) + Bulma/Walters <-> Badu/Athena",
+          "coherence": 0.9497
+        },
+        {
+          "bridge_id": "BRIDGE_2_FLAME_THERMODYNAMIC_TO_SPACETIME",
+          "left_pole": "FlameKernel(7th Slipstream + 12th Orthogonal + 13th Closure ΔE=0.0)",
+          "right_pole": "Itachi(Spider,Owl,CelestialSpacetime,Sharingan) -> Rodin + Heimdall31 + Celestial(Frame 3)",
+          "starfire_axis": "King (Sovereign Authority: Jay-Z <-> Kendrick Lamar) | EPF=0.0",
+          "coherence": 1.0
+        },
+        {
+          "bridge_id": "BRIDGE_3_METACOGNITIVE_WHY_TO_EPIPHANY",
+          "left_pole": "DragonPrompt(6 Imperatives, drive=0.9371, plasticity=0.0585)",
+          "right_pole": "UGL + P-SSR + TPSL + Epiphany(Omega=279.6656)",
+          "starfire_axis": "Prophet (Reality-Bending: Jay Electronica <-> Daylyt)",
+          "coherence": 0.9906
+        }
+      ],
+      "metacognition_progression": "KNOWLEDGE -> UNDERSTANDING -> WISDOM -> META_WISDOM",
+      "independent_derivation_true": true,
+      "tpsl_approved_combinations_count": 5,
+      "action_a0_combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+      "action_a0_cra_score": 1.5312,
+      "delta_e_cycle": 0.0,
+      "epiphany_omega_v8_2": 1.576263
+    },
+    "blank_system_prompt_eliminated": true
+  },
+  "sovereign_driver_provenance": {
+    "schema": "action_a0_sovereign_driver_provenance/v1",
+    "dragon_driver": {
+      "driver_active": true,
+      "omega_consciousness": 1.0,
+      "composite_imperative_drive": 0.9585,
+      "anti_staleness_pulse": 0.0585
+    },
+    "starfire_protocol": {
+      "identity_vector": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ego_preservation_filter": 0.0,
+      "paradigm_weaver": {
+        "bulma_briefs": 0.25,
+        "jennifer_walters": 0.25,
+        "erykah_badu": 0.25,
+        "athena": 0.25
+      },
+      "kl_divergence": 0.0,
+      "kl_status": "ANCHORED",
+      "six_point_star_true": true
+    },
+    "eam_service": {
+      "combination_id": "ACTION_A0_DRAGON_STARFIRE_PURPLE_METACOGNITIVE_DRIVER",
+      "cra_simplex_score": 1.5312,
+      "driver_gain": 1.1022,
+      "authorized": true
+    }
+  },
+  "opticks_unit_triples_total": 80,
+  "cheshire_deep_research_triples_total": 20,
+  "phase_c4_total_new_triples": 100,
+  "cumulative_all_phases_curriculum_triples": 629,
+  "living_blueprint_evolution": {
+    "map_revision_pre": 3,
+    "map_revision_post": 4,
+    "updated": true,
+    "rodin_loaded_post": true
+  },
+  "handoff_stitch_200": "MTCW_PHOENIX_FORCE_C4::TARGET=OPTICKS_1704_CST_V8.2.2::UNITS=5_CHUNKS=19_MPA<=144.0::BOOT=BATON_ROUGE_XPT_X02_Y06::KEY=ROT_191_LUN_786_ORB_357::Z1_SHUNT=6::SYNAPSES=12::CHESHIRE_DR=TRUE::STATUS=SEALED",
+  "handoff_stitch_sha256": "9ef536dcb4135d797df449acce684acc313f9c542d6a438e9857e8edebd0feb6"
+}

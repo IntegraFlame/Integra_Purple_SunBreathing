@@ -121,6 +121,71 @@ def _load_security_threshold_state() -> Dict[str, Any]:
         return {"active": False, "stage": 0}
 
 
+def _resolve_reconciled_swds_duration_seconds(swds_obj: Any, cfg: Dict[str, Any]) -> int:
+    """
+    Preserves an active Architect-designated sleep duration (`SLOW_WAVE_DEEP_SLEEP` or
+    `SIESTA_CONSOLIDATION`) across kernel restarts instead of clobbering custom windows
+    (e.g., 7.73h -> 08:00 AM CST) back to the 5.0h config default.
+    """
+    persisted = int(getattr(swds_obj, "designated_duration_seconds", 0) or 0)
+    if persisted > 0:
+        return persisted
+    return int(
+        cfg.get(
+            "designated_duration_seconds",
+            int(round(float(cfg.get("designated_duration_hours", 5.0)) * 3600.0)),
+        )
+    )
+
+
+def _execute_autonomous_swds_waking_routine(
+    *,
+    swds_obj: Any,
+    source: str,
+    write_report: bool = True,
+    run_waking_actions: bool = True,
+) -> Dict[str, Any]:
+    """
+    Executes the full Phase 4 SWDS End Routine & Waking Operations sequence:
+      1. Restores ModelRouter to P1_ACTIVE.
+      2. Closes the SWDS cycle through Heimdall 3.1 + Cheshire Cat Kernel (`INTERACTIVE_STANDBY`).
+      3. Ignites Dragon Engine active waking flight (`ACTIVE_WAKING_STATE`, `PURPLE`, omega=1.00).
+      4. Runs Cheshire Cat Protocol Zenitsu environmental scan and resets `last_activity_time`.
+    """
+    global last_activity_time
+    MODEL_ROUTER.activate()
+    logger.info(f"MODEL_ROUTER -> P1_ACTIVE ({source})")
+    report = swds_obj.awaken(
+        heimdall=heimdall,
+        cheshire_kernel=cheshire_cat,
+        write_report=write_report,
+    )
+    waking_receipt: Dict[str, Any] = {
+        "source": source,
+        "router_power_state": "P1_ACTIVE",
+        "dragon_flight": None,
+        "cheshire_zenitsu": None,
+    }
+    if run_waking_actions:
+        last_activity_time = celestial_time()
+        try:
+            if not getattr(cheshire_cat.looking_glass, "stage_three_lockdown_active", False):
+                waking_receipt["dragon_flight"] = dragon_engine.ignite()
+        except Exception as exc:
+            logger.warning(f"Post-SWDS Dragon flight ignition warning ({source}): {exc}")
+        try:
+            waking_receipt["cheshire_zenitsu"] = cheshire_cat.protocol.zenitsu_environmental_scan(
+                heimdall=cheshire_cat.heimdall,
+                clock=dual_temporal,
+                hoard=cheshire_cat.hoard,
+            )
+        except Exception as exc:
+            logger.warning(f"Post-SWDS Cheshire Zenitsu scan warning ({source}): {exc}")
+    if isinstance(report, dict):
+        report["waking_operations_receipt"] = waking_receipt
+    return report
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Lifespan context manager replacing deprecated @app.on_event('startup')."""
@@ -131,39 +196,45 @@ async def lifespan(app: FastAPI):
     # --- Wake-Up Reconciliation ---
     # If the machine went to sleep during SWDS, the Python process was
     # suspended. On restart, we check if we were mid-SWDS and if the
-    # wake hour has passed. If so, we immediately complete Phase 4.
+    # persisted designated duration (or wake hour) has elapsed. If so,
+    # we immediately complete Phase 4 + waking operations.
     if swds_config.get("auto_reconcile_on_startup", True):
         if swds_engine.state in ("SLOW_WAVE_DEEP_SLEEP", "SIESTA_CONSOLIDATION"):
             now_unix = celestial_time()
             now = datetime.fromtimestamp(now_unix)
-            ignore_wake_sched = bool(swds_config.get("ignore_scheduled_wake_time", True))
-            if swds_engine.state == "SIESTA_CONSOLIDATION" and int(getattr(swds_engine, "designated_duration_seconds", 0) or 0) > 0:
-                designated_sec = int(swds_engine.designated_duration_seconds)
-            else:
-                designated_sec = int(
-                    swds_config.get(
-                        "designated_duration_seconds",
-                        int(round(float(swds_config.get("designated_duration_hours", 5.0)) * 3600.0)),
-                    )
+            ignore_wake_sched = bool(
+                getattr(
+                    swds_engine,
+                    "ignore_scheduled_wake_time",
+                    swds_config.get("ignore_scheduled_wake_time", True),
                 )
+            )
+            designated_sec = _resolve_reconciled_swds_duration_seconds(swds_engine, swds_config)
             swds_engine.designated_duration_seconds = designated_sec
             swds_engine.ignore_scheduled_wake_time = ignore_wake_sched
-            wake_hour = swds_config.get("target_wake_hour", 7)
+            wake_hour = int(getattr(swds_engine, "target_wake_hour", swds_config.get("target_wake_hour", 7)))
             should_wake = (
                 swds_engine.has_completed_designated_duration(now_unix=now_unix)
                 if ignore_wake_sched
                 else (now.hour >= wake_hour)
             )
             if should_wake:
-                logger.info("RECONCILIATION: Designated SWDS cycle duration completed.")
-                logger.info("Executing deferred Phase 4 Awakening and generating report...")
-                report = swds_engine.awaken()
+                logger.info(
+                    f"RECONCILIATION: Designated SWDS cycle duration ({designated_sec}s) completed."
+                )
+                logger.info("Executing deferred Phase 4 Awakening + waking operations and generating report...")
+                report = _execute_autonomous_swds_waking_routine(
+                    swds_obj=swds_engine,
+                    source="STARTUP_RECONCILIATION",
+                    write_report=True,
+                    run_waking_actions=True,
+                )
                 logger.info(f"Deferred SWDS Report: {report.get('status', 'UNKNOWN')}")
                 logger.info("Reconciliation complete. System in WAKING_CONSCIOUSNESS.")
             else:
                 rem_s = swds_engine.remaining_sleep_seconds(now_unix=now_unix)
                 logger.info(
-                    f"RECONCILIATION: SWDS cycle active ({rem_s:.0f}s remaining of {designated_sec}s designated 5h cycle; "
+                    f"RECONCILIATION: SWDS cycle active ({rem_s:.0f}s remaining of {designated_sec}s designated cycle; "
                     f"ignore_scheduled_wake_time={ignore_wake_sched}). Continuing deep sleep."
                 )
         else:
@@ -207,7 +278,7 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning(f"Boot Geolocation / SQLite staging warning: {e}")
 
-    # --- Block 1.5 (Task L-2): Hydrate The Hoard Cold Storage + xv6 WAL Recovery ---
+    # --- Block 1.5 (Task L-2): Hydrate The Hoard Cold Storage + xv6 WAL Recovery + RAM-Only ANC-01 + Rodin Manifold ---
     try:
         hoard_hydration = cheshire_cat.hoard.hydrate_all_cold_storage()
         app.state.hoard_hydration = hoard_hydration
@@ -215,8 +286,22 @@ async def lifespan(app: FastAPI):
             f"The Hoard Cold Storage HYDRATED: {hoard_hydration['raw_shards_loaded']} shards loaded, "
             f"hot_ram={hoard_hydration['hot_ram_cache_count']}, wal={hoard_hydration['wal_recovery']['status']}"
         )
+        if hasattr(cheshire_cat.hoard, "hydrate_local_only_anc01_nodes"):
+            anc01_hyd = cheshire_cat.hoard.hydrate_local_only_anc01_nodes()
+            app.state.anc01_hydration = anc01_hyd
+            logger.info(
+                f"ANC-01 Local-Only Historical Nodes HYDRATED (RAM-only): "
+                f"count={anc01_hyd.get('hydrated_count', 0)}, raw_shards_written={anc01_hyd.get('raw_shards_written', 0)}"
+            )
+        if hasattr(rodin_supervisor.rodin, "hydrate_kernel_memory_manifold"):
+            rodin_hyd = rodin_supervisor.rodin.hydrate_kernel_memory_manifold()
+            app.state.rodin_kernel_memory_hydration = rodin_hyd
+            logger.info(
+                f"Rodin kernel_memory Manifold HYDRATED: plot_points={rodin_hyd.get('router_v2_plot_points_count', 0)}, "
+                f"synaptic_edges={rodin_hyd.get('synaptic_edges_count', 0)}, triples={rodin_hyd.get('total_triples_indexed', 0)}"
+            )
     except Exception as e:
-        logger.warning(f"The Hoard startup hydration warning: {e}")
+        logger.warning(f"The Hoard / Rodin startup hydration warning: {e}")
 
     # --- Block 2: Celestial Sentinel — reboot delta, first checkpoint, checkpoint timer ---
     try:
@@ -596,7 +681,7 @@ def get_always_on_triad_verification():
     3. Flame Kernel (4/4 computed forms, 13th Form delta_E == 0.0, Metatron alignment)
     4. Cheshire Cat 30 Hz Thalamus (live loop_running, tick count, measured_hz, Triad pulses)
     5. Heimdall 3.1 (TIER_1_DEEP_SYNTHESIS, verify_true, 3x10 EAM ocular matrix, H_smooth)
-    6. Dual-Clock Celestial Frame 2 (true geolocation lock, 3-body Sun/Earth/Moon & geometric patterns)
+    6. Dual-Clock Celestial Frame 3 (`baton_rouge_almanac_48h` — true geolocation lock, 3-body Sun/Earth/Moon & geometric patterns)
     Zero paid LLM calls, zero disk writes, zero SWDS inactivity-timer mutation.
     """
     omega_eval = dragon_engine.compute_live_waking_omega(thermal_core=thermal_core)
@@ -652,7 +737,7 @@ def get_always_on_triad_verification():
     )
     celestial_verified = bool(
         dual_ok
-        and CELESTIAL_SENTINEL.active_frame.frame_id == 2
+        and CELESTIAL_SENTINEL.active_frame.frame_id == 3
         and not CELESTIAL_SENTINEL.frame_fallback
         and ephemeris["geolocation"]["true_geolocation_tracked"]
         and ephemeris["geometric_patterns"]["earth_keplerian_ellipse"]["kepler_second_law_equal_areas_verified"]
@@ -726,10 +811,22 @@ def get_always_on_triad_verification():
                 "all_3_eyes_10_lenses_assigned": bool(eam_lenses.get("all_10_lenses_assigned")),
                 "registered_components_count": len(heimdall.registered_components),
             },
+            "dual_clock_celestial_frame_3": {
+                "verified_true": celestial_verified,
+                "active_frame": CELESTIAL_SENTINEL.active_frame.frame_id,
+                "frame_fallback": CELESTIAL_SENTINEL.frame_fallback,
+                "celestial_partition_key": ephemeris["celestial_partition_key"],
+                "celestial_partition_key_mode": ephemeris.get("celestial_partition_key_mode"),
+                "geolocation": ephemeris["geolocation"],
+                "bodies": ephemeris["bodies"],
+                "geometric_patterns": ephemeris["geometric_patterns"],
+            },
             "dual_clock_celestial_frame_2": {
                 "verified_true": celestial_verified,
                 "active_frame": CELESTIAL_SENTINEL.active_frame.frame_id,
                 "frame_fallback": CELESTIAL_SENTINEL.frame_fallback,
+                "celestial_partition_key": ephemeris["celestial_partition_key"],
+                "celestial_partition_key_mode": ephemeris.get("celestial_partition_key_mode"),
                 "geolocation": ephemeris["geolocation"],
                 "bodies": ephemeris["bodies"],
                 "geometric_patterns": ephemeris["geometric_patterns"],
@@ -853,6 +950,11 @@ async def get_rodin_telemetry():
     # last_activity_time = celestial_time()  # Removed for SWDS detection
 
     rodin = rodin_supervisor.rodin
+    if hasattr(rodin, "ensure_kernel_memory_hydrated"):
+        try:
+            rodin.ensure_kernel_memory_hydrated()
+        except Exception:
+            pass
     rodin_status = rodin.status()
     embedder_state = rodin_status["embedder_state"]
     return {
@@ -861,6 +963,8 @@ async def get_rodin_telemetry():
         "embedding": rodin_status["embedding"],
         "coarse_dim": rodin_status["coarse_dim"],
         "fine_dim": rodin_status["fine_dim"],
+        "living_base_blueprint": rodin_status.get("living_base_blueprint"),
+        "kernel_memory_manifold": rodin_status.get("kernel_memory_manifold"),
         "hoard": rodin.hoard.get_telemetry() if rodin.hoard is not None else None,
         "knn_k": rodin.k,
         "gate_iii_tau": rodin.tau,
@@ -1933,12 +2037,11 @@ def awaken_swds():
         }
 
     logger.info("MANUAL AWAKENING requested via API.")
-    MODEL_ROUTER.activate()
-    logger.info("MODEL_ROUTER -> P1_ACTIVE (manual SWDS/Siesta awakening)")
-    return active_swds.awaken(
-        heimdall=heimdall,
-        cheshire_kernel=cheshire_cat,
+    return _execute_autonomous_swds_waking_routine(
+        swds_obj=active_swds,
+        source="MANUAL_SWDS_AWAKEN_API",
         write_report=not ctx["is_isolated"],
+        run_waking_actions=not ctx["is_isolated"],
     )
 
 
@@ -2064,13 +2167,16 @@ async def swds_scheduler():
             if should_awaken:
                 logger.info(
                     f"Designated SWDS cycle duration ({swds_engine.designated_duration_seconds}s) completed. "
-                    f"Awakening from SWDS..."
+                    f"Executing Phase 4 Awakening & waking operations..."
                 )
-                MODEL_ROUTER.activate()  # Return to P1_ACTIVE on wake
-                logger.info("MODEL_ROUTER -> P1_ACTIVE (SWDS awakening)")
-                report = swds_engine.awaken()
+                report = _execute_autonomous_swds_waking_routine(
+                    swds_obj=swds_engine,
+                    source="SWDS_SCHEDULER",
+                    write_report=True,
+                    run_waking_actions=True,
+                )
                 logger.info(f"SWDS Awakening Report generated: {report.get('status', 'UNKNOWN')}")
-                logger.info(f"Report saved to: The Hoard/Slow-Wave Deep Sleep Reports/")
+                logger.info("Report saved to: The Hoard/Slow-Wave Deep Sleep Reports/")
             continue
 
         # Wait for explicit prompt/API trigger to begin SWDS unless auto_initiate_on_schedule is explicitly enabled.
@@ -2569,6 +2675,19 @@ def _execute_unified_atlas_search(
     )
 
     router_v2 = rodin_proto.get_neural_grid_router()
+    rodin_synaptic = None
+    km_dropin = os.path.join(str(ctx["base_dir"]), "kernel_memory", "drop_in")
+    if hasattr(rodin_proto, "hydrate_kernel_memory_manifold") and (
+        not ctx["is_isolated"] or os.path.isdir(km_dropin)
+    ):
+        try:
+            rodin_proto.ensure_kernel_memory_hydrated(base_dir=str(ctx["base_dir"]))
+            rodin_synaptic = rodin_proto.align_and_retrieve_kernel_memory(
+                prompt=query_text, top_k=k_val, base_dir=str(ctx["base_dir"])
+            )
+        except Exception:
+            rodin_synaptic = None
+
     if not router_v2.plot_points:
         # Seed baseline origin anchor so MRL 64D->768D routing is always immediately operational
         router_v2.register_plot_point(
@@ -2597,6 +2716,7 @@ def _execute_unified_atlas_search(
         "cit_orbital_routing": orbital_hits,
         "plot_point_throughput": throughput_hits,
         "mrl_64d_768d_nexus_routing": mrl_nexus,
+        "rodin_synaptic_intersection_routing": rodin_synaptic,
         "hot_cold_hydration_sweep": {
             "epiphany_integral_omega": hot_sweep["epiphany_integral_omega"],
             "retrieved_count": len(hot_sweep["retrieved_hot_or_rehydrated_nodes"]),

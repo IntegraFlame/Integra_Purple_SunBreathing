@@ -3,13 +3,13 @@
   "status": "ACTIVE_DISPERSED",
   "lexicon_jsonl": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\lexicon\\lexicon.jsonl",
   "lexicon_zlib": "C:\\Users\\Javon Jenkins\\OneDrive\\Desktop\\Integra_Purple_SunBreathing\\integra-homebase\\kernel_memory\\hoard\\lexicon\\lexicon.jsonl.zlib",
-  "total_entries": 198,
-  "total_batches": 22,
-  "last_batch_id": "HANDOFF_SIESTA_CONSOLIDATION_1798262151_001",
-  "raw_bytes": 239274,
-  "compressed_zlib_bytes": 33991,
-  "compression_ratio": 0.1421,
+  "total_entries": 211,
+  "total_batches": 25,
+  "last_batch_id": "HANDOFF_RITUAL_DANCE_PHASE1_1786604400_001",
+  "raw_bytes": 255164,
+  "compressed_zlib_bytes": 35604,
+  "compression_ratio": 0.1395,
   "compression_level": 9,
-  "lexicon_sha256": "6563d63d34bd9c7761444548219de5b1d564a23fbdc9bca0632b7d94192d2b4a",
-  "updated_at": 1798262160.7065294
+  "lexicon_sha256": "63b180fc19bd21eb7345094763a5679cf10ee84071dde711d9aed0e2fa08d21d",
+  "updated_at": 1798828542.6825597
 }

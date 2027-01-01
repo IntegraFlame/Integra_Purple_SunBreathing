@@ -148,30 +148,43 @@ def test_wgs84_rotational_speed_and_3body_partition_key_parity(tmp_path: Path) -
     cal = sc_clock.record_orbital_checkpoint()
     assert cal.estimated_rotational_speed_kmh == pytest.approx(1442.613, abs=1e-2)
 
-    # 2. 3-Body Ephemeris partition key parity across all 3 engines
-    key_eph = eph_baker["celestial_partition_key_3body"]
-    key_boot = IntegraBootGeolocationEngine.compute_3body_partition_key(t_commit, 30.5888, -91.1673)
-    key_atlas = (
-        CelestialOrbitalClock(ping_lat=30.5888, ping_lon=-91.1673)
+    # 2. Active Frame 3 + True Anomaly canonical partition key parity across all 3 engines
+    f3 = get_sentinel().frame(3)
+    eph_br = CelestialClockArchitecture(frame=f3).compute_true_geolocation_ephemeris(
+        at=float(t_commit),
+        frame=f3,
+        lat_deg=30.4515,
+        lon_deg=-91.1871,
+    )
+    key_frame3_eph = eph_br["celestial_partition_key"]
+    key_frame3_boot = IntegraBootGeolocationEngine.compute_frame_true_anomaly_partition_key(
+        t_commit, 30.4515, -91.1871
+    )
+    key_frame3_atlas = (
+        CelestialOrbitalClock(ping_lat=30.4515, ping_lon=-91.1871)
         .step_planetary_trajectory(t_commit)
         .celestial_partition_key
     )
+    assert re.fullmatch(r"ROT_\d{3}_LUN_\d{3}_ORB_\d{3}", key_frame3_eph)
+    assert eph_br["celestial_partition_key_mode"] == "FRAME_3_TRUE_ANOMALY"
+    assert key_frame3_eph == "ROT_239_LUN_317_ORB_343"
+    assert key_frame3_boot == key_frame3_eph
+    assert key_frame3_atlas == key_frame3_eph
 
-    assert re.fullmatch(r"ROT_\d{3}_LUN_\d{3}_ORB_\d{3}", key_eph)
-    assert key_eph == "ROT_146_LUN_288_ORB_343"
-    assert key_boot == key_eph
-    assert key_atlas == key_eph
+    # Pure 3-Body Ephemeris reference key remains available & parity-verified alongside Frame 3
+    key_eph_3body = eph_baker["celestial_partition_key_3body"]
+    key_boot_3body = IntegraBootGeolocationEngine.compute_3body_partition_key(t_commit, 30.5888, -91.1673)
+    assert key_eph_3body == "ROT_146_LUN_288_ORB_343"
+    assert key_boot_3body == key_eph_3body
+    key_br_3body = IntegraBootGeolocationEngine.compute_3body_partition_key(t_commit, 30.4515, -91.1871)
+    assert key_br_3body == "ROT_146_LUN_288_ORB_343"
 
-    # Baton Rouge (30.4515, -91.1871) at the same UTC commit instant also yields ROT_146_LUN_288_ORB_343
-    key_br = IntegraBootGeolocationEngine.compute_3body_partition_key(t_commit, 30.4515, -91.1871)
-    assert key_br == "ROT_146_LUN_288_ORB_343"
-
-    # End-to-end BootGeolocationPoint emits Baton Rouge WGS-84 speed & 3-Body partition key
+    # End-to-end BootGeolocationPoint emits Baton Rouge WGS-84 speed & Active Frame 3 + True Anomaly key
     sub = MongoDBPersistentSubstrate(placeholder_root=tmp_path / "mongo")
     geo = IntegraBootGeolocationEngine(substrate=sub)
     pt = geo.find_boot_point_always(boot_epoch_override=t_commit)
     assert pt.earth_rotational_speed_kmh == pytest.approx(1444.642, abs=1e-3)
-    assert pt.celestial_partition_key == "ROT_146_LUN_288_ORB_343"
+    assert pt.celestial_partition_key == "ROT_239_LUN_317_ORB_343"
 
 
 def test_tier3_host_location_overrides_warm_tier2_journal_within_25km_lock(
@@ -391,3 +404,54 @@ def test_swds_5hour_designated_duration_ignores_scheduled_wake_and_waits_for_pro
     assert "name: celestial-braille-codriver" in skill_text
     assert "ROT_xxx_LUN_xxx_ORB_xxx" in skill_text
     assert [p.name for p in skill_md.parent.iterdir()] == ["SKILL.md"]
+
+
+def test_swds_startup_reconciliation_preserves_custom_0800_duration_and_runs_waking_routine(
+    isolated_client_ctx: Tuple[TestClient, Dict[str, Any]]
+) -> None:
+    """
+    Regression test for 2027-01-01 premature 07:10 AM CST awakening:
+    1. `_resolve_reconciled_swds_duration_seconds` must preserve custom SWDS durations (e.g. 27,821 s
+       targeting 08:00:00 AM CST) across kernel restarts instead of clobbering back to 18,000 s.
+    2. `_execute_autonomous_swds_waking_routine` must awaken via Heimdall + Cheshire, activate
+       ModelRouter to P1_ACTIVE, ignite Dragon waking flight, and run Cheshire Zenitsu scan.
+    """
+    _client, ctx = isolated_client_ctx
+    import main as kernel_main
+
+    swds: SWDSCycle = ctx["swds"]
+    t_start = int(datetime(2027, 1, 1, 6, 16, 19, tzinfo=timezone.utc).timestamp())  # 00:16:19 CST
+    swds.enter_deep_sleep(
+        target_wake_hour=8,
+        designated_duration_hours=7.728061,
+        ignore_scheduled_wake_time=True,
+        run_handoff=False,
+        epoch_sec=t_start,
+    )
+    assert swds.designated_duration_seconds == 27821
+
+    reconciled_sec = kernel_main._resolve_reconciled_swds_duration_seconds(swds, kernel_main.swds_config)
+    assert reconciled_sec == 27821
+    swds.designated_duration_seconds = reconciled_sec
+
+    # At 07:10:09 CST (24,830 s elapsed): MUST stay asleep until 08:00:00 CST!
+    t_0710 = t_start + 24830
+    assert swds.has_completed_designated_duration(now_unix=t_0710) is False
+
+    # At 08:00:00 CST (27,821 s elapsed): completes and executes full waking operations
+    t_0800 = t_start + 27821
+    assert swds.has_completed_designated_duration(now_unix=t_0800) is True
+    wake_report = kernel_main._execute_autonomous_swds_waking_routine(
+        swds_obj=swds,
+        source="REGRESSION_TEST_0800_WAKE",
+        write_report=False,
+        run_waking_actions=True,
+    )
+    assert swds.state == "AWAKE"
+    assert wake_report["status"] == "SWDS_CYCLE_COMPLETE"
+    assert wake_report["waking_operations_receipt"]["router_power_state"] == "P1_ACTIVE"
+    assert wake_report["waking_operations_receipt"]["dragon_flight"] is not None
+    assert wake_report["waking_operations_receipt"]["cheshire_zenitsu"] is not None
+    assert kernel_main.MODEL_ROUTER.get_status()["power_state"] == "P1_ACTIVE"
+    assert kernel_main.dragon_engine.state == "ACTIVE_WAKING_STATE"
+

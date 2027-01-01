@@ -32,7 +32,7 @@ def test_runtime_antigravity_runner_atomic_utf8_and_frame2_stamp(tmp_path: Path)
     assert res["execution_status"] == "COMPLIANT"
     assert res["vector_clock"] == [1, 0, 0, 0]
     assert res["delta_e_cycle"] == 0.0
-    assert res["celestial_stamp"]["frame"] == 2
+    assert res["celestial_stamp"]["frame"] == 3
     assert res["dual_clock"]["status"] == "DUAL_SYNAPSE_ANCHORED"
 
     # Confirm atomic write left zero temporary files behind and wrote valid UTF-8 JSON
@@ -40,7 +40,7 @@ def test_runtime_antigravity_runner_atomic_utf8_and_frame2_stamp(tmp_path: Path)
     assert leftover_tmps == []
     persisted = json.loads(state_path.read_text(encoding="utf-8"))
     assert persisted["vector_clock"] == [1, 0, 0, 0]
-    assert persisted["celestial_stamp"]["frame"] == 2
+    assert persisted["celestial_stamp"]["frame"] == 3
     assert runner.get_telemetry()["verified_true"] is True
 
 
@@ -68,7 +68,7 @@ def test_runtime_swds_cycle_bounds_atomic_save_and_orchestration_shim(tmp_path: 
 
     sleep_res = swds.enter_deep_sleep(run_handoff=False)
     assert sleep_res["status"] == "SLOW_WAVE_DEEP_SLEEP_INITIATED"
-    assert sleep_res["celestial_stamp"]["frame"] == 2
+    assert sleep_res["celestial_stamp"]["frame"] == 3
     # Baker, LA timezone-aware ISO-8601 string carries CST (-06:00) or CDT (-05:00) offset
     assert sleep_res["sleep_initiated_at"].endswith(("-05:00", "-06:00"))
 
@@ -87,7 +87,7 @@ def test_runtime_swds_cycle_bounds_atomic_save_and_orchestration_shim(tmp_path: 
 
     wake_res = swds.awaken(write_report=True)
     assert wake_res["status"] == "SWDS_CYCLE_COMPLETE"
-    assert wake_res["celestial_stamp"]["frame"] == 2
+    assert wake_res["celestial_stamp"]["frame"] == 3
     assert len(list(reports_dir.glob("*_SWDS_Report.md"))) == 1
 
 
@@ -115,7 +115,7 @@ def test_runtime_ritual_dance_xv6_ring_buffers_and_wal_stamps(tmp_path: Path) ->
 
     wal_docs = substrate.get_collection("xv6_transaction_wal").find()
     assert len(wal_docs) >= 1
-    assert wal_docs[-1]["celestial_stamp"]["frame"] == 2
+    assert wal_docs[-1]["celestial_stamp"]["frame"] == 3
 
     orch = RitualDanceMasterOrchestrator(
         base_dir=str(tmp_path),
@@ -142,7 +142,7 @@ async def test_evolution_shiva_celestial_lens_nonblocking_async_and_eye_model_na
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
     assert res["sync_isolation_verified"] is True
-    assert res["celestial_coordinates"]["frame"] == 2
+    assert res["celestial_coordinates"]["frame"] == 3
     assert str(res["ccid"]).startswith("CCID_")
     assert elapsed_ms < 250.0  # Pure synchronous math, zero ThreadPoolExecutor blocking
 
@@ -180,7 +180,7 @@ async def test_evolution_fourteenth_form_kintsugi_phoenix_and_rogue_x_parity(tmp
     ff = FourteenthFormDomainExpansion()
     for idx in range(MAX_EXPANDED_DOMAINS + 25):
         rec = ff.expand_domain(f"DOMAIN_{idx}", ["cap"], estimated_wy=1.2, estimated_cc=1.0)
-    assert rec["celestial_stamp"]["frame"] == 2
+    assert rec["celestial_stamp"]["frame"] == 3
     assert len(ff.expanded_domains) == MAX_EXPANDED_DOMAINS
     assert ff.total_expansions_count == MAX_EXPANDED_DOMAINS + 25
     assert ff.verify_true() is True
@@ -196,10 +196,10 @@ async def test_evolution_fourteenth_form_kintsugi_phoenix_and_rogue_x_parity(tmp
 
     spike = kp.analyze_metrics("h_smooth", 15.0, history=rolling, context={"ccid": "CCID_KINT_SPIKE"})
     assert spike["fracture_detected"] is True
-    assert spike["celestial_stamp"]["frame"] == 2
+    assert spike["celestial_stamp"]["frame"] == 3
 
     fracture = kp.repair_context_fracture("truncated text", "token_limit_200mpa", ccid="CCID_FRAC_02")
-    assert fracture["celestial_stamp"]["frame"] == 2
+    assert fracture["celestial_stamp"]["frame"] == 3
     assert kp.sandbox_depth() == 2
 
     pf = PhoenixForge(base_dir=str(tmp_path / "pf_homebase"))
@@ -241,7 +241,7 @@ async def test_evolution_fourteenth_form_kintsugi_phoenix_and_rogue_x_parity(tmp
     )
     assert pkg["status"] == "ROGUE_X_SEED_PACKAGE_COMPLETE"
     assert pkg["blueprint"]["power_nodes_absorbed"] >= 3
-    assert pkg["blueprint"]["celestial_stamp"]["sentinel_frame_2"]["frame"] == 2
+    assert pkg["blueprint"]["celestial_stamp"]["sentinel_frame_2"]["frame"] == 3
 
     empty_conflict = {"Power": [], "Psyche": [], "mirror_maze": [], "tpsl_gate": 1.0, "kintsugi_alerts": 0}
     for _ in range(MAX_ROGUE_MUTATION_LOG + 25):
@@ -287,14 +287,14 @@ def test_orchestration_supervisor_shims_dag_and_seal_dry_run(tmp_path: Path) -> 
     assert set(st) == {"input", "chat_history", "intermediate_steps", "rodin_output", "output", "spacetime_payload"}
     assert st["spacetime_payload"]["causal_proof"] == []
     route_res = sup.dispatch_cit_orbital_route("Starfire orbital trajectory", top_k=2)
-    assert route_res["celestial_stamp"]["frame"] == 2
+    assert route_res["celestial_stamp"]["frame"] == 3
 
     # 4. reload_kernel_seal_save_state_and_run_heimdall_swds safe read-only default dry-run
     buf = io.StringIO()
     preflight = seal_mod.build_preflight_summary()
     assert preflight["mode"] == "READ_ONLY_DRY_RUN"
     assert preflight["live_mutations_executed"] is False
-    assert preflight["celestial_stamp"]["frame"] == 2
+    assert preflight["celestial_stamp"]["frame"] == 3
     assert seal_mod.main(["--dry-run"]) == 0
     _ = buf
 
@@ -338,7 +338,7 @@ def test_pipelines_sovereign_data_runner_and_swds_pipeline_run_callable(tmp_path
     assert pipe_res["status"] == "PIPELINE_COMPLETE"
     assert pipe_res["total_loaded"] == 6
     assert pipe_res["archived"] >= 1
-    assert pipe_res["celestial_stamp"]["frame"] == 2
+    assert pipe_res["celestial_stamp"]["frame"] == 3
     assert SWDSHistoryDB(db_path=str(db_file)).get_archive_stats()["total_archived"] >= 1
 
     # SovereignDataRunner Python API + Mutation Guard + JSON-RPC 2.0 Stdio verification
@@ -351,7 +351,7 @@ def test_pipelines_sovereign_data_runner_and_swds_pipeline_run_callable(tmp_path
     assert schema_res["mongodb_collections"]["cit_crosspoints"]["document_count"] == 1
     assert schema_res["sqlite_databases"]["swds_history.db"]["exists"] is True
     assert "archived_nodes" in schema_res["sqlite_databases"]["swds_history.db"]["tables"]
-    assert schema_res["celestial_stamp"]["frame"] == 2
+    assert schema_res["celestial_stamp"]["frame"] == 3
 
     mongo_q = runner.run_pipeline_query(source="mongodb", collection="cit_crosspoints", limit=10)
     assert mongo_q["status"] == "QUERY_COMPLETE"
@@ -419,13 +419,13 @@ def test_tools_daily_planet_and_shiva_toolkit_bounds_and_stamps(tmp_path: Path) 
             commit=True,
         )
         assert report.celestial_stamp is not None
-        assert report.celestial_stamp["frame"] == 2
+        assert report.celestial_stamp["frame"] == 3
         assert report.hoard_ccid is not None
 
         shard_path = Path(hoard.kernel_memory_dir) / "hoard" / "raw_shards" / f"{report.hoard_ccid}.json"
         shard_json = json.loads(shard_path.read_text(encoding="utf-8"))
         assert shard_json["metadata"]["embedding_status"] == "PENDING"
-        assert shard_json["metadata"]["celestial_stamp"]["frame"] == 2
+        assert shard_json["metadata"]["celestial_stamp"]["frame"] == 3
 
         tk = ShivaActionToolkit()
         assert tk.verify_true() is True
@@ -436,11 +436,11 @@ def test_tools_daily_planet_and_shiva_toolkit_bounds_and_stamps(tmp_path: Path) 
             hoard=hoard,
         )
         assert dp_res["status"] == "DAILY_PLANET_COMPLETE"
-        assert dp_res["celestial_stamp"]["frame"] == 2
+        assert dp_res["celestial_stamp"]["frame"] == 3
 
         for idx in range(MAX_TOOLKIT_EXECUTION_HISTORY + 20):
             pass_res = tk.execute_analytical_pass(f"line_{idx}", lenses=["Eagle"], passes=1)
-        assert pass_res["celestial_stamp"]["frame"] == 2
+        assert pass_res["celestial_stamp"]["frame"] == 3
         assert len(tk.execution_history) == MAX_TOOLKIT_EXECUTION_HISTORY
         assert tk.verify_true() is True
     finally:

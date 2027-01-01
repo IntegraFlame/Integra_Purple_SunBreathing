@@ -1,0 +1,268 @@
+{
+  "schema": "integra_temporal_alignment/v1",
+  "evaluated_local": "2027-01-01 12:58:31 CST",
+  "evaluated_utc": "2027-01-01T18:58:31Z",
+  "anchor": "Baton Rouge, Louisiana (30.4515°N, 91.1871°W) -> XPT_X02_Y06",
+  "core_alignment_true": true,
+  "ancillary_all_true": true,
+  "all_true": true,
+  "core_checks": {
+    "environment_kernel_clock_aligned": true,
+    "celestial_frame_3_active": true,
+    "celestial_checkpoint_healthy": true,
+    "celestial_vector_matches_recompute": true,
+    "partition_key_consistent": true,
+    "heimdall_celestial_coupled": true,
+    "itachi_celestial_spacetime_lens_aligned": true
+  },
+  "ancillary_checks": {
+    "cheshire_thalamus_loop": true,
+    "dragon_active_purple": true,
+    "flame_forms_and_loop_closure": true,
+    "starfire_identity_anchored": true,
+    "always_on_triad": true,
+    "swds_state_known": true,
+    "model_router_online": true,
+    "ritual_dance_online": true,
+    "geolocation_lock": true,
+    "cit_origin_xpt_x02_y06_present": true,
+    "file_points_connected": true,
+    "defense_telemetry_online": true,
+    "thermodynamic_telemetry_online": true,
+    "lexicon_online": true,
+    "looking_glass_online": true,
+    "heimdall_telemetry_online": true,
+    "frontend_dashboard": true,
+    "frontend_clock_live": true,
+    "frontend_atlas_visual": true
+  },
+  "failed_checks": [],
+  "endpoints_ok": "22/22",
+  "environment_timing": {
+    "environment_clock_source": "host OS clock (drives Antigravity schedule timers & agent local-time metadata)",
+    "environment_utc": "2027-01-01T18:58:31Z",
+    "environment_local": "2027-01-01 12:58:31 CST",
+    "kernel_local": "2027-01-01 12:58:31 CST",
+    "kernel_utc": "2027-01-01T18:58:31Z",
+    "kernel_uptime": "02h 26m 43s",
+    "kernel_minus_environment_offset_ms": 21.24,
+    "offset_tolerance_ms": 2000.0,
+    "round_trip_ms": 48.71,
+    "aligned": true
+  },
+  "celestial": {
+    "frame_constants": {
+      "frame": 3,
+      "active": true,
+      "frame_fallback": false,
+      "rotation": {
+        "ref_unix": 1784116800.0,
+        "period_s": 86400.0,
+        "anchor_lon": -91.1871
+      },
+      "lunar": {
+        "ref_unix": 1784022180.0,
+        "period_s": 2551442.8
+      },
+      "orbit": {
+        "ref_unix": 1767460500.0,
+        "period_s": 31558310.6,
+        "eccentricity": 0.0167086
+      },
+      "sigma": 1.0
+    },
+    "kernel_vector": {
+      "earth_rotation_deg": 13.4462,
+      "lunar_cycle_ratio": 0.8037,
+      "orbital_trajectory_pos": 0.9939,
+      "spiral_accuracy_depth": 1.0,
+      "grid_bucket": "ROT_0_ORB_90",
+      "time_braille_4": "⡫⠷⣷⡗",
+      "frame": 3
+    },
+    "time_braille_4": "⡫⠷⣷⡗",
+    "clock_vector_comparison": {
+      "ok": true,
+      "evaluated_at_unix": 1798829911.983,
+      "kernel": {
+        "rot_deg": 13.4462,
+        "lun": 0.8037,
+        "orb": 0.9939
+      },
+      "recomputed": {
+        "earth_rotation_deg": 13.446163,
+        "lunar_cycle_ratio": 0.80367,
+        "orbital_trajectory_pos": 0.993913,
+        "mean_anomaly_deg": 357.845148,
+        "eccentric_anomaly_deg": 357.80854,
+        "true_anomaly_deg": 357.771622
+      },
+      "abs_diff": {
+        "rot_deg": 3.7e-05,
+        "lun": 3e-05,
+        "orb": 1.3e-05
+      },
+      "tolerance": {
+        "rot_deg": 0.02,
+        "lun": 0.0002,
+        "orb": 0.0002
+      }
+    },
+    "partition_key": {
+      "celestial_partition_key": "ROT_013_LUN_803_ORB_357",
+      "mode": "FRAME_3_TRUE_ANOMALY",
+      "expected": "ROT_013_LUN_803_ORB_357"
+    },
+    "partition_key_3body": "ROT_294_LUN_814_ORB_357",
+    "checkpoint": {
+      "boot_unix": 1798821108.2666678,
+      "boot_local": "2027-01-01 10:31:48 CST",
+      "reboot_delta_s": 178.27852749824524,
+      "age_s": 0.8539729118347168,
+      "interval_s": 300.0,
+      "last_error": null,
+      "clock_stepped_back": 0,
+      "stamps_celestial_spacetime_lens": 2,
+      "stamps_itachi_bridge": 2,
+      "stamps_cheshire_triad_pulse": 406
+    }
+  },
+  "heimdall": {
+    "system_health_status": "HEALTHY_OPTIMAL",
+    "h_smooth": 0.0,
+    "entropy_breached": false,
+    "cra_score": 1.2308,
+    "celestial_component": {
+      "status": "HEALTHY",
+      "space_derived_kinematics": true,
+      "true_geolocation_tracked": true,
+      "active_frame": 3,
+      "sync_isolation_verified": true
+    }
+  },
+  "itachi_celestial_spacetime_lens": {
+    "assigned_lenses": [
+      "Spider",
+      "Owl",
+      "CelestialSpacetime",
+      "Sharingan"
+    ],
+    "spacetime_lenses": [
+      "CelestialSpacetime"
+    ],
+    "matrix_active_lenses": [
+      "Spider",
+      "Owl",
+      "CelestialSpacetime",
+      "Sharingan"
+    ],
+    "spacetime_bridge_coherent": true,
+    "lens_stamp_comparison": {
+      "ok": true,
+      "evaluated_at_unix": 1798829912.0201244,
+      "kernel": {
+        "rot_deg": 13.4463,
+        "lun": 0.8037,
+        "orb": 0.9939
+      },
+      "recomputed": {
+        "earth_rotation_deg": 13.446317,
+        "lunar_cycle_ratio": 0.80367,
+        "orbital_trajectory_pos": 0.993913,
+        "mean_anomaly_deg": 357.845148,
+        "eccentric_anomaly_deg": 357.808541,
+        "true_anomaly_deg": 357.771623
+      },
+      "abs_diff": {
+        "rot_deg": 1.7e-05,
+        "lun": 3e-05,
+        "orb": 1.3e-05
+      },
+      "tolerance": {
+        "rot_deg": 0.02,
+        "lun": 0.0002,
+        "orb": 0.0002
+      }
+    }
+  },
+  "organs": {
+    "dragon_state": "ACTIVE_WAKING_STATE",
+    "modality": "PURPLE",
+    "omega": 1.0,
+    "flame_delta_e": 0.0,
+    "starfire_d_kl": 0.000134,
+    "cheshire_measured_hz": 11.79,
+    "cheshire_triad_pulse_age_s": 0.4,
+    "swds_state": "AWAKE",
+    "swds_phase": "WAKING_CONSCIOUSNESS",
+    "router_power_state": "P1_ACTIVE",
+    "ritual_dance_state": "READY_LAND_STANDBY",
+    "ritual_dance_hour": 2,
+    "cit_capacity": {
+      "total_xy_crosspoints": 120,
+      "occupied_crosspoints": 108,
+      "open_crosspoints_available": 12,
+      "open_capacity_pct": 10.0,
+      "seeded_capacity_pct": 25.0,
+      "true_origin_crosspoint_id": "XPT_X02_Y06",
+      "breakdown_by_archetype": {
+        "PRETRAINED_SEED_NODE": 30,
+        "OPEN_CROSSPOINT": 12,
+        "SAVE_STATE_MEMORY": 43,
+        "KNOWLEDGE_DOCUMENT": 34,
+        "ISOLATED_KINTSUGI_NODE": 1
+      }
+    },
+    "geolocation_drift_km": 0.0
+  },
+  "frontend": {
+    "/dashboard": {
+      "ok": true,
+      "status_code": 200,
+      "latency_ms": 14.35,
+      "bytes": 147495,
+      "markers_verified": {
+        "/heimdall/health": true,
+        "/clock/full": true,
+        "/dragon/status": true,
+        "/atlas/cit-crosspoints": true,
+        "/celestial/frame": true
+      },
+      "error": null
+    },
+    "/clock/live": {
+      "ok": true,
+      "status_code": 200,
+      "latency_ms": 5.16,
+      "bytes": 36575,
+      "markers_verified": {
+        "Integra O/S": true,
+        "/clock": true,
+        "/celestial/frame": true
+      },
+      "error": null
+    },
+    "/atlas/visual": {
+      "ok": true,
+      "status_code": 200,
+      "latency_ms": 4.94,
+      "bytes": 104039,
+      "markers_verified": {
+        "canvas": true,
+        "/geolocation/boot-point": true,
+        "braille": true
+      },
+      "error": null
+    }
+  },
+  "restart_detected_on_read": null,
+  "sequence_gate": {
+    "state": "ARMED_AWAITING_RESTART",
+    "reason": "ARCHITECT_DIRECTIVE_BEGIN_AFTER_NEXT_KERNEL_RESTART",
+    "armed_at_unix": 1798829910.933,
+    "armed_at_local": "2027-01-01 12:58:30 CST",
+    "baseline_boot_unix": 1798821108.2666678,
+    "baseline_boot_local": "2027-01-01 10:31:48 CST"
+  },
+  "restart_count": 0
+}

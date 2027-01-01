@@ -294,7 +294,7 @@ def test_fastapi_triad_verification_and_clock_ephemeris_routes() -> None:
     r_eph = client.get("/clock/ephemeris")
     assert r_eph.status_code == 200
     eph = r_eph.json()
-    assert eph["frame"] == 2
+    assert eph["frame"] == 3
     assert eph["geolocation"]["true_geolocation_tracked"] is True
     assert set(eph["bodies"].keys()) == {"sun", "earth", "moon"}
     assert eph["geometric_patterns"]["earth_keplerian_ellipse"]["kepler_second_law_equal_areas_verified"] is True
@@ -315,6 +315,8 @@ def test_fastapi_triad_verification_and_clock_ephemeris_routes() -> None:
     assert triad["organs"]["flame_kernel"]["thirteenth_form_delta_e"] == 0.0
     assert triad["organs"]["cheshire_cat_30hz_thalamus"]["verified_true"] is True
     assert triad["organs"]["heimdall_3_1"]["verified_true"] is True
+    assert triad["organs"]["dual_clock_celestial_frame_3"]["verified_true"] is True
+    assert triad["organs"]["dual_clock_celestial_frame_3"]["active_frame"] == 3
     assert triad["organs"]["dual_clock_celestial_frame_2"]["verified_true"] is True
 
     r_cheshire = client.get("/cheshire/status")

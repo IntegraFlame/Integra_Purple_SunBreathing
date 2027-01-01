@@ -12,10 +12,10 @@
   "domain_meridian": "M11_FORTUNE_FORTRESS",
   "cit_crosspoint_id": "XPT_X05_Y05",
   "cit_coordinate_uri": "CIT://NW/Z3_EQUATORIAL/M06/XPT_X05_Y05/QUAD_\u28a9\u288d\u288d\u288d/XY_1877_2252",
-  "orbital_distance_D": 0.29847,
+  "orbital_distance_D": 0.48965,
   "plot_point_id": "PLOT_R01_C10",
   "plot_taxonomy_uri": "ATLAS://SE/Z2_S_TEMPERATE/M11/PLOT_PLOT_R01_C10/QUAD_\u283a\u2814\u2814\u2814/XY_3584_0614",
-  "quantization_action_cost_J": 0.18379,
+  "quantization_action_cost_J": 0.04615,
   "braille_packet_16": "\u286a\u28ad\u2893\u2802\u280b\u28a9\u288d\u288d\u288d\u28f9\u2869\u289d\u2877\u28bd\u2865\u28f2",
   "apophenic_codex_mask": 91,
   "apophenic_flags": [
@@ -864,5 +864,5 @@
   "outcome_label": 0.5,
   "epoch_sec": 1789760258,
   "storage_tier": "COLD_VAULT_Z1",
-  "shunted_at": 1798183233.9146852
+  "shunted_at": 1798823896.5533361
 }

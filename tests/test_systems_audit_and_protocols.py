@@ -291,7 +291,7 @@ def test_celestial_sentinel_reports_measured_state_not_flags():
     assert not hasattr(sentinel, "verify_true")
     status = sentinel.status()
     assert status["registry"]["valid"] is True
-    assert status["active_frame"] == 2
+    assert status["active_frame"] == 3
     assert status["frame_fallback"] is False
     assert status["sigma"] == 1.0
     before = status["stamps_since_boot"].get("audit", 0)

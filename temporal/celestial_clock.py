@@ -674,11 +674,19 @@ class CelestialClockArchitecture:
         )
         true_anom_earth_deg = math.degrees(nu_earth_rad) % 360.0
         moon_phase_ratio_3body = (elongation_deg % 360.0) / 360.0
+        partition_key_frame_true_anom = (
+            f"ROT_{int(local_mean_solar_rot_deg) % 360:03d}"
+            f"_LUN_{int(frame_lunar_ratio * 1000.0) % 1000:03d}"
+            f"_ORB_{int(true_anom_earth_deg) % 360:03d}"
+        )
         partition_key_3body = (
             f"ROT_{int(lmst_deg) % 360:03d}"
             f"_LUN_{int(moon_phase_ratio_3body * 1000.0) % 1000:03d}"
             f"_ORB_{int(true_anom_earth_deg) % 360:03d}"
         )
+        partition_key_mode = f"FRAME_{f.frame_id}_TRUE_ANOMALY"
+        geo["celestial_partition_key"] = partition_key_frame_true_anom
+        geo["celestial_partition_key_mode"] = partition_key_mode
         geo["celestial_partition_key_3body"] = partition_key_3body
 
         return {
@@ -686,7 +694,9 @@ class CelestialClockArchitecture:
             "frame": f.frame_id,
             "unix_timestamp": round(now_unix, 3),
             "julian_date": round(jd, 6),
-            "celestial_partition_key": partition_key_3body,
+            "celestial_partition_key": partition_key_frame_true_anom,
+            "celestial_partition_key_mode": partition_key_mode,
+            "celestial_partition_key_frame_true_anomaly": partition_key_frame_true_anom,
             "celestial_partition_key_3body": partition_key_3body,
             "geolocation": geo,
             "bodies": {
@@ -1069,6 +1079,7 @@ class CelestialClockArchitecture:
             "orbital_arc_fraction": round(arc_from_perihelion_km / perimeter_km, 8),
             "heliocentric_radius_au": earth["heliocentric_radius_au"],
             "orbital_speed_kms": earth["orbital_speed_kms"],
+            "celestial_partition_key": eph["celestial_partition_key"],
             "celestial_partition_key_3body": eph["celestial_partition_key_3body"],
         }
 
@@ -1151,6 +1162,7 @@ class CelestialClockArchitecture:
             "true_anomaly_rad": nu_rad,
             "true_anomaly_deg": round(math.degrees(nu_rad) % 360.0, 6),
             "kepler_inversion_residual": float(f"{kepler_inv_res:.3e}"),
+            "celestial_partition_key": eph_origin["celestial_partition_key"],
             "celestial_partition_key_3body": eph_origin["celestial_partition_key_3body"],
             "geolocation": eph_origin["geolocation"],
             "earth_heliocentric_au": eph_origin["bodies"]["earth"]["heliocentric_ecliptic_au"],
@@ -1238,6 +1250,7 @@ class CelestialClockArchitecture:
             "projected_true_anomaly_deg": proj_eph["bodies"]["earth"]["true_anomaly_deg"],
             "projected_lunar_quadrant": lunar_q,
             "projected_lunar_phase_name": proj_eph["bodies"]["moon"]["phase_name"],
+            "projected_celestial_partition_key": proj_eph["celestial_partition_key"],
             "projected_celestial_partition_key_3body": proj_eph["celestial_partition_key_3body"],
             "helical_displacement_km": round(helical_disp_km, 1),
             "projected_4d_vector": asdict(proj_4d),

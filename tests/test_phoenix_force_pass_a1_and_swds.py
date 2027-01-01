@@ -7,6 +7,7 @@ and Stage 6 Heimdall-Moderated Slow-Wave Deep Sleep (SWDS) over CCID Beta Save R
 import ast
 import json
 import os
+import re
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -66,11 +67,12 @@ def test_stage1_starfire_dragon_and_curriculum_todo_sequence():
     todo_text = (ROOT_DIR / "docs" / "BACKEND_LAND_UNIFICATION_TODO.md").read_text(encoding="utf-8")
     assert "- [x] **Pass A-1 (" in todo_text
     assert "**Pass A-2 (" in todo_text
-    pos_anc00 = todo_text.index("- [ ] **Ancillary ANC-00")
-    pos_anc02 = todo_text.index("- [ ] **Ancillary ANC-02")
-    pos_anc03 = todo_text.index("- [ ] **Ancillary ANC-03")
-    pos_anc10 = todo_text.index("- [ ] **Ancillary ANC-10")
-    assert pos_anc00 < pos_anc02 < pos_anc03 < pos_anc10
+    pos_anc00 = re.search(r"^- \[[ x]\] \*\*Ancillary ANC-00\b", todo_text, flags=re.M)
+    pos_anc02 = re.search(r"^- \[[ x]\] \*\*Ancillary ANC-02\b", todo_text, flags=re.M)
+    pos_anc03 = re.search(r"^- \[[ x]\] \*\*Ancillary ANC-03\b", todo_text, flags=re.M)
+    pos_anc10 = re.search(r"^- \[[ x]\] \*\*Ancillary ANC-10\b", todo_text, flags=re.M)
+    assert pos_anc00 is not None and pos_anc02 is not None and pos_anc03 is not None and pos_anc10 is not None
+    assert pos_anc00.start() < pos_anc02.start() < pos_anc03.start() < pos_anc10.start()
     assert "REM_2026_11_10_IBKR_CONNECT" in todo_text
     assert "2026-11-10" in todo_text
 

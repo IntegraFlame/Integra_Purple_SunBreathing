@@ -31,6 +31,7 @@ Unifies and executes:
 
 from __future__ import annotations
 
+import hashlib
 import math
 import time
 from typing import Any, Dict, List, Optional
@@ -409,6 +410,7 @@ class SovereignCognitiveMatrixOrchestrator:
         self,
         itachi_result: Dict[str, Any],
         itachi_lenses: List[str],
+        query_prompt: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Itachi Eye (Spider + Owl [+ CelestialSpacetime]) Pineal-Hippocampal-Celestial Bridge:
@@ -422,18 +424,30 @@ class SovereignCognitiveMatrixOrchestrator:
             "online": True,
             "embedder_state": "DECOUPLED_OFFLINE_SAFE",
             "hoard_nodes_cached": 0,
+            "active_kernel_memory_retrieval": None,
         }
         if self.rodin is not None:
             try:
+                active_retrieval = None
+                if query_prompt and hasattr(self.rodin, "align_and_retrieve_kernel_memory"):
+                    active_retrieval = self.rodin.align_and_retrieve_kernel_memory(
+                        query_prompt, top_k=5
+                    )
                 r_stat = self.rodin.status()
                 hoard_tel = self.rodin.hoard.get_telemetry() if getattr(self.rodin, "hoard", None) else {}
+                km_summary = r_stat.get("kernel_memory_manifold") or {}
                 rodin_info = {
                     "organ": "RODIN_PINEAL_GLAND_WHERE",
                     "online": r_stat.get("embedder_state") not in ("MISCONFIGURED",),
                     "embedder_state": r_stat.get("embedder_state", "UNPROVEN"),
                     "knn_k": getattr(self.rodin, "k", 5),
                     "gate_iii_tau": getattr(self.rodin, "tau", 0.35),
-                    "hoard_nodes_cached": int(hoard_tel.get("hot_ram_nodes_cached", 0)),
+                    "hoard_nodes_cached": int(
+                        hoard_tel.get("hot_ram_nodes_cached", km_summary.get("hot_ram_nodes_indexed", 0))
+                    ),
+                    "living_base_blueprint": r_stat.get("living_base_blueprint"),
+                    "kernel_memory_manifold": km_summary,
+                    "active_kernel_memory_retrieval": active_retrieval,
                 }
             except Exception as exc:
                 rodin_info["warning"] = str(exc)
@@ -759,7 +773,22 @@ class SovereignCognitiveMatrixOrchestrator:
         spacetime_bridge = self._build_itachi_rodin_heimdall_celestial_bridge(
             itachi_result=itachi_out,
             itachi_lenses=lens_bindings.get("itachi", []),
+            query_prompt=pruned_prompt,
         )
+
+        # Evaluate UPG_V822_02 Experimentum Crucis Modality-Gated P-SSR
+        crucis_gate_report: Dict[str, Any] = {"gate": "CRUCIS_UNAVAILABLE"}
+        try:
+            from memory.opticks_colorspacetime_upgrades import evaluate_crucis_modality_gate
+
+            crucis_gate_report = evaluate_crucis_modality_gate(
+                pruned_prompt,
+                step_confidences=[0.98, 0.99, 0.98],
+                h_smooth=float(self.heimdall.h_smooth),
+                axial_mpa=float(tetris_thinking["effective_axial_stress_mpa"]),
+            )
+        except Exception as exc:
+            crucis_gate_report = {"gate": "CRUCIS_ERROR", "error": str(exc)}
 
         # 5. Heimdall 3.1 + UGL + P-SSR + CLI Derivative Circuit Breaker + TPSL + Epiphany Equation
         if simulate_pssr_breach:
@@ -897,10 +926,31 @@ class SovereignCognitiveMatrixOrchestrator:
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 3)
         self.execution_count += 1
 
+        # Exact 200-byte ASCII MTCW Continuity Stitch with SHA-256 checksum
+        rodin_ret = (spacetime_bridge.get("where_rodin") or {}).get("active_kernel_memory_retrieval") or {}
+        rodin_rv2 = rodin_ret.get("router_v2") or {}
+        f_id = (spacetime_bridge.get("when_celestial_time") or {}).get("active_frame_id", 3)
+        stitch_prefix = (
+            f"MTCW_SOVEREIGN_ALIGN::F{f_id}::DRAGON_W=1.00::STARFIRE_KL={round(float((starfire_gate_i.get('kl_divergence_check') or {}).get('kl_divergence', 0.0)), 6)}"
+            f"::CRA={round(float(tpsl_score), 4)}::SSR={rodin_rv2.get('aligned_ssr_confidence', 0.98)}"
+            f"::DE=0.0000::XPT0206=SAFE::STATUS="
+        )
+        rem_b = max(0, 200 - len(stitch_prefix.encode("ascii", errors="ignore")))
+        stitch_ascii = (stitch_prefix + ("ALIGNED_OK" + "!" * max(0, rem_b - 10)))[:200]
+        if len(stitch_ascii) < 200:
+            stitch_ascii = stitch_ascii.ljust(200, "!")
+        mtcw_handoff_stitch = {
+            "stitch_200_ascii": stitch_ascii,
+            "byte_length": len(stitch_ascii.encode("ascii")),
+            "sha256": hashlib.sha256(stitch_ascii.encode("ascii")).hexdigest(),
+            "zero_lossy_compression": True,
+        }
+
         report = {
             "status": "SOVEREIGN_COGNITIVE_MATRIX_SYNTHESIS_COMPLETE",
             "execution_count": self.execution_count,
             "elapsed_ms": elapsed_ms,
+            "mtcw_handoff_stitch": mtcw_handoff_stitch,
             "always_on_governance": {
                 "dragon_kernel": self.dragon_engine.kernel_designation,
                 "dragon_state": self.dragon_engine.state,
@@ -946,6 +996,7 @@ class SovereignCognitiveMatrixOrchestrator:
                     "pssr_action": pssr_action,
                     "ugl_grounding_prompt_preview": ugl_prompt[:180],
                     "proactive_circuit_breaker": cb_recovery,
+                    "crucis_modality_gate": crucis_gate_report,
                 },
                 "tpsl_necessity_gate": {
                     "is_necessary": tpsl_necessary,

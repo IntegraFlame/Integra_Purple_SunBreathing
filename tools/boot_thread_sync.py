@@ -648,7 +648,9 @@ def format_markdown_briefing(bundle: Dict[str, Any]) -> str:
     eam_lenses = bundle["live_probes"].get("eam_eye_lenses", {}).get("data", {})
     triad_ver = bundle["live_probes"].get("triad_verification", {}).get("data", {})
     ephem = clock_data.get("true_geolocation_ephemeris") or (
-        (triad_ver.get("organs") or {}).get("dual_clock_celestial_frame_2") or {}
+        (triad_ver.get("organs") or {}).get("dual_clock_celestial_frame_3")
+        or (triad_ver.get("organs") or {}).get("dual_clock_celestial_frame_2")
+        or {}
     )
     swds = bundle["live_probes"].get("swds", {}).get("data", {})
     lg = bundle["live_probes"].get("looking_glass", {}).get("data", {})
@@ -704,8 +706,8 @@ def format_markdown_briefing(bundle: Dict[str, Any]) -> str:
         "",
         "[1] DUAL-CLOCK & TRUE GEOLOCATION LOCK (MEASURED / DERIVED)",
         f"  - Civil Clock ({civil_anchor_lbl}): {dig.get('local_time_24h', 'N/A')} ({dig.get('local_time_12h', 'N/A')}) | UTC: {dig.get('iso_8601_utc', 'N/A')} | Uptime: {dig.get('uptime', 'N/A')}",
-        f"  - Celestial Frame {cel.get('frame', 2)}    : rot={cel.get('earth_rotation_deg')} deg | lunar={cel.get('lunar_cycle_ratio')} | orbit={cel.get('orbital_trajectory_pos')} | grid={cel.get('grid_bucket')} | braille_t4={cel.get('time_braille_4')} | sigma={cel.get('spiral_accuracy_depth', 1.0)}",
-        f"  - True Node Origin Lock  : {geo.get('location_label')} ({g_coord_str}) -> {geo.get('nearest_grid_crosspoint_id')} | 3BodyKey={geo.get('celestial_partition_key')} | XY_16={geo.get('matrix_xy_16')} | XY_12={geo.get('matrix_xy_12')} | drift={geo.get('drift_from_seed_km')} km",
+        f"  - Celestial Frame {cel.get('frame', 3)}    : rot={cel.get('earth_rotation_deg')} deg | lunar={cel.get('lunar_cycle_ratio')} | orbit={cel.get('orbital_trajectory_pos')} | grid={cel.get('grid_bucket')} | braille_t4={cel.get('time_braille_4')} | sigma={cel.get('spiral_accuracy_depth', 1.0)}",
+        f"  - True Node Origin Lock  : {geo.get('location_label')} ({g_coord_str}) -> {geo.get('nearest_grid_crosspoint_id')} | Frame3Key={geo.get('celestial_partition_key')} | XY_16={geo.get('matrix_xy_16')} | XY_12={geo.get('matrix_xy_12')} | drift={geo.get('drift_from_seed_km')} km",
     ]
     if ephem.get("bodies"):
         sun_b = ephem["bodies"].get("sun", {})

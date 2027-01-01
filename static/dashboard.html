@@ -1640,7 +1640,8 @@
           const moonIll = Math.round((latestEphemeris.bodies.moon.illuminated_fraction || 0) * 100);
           const geoObj = latestEphemeris.geolocation || {};
           const coordTxt = geoObj.formatted_coordinates || `${Math.abs(geoObj.latitude_deg || 0).toFixed(4)}°${(geoObj.latitude_deg ?? 1) >= 0 ? 'N' : 'S'}, ${Math.abs(geoObj.longitude_deg || 0).toFixed(4)}°${(geoObj.longitude_deg ?? -1) >= 0 ? 'E' : 'W'}`;
-          const key3b = latestEphemeris.celestial_partition_key_3body ? ` · ${latestEphemeris.celestial_partition_key_3body}` : '';
+          const pKeyVal = latestEphemeris.celestial_partition_key || latestEphemeris.celestial_partition_key_3body;
+          const key3b = pKeyVal ? ` · ${pKeyVal}` : '';
           syncEl.textContent = `Geo [${coordTxt}]${key3b} · ☀ ${sunAlt.toFixed(1)}° · ☾ ${moonIll}%`;
           const metaGeo = document.getElementById('meta-geo-anchor');
           if (metaGeo && geoObj.location_label) {
@@ -1795,7 +1796,7 @@
       if (capLine && (geo || cit || rdo)) {
         const parts = [];
         if (geo?.resolution_tier_used) parts.push(`Boot Geo: ${geo.resolution_tier_used}`);
-        if (geo?.celestial_partition_key) parts.push(`3-Body: ${geo.celestial_partition_key}`);
+        if (geo?.celestial_partition_key) parts.push(`Frame 3: ${geo.celestial_partition_key}`);
         if (Array.isArray(geo?.matrix_xy_16)) parts.push(`XY₁₆: (${geo.matrix_xy_16[0]}, ${geo.matrix_xy_16[1]})`);
         if (Array.isArray(geo?.matrix_xy_12)) parts.push(`XY₁₂: (${geo.matrix_xy_12[0]}, ${geo.matrix_xy_12[1]})`);
         if (rdo?.state) parts.push(`Ritual Dance: ${rdo.state} (Hr ${rdo.current_hour ?? 1}/${rdo.total_hours ?? 13} · ΔReads: ${rdo.triangular_unit_reads_total ?? 0})`);
@@ -2169,7 +2170,7 @@
             ? '<span class="ig-proto ig-proto--on">ACTIVE (10-LENS)</span>'
             : '<span class="ig-proto ig-proto--ready">READY</span>';
         } else if (p.source === 'itachi_bridge') {
-          const frame = dragon?.always_on_actions?.celestial_sentinel_active_frame ?? CEL_FRAME.frame ?? 2;
+          const frame = dragon?.always_on_actions?.celestial_sentinel_active_frame ?? CEL_FRAME.frame ?? 3;
           badge = `<span class="ig-proto ig-proto--on">SYNCED (F${frame})</span>`;
         } else if (p.source === 'purple') {
           const mod = dragon?.modality || 'PURPLE';

@@ -29,7 +29,7 @@ def test_celestial_timestamp_is_live_even_with_a_stale_checkpoint(monkeypatch):
     ts = asyncio.run(cm.get_celestial_timestamp())
     assert abs(ts.unix_epoch - time.time()) < 2.0
     assert ts.mode == "SOVEREIGN"
-    assert ts.celestial_vector["frame"] == 2
+    assert ts.celestial_vector["frame"] == 3
 
 
 def test_reboot_delta_still_uses_the_checkpoint(monkeypatch):
@@ -98,7 +98,7 @@ def test_sync_celestial_checkpoint_now_persists_full_vector():
 
     assert persisted["schema"] == "cckpt/1"
     assert persisted["writer"] == "celestial_sentinel"
-    assert persisted["frame"] == 2
+    assert persisted["frame"] == 3
     assert abs(persisted["unix_epoch"] - time.time()) < 5.0
     assert persisted["grid_bucket"].startswith("ROT_")
     assert "earth_rotation_deg" in persisted["celestial_vector"]
@@ -1840,7 +1840,7 @@ class DragonKernelAudit:
     assert todo_live["exists"] is True
     assert todo_live["completed_count"] >= 20
     if todo_live["next_task"] is not None:
-        assert todo_live["next_task"]["title"].startswith(("Task L-", "Action A-", "Pass A-", "Ancillary "))
+        assert todo_live["next_task"]["title"].startswith(("Task L-", "Action A-", "Pass A-", "Ancillary ", "Scheduled EOD SWDS "))
 
     from pathlib import Path as _Path
     import tempfile as _tempfile

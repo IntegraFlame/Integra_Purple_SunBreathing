@@ -1101,8 +1101,8 @@ class CelestialOrbitalClock:
         sun_b = eph["bodies"]["sun"]
         moon_b = eph["bodies"]["moon"]
 
-        theta_rot_deg = float(earth_b["lmst_deg"]) % 360.0
-        phi_lunar = (float(moon_b["phase_elongation_deg"]) % 360.0) / 360.0
+        theta_rot_deg = float(earth_b["local_mean_solar_rotation_deg"]) % 360.0
+        phi_lunar = float(moon_b["frame_lunar_cycle_ratio"]) % 1.0
         true_anom_deg = float(earth_b["true_anomaly_deg"]) % 360.0
         r_au = float(earth_b["heliocentric_radius_au"])
         solar_declination_deg = float(sun_b["declination_deg"])
@@ -1110,7 +1110,7 @@ class CelestialOrbitalClock:
 
         traj_lat_y = max(-90.0, min(90.0, solar_declination_deg * 3.2 + lunar_lat_modulation))
         traj_lon_x = ((theta_rot_deg + true_anom_deg + phi_lunar * 360.0) % 360.0) - 180.0
-        part_key = str(eph["celestial_partition_key_3body"])
+        part_key = str(eph["celestial_partition_key"])
 
         return PlanetaryTrajectoryState(
             epoch_sec=int(epoch_sec),
